@@ -137,7 +137,7 @@ html {
         --line-strong: #3b82f6;
         --unbuilt: #4b5563;
         --gutter: 1.75rem;
-        --track-x: 0.5rem; /* the line's centre, from the gutter's left edge */
+        --track-x: 0.8125rem; /* the line's centre, from the gutter's left edge: clear of the sidebar's edge for the 22px part stops */
         margin: 0 0 1.5rem;
         color: var(--ink-soft);
         font-family:
@@ -319,6 +319,42 @@ html {
         border-width: 0 2px 2px 0;
         transform: rotate(45deg);
       }
+      /* A written part: the line runs solid from the part before, through a station at its
+         title, so a folded part still shows on the line. The station fills once all its
+         lessons are completed. */
+      .course-part:not(.is-coming-soon)::before {
+        content: "";
+        position: absolute;
+        left: calc(var(--track-x) - 1.5px);
+        top: -2rem;
+        bottom: 0;
+        width: 3px;
+        background: var(--line);
+      }
+      .course-part:not(.is-coming-soon):first-child::before {
+        top: 1.5rem; /* starts at the first title's station */
+      }
+      .course-part:not(.is-coming-soon) .course-part-title {
+        position: relative;
+      }
+      .course-part:not(.is-coming-soon) .course-part-title::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        box-sizing: border-box;
+        left: calc(var(--track-x) - var(--gutter) - 11px);
+        top: calc(0.65em - 11px);
+        width: 22px;
+        height: 22px;
+        border: 4px solid var(--line);
+        border-radius: 50%;
+        /* a part is a hub: a ring around a dot, larger than its lessons' stops */
+        background: radial-gradient(circle, var(--line) 0 3.5px, var(--panel) 4px);
+      }
+      .course-part.is-completed .course-part-title::before {
+        border-color: var(--line-strong);
+        background: var(--line-strong);
+      }
       /* A part still to come: the line carries on dashed, with an unbuilt station at its title
          and at each planned lesson. */
       .is-coming-soon::before {
@@ -347,21 +383,22 @@ html {
         background: var(--panel);
       }
       .is-coming-soon .course-part-title::before {
-        left: calc(var(--track-x) - var(--gutter) - 7px);
-        top: calc(0.65em - 7px);
-        width: 14px;
-        height: 14px;
-        border: 3px solid var(--unbuilt);
+        left: calc(var(--track-x) - var(--gutter) - 11px);
+        top: calc(0.65em - 11px);
+        width: 22px;
+        height: 22px;
+        border: 4px solid var(--unbuilt);
+        background: radial-gradient(circle, var(--unbuilt) 0 3.5px, var(--panel) 4px);
       }
       .planned-station {
         color: var(--ink-muted);
       }
       .planned-station::before {
-        left: calc(var(--track-x) - var(--gutter) - 5px);
-        top: calc(0.7em - 5px);
-        width: 10px;
-        height: 10px;
-        border: 2px solid var(--unbuilt);
+        left: calc(var(--track-x) - var(--gutter) - 8px);
+        top: calc(0.7em - 8px);
+        width: 16px;
+        height: 16px;
+        border: 3px solid var(--unbuilt);
       }
       @media (min-width: 80rem) {
         /* The sidebar takes all the room left of the 44rem column, less a 2rem gap and a 1rem

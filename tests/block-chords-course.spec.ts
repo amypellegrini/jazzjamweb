@@ -48,36 +48,36 @@ const lessons = [
     path: `${BASE}minor-seventh-block-chords/`,
     h1: "Building the minor 7th block chords",
     part: 2,
-    // Introduces the goal and goes straight to its exercise: no example of its own.
-    firstExample: null,
-    examples: 0,
+    // Introduces the goal, shows the Dm7 block chord, then its exercise.
+    firstExample: 22,
+    examples: 1,
   },
   {
     path: `${BASE}minor-seventh-group-of-7/`,
     h1: "The minor 7th group of 7",
     part: 2,
-    firstExample: 22,
-    examples: 2,
+    firstExample: 23,
+    examples: 3,
   },
   {
     path: `${BASE}minor-seventh-diminished-passing-tones/`,
     h1: "Diminished passing tones for the minor 7th",
     part: 2,
-    firstExample: 24,
-    examples: 3,
+    firstExample: 26,
+    examples: 4,
   },
   {
     path: `${BASE}minor-seventh-diatonic-passing-tones/`,
     h1: "Diatonic passing tones for the minor 7th",
     part: 2,
-    firstExample: 27,
+    firstExample: 30,
     examples: 4,
   },
   {
     path: `${BASE}minor-seventh-chromatic-passing-tones/`,
     h1: "Chromatic passing tones for the minor 7th",
     part: 2,
-    firstExample: 31,
+    firstExample: 34,
     examples: 3,
   },
 ];
@@ -496,12 +496,17 @@ test.describe("Block chords course Part 2", () => {
     const article = page.locator("article");
     await expect(article.locator("> p").first()).toContainText("different kinds of chords");
     await expect(article.locator("> p").filter({ hasText: "2 5 1" }).first()).toContainText("Dm7");
-    // No build-up example: the melody on top, chord tones and doubling were lesson 1's subject.
-    await expect(article.locator("> figure")).toHaveCount(0);
+    // One example, the Dm7 block itself; no build-up: the melody on top, chord tones and
+    // doubling were lesson 1's subject.
+    await expect(article.locator("> figure")).toHaveCount(1);
+    await expect(article.locator("> figure audio")).toHaveAttribute(
+      "src",
+      "/assets/articles/block-chords/detail-m7-block.mp3",
+    );
     await expect(article).not.toContainText("three chord tones");
     const exercise = article.locator("details.exercise");
     await expect(exercise.locator("summary")).toContainText(
-      "Preparation for block chords scale in Dm7",
+      "Preparation for block chords in Dm7",
     );
     await expect(exercise.locator("audio")).toHaveAttribute(
       "src",
@@ -517,12 +522,13 @@ test.describe("Block chords course Part 2", () => {
     const article = page.locator("article");
     await expect(article).toContainText("Dorian");
     await expect(article).toContainText("group of 7");
-    await expect(article).toContainText("D, E, F, G, A, B, C");
+    await expect(article).toContainText("D, E, F, G, A, B and C");
     for (const lesson of part2) {
       await page.goto(lesson.path);
       await page.locator("details.exercise").evaluate((d: HTMLDetailsElement) => (d.open = true));
       // Only the note that says why the bebop scale is left behind may name it; and the minor
-      // 7th is never folded into the dominant: no G7 or C7 harmonises its passing tones.
+      // 7th is never folded into the dominant: no C7 harmonises its passing tones, and G7 appears
+      // only as the diatonic chord on B (the sixth degree, which Am7 does not contain).
       const text = await page
         .locator("article")
         .evaluate((el) => {
@@ -531,7 +537,9 @@ test.describe("Block chords course Part 2", () => {
           return copy.textContent ?? "";
         });
       expect(text.match(/bebop/gi) ?? [], lesson.path).toEqual([]);
-      if (lesson !== part2[0]) expect(text.match(/\b[GC]7/g) ?? [], lesson.path).toEqual([]);
+      const g7OnB = lesson.path.includes("diatonic") || lesson.path.includes("chromatic");
+      const banned = g7OnB ? /\bC7/g : /\b[GC]7/g;
+      if (lesson !== part2[0]) expect(text.match(banned) ?? [], lesson.path).toEqual([]);
     }
   });
 
@@ -873,6 +881,21 @@ test.describe("Block chords course progress track", () => {
 // The sidebar is a dark panel beside the light page, its parts collapsible: the part holding the
 // current lesson (Part 1 on the landing page) opens by default and the rest stay folded, so it
 // only scrolls when even that cannot fit the window.
+// Every sheet music example, in the lesson or in an exercise, carries a caption describing it.
+test("captions every sheet music example in the course", async ({ page }) => {
+  for (const lesson of lessons) {
+    await page.goto(lesson.path);
+    const uncaptioned = await page
+      .locator("article figure")
+      .evaluateAll((figs) =>
+        figs
+          .filter((f) => !f.querySelector("figcaption")?.textContent?.trim())
+          .map((f) => f.querySelector("img")?.getAttribute("src")),
+      );
+    expect(uncaptioned, lesson.path).toEqual([]);
+  }
+});
+
 test.describe("Block chords course sidebar", () => {
   const luminance = (rgb: string) => {
     const [r, g, b] = rgb.match(/\d+(\.\d+)?/g)!.map(Number);
@@ -925,6 +948,31 @@ test.describe("Block chords course sidebar", () => {
     const part1 = page.locator("nav.course-index .course-part").nth(0);
     await part1.locator("summary").click();
     await expect(part1.locator(".track-stop").first()).toBeHidden();
+  });
+
+  test("keeps a folded written part on the line, filled once all its lessons are done", async ({ page }) => {
+    await page.goto(lessons[lastOfPart1 + 1].path);
+    const part1 = page.locator("nav.course-index .course-part").nth(0);
+    await expect(part1.locator("details")).not.toHaveAttribute("open");
+    const station = () =>
+      part1
+        .locator(".course-part-title")
+        .evaluate((el) => {
+          const s = getComputedStyle(el, "::before");
+          return { content: s.content, background: s.backgroundColor, border: s.borderTopColor };
+        });
+    const before = await station();
+    expect(before.content).not.toBe("none");
+    expect(before.background).not.toBe(before.border);
+
+    await page.evaluate(
+      (slugs) => localStorage.setItem("jazzjam:block-chords:completed", JSON.stringify(slugs)),
+      await part1.locator(".track-station").evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.lesson)),
+    );
+    await page.reload();
+    await expect(part1).toHaveClass(/is-completed/);
+    const after = await station();
+    expect(after.background).toBe(after.border);
   });
 
   test("sets the sidebar dark against the light page", async ({ page }) => {

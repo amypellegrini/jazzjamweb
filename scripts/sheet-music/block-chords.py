@@ -283,8 +283,9 @@ M = {
  # in that chord and takes the diminished chord on Dm7's root, D-F-Ab-B (D dim7), which keeps D
  # and F in place.
  'E.dim': ['E5','C#5','Bb4','G4'], 'G.dim': ['G5','E5','C#5','Bb4'], 'B.dim': ['B5','Ab5','F5','D5'],
- # Diatonic: the rootless Dm9 (F-A-C-E) on E; Em7 (E-G-B-D), the chord a step above, on G and B.
- 'E.m9': ['E5','C5','A4','F4'], 'G.Em7': ['G5','E5','D5','B4'], 'B.Em7': ['B5','G5','E5','D5'],
+ # Diatonic: Am7 (A-C-E-G), the minor 7th on the mode's fifth degree, on E and G; B is not in Am7
+ # and takes G7 (G-B-D-F).
+ 'E.Am7': ['E5','C5','A4','G4'], 'G.Am7': ['G5','E5','C5','A4'], 'B.G7': ['B5','G5','F5','D5'],
  # Chromatic, from below: the target's Dm7 voicing a half step lower, a C#m7.
  'E.C#m7': ['E5','C#5','B4','G#4'],   # F's voicing (F-D-C-A) down a half step
  'B.C#m7': ['B5','G#5','E5','C#5'],   # C's voicing (C-A-F-D) down a half step
@@ -298,6 +299,9 @@ def group_bar(steps, plain=False):
     """One group of 7 in a bar: six eighth notes, then the seventh note held for the last beat."""
     return m_run(steps[:-1], 1, plain) + m_run(steps[-1:], 2, plain)
 
+# The Dm7 block on its own, a whole note: melody D on top, D-C-A-F, the melody doubled an octave
+# lower (on one treble staff, like the C6 basic shape).
+E['detail-m7-block'] = ("The Dm7 block chord", [[chord(8, 'Dm7', ['D5','C5','A4','F4','D4'])]])
 E['m7-positions'] = ("Dm7 in every position", [
  [ex_blk('Dm7', M['D'])] + [ex_blk(None, M[n]) for n in 'FAC'],
  [ex_blk(None, M[n]) for n in ["D'", 'C', 'A', 'F']],
@@ -309,6 +313,18 @@ M7_GROUP = ['D4','E4','F4','G4','A4','B4','C5']
 def melody_bar(ns, sym=None):
     return [(2 if i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLUE if m7_passing(n) else BLACK)
             for i, n in enumerate(ns)]
+# The D Dorian mode on its own, D4 to C5 (no octave D): note heads only (no stems, no time signature),
+# played at the pace of quarter notes. All seven notes in one bar, so no bar line breaks the scale.
+E['m7-dorian'] = ("The D Dorian mode", [[(2, None, [n], [], BLACK) for n in M7_GROUP]])
+STEMLESS = {'m7-dorian': 7, 'm7-group-tones': 7}  # key -> quarter notes in its one bar
+def stemless(xml, beats):
+    xml = re.sub(r'(</type>(?:<dot/>)?)', r'\1<stem>none</stem>', xml)
+    return xml.replace('<time><beats>4</beats>', f'<time print-object="no"><beats>{beats}</beats>', 1)
+# The group of 7 sorted into its two kinds of note: the Dm7 chord tones (green, as the chord tones
+# of the basic shape) and the passing tones (blue). No labels: the caption names the colours.
+# Note heads only.
+E['m7-group-tones'] = ("Chord tones and passing tones", [[
+    (2, None, [n], [], {'rh': [PASSING_COLOR if m7_passing(n) else CHORD], 'lh': None}) for n in M7_GROUP]])
 E['m7-group-of-7'] = ("The D Dorian group of 7", [melody_bar(M7_GROUP, 'Dm7'), melody_bar(M7_GROUP[::-1])])
 # The group in the left hand, an octave below the melody; Dm7 blocks on the chord tones only.
 def m_lh_bar(ns, sym=None):
@@ -323,31 +339,60 @@ E['m7-group-chord-tones'] = ("Group of 7 in the left hand, Dm7 on the chord tone
 E['exercise-m7-group-chord-tones'] = ("Exercise: group of 7 in the left hand", [
  m_lh_bar(M7_GROUP, 'Dm7'), m_lh_bar(M7_GROUP[::-1])])
 
-# The two diminished chords the group needs, each voiced a step from the Dm7 notes around it.
-E['detail-m7-two-dims'] = ("Two diminished chords", [
- [chord(4, 'A7b9', ['C#5','Bb4','G4','E4']), chord(4, 'Ddim7', ['B4','Ab4','F4','D4'])]])
 M7_DIM = [('D','Dm7'),('E.dim','A7b9'),('F','Dm7'),('G.dim','A7b9'),('A','Dm7'),('B.dim','Ddim7'),('C','Dm7')]
 E['m7-diminished'] = ("Diminished, on Dm7", [group_bar(M7_DIM)])
-# The first diminished chord over an A bass is A7(b9) without its root, resolving to Dm7.
-E['detail-m7-a7b9-dm7'] = ("A7(b9) to Dm7", [
- [(4, 'A7b9', ['C#5','Bb4','G4','E4'], ['A2'], BLACK), (4, 'Dm7', ['D5','C5','A4','F4'], ['D3'], BLACK)]])
-BASS_CLEF |= {'detail-m7-a7b9-dm7'}
+# The dominant-tonic resolution with its bass written out: the left hand plays the roots, single
+# notes A2 to D3, under the rootless A7(b9) and the Dm7 it resolves to.
+E['detail-m7-dominant-tonic'] = ("A7(b9) resolving to Dm7", [
+ [(4, 'A7b9', ['C#5','Bb4','G4','E4'], ['A2'], {**BLACK, 'text': ('V', CHORD)}),
+  (4, 'Dm7', ['D5','C5','A4','F4'], ['D3'], {**BLACK, 'text': ('i', CHORD)})]])
+BASS_CLEF |= {'detail-m7-dominant-tonic'}
+# D dim7 on B next to the Dm7 it leads to: D and F, shared by both chords, highlighted; B and Ab
+# move a half step up to C and A.
+SHARED = '#C2255C'
+E['detail-m7-ddim-dm7'] = ("D dim7 and its Dm7 target", [
+ [chord(4, 'Ddim7', ['B4','Ab4','F4','D4'], {'rh': [None, None, SHARED, SHARED], 'lh': None}),
+  chord(4, 'Dm7', ['C5','A4','F4','D4'], {'rh': [None, None, SHARED, SHARED], 'lh': None})]])
 
-# Dm9 with its root (in red, for contrast), then without it: the rootless shape F-A-C-E.
-E['detail-m7-rootless'] = ("Rootless minor ninth", [
- [chord(4, 'Dm9', ['E5','C5','A4','F4','D4'], {'rh': [None] * 4 + [ROOT_RED], 'lh': None}),
-  chord(4, 'Dm9', ['E5','C5','A4','F4'], {**BLACK, 'text': ('Rootless', PASSING_COLOR)})]])
-# A melody on the chord tones and E alone: up to A and back, Dm7 and the rootless Dm9.
-E['m7-rootless-ninth'] = ("Rootless minor ninth", [
- m_run([('D','Dm7'),('E.m9','Dm9'),('F','Dm7'),('A',None)], 2),
- m_run([('F',None),('E.m9','Dm9')], 2) + m_run([('D','Dm7')], 4)])
-E['detail-m7-em7'] = ("Em7 on G and on B", [[m_blk(4, 'Em7', 'G.Em7', True), m_blk(4, 'Em7', 'B.Em7', True)]])
-M7_DIA = [('D','Dm7'),('E.m9','Dm9'),('F','Dm7'),('G.Em7','Em7'),('A','Dm7'),('B.Em7','Em7'),('C','Dm7')]
-E['m7-diatonic'] = ("Diatonic, on Dm7", [group_bar(M7_DIA)])
+# The D Dorian mode as note heads, with Am7 (A-C-E-G) stacked on its fifth degree, A.
+E['m7-dorian-am7'] = ("Am7 on the fifth degree of D Dorian", [[
+    (2, 'Am7' if n == 'A4' else None, ['G5','E5','C5','A4'] if n == 'A4' else [n], [],
+     {'rh': [PASSING_COLOR] * 4, 'lh': None} if n == 'A4' else BLACK) for n in M7_GROUP]])
+# The diatonic seventh chords of C major, note heads only, Am7 highlighted.
+C_DIATONIC = [('Cmaj7', ['B4','G4','E4','C4']), ('Dm7', ['C5','A4','F4','D4']), ('Em7', ['D5','B4','G4','E4']),
+              ('Fmaj7', ['E5','C5','A4','F4']), ('G7', ['F5','D5','B4','G4']), ('Am7', ['G5','E5','C5','A4']),
+              ('Bm7b5', ['A5','F5','D5','B4'])]
+E['m7-c-diatonic'] = ("The diatonic seventh chords of C major", [[
+    (2, sym, ns, [], {'rh': [PASSING_COLOR] * 4, 'lh': None} if sym == 'Am7' else BLACK) for sym, ns in C_DIATONIC]])
+STEMLESS.update({'m7-dorian-am7': 7, 'm7-c-diatonic': 7})
+# Am7 on A, the melody A on top.
+M['A.Am7'] = ['A5','G5','E5','C5']
+def hl(steps, lit):
+    """A group of 7 bar: `steps` are (voicing key or None for a lone melody note, symbol, melody);
+    blocks whose melody is in `lit` are highlighted blue, the rest plain."""
+    out = []
+    for i, (v, sym, n) in enumerate(steps):
+        d = 2 if i == len(steps) - 1 else 1
+        color = PASSING_COLOR if n in lit else None
+        if not v:  # skipped in the right hand: the left hand alone keeps the melody line
+            out.append((d, sym, [], [n + '4'], {'lh': color}))
+            continue
+        rh = M[v]
+        out.append((d, sym, rh, [oct_down(rh[0])], {'rh': [color] * len(rh), 'lh': color}))
+    return out
+# The group with Am7 on E, G and A (highlighted); B not harmonised yet, so skipped in the right hand.
+E['m7-group-am7'] = ("Am7 on E, G and A", [hl(
+    [('D','Dm7','D'),('E.Am7','Am7/E','E'),('F','Dm7','F'),('G.Am7','Am7/G','G'),('A.Am7','Am7','A'),(None,None,'B'),('C','Dm7','C')],
+    {'E','G','A'})])
+# The same, now with G7 over B on the sixth degree (highlighted).
+E['m7-group-g7'] = ("G7 on B", [hl(
+    [('D','Dm7','D'),('E.Am7','Am7/E','E'),('F','Dm7','F'),('G.Am7','Am7/G','G'),('A.Am7','Am7','A'),('B.G7','G7/B','B'),('C','Dm7','C')],
+    {'B'})])
+M7_DIA = [('D','Dm7'),('E.Am7','Am7'),('F','Dm7'),('G.Am7','Am7'),('A','Dm7'),('B.G7','G7'),('C','Dm7')]
 
 # Chromatic, ascending: E and B sit a half step below F and C, so each takes its target's Dm7
-# voicing a half step lower, a C#m7 under the melody note. G is a whole step from A: it keeps Em7.
-M7_CHR_UP = [('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Em7','Em7'),('A','Dm7'),('B.C#m7','C#m7/B'),('C','Dm7/C')]
+# voicing a half step lower, a C#m7 under the melody note. G is a whole step from A: it keeps Am7.
+M7_CHR_UP = [('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Am7','Am7'),('A','Dm7'),('B.C#m7','C#m7/B'),('C','Dm7/C')]
 # Descending, no passing tone sits a half step above its target (B-A, G-F and E-D are whole
 # steps), so the technique does not apply: every passing tone falls back to its diatonic voicing.
 M7_CHR_DOWN = list(reversed(M7_DIA))
@@ -424,7 +469,8 @@ for k, (t, m) in E.items():
     if only and k not in only: continue
     src = os.path.join(OUT, f"{k}.musicxml")
     multi = k.startswith('exercise-')
-    open(src, "w").write(build(t, m, lines=multi, bass=k in BASS_CLEF))
+    xml = build(t, m, lines=multi, bass=k in BASS_CLEF)
+    open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
     # The exercises keep their lines close together (multi-line.mss; MuseScore ignores
     # layout settings in MusicXML).
     mss = "multi-line.mss" if multi else "detail.mss" if k.startswith("detail-") else None

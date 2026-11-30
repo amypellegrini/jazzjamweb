@@ -388,8 +388,6 @@ E['detail-m7-dm7-am7'] = ("Dm7 and Am7", [
  [chord(4, 'Dm7', ['C5','A4','F4','D4'], {'rh': [SHARED, SHARED, None, None], 'lh': None, 'stem': 'up'}),
   chord(4, 'Am7', ['G5','E5','C5','A4'], {'rh': [None, None, SHARED, SHARED], 'lh': None})]])
 STEMLESS.update({'m7-dorian-am7': 7, 'm7-c-diatonic': 7})
-# Am7 on A, the melody A on top.
-M['A.Am7'] = ['A5','G5','E5','C5']
 def hl(steps, lit):
     """A group of 7 bar: `steps` are (voicing key or None for a lone melody note, symbol, melody);
     blocks whose melody is in `lit` are highlighted blue, the rest plain."""
@@ -403,13 +401,14 @@ def hl(steps, lit):
         rh = M[v]
         out.append((d, sym, rh, [oct_down(rh[0])], {'rh': [color] * len(rh), 'lh': color}))
     return out
-# The group with Am7 on E, G and A (highlighted); B not harmonised yet, so skipped in the right hand.
-E['m7-group-am7'] = ("Am7 on E, G and A", [hl(
-    [('D','Dm7','D'),('E.Am7','Am7/E','E'),('F','Dm7','F'),('G.Am7','Am7/G','G'),('A.Am7','Am7','A'),(None,None,'B'),('C','Dm7','C')],
-    {'E','G','A'})])
+# The group with Am7 on E and G (highlighted); A keeps Dm7, and B is not harmonised yet, so
+# skipped in the right hand.
+E['m7-group-am7'] = ("Am7 on E and G", [hl(
+    [('D','Dm7','D'),('E.Am7','Am7/E','E'),('F','Dm7/F','F'),('G.Am7','Am7/G','G'),('A','Dm7/A','A'),(None,None,'B'),('C','Dm7/C','C')],
+    {'E','G'})])
 # The same, now with G7 over B on the sixth degree (highlighted).
 E['m7-group-g7'] = ("G7 on B", [hl(
-    [('D','Dm7','D'),('E.Am7','Am7/E','E'),('F','Dm7','F'),('G.Am7','Am7/G','G'),('A.Am7','Am7','A'),('B.G7','G7/B','B'),('C','Dm7','C')],
+    [('D','Dm7','D'),('E.Am7','Am7/E','E'),('F','Dm7/F','F'),('G.Am7','Am7/G','G'),('A','Dm7/A','A'),('B.G7','G7/B','B'),('C','Dm7/C','C')],
     {'B'})])
 M7_DIA = [('D','Dm7'),('E.Am7','Am7'),('F','Dm7'),('G.Am7','Am7'),('A','Dm7'),('B.G7','G7'),('C','Dm7')]
 

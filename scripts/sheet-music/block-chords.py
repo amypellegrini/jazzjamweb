@@ -157,7 +157,7 @@ V = {
  'D.maj9': ['D5','B4','G4','E4'], 'B.maj9': ['B5','G5','E5','D5'],
  'D.dim': ['D5','B4','Ab4','F4'], 'F.dim': ['F5','D5','B4','Ab4'], 'Ab.dim': ['Ab5','F5','D5','B4'], 'B.dim': ['B5','Ab5','F5','D5'],
  'D.G7': ['D5','B4','G4','F4'], 'F.G7': ['F5','D5','B4','G4'], 'B.G7': ['B5','G5','F5','D5'], 'A.Dm7': ['A5','F5','D5','C5'],
- 'G#.C#m7': ['G#5','E5','C#5','B4'],  # Dm7's A-F-D-C voicing a half step lower
+ 'G#.C#m7': ['G#5','E5','C#5','B4'],  # Dm7's C-D-F-A voicing a half step lower
  'Ab.m7': ['Ab5','Gb5','Eb5','Cb5'], 'G#.m7': ['G#5','F#5','D#5','B4'], 'B.6': ['B5','G#5','F#5','D#5'], 'Ab.Bbm7': ['Ab5','F5','Db5','Bb4'], 'F.Bbm7': ['F5','Db5','Bb4','Ab4'],
 }
 def run(steps, dur):
@@ -297,8 +297,8 @@ M = {
  # and takes G7 (G-B-D-F).
  'E.Am7': ['E5','C5','A4','G4'], 'G.Am7': ['G5','E5','C5','A4'], 'B.G7': ['B5','G5','F5','D5'],
  # Chromatic, from below: the target's Dm7 voicing a half step lower, a C#m7.
- 'E.C#m7': ['E5','C#5','B4','G#4'],   # F's voicing (F-D-C-A) down a half step
- 'B.C#m7': ['B5','G#5','E5','C#5'],   # C's voicing (C-A-F-D) down a half step
+ 'E.C#m7': ['E5','C#5','B4','G#4'],   # F's voicing (A-C-D-F) down a half step
+ 'B.C#m7': ['B5','G#5','E5','C#5'],   # C's voicing (D-F-A-C) down a half step
 }
 def m_blk(d, sym, v, plain=False):
     """A Part 2 block: blue when its melody note is a passing tone, unless `plain`."""
@@ -309,7 +309,7 @@ def group_bar(steps, plain=False):
     """One group of 7 in a bar: six eighth notes, then the seventh note held for the last beat."""
     return m_run(steps[:-1], 1, plain) + m_run(steps[-1:], 2, plain)
 
-# The Dm7 block on its own, a whole note: melody D on top, D-C-A-F, the melody doubled an octave
+# The Dm7 block on its own, a whole note: melody D on top, D-F-A-C-D, the melody doubled an octave
 # lower (on one treble staff, like the C6 basic shape).
 E['detail-m7-block'] = ("The Dm7 block chord", [[chord(8, 'Dm7', ['D5','C5','A4','F4','D4'])]])
 E['m7-positions'] = ("Dm7 in every position", [

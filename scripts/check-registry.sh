@@ -5,7 +5,12 @@
 #   1. a package-lock.json resolves any package from somewhere other than
 #      https://registry.npmjs.org/, a GitHub git URL, or a local file: path
 #   2. an .npmrc sets anything other than registry=https://registry.npmjs.org/
-#   3. (hooks only) a staged change matches a pattern in the local, untracked
+#   3. a package.json sets publishConfig.registry, or names a dependency, override or
+#      resolution by a URL outside the public registry or GitHub
+#   4. an installed node_modules (its .package-lock.json) holds a package resolved from
+#      outside the public registry, or npm's effective config here points a registry or a
+#      scope at another host (a scoped ~/.npmrc entry beats the project .npmrc)
+#   5. (hooks only) a staged change matches a pattern in the local, untracked
 #      deny-list at ${GIT_DENYLIST:-$HOME/.config/git/denylist}
 #      (one extended regex per line, matched case-insensitively; # comments)
 #
@@ -13,6 +18,10 @@
 #   scripts/check-registry.sh            check every tracked file (CI)
 #   scripts/check-registry.sh --staged   check the staged version of files (pre-commit)
 #   scripts/check-registry.sh --message <file>   check a commit message (commit-msg)
+#   scripts/check-registry.sh --installed        check node_modules and npm config only
+#
+# Checks 1-3 run on tracked (or staged) files; check 4 runs in every mode but --message, on
+# whatever is installed in this checkout, and is skipped where nothing is installed (CI).
 set -euo pipefail
 
 mode="${1:-all}"
@@ -20,8 +29,8 @@ allowed='https://registry.npmjs.org/'
 status=0
 
 list_files() {
-  if [ "$mode" = "--message" ]; then
-    return 0 # only the deny-list applies to a commit message
+  if [ "$mode" = "--message" ] || [ "$mode" = "--installed" ]; then
+    return 0 # a message gets only the deny-list; --installed checks no tracked files
   elif [ "$mode" = "--staged" ]; then
     git diff --cached --name-only --diff-filter=ACMR
   else
@@ -46,6 +55,30 @@ while IFS= read -r f; do
         status=1
       fi
       ;;
+    package.json | */package.json)
+      bad=$(read_file "$f" | node -e '
+        const allowed = /^(https:\/\/registry\.npmjs\.org\/|git\+(ssh:\/\/git@|https:\/\/)github\.com\/|https:\/\/(codeload\.)?github\.com\/)/;
+        const pkg = JSON.parse(require("fs").readFileSync(0, "utf8"));
+        const out = [];
+        const reg = pkg.publishConfig && pkg.publishConfig.registry;
+        if (reg && reg !== "https://registry.npmjs.org/") out.push("publishConfig.registry");
+        const walk = (where, v) => {
+          if (typeof v === "string") {
+            if (/^(https?|git\+https?|git\+ssh|git|ssh):/.test(v) && !allowed.test(v)) out.push(where);
+          } else if (v && typeof v === "object") {
+            for (const [k, x] of Object.entries(v)) walk(where + "." + k, x);
+          }
+        };
+        for (const key of ["dependencies", "devDependencies", "optionalDependencies",
+                           "peerDependencies", "bundleDependencies", "overrides", "resolutions"])
+          walk(key, pkg[key]);
+        console.log(out.join("\n"));')
+      if [ -n "$bad" ]; then
+        echo "registry guard: $f points at a registry outside $allowed:" >&2
+        printf '%s\n' "$bad" | sed 's/^/  /' | head -5 >&2
+        status=1
+      fi
+      ;;
     .npmrc | */.npmrc)
       bad=$(read_file "$f" | grep -vE '^[[:space:]]*(#.*)?$' | grep -vxF "registry=$allowed" || true)
       if [ -n "$bad" ]; then
@@ -56,8 +89,36 @@ while IFS= read -r f; do
   esac
 done < <(list_files)
 
+# 4. What is installed here, and where npm would fetch from.
+if [ "$mode" != "--message" ]; then
+  root=$(git rev-parse --show-toplevel)
+  while IFS= read -r lock; do
+    bad=$(grep -oE '"resolved": *"[^"]*"' "$lock" |
+      grep -vE '"resolved": *"(https://registry\.npmjs\.org/|git\+(ssh://git@|https://)github\.com/|file:)' || true)
+    if [ -n "$bad" ]; then
+      echo "registry guard: ${lock#"$root"/} lists packages installed from outside $allowed" >&2
+      echo "  Reinstall with: npm ci --registry=$allowed" >&2
+      status=1
+    fi
+  done < <(find "$root" -maxdepth 4 -path '*/node_modules/.package-lock.json' \
+             -not -path '*/node_modules/*/node_modules/*' 2>/dev/null)
+  # Only key names are printed: the values may name a private host.
+  if [ -f "$root/package.json" ] && command -v npm >/dev/null 2>&1; then
+    bad=$(cd "$root" && npm config ls --json 2>/dev/null | node -e '
+      const c = JSON.parse(require("fs").readFileSync(0, "utf8") || "{}");
+      for (const [k, v] of Object.entries(c))
+        if (/(^|:)registry$/.test(k) && v !== "https://registry.npmjs.org/") console.log(k);' || true)
+    if [ -n "$bad" ]; then
+      echo "registry guard: npm's effective config here uses a registry other than $allowed for:" >&2
+      printf '%s\n' "$bad" | sed 's/^/  /' >&2
+      echo "  Set registry=$allowed in the project .npmrc and remove the scoped entries." >&2
+      status=1
+    fi
+  fi
+fi
+
 denylist="${GIT_DENYLIST:-$HOME/.config/git/denylist}"
-if [ "$mode" != "all" ] && [ -f "$denylist" ]; then
+if [ "$mode" != "all" ] && [ "$mode" != "--installed" ] && [ -f "$denylist" ]; then
   patterns=$(grep -vE '^[[:space:]]*(#.*)?$' "$denylist" || true)
   if [ -n "$patterns" ]; then
     if [ "$mode" = "--message" ]; then

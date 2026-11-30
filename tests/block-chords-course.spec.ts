@@ -78,7 +78,7 @@ const lessons = [
     h1: "Chromatic passing tones for the minor 7th",
     part: 2,
     firstExample: 35,
-    examples: 3,
+    examples: 6,
   },
 ];
 const lastOfPart1 = lessons.findLastIndex((l) => l.part === 1);

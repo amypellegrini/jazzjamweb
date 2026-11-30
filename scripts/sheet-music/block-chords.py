@@ -335,6 +335,9 @@ def stemless(xml, beats):
 E['m7-group-tones'] = ("Chord tones and passing tones", [[
     (2, None, [n], [], {'rh': [PASSING_COLOR if m7_passing(n) else CHORD], 'lh': None}) for n in M7_GROUP]])
 E['m7-group-of-7'] = ("The D Dorian group of 7", [melody_bar(M7_GROUP, 'Dm7'), melody_bar(M7_GROUP[::-1])])
+# The ascending group with brackets under the two half steps from a passing tone up to a chord
+# tone: E to F, and B to C.
+E['m7-group-half-steps'] = ("Half steps in the D Dorian group of 7", [melody_bar(M7_GROUP, 'Dm7')])
 # The group in the left hand, an octave below the melody; Dm7 blocks on the chord tones only.
 def m_lh_bar(ns, sym=None):
     """`ns` are left-hand notes: a chord tone takes its block above it, a passing tone stands alone."""
@@ -368,7 +371,7 @@ E['detail-m7-ddim-dm7'] = ("D dim7 and its Dm7 target", [
 def degree(i, opts): return {**opts, 'num': str(i + 1)}
 # Brackets under the numbers, drawn into the SVG after rendering (MuseScore places a bracket
 # line by beat, so its ends miss the note heads): key -> (first, last) numbered chord, from 0.
-BRACKETS = {'m7-dorian-am7': (0, 4), 'm7-c-diatonic': (0, 5)}
+BRACKETS = {'m7-dorian-am7': [(0, 4)], 'm7-c-diatonic': [(0, 5)], 'm7-group-half-steps': [(1, 2), (5, 6)]}
 E['m7-dorian-am7'] = ("Am7 on the fifth degree of D Dorian", [[
     (2, 'Am7' if n == 'A4' else None, ['G5','E5','C5','A4'] if n == 'A4' else [n], [],
      degree(i, {'rh': [PASSING_COLOR] * 4, 'lh': None} if n == 'A4' else BLACK))
@@ -419,8 +422,10 @@ M7_CHR_DOWN = list(reversed(M7_DIA))
 E['detail-m7-chromatic-up'] = ("Chromatic approaches from below, on Dm7", [
  [m_blk(4, 'C#m7/E', 'E.C#m7', True), m_blk(4, 'Dm7/F', 'F', True)],
  [m_blk(4, 'C#m7/B', 'B.C#m7', True), m_blk(4, 'Dm7/C', 'C', True)]])
-E['m7-chromatic'] = ("Chromatic, on Dm7", [group_bar(M7_CHR_UP)])
-E['m7-chromatic-descending'] = ("Chromatic, descending, on Dm7", [group_bar(M7_CHR_DOWN)])
+# Each approach on its own, then G: a whole step below A, it keeps Am7 (Am7/G up to Dm7/A).
+E['detail-m7-chromatic-e'] = ("C#m7/E up to Dm7/F", [[m_blk(4, 'C#m7/E', 'E.C#m7', True), m_blk(4, 'Dm7/F', 'F', True)]])
+E['detail-m7-chromatic-b'] = ("C#m7/B up to Dm7/C", [[m_blk(4, 'C#m7/B', 'B.C#m7', True), m_blk(4, 'Dm7/C', 'C', True)]])
+E['detail-m7-am7-g'] = ("Am7/G up to Dm7/A", [[m_blk(4, 'Am7/G', 'G.Am7', True), m_blk(4, 'Dm7/A', 'A', True)]])
 
 # Exercises: each technique up the group of 7 and back down from the seventh, a bar each way.
 def m_up_down(up, down):
@@ -431,6 +436,8 @@ def m_up_down(up, down):
 E['exercise-m7-diminished'] = ("Exercise: diminished, on Dm7", m_up_down(M7_DIM, M7_DIM[::-1]))
 E['exercise-m7-diatonic']   = ("Exercise: diatonic, on Dm7",   m_up_down(M7_DIA, M7_DIA[::-1]))
 E['exercise-m7-chromatic']  = ("Exercise: chromatic, on Dm7",  m_up_down(M7_CHR_UP, M7_CHR_DOWN))
+# The whole lesson in one figure, ascending (chromatic approaches) and descending (diatonic), plain.
+E['m7-chromatic-up-down'] = ("Chromatic, on Dm7, ascending and descending", m_up_down(M7_CHR_UP, M7_CHR_DOWN))
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
 import os, subprocess, glob
@@ -439,28 +446,34 @@ _MAC_MSCORE = "/Applications/MuseScore 4.app/Contents/MacOS/mscore"
 MSCORE = os.environ.get("MSCORE") or (_MAC_MSCORE if os.path.exists(_MAC_MSCORE) else "mscore")
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "articles", "block-chords")
 os.makedirs(OUT, exist_ok=True)
-def add_bracket(k, first, last):
-    """A bracket under the numbers (lyrics), from the centre of number `first` to number `last`,
-    its ends turned up towards them. The page grows to fit it."""
+def add_brackets(k, pairs):
+    """Brackets under the score, each from the centre of item `first` to item `last`, its ends
+    turned up towards them. The items are the numbers (lyrics) when the score has them, or else
+    the note heads (one per chord). The page grows to fit them."""
     path = os.path.join(OUT, f"{k}.svg")
     svg = open(path).read()
-    nums = []  # (left, right, bottom) of each number, in reading order
-    for d in re.findall(r'class="Lyrics" d="([^"]+)"', svg):
-        pts = [tuple(map(float, xy)) for xy in re.findall(r'(-?[\d.]+),(-?[\d.]+)', d)]
-        nums.append((min(x for x, _ in pts), max(x for x, _ in pts), max(y for _, y in pts)))
-    nums.sort()
-    x0 = (nums[first][0] + nums[first][1]) / 2
-    x1 = (nums[last][0] + nums[last][1]) / 2
-    top = max(b for *_, b in nums) + 40
-    line = top + 90
+    def boxes(cls):  # (left, right, bottom) of each glyph of the class, in reading order
+        out = []
+        for d in re.findall(rf'class="{cls}"[^>]*? d="([^"]+)"', svg):
+            pts = [tuple(map(float, xy)) for xy in re.findall(r'(-?[\d.]+),(-?[\d.]+)', d)]
+            out.append((min(x for x, _ in pts), max(x for x, _ in pts), max(y for _, y in pts)))
+        return sorted(out)
+    items = boxes('Lyrics') or boxes('Note')
+    staff = max(float(y) for y in re.findall(r'class="StaffLines"[^>]*? points="[\d.]+,([\d.]+)', svg))
     w, h = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()
+    # Clear of everything drawn so far (stems, beams, ledger lines): the page's own bottom edge.
+    top = max(float(h) - 10, staff) + 40
+    line = top + 90
     new_h = line + 30
     mm = float(re.search(r'height="([\d.]+)mm"', svg).group(1)) * new_h / float(h)
     svg = svg.replace(f'viewBox="0 0 {w} {h}"', f'viewBox="0 0 {w} {new_h:.3f}"', 1)
     svg = re.sub(r'height="[\d.]+mm"', f'height="{mm:.4f}mm"', svg, count=1)
     svg = svg.replace(f'L{w},{h} L0,{h}', f'L{w},{new_h:.3f} L0,{new_h:.3f}', 1)  # white background
-    svg = svg.replace('</svg>', f'<polyline class="Bracket" fill="none" stroke="#000000" stroke-width="12.40" '
-                      f'stroke-linejoin="miter" points="{x0:.3f},{top:.3f} {x0:.3f},{line:.3f} {x1:.3f},{line:.3f} {x1:.3f},{top:.3f}" />\n</svg>')
+    for first, last in pairs:
+        x0 = (items[first][0] + items[first][1]) / 2
+        x1 = (items[last][0] + items[last][1]) / 2
+        svg = svg.replace('</svg>', f'<polyline class="Bracket" fill="none" stroke="#000000" stroke-width="12.40" '
+                          f'stroke-linejoin="miter" points="{x0:.3f},{top:.3f} {x0:.3f},{line:.3f} {x1:.3f},{line:.3f} {x1:.3f},{top:.3f}" />\n</svg>')
     open(path, 'w').write(svg)
 def write_cursor(k, measures):
     """Chord timings (from the score durations) + x positions (from the SVG's right-hand
@@ -530,6 +543,6 @@ for k, (t, m) in E.items():
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     # MuseScore suffixes page numbers on SVG output; examples are one page each.
     os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
-    if k in BRACKETS: add_bracket(k, *BRACKETS[k])
+    if k in BRACKETS: add_brackets(k, BRACKETS[k])
     write_cursor(k, m)
     print("rendered", k)

@@ -524,16 +524,17 @@ def write_cursor(k, measures):
         t += d * eighth
     json.dump(events, open(os.path.join(OUT, f"{k}.cursor.json"), "w"))
 
+MULTI_LINE = {'m7-chromatic-up-down'}  # non-exercise examples laid out like the exercises
 only = set(sys.argv[1:])  # optional example keys: render just those
 for k, (t, m) in E.items():
     if only and k not in only: continue
     src = os.path.join(OUT, f"{k}.musicxml")
     multi = k.startswith('exercise-')
-    xml = build(t, m, lines=multi, bass=k in BASS_CLEF)
+    xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF)
     open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
-    # The exercises keep their lines close together (multi-line.mss; MuseScore ignores
-    # layout settings in MusicXML).
-    mss = "multi-line.mss" if multi else "detail.mss" if k.startswith("detail-") else None
+    # The exercises and other examples on several lines keep their lines close together
+    # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
+    mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
     style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
     subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)

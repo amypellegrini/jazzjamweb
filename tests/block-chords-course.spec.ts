@@ -71,13 +71,13 @@ const lessons = [
     h1: "Diatonic passing tones for the minor 7th",
     part: 2,
     firstExample: 30,
-    examples: 4,
+    examples: 5,
   },
   {
     path: `${BASE}minor-seventh-chromatic-passing-tones/`,
     h1: "Chromatic passing tones for the minor 7th",
     part: 2,
-    firstExample: 34,
+    firstExample: 35,
     examples: 3,
   },
 ];

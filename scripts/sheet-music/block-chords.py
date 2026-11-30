@@ -53,6 +53,15 @@ def label(opts, staff=2):
     # Below the lowest staff: clear of chord symbols, so the steps line up on one baseline.
     return (f'<direction placement="below"><direction-type><words color="{color}" font-weight="bold">'
             f'{words}</words></direction-type><staff>{staff}</staff></direction>')
+def black_stem(opts, xml):
+    """A black stem ('stem': 'up' or 'down'), whatever the colour of the heads: MuseScore
+    otherwise colours the stem as its top head."""
+    if 'stem' not in opts: return xml
+    return re.sub(r'(</type>(?:<dot/>)?)', rf'\1<stem color="#000000">{opts["stem"]}</stem>', xml)
+def number(opts, xml):
+    """A number under the chord (a scale degree), as a lyric on its first note."""
+    if 'num' not in opts: return xml
+    return xml.replace('</note>', f'<lyric number="1"><syllabic>single</syllabic><text>{opts["num"]}</text></lyric></note>', 1)
 def one_staff(measures): return all(not c[3] for meas in measures for c in meas)
 def build(title, measures, lines=False, bass=False):
     # measures: list of list of (dur, symbol, rh_notes(top first), lh_notes[, overrides])
@@ -63,7 +72,7 @@ def build(title, measures, lines=False, bass=False):
     body=[]
     for mi,meas in enumerate(measures,1):
         attrs = f"<attributes><divisions>2</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time>{staves}</attributes>" if mi==1 else ''
-        rh=''.join(label(o(c), 1 if single else 2)+harmony(c[1])+notes(c[2],c[0],1,1,o(c).get('rh',default_color(c[2]))) for c in meas)
+        rh=''.join(label(o(c), 1 if single else 2)+harmony(c[1])+black_stem(o(c), number(o(c), notes(c[2],c[0],1,1,o(c).get('rh',default_color(c[2]))))) for c in meas)
         tot=sum(c[0] for c in meas)
         lh=''.join(notes(c[3],c[0],2,5,o(c).get('lh',default_color(c[2]))) for c in meas)
         brk='<print new-system="yes"/>' if lines and mi == 2 else ''  # exercises: the way up on its own line, then down + the final chord
@@ -355,15 +364,26 @@ E['detail-m7-ddim-dm7'] = ("D dim7 and its Dm7 target", [
   chord(4, 'Dm7', ['C5','A4','F4','D4'], {'rh': [None, None, SHARED, SHARED], 'lh': None})]])
 
 # The D Dorian mode as note heads, with Am7 (A-C-E-G) stacked on its fifth degree, A.
+# Each note numbered as a degree of the mode, and a bracket from D to A marks the fifth between them.
+def degree(i, opts): return {**opts, 'num': str(i + 1)}
+# Brackets under the numbers, drawn into the SVG after rendering (MuseScore places a bracket
+# line by beat, so its ends miss the note heads): key -> (first, last) numbered chord, from 0.
+BRACKETS = {'m7-dorian-am7': (0, 4), 'm7-c-diatonic': (0, 5)}
 E['m7-dorian-am7'] = ("Am7 on the fifth degree of D Dorian", [[
     (2, 'Am7' if n == 'A4' else None, ['G5','E5','C5','A4'] if n == 'A4' else [n], [],
-     {'rh': [PASSING_COLOR] * 4, 'lh': None} if n == 'A4' else BLACK) for n in M7_GROUP]])
+     degree(i, {'rh': [PASSING_COLOR] * 4, 'lh': None} if n == 'A4' else BLACK))
+    for i, n in enumerate(M7_GROUP)]])
 # The diatonic seventh chords of C major, note heads only, Am7 highlighted.
 C_DIATONIC = [('Cmaj7', ['B4','G4','E4','C4']), ('Dm7', ['C5','A4','F4','D4']), ('Em7', ['D5','B4','G4','E4']),
               ('Fmaj7', ['E5','C5','A4','F4']), ('G7', ['F5','D5','B4','G4']), ('Am7', ['G5','E5','C5','A4']),
               ('Bm7b5', ['A5','F5','D5','B4'])]
 E['m7-c-diatonic'] = ("The diatonic seventh chords of C major", [[
-    (2, sym, ns, [], {'rh': [PASSING_COLOR] * 4, 'lh': None} if sym == 'Am7' else BLACK) for sym, ns in C_DIATONIC]])
+    (2, sym, ns, [], degree(i, {'rh': [PASSING_COLOR] * 4, 'lh': None} if sym == 'Am7' else BLACK))
+    for i, (sym, ns) in enumerate(C_DIATONIC)]])
+# Dm7 next to Am7, half notes in one compact bar: A and C, the tones both chords share, highlighted.
+E['detail-m7-dm7-am7'] = ("Dm7 and Am7", [
+ [chord(4, 'Dm7', ['C5','A4','F4','D4'], {'rh': [SHARED, SHARED, None, None], 'lh': None, 'stem': 'up'}),
+  chord(4, 'Am7', ['G5','E5','C5','A4'], {'rh': [None, None, SHARED, SHARED], 'lh': None})]])
 STEMLESS.update({'m7-dorian-am7': 7, 'm7-c-diatonic': 7})
 # Am7 on A, the melody A on top.
 M['A.Am7'] = ['A5','G5','E5','C5']
@@ -419,6 +439,29 @@ _MAC_MSCORE = "/Applications/MuseScore 4.app/Contents/MacOS/mscore"
 MSCORE = os.environ.get("MSCORE") or (_MAC_MSCORE if os.path.exists(_MAC_MSCORE) else "mscore")
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "articles", "block-chords")
 os.makedirs(OUT, exist_ok=True)
+def add_bracket(k, first, last):
+    """A bracket under the numbers (lyrics), from the centre of number `first` to number `last`,
+    its ends turned up towards them. The page grows to fit it."""
+    path = os.path.join(OUT, f"{k}.svg")
+    svg = open(path).read()
+    nums = []  # (left, right, bottom) of each number, in reading order
+    for d in re.findall(r'class="Lyrics" d="([^"]+)"', svg):
+        pts = [tuple(map(float, xy)) for xy in re.findall(r'(-?[\d.]+),(-?[\d.]+)', d)]
+        nums.append((min(x for x, _ in pts), max(x for x, _ in pts), max(y for _, y in pts)))
+    nums.sort()
+    x0 = (nums[first][0] + nums[first][1]) / 2
+    x1 = (nums[last][0] + nums[last][1]) / 2
+    top = max(b for *_, b in nums) + 40
+    line = top + 90
+    w, h = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()
+    new_h = line + 30
+    mm = float(re.search(r'height="([\d.]+)mm"', svg).group(1)) * new_h / float(h)
+    svg = svg.replace(f'viewBox="0 0 {w} {h}"', f'viewBox="0 0 {w} {new_h:.3f}"', 1)
+    svg = re.sub(r'height="[\d.]+mm"', f'height="{mm:.4f}mm"', svg, count=1)
+    svg = svg.replace(f'L{w},{h} L0,{h}', f'L{w},{new_h:.3f} L0,{new_h:.3f}', 1)  # white background
+    svg = svg.replace('</svg>', f'<polyline class="Bracket" fill="none" stroke="#000000" stroke-width="12.40" '
+                      f'stroke-linejoin="miter" points="{x0:.3f},{top:.3f} {x0:.3f},{line:.3f} {x1:.3f},{line:.3f} {x1:.3f},{top:.3f}" />\n</svg>')
+    open(path, 'w').write(svg)
 def write_cursor(k, measures):
     """Chord timings (from the score durations) + x positions (from the SVG's right-hand
     noteheads: every chord has a right hand, while the left hand may rest). The heads, in
@@ -487,5 +530,6 @@ for k, (t, m) in E.items():
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     # MuseScore suffixes page numbers on SVG output; examples are one page each.
     os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
+    if k in BRACKETS: add_bracket(k, *BRACKETS[k])
     write_cursor(k, m)
     print("rendered", k)

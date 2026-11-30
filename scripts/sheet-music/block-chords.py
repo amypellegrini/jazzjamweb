@@ -277,7 +277,8 @@ E['exercise-two-five-one'] = ("Exercise: 2 5 1",    up_down(TFO_UP, desc(TFO_UP)
 # ---- Course Part 2: harmonising a minor 7th chord ---------------------------------------------
 # Dm7, the 2 chord of the 2 5 1 in C that Part 1 ends on, in D Dorian. No bebop scale here: that
 # folds the 2 chord into its dominant, while block chords keep Dm7 a chord in its own right, its
-# chord tones harmonised differently from its passing tones (so no G7 or C7 standing in). The
+# chord tones harmonised differently from its passing tones: Dm7 voicings on D, F, A and C, other
+# chords (A7(b9) and D dim7, Am7, G7 on B, C#m7) only on the passing tones in between. The
 # material is the "group of 7", the mode from the root up to the seventh, D E F G A B C. In
 # eighth notes the chord tones D, F, A, C fall on the beat and the passing tones E, G, B between
 # them, both on the way up and (from C) on the way back down; the last note fills its beat.

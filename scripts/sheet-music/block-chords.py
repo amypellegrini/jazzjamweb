@@ -314,27 +314,28 @@ def write_cursor(k, measures):
         t += d * eighth
     json.dump(events, open(os.path.join(OUT, f"{k}.cursor.json"), "w"))
 
-only = set(sys.argv[1:])  # optional example keys: render just those
-for k, (t, m) in E.items():
-    if only and k not in only: continue
-    src = os.path.join(OUT, f"{k}.musicxml")
-    multi = k.startswith('exercise-')
-    open(src, "w").write(build(t, m, lines=multi, bass=k in BASS_CLEF))
-    # The exercises keep their lines close together (multi-line.mss; MuseScore ignores
-    # layout settings in MusicXML).
-    mss = "multi-line.mss" if multi else "detail.mss" if k.startswith("detail-") else None
-    style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
-    subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    # Audio from a copy without chord symbols: MuseScore plays a symbol's own realisation over
-    # the notated voicings, and its style setting for that doesn't hold from the command line.
-    import tempfile
-    with tempfile.TemporaryDirectory() as tmp:
-        silent = os.path.join(tmp, f"{k}.musicxml")
-        open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
-        subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+if __name__ == "__main__":  # importable by scripts/video for its own snippets
+    only = set(sys.argv[1:])  # optional example keys: render just those
+    for k, (t, m) in E.items():
+        if only and k not in only: continue
+        src = os.path.join(OUT, f"{k}.musicxml")
+        multi = k.startswith('exercise-')
+        open(src, "w").write(build(t, m, lines=multi, bass=k in BASS_CLEF))
+        # The exercises keep their lines close together (multi-line.mss; MuseScore ignores
+        # layout settings in MusicXML).
+        mss = "multi-line.mss" if multi else "detail.mss" if k.startswith("detail-") else None
+        style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
+        subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    # MuseScore suffixes page numbers on SVG output; examples are one page each.
-    os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
-    write_cursor(k, m)
-    print("rendered", k)
+        # Audio from a copy without chord symbols: MuseScore plays a symbol's own realisation over
+        # the notated voicings, and its style setting for that doesn't hold from the command line.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            silent = os.path.join(tmp, f"{k}.musicxml")
+            open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
+            subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+        # MuseScore suffixes page numbers on SVG output; examples are one page each.
+        os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
+        write_cursor(k, m)
+        print("rendered", k)

@@ -220,12 +220,9 @@ test.describe("Block chords course", () => {
 
       test("continues the course's example numbering", async ({ page }) => {
         await page.goto(lesson.path);
-        if (lesson.firstExample === null)
-          await expect(page.locator(".example-title")).toHaveCount(0);
-        else
-          await expect(page.locator(".example-title").first()).toHaveText(
-            `Example ${lesson.firstExample}`,
-          );
+        await expect(page.locator(".example-title").first()).toHaveText(
+          `Example ${lesson.firstExample}`,
+        );
       });
 
       test("links to the previous and next lessons from a bottom navigation bar", async ({
@@ -878,9 +875,6 @@ test.describe("Block chords course progress track", () => {
   });
 });
 
-// The sidebar is a dark panel beside the light page, its parts collapsible: the part holding the
-// current lesson (Part 1 on the landing page) opens by default and the rest stay folded, so it
-// only scrolls when even that cannot fit the window.
 // Every sheet music example, in the lesson or in an exercise, carries a caption describing it.
 test("captions every sheet music example in the course", async ({ page }) => {
   for (const lesson of lessons) {
@@ -896,6 +890,9 @@ test("captions every sheet music example in the course", async ({ page }) => {
   }
 });
 
+// The sidebar is a dark panel beside the light page, its parts collapsible: the part holding the
+// current lesson (Part 1 on the landing page) opens by default and the rest stay folded, so it
+// only scrolls when even that cannot fit the window.
 test.describe("Block chords course sidebar", () => {
   const luminance = (rgb: string) => {
     const [r, g, b] = rgb.match(/\d+(\.\d+)?/g)!.map(Number);
@@ -959,11 +956,17 @@ test.describe("Block chords course sidebar", () => {
         .locator(".course-part-title")
         .evaluate((el) => {
           const s = getComputedStyle(el, "::before");
-          return { content: s.content, background: s.backgroundColor, border: s.borderTopColor };
+          return {
+            content: s.content,
+            image: s.backgroundImage,
+            background: s.backgroundColor,
+            border: s.borderTopColor,
+          };
         });
     const before = await station();
     expect(before.content).not.toBe("none");
-    expect(before.background).not.toBe(before.border);
+    // Not yet done, the station is a ring with a dot in the middle, not a solid fill.
+    expect(before.image).toContain("radial-gradient");
 
     await page.evaluate(
       (slugs) => localStorage.setItem("jazzjam:block-chords:completed", JSON.stringify(slugs)),
@@ -972,6 +975,7 @@ test.describe("Block chords course sidebar", () => {
     await page.reload();
     await expect(part1).toHaveClass(/is-completed/);
     const after = await station();
+    expect(after.image).toBe("none");
     expect(after.background).toBe(after.border);
   });
 

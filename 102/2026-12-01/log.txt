@@ -1,0 +1,55 @@
+S1: Part 2 outline links: ["/courses/block-chords/minor-seventh-block-chords/","/courses/block-chords/minor-seventh-group-of-7/","/courses/block-chords/minor-seventh-diminished-passing-tones/","/courses/block-chords/minor-seventh-diatonic-passing-tones/","/courses/block-chords/minor-seventh-chromatic-passing-tones/"]
+S1: all 5 return 200 with matching h1
+S2: aria-current in Part 2: 1
+S3: unknown slug status 404
+S5: prev of lesson 7 = lesson 6; next chain 7→8→9→10→11 ok
+S6: lesson 11 has no next link
+S9: minor-seventh-block-chords: Listen visible
+S11: minor-seventh-block-chords: last article child DETAILS.exercise
+S7: minor-seventh-block-chords Example 22: t=1.17 heads=10 keys=5
+S8: minor-seventh-block-chords Exercise: t=1.17 heads=10 keys=5
+S8: minor-seventh-block-chords Exercise: highlights after end = 0
+S12: minor-seventh-block-chords: Exercise 7 opens and closes
+S10: minor-seventh-block-chords: failed=[] errors=[]
+S9: minor-seventh-group-of-7: Listen visible
+S11: minor-seventh-group-of-7: last article child DETAILS.exercise
+S7: minor-seventh-group-of-7 Example 23: t=1.16 heads=2 keys=1
+S7: minor-seventh-group-of-7 Example 24: t=1.17 heads=2 keys=1
+S7: minor-seventh-group-of-7 Example 25: t=1.17 heads=2 keys=1
+S8: minor-seventh-group-of-7 Exercise: t=1.16 heads=2 keys=1
+S8: minor-seventh-group-of-7 Exercise: highlights after end = 0
+S12: minor-seventh-group-of-7: Exercise 8 opens and closes
+S10: minor-seventh-group-of-7: failed=[] errors=[]
+S9: minor-seventh-diminished-passing-tones: Listen visible
+S11: minor-seventh-diminished-passing-tones: last article child DETAILS.exercise
+S7: minor-seventh-diminished-passing-tones Example 26: t=1.16 heads=2 keys=1
+S7: minor-seventh-diminished-passing-tones Example 27: t=1.17 heads=10 keys=5
+S7: minor-seventh-diminished-passing-tones Example 28: t=1.17 heads=8 keys=4
+S7: minor-seventh-diminished-passing-tones Example 29: t=1.17 heads=10 keys=5
+S8: minor-seventh-diminished-passing-tones Exercise: t=1.17 heads=10 keys=5
+S8: minor-seventh-diminished-passing-tones Exercise: highlights after end = 0
+S12: minor-seventh-diminished-passing-tones: Exercise 9 opens and closes
+S10: minor-seventh-diminished-passing-tones: failed=[] errors=[]
+S9: minor-seventh-diatonic-passing-tones: Listen visible
+S11: minor-seventh-diatonic-passing-tones: last article child DETAILS.exercise
+S7: minor-seventh-diatonic-passing-tones Example 30: t=1.16 heads=2 keys=1
+S7: minor-seventh-diatonic-passing-tones Example 31: t=1.16 heads=8 keys=4
+S7: minor-seventh-diatonic-passing-tones Example 32: t=1.17 heads=8 keys=4
+S7: minor-seventh-diatonic-passing-tones Example 33: t=1.17 heads=10 keys=5
+S7: minor-seventh-diatonic-passing-tones Example 34: t=1.17 heads=10 keys=5
+S8: minor-seventh-diatonic-passing-tones Exercise: t=1.17 heads=10 keys=5
+S8: minor-seventh-diatonic-passing-tones Exercise: highlights after end = 0
+S12: minor-seventh-diatonic-passing-tones: Exercise 10 opens and closes
+S10: minor-seventh-diatonic-passing-tones: failed=[] errors=[]
+S9: minor-seventh-chromatic-passing-tones: Listen visible
+S11: minor-seventh-chromatic-passing-tones: last article child DETAILS.exercise
+S7: minor-seventh-chromatic-passing-tones Example 35: t=1.17 heads=2 keys=1
+S7: minor-seventh-chromatic-passing-tones Example 36: t=1.17 heads=10 keys=5
+S7: minor-seventh-chromatic-passing-tones Example 37: t=1.16 heads=10 keys=5
+S7: minor-seventh-chromatic-passing-tones Example 38: t=1.16 heads=10 keys=5
+S7: minor-seventh-chromatic-passing-tones Example 39: t=1.17 heads=10 keys=5
+S7: minor-seventh-chromatic-passing-tones Example 40: t=1.17 heads=10 keys=5
+S8: minor-seventh-chromatic-passing-tones Exercise: t=1.17 heads=10 keys=5
+S8: minor-seventh-chromatic-passing-tones Exercise: highlights after end = 0
+S12: minor-seventh-chromatic-passing-tones: Exercise 11 opens and closes
+S10: minor-seventh-chromatic-passing-tones: failed=[] errors=[]

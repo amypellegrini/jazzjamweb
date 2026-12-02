@@ -4,6 +4,9 @@
 // from it, so whatever follows the audio (the cursor, the repeat counter, the end of the run)
 // follows the very clock the audio is scheduled on. Muting a stem turns its gain down; nothing
 // stops or restarts, so the other stem and the clock carry on untouched.
+//
+// The stems run longer than the music (the last notes ring out), so when a run is over is the
+// render's durationSeconds on this clock, for the owner to decide. onEnded is only the backstop.
 
 const STEMS = ["piano", "backing"];
 const LEAD_SECONDS = 0.1; // time to schedule both stems before either sounds
@@ -52,6 +55,8 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
         run[stem].source.onended = () => {
           if (over || nodes !== run) return; // stopped by hand, or already reported
           over = true;
+          nodes = null;
+          startedAt = null;
           onEnded();
         };
         run[stem].source.start(when);

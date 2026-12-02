@@ -58,6 +58,16 @@ test.describe("Drills box on the lesson page", () => {
     await expect(page.locator(".drills")).toHaveCount(0);
   });
 
+  test("carries the engine's name for the exercise, apart from the course's own id", async ({
+    page,
+  }) => {
+    await page.goto(LESSON);
+    const config = JSON.parse((await box(page).locator(".drills-config").textContent())!);
+    expect(exercise.id).toBe("block-chords/c6-positions");
+    expect(exercise.drill.engineExercise).toBe("Block_Chords_Placeholder");
+    expect(config.exercise).toBe(exercise.drill.engineExercise);
+  });
+
   test("lists all twelve keys, C first and selected", async ({ page }) => {
     await page.goto(LESSON);
     const keys = box(page).locator(".drills-keys button");

@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fetchRender, renderUrl, DrillRenderError } from "../../src/assets/js/drills/render-api.mjs";
 
-const request = { exercise: "block-chords/c6-positions", key: "Bb", tempo: 120, repeats: 4 };
+const request = { exercise: "Block_Chords_Placeholder", key: "Bb", tempo: 120, repeats: 4 };
 const body = () => ({
-  exercise: "block-chords/c6-positions",
+  exercise: "Block_Chords_Placeholder",
   key: "Bb",
   tempo: 120,
   repeats: 4,
@@ -32,7 +32,7 @@ test("asks the endpoint for one exercise, key, tempo and repeat count", async ()
   assert.equal(calls.length, 1);
   assert.equal(
     calls[0].url,
-    "https://api.example/v1/drills/render?exercise=block-chords%2Fc6-positions&key=Bb&tempo=120&repeats=4",
+    "https://api.example/v1/drills/render?exercise=Block_Chords_Placeholder&key=Bb&tempo=120&repeats=4",
   );
   assert.equal(renderUrl("https://api.example", request), calls[0].url.replace("/v1", ""));
 });

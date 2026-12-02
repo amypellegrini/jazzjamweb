@@ -5,16 +5,20 @@
 // It is not the real audio. The "piano" is a plain tone on each block's melody note and the
 // "backing" is a click: a side-stick-like count-in (two half notes, then four quarters), then a
 // tick on every beat. The timing follows the contract exactly: eight beats of count-in, the
-// first block right after it, repeats rendered into the one track, two stems of the same length.
+// first block right after it, repeats rendered into the one track, and two stems of the same
+// length that run on past durationSeconds (where the music ends) while the last note rings.
 //
 // The box uses it only when the site is built without DRILLS_RENDER_URL, and says so on the page.
 
 export const STANDIN_ENDPOINT = "https://drills-standin.invalid";
 
 // What the stand-in "knows how to render": per exercise, each block's length in beats and its
-// melody note in semitones above the key's tonic. The real endpoint has the engine for this.
+// melody note in semitones above the key's tonic. The real endpoint has the engine for this,
+// and names an exercise by its file in the engine's exercises/ folder. Under the one name the
+// engine has today, the stand-in plays the course's Exercise 1 (nine blocks a pass); the
+// engine's own placeholder is a different, eleven-block exercise.
 const EXERCISES = {
-  "block-chords/c6-positions": {
+  Block_Chords_Placeholder: {
     beats: [1, 1, 1, 1, 1, 1, 1, 1, 4],
     melody: [12, 16, 19, 21, 24, 21, 19, 16, 12],
   },
@@ -24,7 +28,7 @@ const KEYS = { C: 0, Db: 1, D: 2, Eb: 3, E: 4, F: 5, Gb: -6, G: -5, Ab: -4, A: -
 const REPEATS = [1, 4, 8];
 const COUNT_IN_BEATS = 8;
 const COUNT_IN_STICKS = [0, 2, 4, 5, 6, 7]; // two half notes, then four quarters
-const TAIL_SECONDS = 0.5;
+const RING_SECONDS = 1.5; // the stems outlast the music, as the engine's do
 const RATE = 22050;
 
 const json = (status, body) =>
@@ -100,8 +104,8 @@ export function createStandinFetch({ createObjectURL = (blob) => URL.createObjec
     const { beats, melody } = EXERCISES[exercise];
     const beat = 60 / tempo;
     const pass = beats.reduce((a, b) => a + b, 0);
-    const durationSeconds = (COUNT_IN_BEATS + repeats * pass) * beat + TAIL_SECONDS;
-    const piano = new Float32Array(Math.round(durationSeconds * RATE));
+    const durationSeconds = (COUNT_IN_BEATS + repeats * pass) * beat; // where the music ends
+    const piano = new Float32Array(Math.round((durationSeconds + RING_SECONDS) * RATE));
     const backing = new Float32Array(piano.length);
 
     for (const b of COUNT_IN_STICKS) click(backing, b * beat, 0.9, 0.04);
@@ -111,7 +115,9 @@ export function createStandinFetch({ createObjectURL = (blob) => URL.createObjec
       for (let b = 0; b < pass; b++) click(backing, (at + b) * beat, b % 4 ? 0.3 : 0.5, 0.03);
       beats.forEach((length, index) => {
         blocks.push({ repeat, index, startSeconds: at * beat });
-        tone(piano, at * beat, length * beat, 60 + KEYS[key] + melody[index]);
+        // The very last block rings on into the tail.
+        const last = repeat === repeats - 1 && index === beats.length - 1;
+        tone(piano, at * beat, length * beat + (last ? RING_SECONDS : 0), 60 + KEYS[key] + melody[index]);
         at += length;
       });
     }
@@ -122,7 +128,7 @@ export function createStandinFetch({ createObjectURL = (blob) => URL.createObjec
       tempo,
       repeats,
       countInBeats: COUNT_IN_BEATS,
-      durationSeconds: piano.length / RATE,
+      durationSeconds,
       stems: { piano: createObjectURL(wav(piano)), backing: createObjectURL(wav(backing)) },
       blocks,
     };

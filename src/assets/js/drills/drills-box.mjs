@@ -52,7 +52,9 @@ function initDrillsBox(box) {
   let positions = []; // where each block of the selected key sits on its score
   let run = 0; // every Play and Stop starts a new run, so a slow load cannot start a stopped one
   let frame = 0;
+  let aligned = false; // whether the render's blocks are the score's, one for one
   let shown = ""; // the repeat and block the page is showing
+  let waiting = 0; // the timer behind the "still preparing" message
 
   const chordOf = (key) => config.chord.replace("{key}", flat(key));
 
@@ -104,7 +106,8 @@ function initDrillsBox(box) {
     const block = `${position.repeat}:${position.index}`;
     if (block === shown) return;
     shown = block;
-    const at = position.phase === "playing" ? positions[position.index] : null;
+    // The cursor needs the score and the render to be the same exercise, block for block.
+    const at = position.phase === "playing" && aligned ? positions[position.index] : null;
     el.cursor.hidden = !at;
     if (at) {
       el.cursor.style.left = `${at.x}%`;
@@ -120,10 +123,13 @@ function initDrillsBox(box) {
         : `Repeat ${position.repeat + 1} of ${state.repeats}`;
   };
 
-  const stop = () => {
+  // The end of a run. Stopped by hand, the sound stops with it; at the end of the music the
+  // stems are left to ring out, as they were rendered.
+  const stop = ({ ringOut = false } = {}) => {
     run++;
     cancelAnimationFrame(frame);
-    player?.stop();
+    clearTimeout(waiting);
+    if (!ringOut) player?.stop();
     state.mode = "idle";
     shown = "";
     el.cursor.hidden = true;
@@ -136,7 +142,8 @@ function initDrillsBox(box) {
 
   const follow = () => {
     const position = positionAt(render, player.position());
-    if (position.phase === "ended") return stop();
+    // The run is over when the render says the music is, on the audio's own clock.
+    if (position.phase === "ended") return stop({ ringOut: true });
     showPosition(position);
     frame = requestAnimationFrame(follow);
   };
@@ -145,7 +152,14 @@ function initDrillsBox(box) {
     const mine = ++run;
     state.mode = "loading";
     el.error.hidden = true;
-    el.status.textContent = "Loading…";
+    // A render the endpoint has not made before takes it many seconds; a repeat is instant.
+    el.status.textContent = "Preparing the audio…";
+    waiting = setTimeout(() => {
+      if (mine === run && state.mode === "loading")
+        el.status.textContent =
+          "Still preparing: a new key or tempo can take half a minute the first time.";
+    }, 4000);
+    player?.stop(); // a previous run may still be ringing out
     el.fill.style.width = "0";
     showControls();
     // One player at a time on the page: the lesson's own examples stop when a drill starts.
@@ -156,6 +170,7 @@ function initDrillsBox(box) {
         const context = new (window.AudioContext || window.webkitAudioContext)();
         player = createPlayer(context, {
           fetch: (...args) => fetch(...args),
+          // Backstop: the stems ran out before the clock reached the end of the render.
           onEnded: () => state.mode === "playing" && stop(),
         });
         for (const stem of ["piano", "backing"]) player.setMuted(stem, state.muted[stem]);
@@ -169,7 +184,15 @@ function initDrillsBox(box) {
       const loaded = await fetchRender(source, request);
       await player.load(loaded);
       if (mine !== run) return; // stopped while loading
+      clearTimeout(waiting);
       render = loaded;
+      const perPass = Math.max(...render.blocks.map((block) => block.index)) + 1;
+      aligned = perPass === positions.length;
+      if (!aligned)
+        console.warn(
+          `Drills: the render has ${perPass} blocks a pass, the score ${positions.length}; playing without a cursor.`,
+        );
+      // Both stems are fetched and decoded: only now does the clock start.
       player.start();
       state.mode = "playing";
       showControls();
@@ -211,7 +234,9 @@ function initDrillsBox(box) {
   document.addEventListener(
     "play",
     (event) => {
-      if (event.target instanceof HTMLMediaElement && state.mode !== "idle") stop();
+      if (!(event.target instanceof HTMLMediaElement)) return;
+      if (state.mode !== "idle") stop();
+      else player?.stop(); // a finished run that is still ringing out
     },
     true,
   );

@@ -165,7 +165,8 @@
         "title": "Block chords scale in all keys",
         "intro": "The same exercise in every key. Pick a key, set a tempo and play along.",
         "chord": "{key}6",
-        "score": "c6-positions"
+        "score": "c6-positions",
+        "engineExercise": "Block_Chords_Placeholder"
       }
     }
   ]

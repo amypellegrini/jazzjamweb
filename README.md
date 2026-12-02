@@ -32,6 +32,8 @@ A lesson's Drills box (the exercise above it in every key, with a piano stem and
 backing to play along with) is built from course data: `exercises` and `drills` in
 `src/courses/block-chords/block-chords.11tydata.json`. An exercise with a `drill` gets a box
 under its Exercise box, and its sheet music in each key from the Render Assets workflow.
+`drill.engineExercise` is the name the render endpoint knows the exercise by, kept apart from
+the course's own `id`.
 
 The audio is rendered on demand by an endpoint outside this repo
 (amypellegrini/musicpracticepro#859). `DRILLS_RENDER_URL` sets its base URL at build time;

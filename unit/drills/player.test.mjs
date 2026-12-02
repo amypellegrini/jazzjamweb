@@ -113,8 +113,12 @@ test("tells its owner when the stems run out on their own, not when it is stoppe
   const player = createPlayer(context, { fetch, onEnded: () => ended++ });
   await player.load(render);
   player.start();
+  assert.equal(player.playing(), true);
   context.sources[1].onended();
+  context.sources[0].onended();
   assert.equal(ended, 1);
+  assert.equal(player.playing(), false);
+  assert.equal(player.position(), 0);
   player.start();
   player.stop();
   context.sources[3].onended?.();

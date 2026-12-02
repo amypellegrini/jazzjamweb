@@ -71,8 +71,9 @@ test.describe("Drills playback", () => {
     await fastest(page, "1×");
     await button(page, "Play").click();
     await expect(box(page)).toHaveAttribute("data-state", "playing");
+    // The exercise goes by the engine's name for it, which the course data carries.
     expect(await box(page).evaluate((el: any) => el.drills.request())).toEqual({
-      exercise: "block-chords/c6-positions",
+      exercise: "Block_Chords_Placeholder",
       key: "Eb",
       tempo: 240,
       repeats: 1,
@@ -117,6 +118,10 @@ test.describe("Drills playback", () => {
       expect(c.at, `block ${i}`).toBeLessThan(end);
     });
     await expect(box(page).locator(".drills-cursor")).toBeHidden();
+    // It stopped when the music did, though the stand-in's stems ring on like the real ones.
+    const over = changes.findLast((c) => c.state === "idle")!;
+    expect(over.at).toBeGreaterThanOrEqual(played.durationSeconds);
+    expect(over.at).toBeLessThan(played.durationSeconds + 0.5);
   });
 
   test("plays the chosen number of repeats, then stops on its own", async ({ page }) => {
@@ -250,12 +255,12 @@ test.describe("Drills playback", () => {
 // deliberately not what 60 bpm would give: the page has to follow the render, not do the sums.
 const ENDPOINT = "https://render.test/v1";
 const fixture = {
-  exercise: "block-chords/c6-positions",
+  exercise: "Block_Chords_Placeholder",
   key: "C",
   tempo: 60,
   repeats: 4,
   countInBeats: 8,
-  durationSeconds: 3,
+  durationSeconds: 3, // the music; the stems ring on for two seconds more
   stems: { piano: "/stems/piano.wav", backing: "https://stems.test/backing.wav" },
   blocks: [0, 1, 2].map((index) => ({ repeat: 0, index, startSeconds: 0.6 + index * 0.7 })),
 };
@@ -279,7 +284,10 @@ function silence(seconds: number) {
 const cors = { "Access-Control-Allow-Origin": "*" };
 
 /** The lesson as it is built with DRILLS_RENDER_URL set, and that endpoint served by the test. */
-async function openAgainstEndpoint(page: Page, answer: { status: number; body: unknown }) {
+async function openAgainstEndpoint(
+  page: Page,
+  answer: { status: number; body: unknown; afterMs?: number },
+) {
   const calls: string[] = [];
   await page.route(`**${LESSON}`, async (route) => {
     const response = await route.fetch();
@@ -291,13 +299,16 @@ async function openAgainstEndpoint(page: Page, answer: { status: number; body: u
   await page.route("https://render.test/**", async (route) => {
     const url = route.request().url();
     calls.push(url);
-    if (url.includes("/drills/render"))
+    if (url.includes("/drills/render")) {
+      // A first render takes the engine many seconds; a cached one is instant.
+      if (answer.afterMs) await new Promise((done) => setTimeout(done, answer.afterMs));
       return route.fulfill({ status: answer.status, json: answer.body, headers: cors });
-    await route.fulfill({ body: silence(3), contentType: "audio/wav", headers: cors });
+    }
+    await route.fulfill({ body: silence(5), contentType: "audio/wav", headers: cors });
   });
   await page.route("https://stems.test/**", async (route) => {
     calls.push(route.request().url());
-    await route.fulfill({ body: silence(3), contentType: "audio/wav", headers: cors });
+    await route.fulfill({ body: silence(5), contentType: "audio/wav", headers: cors });
   });
   await page.goto(LESSON);
   await expect(box(page)).toHaveAttribute("data-state", "idle");
@@ -314,16 +325,77 @@ test.describe("Drills playback against a render endpoint", () => {
     await button(page, "Play").click();
     await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
     expect(calls).toEqual([
-      `${ENDPOINT}/drills/render?exercise=block-chords%2Fc6-positions&key=C&tempo=60&repeats=4`,
+      `${ENDPOINT}/drills/render?exercise=Block_Chords_Placeholder&key=C&tempo=60&repeats=4`,
       "https://render.test/stems/piano.wav",
       "https://stems.test/backing.wav",
     ]);
-    const blocks = (await seen(page)).filter((c) => c.state === "playing" && Number(c.block) >= 0);
+    const changes = await seen(page);
+    const blocks = changes.filter((c) => c.state === "playing" && Number(c.block) >= 0);
     expect(blocks.map((c) => Number(c.block))).toEqual([0, 1, 2]);
     blocks.forEach((c, i) => {
       expect(c.at).toBeGreaterThanOrEqual(fixture.blocks[i].startSeconds);
       expect(c.at).toBeLessThan(fixture.blocks[i + 1]?.startSeconds ?? fixture.durationSeconds);
     });
+    // The run is over when the render says the music is, while the stems are still ringing.
+    const over = changes.findLast((c) => c.state === "idle")!;
+    expect(over.at).toBeGreaterThanOrEqual(fixture.durationSeconds);
+    expect(over.at).toBeLessThan(fixture.durationSeconds + 0.5);
+  });
+
+  test("draws no cursor when the render's blocks are not the score's", async ({ page }) => {
+    // Three blocks a pass here, nine on the page's sheet music: a cursor would point at the
+    // wrong notes, so the drill plays without one.
+    await openAgainstEndpoint(page, { status: 200, body: fixture });
+    await record(page);
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
+    const blocks = (await seen(page)).filter((c) => c.state === "playing");
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const c of blocks) expect(c.shown).toBe(false);
+  });
+
+  test("waits for a slow render with the controls locked, and starts the clock only once it has both stems", async ({
+    page,
+  }) => {
+    await openAgainstEndpoint(page, { status: 200, body: fixture, afterMs: 2500 });
+    await record(page);
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "loading");
+    await expect(box(page).locator(".drills-status")).toHaveText("Preparing the audio…");
+    await expect(button(page, "Stop")).toBeVisible();
+    await expect(button(page, "Faster")).toBeDisabled();
+    await expect(box(page).locator(".drills-cursor")).toBeHidden();
+    await expect(box(page)).toHaveAttribute("data-state", "playing", { timeout: 10_000 });
+    const changes = await seen(page);
+    // Nothing moved while it loaded…
+    for (const c of changes.filter((c) => c.state === "loading")) expect(c.at).toBe(0);
+    // …and the count-in began at the start of the stems, not part-way in.
+    const first = changes.find((c) => c.state === "playing")!;
+    expect(first.at).toBeLessThan(0.3);
+    await button(page, "Stop").click();
+  });
+
+  test("says a long wait is expected the first time", async ({ page }) => {
+    await openAgainstEndpoint(page, { status: 200, body: fixture, afterMs: 6000 });
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText(
+      "Still preparing: a new key or tempo can take half a minute the first time.",
+      { timeout: 8000 },
+    );
+    await button(page, "Stop").click();
+  });
+
+  test("does not start a drill that was stopped while it loaded", async ({ page }) => {
+    await openAgainstEndpoint(page, { status: 200, body: fixture, afterMs: 1500 });
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "loading");
+    await button(page, "Stop").click();
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    await expect(button(page, "Faster")).toBeEnabled();
+    await page.waitForTimeout(2500);
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    expect(await box(page).evaluate((el: any) => el.drills.position())).toBe(0);
   });
 
   test("says so, and frees the controls, when the endpoint refuses", async ({ page }) => {

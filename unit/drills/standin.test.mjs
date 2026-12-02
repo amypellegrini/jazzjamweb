@@ -13,7 +13,7 @@ const createObjectURL = (blob) => {
 };
 const fetch = createStandinFetch({ createObjectURL });
 const ask = (request) => fetchRender({ endpoint: STANDIN_ENDPOINT, fetch }, request);
-const request = { exercise: "block-chords/c6-positions", key: "Bb", tempo: 120, repeats: 4 };
+const request = { exercise: "Block_Chords_Placeholder", key: "Bb", tempo: 120, repeats: 4 };
 
 const wav = async (url) => {
   const view = new DataView(await urls.get(url).arrayBuffer());
@@ -39,7 +39,8 @@ test("answers with an eight-beat count-in and a start time for every block of ev
   assert.equal(render.blocks[1].startSeconds, 4.5);
   assert.equal(render.blocks[8].startSeconds, 8);
   assert.deepEqual(render.blocks[9], { repeat: 1, index: 0, startSeconds: 10 });
-  assert.ok(render.durationSeconds >= 4 + 4 * 6);
+  // The render ends where the music does: the count-in, then four passes of twelve beats.
+  assert.equal(render.durationSeconds, 4 + 4 * 6);
 });
 
 test("follows the tempo", async () => {
@@ -48,12 +49,13 @@ test("follows the tempo", async () => {
   assert.equal(slow.blocks[1].startSeconds, 9);
 });
 
-test("gives two stems of the render's own length", async () => {
+test("gives two stems of one length, running on past the music while the last notes ring", async () => {
   const render = await ask({ ...request, repeats: 1 });
   const piano = await wav(render.stems.piano);
   const backing = await wav(render.stems.backing);
   assert.equal(piano.samples.length, backing.samples.length);
-  assert.ok(Math.abs(piano.seconds - render.durationSeconds) < 0.001);
+  assert.ok(piano.seconds > render.durationSeconds + 1);
+  assert.ok(loudest(piano, render.durationSeconds, render.durationSeconds + 0.5) > 0, "still ringing");
 });
 
 test("keeps the piano stem silent through the count-in, and sounds it from the first block", async () => {
@@ -80,7 +82,7 @@ test("refuses what the endpoint would refuse, with a 400", async () => {
     { tempo: 241 },
     { repeats: 2 },
     { key: "C#" },
-    { exercise: "block-chords/unknown" },
+    { exercise: "Unknown_Exercise" },
   ])
     await assert.rejects(
       ask({ ...request, ...wrong }),

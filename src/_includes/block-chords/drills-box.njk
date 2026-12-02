@@ -1,10 +1,11 @@
 {#- The Drills box of one exercise: the same exercise in every key, played along with a rendered
     piano stem and drums backing. Everything in it comes from course data: `exercise` (one entry
     of `exercises`, set by the lesson layout) and the course-wide `drills` settings. The behaviour
-    is /assets/js/drills/drills-box.mjs, which reads the JSON below.
+    is /assets/js/drills/drills-box.mjs, which reads the JSON below. The audio is asked for by the
+    engine's own name for the exercise (`drill.engineExercise`), not the course's id.
     Not a <figure>, and none inside: figures are the lesson's notated examples. -#}
 {%- set drillsConfig = {
-  exercise: exercise.id,
+  exercise: exercise.drill.engineExercise,
   chord: exercise.drill.chord,
   scores: "/assets/courses/block-chords/drills/" + exercise.drill.score + "/",
   keys: drills.keys,

@@ -559,8 +559,11 @@ for k, (t, m) in E.items():
 # Which exercises, and in which keys, is course data (`exercises[].drill.score` names the example
 # above to transpose; `drills.keys` lists the keys), so a new drill is a data change and a re-run:
 #   python3 scripts/sheet-music/block-chords.py drills     renders only these
-# Writes src/assets/courses/block-chords/drills/<score>/<key>.svg + <key>.cursor.json (the x
-# position of each block; a drill has no timings of its own, the audio's render supplies them).
+# Writes src/assets/courses/block-chords/drills/<score>/<key>.musicxml, the <key>.svg MuseScore
+# engraves from that very file, and <key>.cursor.json (the x position of each block; a drill has no
+# timings of its own, the audio's render supplies them). The MusicXML is published as it is: the
+# drills render endpoint fetches it from the site and renders the audio from it (contract v2,
+# amypellegrini/musicpracticepro#859), so the sheet music and the sound come from one file.
 import json
 LETTERS = 'CDEFGAB'
 KEY_FIFTHS = {'C': 0, 'F': -1, 'Bb': -2, 'Eb': -3, 'Ab': -4, 'Db': -5, 'Gb': -6,
@@ -592,7 +595,6 @@ def transposed(measures, key):
 COURSE = os.path.join(os.path.dirname(__file__), "..", "..", "src", "courses", "block-chords", "block-chords.11tydata.json")
 DRILLS_OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "courses", "block-chords", "drills")
 if not only or 'drills' in only:
-    import tempfile
     course = json.load(open(COURSE))
     for exercise in course.get("exercises", []):
         k = exercise.get("drill", {}).get("score")
@@ -606,11 +608,10 @@ if not only or 'drills' in only:
         for key in course["drills"]["keys"]:
             measures = transposed(m, key)
             xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key])
-            with tempfile.TemporaryDirectory() as tmp:
-                src = os.path.join(tmp, f"{key}.musicxml")
-                open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
-                subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            src = os.path.join(out, f"{key}.musicxml")
+            open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
+            subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
             os.replace(os.path.join(out, f"{key}-1.svg"), os.path.join(out, f"{key}.svg"))
             write_cursor(key, measures, out=out, timed=False)
             print("rendered drill", k, key)

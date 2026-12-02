@@ -126,5 +126,47 @@
       "title": "Arranging a jazz standard",
       "comingSoon": true
     }
+  ],
+  "drills": {
+    "keys": [
+      "C",
+      "F",
+      "Bb",
+      "Eb",
+      "Ab",
+      "Db",
+      "Gb",
+      "B",
+      "E",
+      "A",
+      "D",
+      "G"
+    ],
+    "tempo": {
+      "min": 40,
+      "max": 240,
+      "step": 4,
+      "start": 60
+    },
+    "repeats": {
+      "options": [
+        1,
+        4,
+        8
+      ],
+      "start": 4
+    }
+  },
+  "exercises": [
+    {
+      "id": "block-chords/c6-positions",
+      "number": 1,
+      "drill": {
+        "title": "Block chords scale in all keys",
+        "intro": "The same exercise in every key. Pick a key, set a tempo and play along.",
+        "chord": "{key}6",
+        "score": "c6-positions"
+      }
+    }
   ]
 }

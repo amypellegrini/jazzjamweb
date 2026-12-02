@@ -2,8 +2,8 @@ import { test, expect, type Page } from "@playwright/test";
 
 // Playing a drill (amypellegrini/jazzjamweb#112). The site under test is built without a render
 // endpoint, so the box plays its stand-in (src/assets/js/drills/standin.mjs): the same contract
-// as the real endpoint (amypellegrini/musicpracticepro#859), answered inside the page with a
-// tone and a click. The last tests point the page at an endpoint instead, served from here.
+// as the real endpoint (v2 on amypellegrini/musicpracticepro#859), answered inside the page from
+// the score the site publishes, with a tone and a click. The last tests point the page at an endpoint instead, served from here.
 const LESSON = "/courses/block-chords/building-block-chords/";
 const SCORES = "/assets/courses/block-chords/drills/c6-positions/";
 
@@ -71,10 +71,9 @@ test.describe("Drills playback", () => {
     await fastest(page, "1×");
     await button(page, "Play").click();
     await expect(box(page)).toHaveAttribute("data-state", "playing");
-    // The exercise goes by the engine's name for it, which the course data carries.
+    // The drill goes by the score the site publishes for that key (contract v2).
     expect(await box(page).evaluate((el: any) => el.drills.request())).toEqual({
-      exercise: "Block_Chords_Placeholder",
-      key: "Eb",
+      score: `${SCORES}Eb.musicxml`,
       tempo: 240,
       repeats: 1,
     });
@@ -255,8 +254,7 @@ test.describe("Drills playback", () => {
 // deliberately not what 60 bpm would give: the page has to follow the render, not do the sums.
 const ENDPOINT = "https://render.test/v1";
 const fixture = {
-  exercise: "Block_Chords_Placeholder",
-  key: "C",
+  score: `${SCORES}C.musicxml`,
   tempo: 60,
   repeats: 4,
   countInBeats: 8,
@@ -325,7 +323,7 @@ test.describe("Drills playback against a render endpoint", () => {
     await button(page, "Play").click();
     await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
     expect(calls).toEqual([
-      `${ENDPOINT}/drills/render?exercise=Block_Chords_Placeholder&key=C&tempo=60&repeats=4`,
+      `${ENDPOINT}/drills/render?score=${encodeURIComponent(`${SCORES}C.musicxml`)}&tempo=60&repeats=4`,
       "https://render.test/stems/piano.wav",
       "https://stems.test/backing.wav",
     ]);
@@ -399,7 +397,7 @@ test.describe("Drills playback against a render endpoint", () => {
   });
 
   test("says so, and frees the controls, when the endpoint refuses", async ({ page }) => {
-    await openAgainstEndpoint(page, { status: 400, body: { error: "unknown exercise" } });
+    await openAgainstEndpoint(page, { status: 404, body: { error: "the site has no such score" } });
     await button(page, "Play").click();
     await expect(box(page).getByRole("alert")).toHaveText(
       "The drill's audio could not be loaded. Please try again.",

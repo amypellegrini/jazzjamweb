@@ -1,30 +1,24 @@
 // STAND-IN for the Drills render endpoint (amypellegrini/musicpracticepro#859), which runs the
-// JazzJam app's engine and does not exist yet. It answers the same contract from inside the
-// page, so the Drills box can be built, tested and demonstrated before the server is live.
+// JazzJam app's engine and is not live yet. It answers the same contract (v2) from inside the
+// page, so the Drills box can be built, tested and demonstrated before the server is.
 //
-// It is not the real audio. The "piano" is a plain tone on each block's melody note and the
-// "backing" is a click: a side-stick-like count-in (two half notes, then four quarters), then a
-// tick on every beat. The timing follows the contract exactly: eight beats of count-in, the
-// first block right after it, repeats rendered into the one track, and two stems of the same
-// length that run on past durationSeconds (where the music ends) while the last note rings.
+// Like the endpoint, it renders the score it is asked for: it fetches that MusicXML from this site
+// (the file published beside the key's SVG) and plays one block per note onset of it. It is not
+// the real audio. The "piano" is a plain tone on each block's top note and the "backing" is a
+// click: a side-stick-like count-in (two half notes, then four quarters), then a tick on every
+// beat. Eighth notes are not swung, as the engine's are. The timing otherwise follows the
+// contract: eight beats of count-in, the first block right after it, repeats rendered into the
+// one track, and two stems of the same length that run on past durationSeconds (where the music
+// ends) while the last note rings.
 //
 // The box uses it only when the site is built without DRILLS_RENDER_URL, and says so on the page.
 
+import { onsets, passBeats } from "./musicxml.mjs";
+
 export const STANDIN_ENDPOINT = "https://drills-standin.invalid";
 
-// What the stand-in "knows how to render": per exercise, each block's length in beats and its
-// melody note in semitones above the key's tonic. The real endpoint has the engine for this,
-// and names an exercise by its file in the engine's exercises/ folder. Under the one name the
-// engine has today, the stand-in plays the course's Exercise 1 (nine blocks a pass); the
-// engine's own placeholder is a different, eleven-block exercise.
-const EXERCISES = {
-  Block_Chords_Placeholder: {
-    beats: [1, 1, 1, 1, 1, 1, 1, 1, 4],
-    melody: [12, 16, 19, 21, 24, 21, 19, 16, 12],
-  },
-};
-// Semitones from middle C to each key's tonic, placed as the drill's sheet music places them.
-const KEYS = { C: 0, Db: 1, D: 2, Eb: 3, E: 4, F: 5, Gb: -6, G: -5, Ab: -4, A: -3, Bb: -2, B: -1 };
+// The score paths the endpoint accepts: a MusicXML published under the courses' assets.
+const SCORE_PATH = /^\/assets\/courses\/[^?#]*\.musicxml$/;
 const REPEATS = [1, 4, 8];
 const COUNT_IN_BEATS = 8;
 const COUNT_IN_STICKS = [0, 2, 4, 5, 6, 7]; // two half notes, then four quarters
@@ -82,28 +76,42 @@ function tone(samples, at, seconds, midi) {
 
 /**
  * A `fetch` for STANDIN_ENDPOINT. createObjectURL turns a stem into a URL the player can fetch
- * (the browser's URL.createObjectURL by default).
+ * (the browser's URL.createObjectURL by default); fetchScore fetches a score path from the site
+ * (the page's own origin by default).
  */
-export function createStandinFetch({ createObjectURL = (blob) => URL.createObjectURL(blob) } = {}) {
+export function createStandinFetch({
+  createObjectURL = (blob) => URL.createObjectURL(blob),
+  fetchScore = (path) => fetch(path),
+} = {}) {
   const rendered = new Map(); // like the endpoint's cache: one render per request
 
   return async function standinFetch(input) {
     const url = new URL(String(input));
-    const exercise = url.searchParams.get("exercise");
-    const key = url.searchParams.get("key");
+    const score = url.searchParams.get("score") ?? "";
     const tempo = Number(url.searchParams.get("tempo"));
     const repeats = Number(url.searchParams.get("repeats"));
     if (!url.pathname.endsWith("/drills/render")) return json(404, { error: "not found" });
-    if (!(exercise in EXERCISES)) return json(400, { error: `unknown exercise: ${exercise}` });
-    if (!(key in KEYS)) return json(400, { error: `unknown key: ${key}` });
+    if (!SCORE_PATH.test(score) || score.includes(".."))
+      return json(400, { error: `score must be a .musicxml path under /assets/courses/: ${score}` });
     if (!Number.isInteger(tempo) || tempo < 40 || tempo > 240)
       return json(400, { error: "tempo must be between 40 and 240" });
     if (!REPEATS.includes(repeats)) return json(400, { error: "repeats must be 1, 4 or 8" });
     if (rendered.has(url.search)) return json(200, rendered.get(url.search));
 
-    const { beats, melody } = EXERCISES[exercise];
+    let xml;
+    try {
+      const response = await fetchScore(score);
+      if (response.status === 404) return json(404, { error: `the site has no score ${score}` });
+      if (!response.ok) return json(502, { error: `the site answered ${response.status}` });
+      xml = await response.text();
+    } catch (cause) {
+      return json(502, { error: `the site could not be reached: ${cause.message}` });
+    }
+    const notes = onsets(xml);
+    const pass = passBeats(xml);
+    if (!notes.length || !(pass > 0)) return json(422, { error: `nothing to play in ${score}` });
+
     const beat = 60 / tempo;
-    const pass = beats.reduce((a, b) => a + b, 0);
     const durationSeconds = (COUNT_IN_BEATS + repeats * pass) * beat; // where the music ends
     const piano = new Float32Array(Math.round((durationSeconds + RING_SECONDS) * RATE));
     const backing = new Float32Array(piano.length);
@@ -111,20 +119,19 @@ export function createStandinFetch({ createObjectURL = (blob) => URL.createObjec
     for (const b of COUNT_IN_STICKS) click(backing, b * beat, 0.9, 0.04);
     const blocks = [];
     for (let repeat = 0; repeat < repeats; repeat++) {
-      let at = COUNT_IN_BEATS + repeat * pass;
-      for (let b = 0; b < pass; b++) click(backing, (at + b) * beat, b % 4 ? 0.3 : 0.5, 0.03);
-      beats.forEach((length, index) => {
-        blocks.push({ repeat, index, startSeconds: at * beat });
+      const start = COUNT_IN_BEATS + repeat * pass;
+      for (let b = 0; b < pass; b++) click(backing, (start + b) * beat, b % 4 ? 0.3 : 0.5, 0.03);
+      notes.forEach(({ beat: at, top }, index) => {
+        blocks.push({ repeat, index, startSeconds: (start + at) * beat });
+        const length = (notes[index + 1]?.beat ?? pass) - at;
         // The very last block rings on into the tail.
-        const last = repeat === repeats - 1 && index === beats.length - 1;
-        tone(piano, at * beat, length * beat + (last ? RING_SECONDS : 0), 60 + KEYS[key] + melody[index]);
-        at += length;
+        const last = repeat === repeats - 1 && index === notes.length - 1;
+        tone(piano, (start + at) * beat, length * beat + (last ? RING_SECONDS : 0), top);
       });
     }
 
     const body = {
-      exercise,
-      key,
+      score,
       tempo,
       repeats,
       countInBeats: COUNT_IN_BEATS,

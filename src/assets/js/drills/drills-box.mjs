@@ -175,9 +175,10 @@ function initDrillsBox(box) {
         });
         for (const stem of ["piano", "backing"]) player.setMuted(stem, state.muted[stem]);
       }
+      // The endpoint renders the MusicXML the site publishes for the key, the file its sheet
+      // music was engraved from, so the score path is the whole of what it needs to know.
       request = {
-        exercise: config.exercise,
-        key: state.key,
+        score: `${config.scores}${state.key}.musicxml`,
         tempo: state.tempo,
         repeats: state.repeats,
       };

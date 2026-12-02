@@ -2,18 +2,33 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createStandinFetch, STANDIN_ENDPOINT } from "../../src/assets/js/drills/standin.mjs";
 import { fetchRender, DrillRenderError } from "../../src/assets/js/drills/render-api.mjs";
+import { onsets } from "../../src/assets/js/drills/musicxml.mjs";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-// The stand-in answers the render endpoint's contract (amypellegrini/musicpracticepro#859) from
-// inside the page, so these tests read it through the real adapter.
+// The stand-in answers the render endpoint's contract v2 (amypellegrini/musicpracticepro#859)
+// from inside the page, so these tests read it through the real adapter. Like the endpoint, it
+// fetches the score it is asked for from the site; here the site is the repo's src/ folder.
 const urls = new Map();
 const createObjectURL = (blob) => {
   const url = `blob:standin/${urls.size}`;
   urls.set(url, blob);
   return url;
 };
-const fetch = createStandinFetch({ createObjectURL });
+const site = path.join(import.meta.dirname, "../../src");
+const fetched = [];
+const fetchScore = async (scorePath) => {
+  fetched.push(scorePath);
+  try {
+    return new Response(await readFile(path.join(site, scorePath)), { status: 200 });
+  } catch {
+    return new Response("not found", { status: 404 });
+  }
+};
+const fetch = createStandinFetch({ createObjectURL, fetchScore });
 const ask = (request) => fetchRender({ endpoint: STANDIN_ENDPOINT, fetch }, request);
-const request = { exercise: "Block_Chords_Placeholder", key: "Bb", tempo: 120, repeats: 4 };
+const SCORE = "/assets/courses/block-chords/drills/c6-positions/Bb.musicxml";
+const request = { score: SCORE, tempo: 120, repeats: 4 };
 
 const wav = async (url) => {
   const view = new DataView(await urls.get(url).arrayBuffer());
@@ -29,6 +44,15 @@ const loudest = ({ rate, samples }, from, to) => {
     peak = Math.max(peak, Math.abs(samples[i]));
   return peak;
 };
+
+test("renders the score it is asked for, fetched from the site", async () => {
+  fetched.length = 0;
+  const render = await ask({ ...request, tempo: 100 });
+  assert.deepEqual(fetched, [SCORE]);
+  // One block per onset of that file, as the endpoint returns.
+  const score = await readFile(path.join(site, SCORE), "utf8");
+  assert.equal(render.blocks.length, 4 * onsets(score).length);
+});
 
 test("answers with an eight-beat count-in and a start time for every block of every repeat", async () => {
   const render = await ask(request);
@@ -81,14 +105,32 @@ test("refuses what the endpoint would refuse, with a 400", async () => {
     { tempo: 39 },
     { tempo: 241 },
     { repeats: 2 },
-    { key: "C#" },
-    { exercise: "Unknown_Exercise" },
+    { score: "/etc/passwd" },
+    { score: "/assets/courses/block-chords/drills/c6-positions/Bb.svg" },
+    { score: "/assets/courses/../../package.json.musicxml" },
+    { score: "/assets/courses/block-chords/drills/c6-positions/Bb.musicxml?x=1" },
+    { score: "https://elsewhere.example/assets/courses/a.musicxml" },
   ])
     await assert.rejects(
       ask({ ...request, ...wrong }),
       (error) => error instanceof DrillRenderError && error.status === 400,
       JSON.stringify(wrong),
     );
+});
+
+test("answers 404 for a score the site does not have, and 422 for one with nothing to play", async () => {
+  await assert.rejects(
+    ask({ ...request, score: "/assets/courses/block-chords/drills/c6-positions/H.musicxml" }),
+    (error) => error instanceof DrillRenderError && error.status === 404,
+  );
+  const empty = createStandinFetch({
+    createObjectURL,
+    fetchScore: async () => new Response("<score-partwise><part></part></score-partwise>"),
+  });
+  await assert.rejects(
+    fetchRender({ endpoint: STANDIN_ENDPOINT, fetch: empty }, request),
+    (error) => error instanceof DrillRenderError && error.status === 422,
+  );
 });
 
 test("renders the same request once", async () => {

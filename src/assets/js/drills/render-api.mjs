@@ -1,12 +1,20 @@
 // The Drills render endpoint, and the only module that knows its contract.
 //
-// The contract is the draft on amypellegrini/musicpracticepro#859:
+// The contract is v2 on amypellegrini/musicpracticepro#859 (02-12-2026):
 //
-//   GET <endpoint>/drills/render?exercise=<id>&key=<C|Db|…|B>&tempo=<40-240>&repeats=<1|4|8>
-//   200 { exercise, key, tempo, repeats, countInBeats, durationSeconds,
+//   GET <endpoint>/drills/render?score=<site path>&tempo=<40-240>&repeats=<1|4|8>
+//   200 { score, tempo, repeats, countInBeats, durationSeconds,
 //         stems: { piano: <url>, backing: <url> },
 //         blocks: [{ repeat, index, startSeconds }, …] }
-//   400 { error: <message> }
+//   400 { error } a bad score path, tempo or repeats   404 the site has no such score
+//   502 the site could not be reached                  422 the score cannot be rendered
+//
+// `score` is the path of a MusicXML this site publishes, one per key of a drill
+// (/assets/courses/block-chords/drills/<score>/<key>.musicxml), beside the SVG engraved from it.
+// The endpoint fetches that file from the site and renders both stems from it, so there is no
+// exercise name or key in the request: the file is the exercise in its key. `blocks` holds one
+// entry per note onset of the file, for every repeat, which is what the page's cursor has a
+// position for.
 //
 // Both stems start at t=0, run the same length and include the count-in (the piano stem is silent
 // through it). Everything else in the box works from what fetchRender returns, so a change to the
@@ -22,10 +30,10 @@ export class DrillRenderError extends Error {
   }
 }
 
-/** The request for one drill: an exercise in a key, at a tempo, a number of times through. */
-export function renderUrl(endpoint, { exercise, key, tempo, repeats }) {
+/** The request for one drill: a published score, at a tempo, a number of times through. */
+export function renderUrl(endpoint, { score, tempo, repeats }) {
   const url = new URL(RENDER_PATH, endpoint.endsWith("/") ? endpoint : `${endpoint}/`);
-  url.search = new URLSearchParams({ exercise, key, tempo, repeats }).toString();
+  url.search = new URLSearchParams({ score, tempo, repeats }).toString();
   return url.href;
 }
 
@@ -56,7 +64,7 @@ export async function fetchRender({ endpoint, fetch }, request) {
     );
 
   const invalid = (what) => new DrillRenderError(`The drill render is unusable: ${what}`, response.status);
-  for (const field of ["exercise", "key", "tempo", "repeats"])
+  for (const field of ["score", "tempo", "repeats"])
     if (String(body?.[field]) !== String(request[field]))
       throw invalid(`asked for ${field} ${request[field]}, got ${body?.[field]}`);
   if (!isTime(body.countInBeats)) throw invalid("no count-in length");

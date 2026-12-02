@@ -2,10 +2,10 @@
     piano stem and drums backing. Everything in it comes from course data: `exercise` (one entry
     of `exercises`, set by the lesson layout) and the course-wide `drills` settings. The behaviour
     is /assets/js/drills/drills-box.mjs, which reads the JSON below. The audio is asked for by the
-    engine's own name for the exercise (`drill.engineExercise`), not the course's id.
+    path of the MusicXML published for the selected key under `scores`, the same file its SVG was
+    engraved from.
     Not a <figure>, and none inside: figures are the lesson's notated examples. -#}
 {%- set drillsConfig = {
-  exercise: exercise.drill.engineExercise,
   chord: exercise.drill.chord,
   scores: "/assets/courses/block-chords/drills/" + exercise.drill.score + "/",
   keys: drills.keys,

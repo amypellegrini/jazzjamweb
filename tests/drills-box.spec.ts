@@ -58,14 +58,17 @@ test.describe("Drills box on the lesson page", () => {
     await expect(page.locator(".drills")).toHaveCount(0);
   });
 
-  test("carries the engine's name for the exercise, apart from the course's own id", async ({
+  test("names the drill by its score, with nothing the render endpoint has to know", async ({
     page,
   }) => {
     await page.goto(LESSON);
     const config = JSON.parse((await box(page).locator(".drills-config").textContent())!);
     expect(exercise.id).toBe("block-chords/c6-positions");
-    expect(exercise.drill.engineExercise).toBe("Block_Chords_Placeholder");
-    expect(config.exercise).toBe(exercise.drill.engineExercise);
+    // Contract v2 (amypellegrini/musicpracticepro#859): the endpoint renders the score the site
+    // publishes, so the course data names no engine exercise.
+    expect(Object.keys(exercise.drill).sort()).toEqual(["chord", "intro", "score", "title"]);
+    expect(config.scores).toBe(`/assets/courses/block-chords/drills/${exercise.drill.score}/`);
+    expect(config).not.toHaveProperty("exercise");
   });
 
   test("lists all twelve keys, C first and selected", async ({ page }) => {
@@ -105,6 +108,11 @@ test.describe("Drills box on the lesson page", () => {
         await request.get(`/assets/courses/block-chords/drills/${exercise.drill.score}/${key}.cursor.json`)
       ).json();
       expect(blocks).toHaveLength(9);
+      // The MusicXML that SVG was engraved from is published beside it: the render endpoint
+      // fetches it from the site and renders the audio from the same file.
+      const xml = await request.get(`/assets/courses/block-chords/drills/${exercise.drill.score}/${key}.musicxml`);
+      expect(xml.status()).toBe(200);
+      expect(await xml.text()).toContain("<score-partwise");
     }
   });
 

@@ -2,10 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fetchRender, renderUrl, DrillRenderError } from "../../src/assets/js/drills/render-api.mjs";
 
-const request = { exercise: "Block_Chords_Placeholder", key: "Bb", tempo: 120, repeats: 4 };
+// Contract v2 (amypellegrini/musicpracticepro#859): the score is a path on this site, the
+// MusicXML published for one key of one drill.
+const SCORE = "/assets/courses/block-chords/drills/c6-positions/Bb.musicxml";
+const request = { score: SCORE, tempo: 120, repeats: 4 };
 const body = () => ({
-  exercise: "Block_Chords_Placeholder",
-  key: "Bb",
+  score: SCORE,
   tempo: 120,
   repeats: 4,
   countInBeats: 8,
@@ -26,15 +28,23 @@ const answering = (status, payload) => {
   return { fetch, calls };
 };
 
-test("asks the endpoint for one exercise, key, tempo and repeat count", async () => {
+test("asks the endpoint for one published score, at a tempo, a number of times through", async () => {
   const { fetch, calls } = answering(200, body());
   await fetchRender({ endpoint: "https://api.example/v1/", fetch }, request);
   assert.equal(calls.length, 1);
   assert.equal(
     calls[0].url,
-    "https://api.example/v1/drills/render?exercise=Block_Chords_Placeholder&key=Bb&tempo=120&repeats=4",
+    "https://api.example/v1/drills/render?score=%2Fassets%2Fcourses%2Fblock-chords%2Fdrills%2Fc6-positions%2FBb.musicxml&tempo=120&repeats=4",
   );
+  const sent = new URL(calls[0].url).searchParams;
+  assert.deepEqual([...sent.keys()], ["score", "tempo", "repeats"]);
+  assert.equal(sent.get("score"), SCORE);
   assert.equal(renderUrl("https://api.example", request), calls[0].url.replace("/v1", ""));
+});
+
+test("sends nothing but the score, tempo and repeats, whatever else the request carries", () => {
+  const url = new URL(renderUrl("https://api.example", { ...request, exercise: "x", key: "Bb" }));
+  assert.deepEqual([...url.searchParams.keys()], ["score", "tempo", "repeats"]);
 });
 
 test("returns the stems as absolute URLs and the blocks in playing order", async () => {
@@ -67,7 +77,12 @@ test("reports the endpoint's own message when it refuses the request", async () 
 });
 
 test("refuses a render for something other than what was asked", async () => {
-  for (const wrong of [{ key: "C" }, { tempo: 100 }, { repeats: 1 }, { exercise: "other" }]) {
+  for (const wrong of [
+    { score: "/assets/courses/block-chords/drills/c6-positions/C.musicxml" },
+    { score: undefined },
+    { tempo: 100 },
+    { repeats: 1 },
+  ]) {
     const { fetch } = answering(200, { ...body(), ...wrong });
     await assert.rejects(
       fetchRender({ endpoint: "https://api.example", fetch }, request),

@@ -31,16 +31,27 @@ one-time project, Google sign-in and Worker secret setup is in
 A lesson's Drills box (the exercise above it in every key, with a piano stem and a drums
 backing to play along with) is built from course data: `exercises` and `drills` in
 `src/courses/block-chords/block-chords.11tydata.json`. An exercise with a `drill` gets a box
-under its Exercise box, and its sheet music in each key from the Render Assets workflow.
-`drill.engineExercise` is the name the render endpoint knows the exercise by, kept apart from
-the course's own `id`.
+under its Exercise box. `drill.score` names the sheet music example to drill; the Render Assets
+workflow (`scripts/sheet-music/block-chords.py`) writes it in each of `drills.keys` to
+`src/assets/courses/block-chords/drills/<score>/`: `<key>.musicxml`, the `<key>.svg` MuseScore
+engraves from that very file, and `<key>.cursor.json` (where each block sits on the SVG). All
+three are generated; adding a drill is a data change and a re-render.
 
 The audio is rendered on demand by an endpoint outside this repo
-(amypellegrini/musicpracticepro#859). `DRILLS_RENDER_URL` sets its base URL at build time;
+(amypellegrini/musicpracticepro#859, contract v2). The page asks it for
+`/drills/render?score=<site path>&tempo=<40-240>&repeats=<1|4|8>`, where `score` is the published
+`<key>.musicxml` of the selected key; the endpoint fetches that file from the site and renders
+both stems from it, returning one block per note onset of the file. So the sheet music, the
+audio and the cursor all come from one file, and the cursor has one position per block by
+construction (a unit test checks the onset count of every published key against its
+`cursor.json`; the box still draws no cursor if a render's block count differs).
+
+`DRILLS_RENDER_URL` sets the endpoint's base URL at build time;
 `src/assets/js/drills/render-api.mjs` is the only code that knows its contract. Built without
 that variable, as local, test and preview builds are, the box plays a stand-in instead
-(`src/assets/js/drills/standin.mjs`: a tone and a click, on the contract's timing) and says so
-on the page.
+(`src/assets/js/drills/standin.mjs`: it reads the same published MusicXML and plays a tone and a
+click on the contract's timing) and says so on the page. No deploy sets the variable yet, so the
+live site plays the stand-in until it does.
 
 ## Tests
 

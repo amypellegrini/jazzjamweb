@@ -1,0 +1,74 @@
+{#- The Drills box of one exercise: the same exercise in every key, played along with a rendered
+    piano stem and drums backing. Everything in it comes from course data: `exercise` (one entry
+    of `exercises`, set by the lesson layout) and the course-wide `drills` settings. The behaviour
+    is /assets/js/drills/drills-box.mjs, which reads the JSON below.
+    Not a <figure>, and none inside: figures are the lesson's notated examples. -#}
+{%- set drillsConfig = {
+  exercise: exercise.id,
+  chord: exercise.drill.chord,
+  scores: "/assets/courses/block-chords/drills/" + exercise.drill.score + "/",
+  keys: drills.keys,
+  tempo: drills.tempo,
+  repeats: drills.repeats,
+  endpoint: drillsRender.endpoint
+} -%}
+{%- set firstKey = drills.keys[0] -%}
+{%- set firstChord = exercise.drill.chord | replace("{key}", firstKey | replace("b", "♭")) -%}
+<section class="drills" data-state="idle" aria-labelledby="drills-title-{{ exercise.number }}">
+  <script type="application/json" class="drills-config">{{ drillsConfig | dump | safe }}</script>
+  <div class="drills-head">
+    <span class="drills-label">Drills</span>
+    <h2 class="drills-title" id="drills-title-{{ exercise.number }}">{{ exercise.drill.title }}</h2>
+  </div>
+  <p class="drills-intro">{{ exercise.drill.intro }}</p>
+  <div class="drills-group-label" id="drills-keys-{{ exercise.number }}">Key</div>
+  <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ exercise.number }}">
+    {%- for key in drills.keys %}
+    {%- set name = key | replace("b", "♭") %}
+    <button type="button" data-key="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ exercise.drill.chord | replace('{key}', name) }}, not started"><span class="drills-key-name">{{ name }}</span><span class="drills-key-tempo" aria-hidden="true">–</span></button>
+    {%- endfor %}
+  </div>
+  <div class="drills-panel">
+    <div class="drills-panel-head">
+      <div class="drills-chord">{{ firstChord }}</div>
+      <div class="drills-note" hidden>Piano muted: your turn</div>
+    </div>
+    <div class="drills-score">
+      <img src="{{ drillsConfig.scores }}{{ firstKey }}.svg" alt="Sheet music for the {{ firstChord }} drill" />
+      <div class="drills-cursor" hidden></div>
+    </div>
+  </div>
+  <div class="drills-transport">
+    <div class="drills-controls">
+      <button type="button" class="drills-play">Play</button>
+      <div class="drills-tempo" role="group" aria-label="Tempo">
+        <button type="button" class="drills-step" data-step="-1" aria-label="Slower">−</button>
+        <div class="drills-tempo-read"><span class="drills-tempo-value">{{ drills.tempo.start }}</span><span class="drills-unit">bpm</span></div>
+        <button type="button" class="drills-step" data-step="1" aria-label="Faster">+</button>
+      </div>
+      <div class="drills-group">
+        <div class="drills-group-label" id="drills-repeats-{{ exercise.number }}">Repeats</div>
+        <div class="drills-repeats" role="group" aria-labelledby="drills-repeats-{{ exercise.number }}">
+          {%- for count in drills.repeats.options %}
+          <button type="button" data-repeats="{{ count }}" aria-pressed="{{ 'true' if count == drills.repeats.start else 'false' }}">{{ count }}×</button>
+          {%- endfor %}
+        </div>
+      </div>
+      <div class="drills-group">
+        <div class="drills-group-label" id="drills-sound-{{ exercise.number }}">Sound</div>
+        <div class="drills-sound" role="group" aria-labelledby="drills-sound-{{ exercise.number }}">
+          <button type="button" data-stem="piano" aria-pressed="true">Piano</button>
+          <button type="button" data-stem="backing" aria-pressed="true">Backing</button>
+        </div>
+      </div>
+    </div>
+    <div class="drills-progress" hidden>
+      <div class="drills-progress-track"><div class="drills-progress-fill"></div></div>
+      <div class="drills-status" role="status"></div>
+    </div>
+    <div class="drills-error" role="alert" hidden></div>
+    {%- if not drillsRender.endpoint %}
+    <div class="drills-standin">Preview sound: a stand-in tone and click, until the real piano and drums render is connected.</div>
+    {%- endif %}
+  </div>
+</section>

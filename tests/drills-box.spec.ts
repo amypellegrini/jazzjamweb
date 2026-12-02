@@ -1,0 +1,174 @@
+import { test, expect, type Page } from "@playwright/test";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+// The Drills box (amypellegrini/jazzjamweb#112): under an exercise's own box, the same exercise
+// in every key against a rendered piano stem and drums backing. Everything it shows comes from
+// the course data, read here from the same file the site is built from.
+const course = JSON.parse(
+  readFileSync(
+    path.join(__dirname, "../src/courses/block-chords/block-chords.11tydata.json"),
+    "utf8",
+  ),
+);
+const exercise = course.exercises[0];
+const LESSON = "/courses/block-chords/building-block-chords/";
+const flat = (key: string) => key.replace("b", "♭");
+
+const box = (page: Page) => page.locator("article section.drills");
+
+test.describe("Drills box on the lesson page", () => {
+  test("leaves the Exercise box exactly as it was", async ({ request }) => {
+    const html = await (await request.get(LESSON)).text();
+    const exerciseBox = html.match(/<details class="exercise">[\s\S]*?<\/details>/)![0];
+    // The markup of the box as it is on main, before the Drills box existed.
+    expect(createHash("sha1").update(exerciseBox).digest("hex")).toBe(
+      "ba126a92f5627caba510748600c37e4205ffd3a2",
+    );
+  });
+
+  test("follows the Exercise box, in the purple palette", async ({ page }) => {
+    await page.goto(LESSON);
+    await expect(box(page)).toHaveCount(1);
+    const previous = await box(page).evaluate(
+      (el) => el.previousElementSibling!.className,
+    );
+    expect(previous).toBe("exercise");
+    await expect(box(page).locator(".drills-label")).toHaveText("Drills");
+    await expect(box(page).getByRole("heading")).toHaveText(exercise.drill.title);
+    await expect(box(page).locator(".drills-intro")).toHaveText(exercise.drill.intro);
+    const colours = await box(page).evaluate((el) => {
+      const style = getComputedStyle(el);
+      const label = getComputedStyle(el.querySelector(".drills-label")!);
+      return [style.backgroundColor, style.borderTopColor, label.backgroundColor];
+    });
+    // #F4F1FB on #D6CDF0, with the #4C2F96 badge.
+    expect(colours).toEqual(["rgb(244, 241, 251)", "rgb(214, 205, 240)", "rgb(76, 47, 150)"]);
+    // The exercise keeps its own warm tint.
+    await expect(page.locator("article details.exercise")).toHaveCSS(
+      "background-color",
+      "rgb(253, 246, 231)",
+    );
+  });
+
+  test("appears only under an exercise the course data gives a drill", async ({ page }) => {
+    await page.goto("/courses/block-chords/sixth-diminished-scale/");
+    await expect(page.locator("article details.exercise")).toHaveCount(1);
+    await expect(page.locator(".drills")).toHaveCount(0);
+  });
+
+  test("lists all twelve keys, C first and selected", async ({ page }) => {
+    await page.goto(LESSON);
+    const keys = box(page).locator(".drills-keys button");
+    await expect(keys.locator(".drills-key-name")).toHaveText(course.drills.keys.map(flat));
+    expect(course.drills.keys).toHaveLength(12);
+    expect(course.drills.keys[0]).toBe("C");
+    await expect(keys.first()).toHaveAttribute("aria-pressed", "true");
+    await expect(box(page).locator('.drills-keys button[aria-pressed="true"]')).toHaveCount(1);
+    // Nothing is tracked yet: every key reads as not started.
+    for (const key of course.drills.keys)
+      await expect(
+        box(page).getByRole("button", { name: `${flat(key)}6, not started`, exact: true }),
+      ).toBeVisible();
+  });
+
+  test("shows the selected key's sheet music and chord symbol", async ({ page, request }) => {
+    await page.goto(LESSON);
+    const score = box(page).locator(".drills-score img");
+    const chord = box(page).locator(".drills-chord");
+    await expect(chord).toHaveText("C6");
+    await expect(score).toHaveAttribute("src", /\/drills\/c6-positions\/C\.svg$/);
+    for (const key of course.drills.keys) {
+      await box(page).getByRole("button", { name: `${flat(key)}6, not started` }).click();
+      await expect(chord).toHaveText(`${flat(key)}6`);
+      await expect(score).toHaveAttribute(
+        "src",
+        `/assets/courses/block-chords/drills/${exercise.drill.score}/${key}.svg`,
+      );
+      await expect(score).toHaveAttribute("alt", new RegExp(`${flat(key)}6`));
+      // A real engraving of that key: it loads, and names the key's chord above the staff.
+      await expect.poll(() => score.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      const svg = await (await request.get((await score.getAttribute("src"))!)).text();
+      expect(svg).toContain('class="Harmony"');
+      const blocks = await (
+        await request.get(`/assets/courses/block-chords/drills/${exercise.drill.score}/${key}.cursor.json`)
+      ).json();
+      expect(blocks).toHaveLength(9);
+    }
+  });
+
+  test("offers the tempo, repeats and sound controls the course data sets", async ({ page }) => {
+    await page.goto(LESSON);
+    await expect(box(page).locator(".drills-tempo-value")).toHaveText(String(course.drills.tempo.start));
+    const repeats = box(page).locator(".drills-repeats button");
+    await expect(repeats).toHaveText(["1×", "4×", "8×"]);
+    await expect(box(page).getByRole("button", { name: "Loop" })).toHaveCount(0);
+    await expect(repeats.nth(1)).toHaveAttribute("aria-pressed", "true");
+    for (const name of ["Piano", "Backing"])
+      await expect(box(page).getByRole("button", { name, exact: true })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    await expect(box(page).getByRole("button", { name: "Play", exact: true })).toBeVisible();
+  });
+
+  test("keeps the tempo within 40 to 240", async ({ page }) => {
+    await page.goto(LESSON);
+    const value = box(page).locator(".drills-tempo-value");
+    const slower = box(page).getByRole("button", { name: "Slower" });
+    const faster = box(page).getByRole("button", { name: "Faster" });
+    await faster.click();
+    await expect(value).toHaveText("64");
+    for (let i = 0; i < 10; i++) await slower.click({ force: true });
+    await expect(value).toHaveText("40");
+    await expect(slower).toBeDisabled();
+    for (let i = 0; i < 55; i++) await faster.click({ force: true });
+    await expect(value).toHaveText("240");
+    await expect(faster).toBeDisabled();
+    expect([course.drills.tempo.min, course.drills.tempo.max]).toEqual([40, 240]);
+  });
+
+  test("leaves the lesson's narration and example numbering alone", async ({ page }) => {
+    await page.goto(LESSON);
+    await expect(page.locator(".example-title")).toHaveText(["Example 1", "Example 2"]);
+    await expect(page.locator("article .exercise-label")).toHaveText("Exercise 1");
+    await expect(page.locator("#listen")).toBeVisible();
+  });
+
+  for (const width of [320, 390]) {
+    test(`fits a ${width}px phone without sideways scrolling`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(LESSON);
+      await expect(box(page).locator(".drills-keys button")).toHaveCount(12);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflow).toBe(false);
+      // Every control sits inside the box, and is big enough to hit with a thumb.
+      const controls = await box(page).evaluate((el) => {
+        const frame = el.getBoundingClientRect();
+        return [...el.querySelectorAll("button")].map((b) => {
+          const r = b.getBoundingClientRect();
+          return {
+            name: b.textContent!.trim(),
+            inside: r.left >= frame.left && r.right <= frame.right,
+            width: r.width,
+            height: r.height,
+          };
+        });
+      });
+      expect(controls.length).toBeGreaterThanOrEqual(12 + 1 + 2 + 3 + 2);
+      for (const c of controls) {
+        expect(c.inside, c.name).toBe(true);
+        expect(c.height, c.name).toBeGreaterThanOrEqual(44);
+        expect(c.width, c.name).toBeGreaterThanOrEqual(40);
+      }
+      // The keys wrap into rows instead of shrinking into one.
+      const rows = await box(page).evaluate(
+        (el) => new Set([...el.querySelectorAll(".drills-keys button")].map((b) => b.getBoundingClientRect().top)).size,
+      );
+      expect(rows).toBeGreaterThan(1);
+    });
+  }
+});

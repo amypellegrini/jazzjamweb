@@ -179,9 +179,15 @@ test.describe("Block chords course", () => {
         await page.goto(lesson.path);
         const article = page.locator("article");
         await expect(article.locator("details.exercise")).toHaveCount(1);
-        await expect(article.locator(":scope > :last-child")).toHaveClass(
-          /exercise/,
+        // Nothing follows the exercise but its own Drills box, where it has one
+        // (tests/drills-box.spec.ts).
+        const ending = await article.evaluate((el) =>
+          [...el.children].filter((child) => !child.matches("section.drills")).at(-1)!.className,
         );
+        expect(ending).toMatch(/exercise/);
+        expect(
+          await article.evaluate((el) => el.lastElementChild!.matches(".exercise, .exercise + section.drills")),
+        ).toBe(true);
         await expect(article.locator(".exercise-label")).toHaveText(
           `Exercise ${n}`,
         );

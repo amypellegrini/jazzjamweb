@@ -193,6 +193,8 @@
         padding: 0.5rem;
       }
 
+{% include "block-chords/drills.css" %}
+
       /* Read-along mode */
       .score {
         position: relative;
@@ -332,7 +334,16 @@
         data-example-start="{{ current.exampleStart }}"
         data-exercise-start="{{ current.exerciseStart }}"
       >
-{{ content | safe }}      </article>
+{#- A Drills box follows each exercise the course data gives a drill (block-chords.11tydata.json:
+     `exercises`, numbered course-wide like the Exercise badges). -#}
+{%- set body = content -%}
+{%- for exercise in exercises -%}
+  {%- if exercise.drill -%}
+    {%- set drillsBox %}{% include "block-chords/drills-box.njk" %}{% endset -%}
+    {%- set body = body | afterExercise(exercise.number - current.exerciseStart, drillsBox) -%}
+  {%- endif -%}
+{%- endfor %}
+{{ body | safe }}      </article>
       <nav class="lesson-nav" aria-label="Previous and next lesson">
         <div class="lesson-nav-steps">
           {% if lesson > 1 %}{% set prev = lessons[lesson - 2] %}
@@ -357,6 +368,7 @@
     </div>
     {% include "block-chords/footer.njk" %}
     <button id="listen" type="button" hidden>▶ Listen</button>
+    <script type="module" src="/assets/js/drills/drills-box.mjs"></script>
 
     <script>
       // Read-along: narrates the lesson (pre-recorded with Kokoro TTS per lesson, see

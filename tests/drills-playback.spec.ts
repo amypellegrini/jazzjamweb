@@ -1,0 +1,339 @@
+import { test, expect, type Page } from "@playwright/test";
+
+// Playing a drill (amypellegrini/jazzjamweb#112). The site under test is built without a render
+// endpoint, so the box plays its stand-in (src/assets/js/drills/standin.mjs): the same contract
+// as the real endpoint (amypellegrini/musicpracticepro#859), answered inside the page with a
+// tone and a click. The last tests point the page at an endpoint instead, served from here.
+const LESSON = "/courses/block-chords/building-block-chords/";
+const SCORES = "/assets/courses/block-chords/drills/c6-positions/";
+
+type Seen = { state: string; block?: string; repeat?: string; at: number; left: string; shown: boolean };
+type Block = { repeat: number; index: number; startSeconds: number };
+type Render = { durationSeconds: number; countInBeats: number; blocks: Block[] };
+
+const box = (page: Page) => page.locator("article section.drills");
+const button = (page: Page, name: string) => box(page).getByRole("button", { name, exact: true });
+const state = (page: Page) => box(page).getAttribute("data-state");
+
+/** Opens the lesson, recording every gain the page creates so a test can read what is audible. */
+async function open(page: Page) {
+  await page.addInitScript(() => {
+    const gains: GainNode[] = ((window as any).drillGains = []);
+    const create = AudioContext.prototype.createGain;
+    AudioContext.prototype.createGain = function () {
+      const gain = create.call(this);
+      gains.push(gain);
+      return gain;
+    };
+  });
+  await page.goto(LESSON);
+  await expect(box(page)).toHaveAttribute("data-state", "idle");
+}
+
+/** The fastest drill there is: 240 bpm, so a pass of the exercise takes three seconds. */
+async function fastest(page: Page, repeats: string) {
+  for (let i = 0; i < 45; i++) await button(page, "Faster").click();
+  await expect(box(page).locator(".drills-tempo-value")).toHaveText("240");
+  await button(page, repeats).click();
+}
+
+/** Records, from now on, every change of the box's state and block, with the clock's reading. */
+async function record(page: Page) {
+  await box(page).evaluate((el: any) => {
+    const seen: any[] = ((window as any).drillSeen = []);
+    const cursor = el.querySelector(".drills-cursor");
+    new MutationObserver(() =>
+      seen.push({
+        state: el.dataset.state,
+        block: el.dataset.block,
+        repeat: el.dataset.repeat,
+        at: el.drills.position(),
+        left: cursor.style.left,
+        shown: !cursor.hidden,
+      }),
+    ).observe(el, { attributes: true, attributeFilter: ["data-state", "data-block", "data-repeat"] });
+  });
+}
+const seen = (page: Page): Promise<Seen[]> => page.evaluate(() => (window as any).drillSeen);
+const render = (page: Page): Promise<Render> => box(page).evaluate((el: any) => el.drills.render());
+const audible = (page: Page): Promise<number[]> =>
+  page.evaluate(() => (window as any).drillGains.slice(-2).map((g: GainNode) => g.gain.value));
+
+test.describe("Drills playback", () => {
+  test("says it is playing a stand-in, not the real render", async ({ page }) => {
+    await open(page);
+    await expect(box(page).locator(".drills-standin")).toContainText("stand-in");
+  });
+
+  test("asks for the selected key, tempo and repeats", async ({ page }) => {
+    await open(page);
+    await button(page, "E♭6, not started").click();
+    await fastest(page, "1×");
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    expect(await box(page).evaluate((el: any) => el.drills.request())).toEqual({
+      exercise: "block-chords/c6-positions",
+      key: "Eb",
+      tempo: 240,
+      repeats: 1,
+    });
+    await button(page, "Stop").click();
+  });
+
+  test("counts in for eight beats, then moves the cursor block by block on the audio's clock", async ({
+    page,
+    request,
+  }) => {
+    await open(page);
+    await fastest(page, "1×");
+    await record(page);
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText("Count-in");
+    await expect(box(page).locator(".drills-cursor")).toBeHidden();
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 1");
+    const played = await render(page);
+    // Eight beats at 240 bpm before the first block.
+    expect(played.countInBeats).toBe(8);
+    expect(played.blocks[0].startSeconds).toBeCloseTo(2, 5);
+    await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
+
+    const changes = await seen(page);
+    const positions = await (await request.get(`${SCORES}C.cursor.json`)).json();
+    // Nothing is under the cursor during the count-in…
+    const countIn = changes.filter((c) => c.state === "playing" && c.block === "-1");
+    expect(countIn.length).toBeGreaterThan(0);
+    for (const c of countIn) expect(c.shown).toBe(false);
+    // …then each of the nine blocks, once and in order, on its own place in the score…
+    const blocks = changes.filter((c) => c.state === "playing" && Number(c.block) >= 0);
+    expect(blocks.map((c) => Number(c.block))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    blocks.forEach((c, i) => {
+      expect(c.shown, `block ${i}`).toBe(true);
+      expect(c.left, `block ${i}`).toBe(`${positions[i].x}%`);
+      // …and at the moment the render says that block sounds: the cursor reads the clock the
+      // stems are scheduled on, so it lands inside the block's own span of the audio.
+      const start = played.blocks[i].startSeconds;
+      const end = played.blocks[i + 1]?.startSeconds ?? played.durationSeconds;
+      expect(c.at, `block ${i}`).toBeGreaterThanOrEqual(start);
+      expect(c.at, `block ${i}`).toBeLessThan(end);
+    });
+    await expect(box(page).locator(".drills-cursor")).toBeHidden();
+  });
+
+  test("plays the chosen number of repeats, then stops on its own", async ({ page }) => {
+    test.setTimeout(60_000);
+    await open(page);
+    await fastest(page, "4×");
+    await record(page);
+    await button(page, "Play").click();
+    await expect(button(page, "Stop")).toBeVisible();
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 4 of 4", { timeout: 20_000 });
+    await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
+    await expect(button(page, "Play")).toBeVisible();
+    await expect(box(page).locator(".drills-progress")).toBeHidden();
+
+    const played = await render(page);
+    expect(played.blocks).toHaveLength(4 * 9);
+    const passes = (await seen(page))
+      .filter((c) => c.state === "playing" && Number(c.block) >= 0)
+      .map((c) => `${c.repeat}:${c.block}`);
+    // Every block of every pass, once, in order: four times through and no further.
+    expect([...new Set(passes)]).toEqual(played.blocks.map((b) => `${b.repeat}:${b.index}`));
+  });
+
+  test("locks key, tempo and repeats while it plays, and frees them when stopped", async ({ page }) => {
+    await open(page);
+    await button(page, "Play").click();
+    const locked = box(page).locator(".drills-keys button, .drills-step, .drills-repeats button");
+    await expect(locked).toHaveCount(12 + 2 + 3);
+    // Locked from the click, before the audio has even loaded.
+    for (const control of await locked.all()) await expect(control).toBeDisabled();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    await button(page, "F6, not started").click({ force: true });
+    await button(page, "Faster").click({ force: true });
+    await button(page, "8×").click({ force: true });
+    await expect(box(page).locator(".drills-chord")).toHaveText("C6");
+    await expect(box(page).locator(".drills-tempo-value")).toHaveText("60");
+    await expect(button(page, "4×")).toHaveAttribute("aria-pressed", "true");
+    await expect(button(page, "Piano")).toBeEnabled();
+    await expect(button(page, "Backing")).toBeEnabled();
+
+    await button(page, "Stop").click();
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    for (const control of await box(page).locator(".drills-keys button, .drills-repeats button").all())
+      await expect(control).toBeEnabled();
+    await expect(box(page).locator(".drills-cursor")).toBeHidden();
+    await button(page, "F6, not started").click();
+    await expect(box(page).locator(".drills-chord")).toHaveText("F6");
+  });
+
+  test("silences the piano and keeps the backing going when Piano is off", async ({ page }) => {
+    await open(page);
+    await fastest(page, "4×");
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 4");
+    expect(await audible(page)).toEqual([1, 1]); // piano, backing
+
+    await button(page, "Piano").click();
+    await expect(button(page, "Piano")).toHaveAttribute("aria-pressed", "false");
+    await expect(box(page).locator(".drills-note")).toHaveText("Piano muted: your turn");
+    expect(await audible(page)).toEqual([0, 1]);
+    // The run carries on: same clock, the cursor keeps moving.
+    const before = await box(page).evaluate((el: any) => el.drills.position());
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 2 of 4");
+    expect(await state(page)).toBe("playing");
+    expect(await box(page).evaluate((el: any) => el.drills.position())).toBeGreaterThan(before);
+
+    await button(page, "Piano").click();
+    expect(await audible(page)).toEqual([1, 1]);
+    await expect(box(page).locator(".drills-note")).toBeHidden();
+    await button(page, "Stop").click();
+  });
+
+  test("silences the backing when Backing is off", async ({ page }) => {
+    await open(page);
+    await fastest(page, "4×");
+    // Chosen before Play: the run starts with the backing already silent.
+    await button(page, "Backing").click();
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    expect(await audible(page)).toEqual([1, 0]);
+    await button(page, "Backing").click();
+    expect(await audible(page)).toEqual([1, 1]);
+    await button(page, "Backing").click();
+    expect(await audible(page)).toEqual([1, 0]);
+    expect(await state(page)).toBe("playing");
+    await button(page, "Stop").click();
+  });
+
+  test("stops the Exercise box's player when a drill starts, and the drill when that player starts", async ({
+    page,
+  }) => {
+    await open(page);
+    await page.locator("article details.exercise summary").click();
+    const audio = page.locator("article details.exercise audio");
+    const paused = () => audio.evaluate((a: HTMLAudioElement) => a.paused);
+    await audio.evaluate((a: HTMLAudioElement) => ((a.muted = true), a.play()));
+    await expect.poll(paused).toBe(false);
+
+    await button(page, "Play").click();
+    await expect.poll(paused).toBe(true);
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+
+    await audio.evaluate((a: HTMLAudioElement) => a.play());
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    await expect.poll(paused).toBe(false);
+    await expect(button(page, "Play")).toBeVisible();
+  });
+
+  test("plays on a phone, with nothing spilling sideways", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await fastest(page, "1×");
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 1");
+    await expect(box(page).locator(".drills-cursor")).toBeVisible();
+    const fits = await box(page).evaluate((el) => {
+      const frame = el.getBoundingClientRect();
+      const cursor = el.querySelector(".drills-cursor")!.getBoundingClientRect();
+      return (
+        document.documentElement.scrollWidth <= window.innerWidth &&
+        cursor.left >= frame.left &&
+        cursor.right <= frame.right
+      );
+    });
+    expect(fits).toBe(true);
+    await button(page, "Stop").click();
+  });
+});
+
+// A fixture answer to the contract's request, and short silent stems to go with it. Its timing is
+// deliberately not what 60 bpm would give: the page has to follow the render, not do the sums.
+const ENDPOINT = "https://render.test/v1";
+const fixture = {
+  exercise: "block-chords/c6-positions",
+  key: "C",
+  tempo: 60,
+  repeats: 4,
+  countInBeats: 8,
+  durationSeconds: 3,
+  stems: { piano: "/stems/piano.wav", backing: "https://stems.test/backing.wav" },
+  blocks: [0, 1, 2].map((index) => ({ repeat: 0, index, startSeconds: 0.6 + index * 0.7 })),
+};
+function silence(seconds: number) {
+  const rate = 8000;
+  const wav = Buffer.alloc(44 + seconds * rate, 128);
+  wav.write("RIFF", 0);
+  wav.writeUInt32LE(36 + seconds * rate, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(rate, 24);
+  wav.writeUInt32LE(rate, 28);
+  wav.writeUInt16LE(1, 32);
+  wav.writeUInt16LE(8, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(seconds * rate, 40);
+  return wav;
+}
+const cors = { "Access-Control-Allow-Origin": "*" };
+
+/** The lesson as it is built with DRILLS_RENDER_URL set, and that endpoint served by the test. */
+async function openAgainstEndpoint(page: Page, answer: { status: number; body: unknown }) {
+  const calls: string[] = [];
+  await page.route(`**${LESSON}`, async (route) => {
+    const response = await route.fetch();
+    const html = (await response.text())
+      .replace('"endpoint":""', `"endpoint":"${ENDPOINT}"`)
+      .replace(/<div class="drills-standin">[^<]*<\/div>/, "");
+    await route.fulfill({ response, body: html });
+  });
+  await page.route("https://render.test/**", async (route) => {
+    const url = route.request().url();
+    calls.push(url);
+    if (url.includes("/drills/render"))
+      return route.fulfill({ status: answer.status, json: answer.body, headers: cors });
+    await route.fulfill({ body: silence(3), contentType: "audio/wav", headers: cors });
+  });
+  await page.route("https://stems.test/**", async (route) => {
+    calls.push(route.request().url());
+    await route.fulfill({ body: silence(3), contentType: "audio/wav", headers: cors });
+  });
+  await page.goto(LESSON);
+  await expect(box(page)).toHaveAttribute("data-state", "idle");
+  return calls;
+}
+
+test.describe("Drills playback against a render endpoint", () => {
+  test("fetches the render and both stems from the configured endpoint, and follows its timing", async ({
+    page,
+  }) => {
+    const calls = await openAgainstEndpoint(page, { status: 200, body: fixture });
+    await expect(box(page).locator(".drills-standin")).toHaveCount(0);
+    await record(page);
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
+    expect(calls).toEqual([
+      `${ENDPOINT}/drills/render?exercise=block-chords%2Fc6-positions&key=C&tempo=60&repeats=4`,
+      "https://render.test/stems/piano.wav",
+      "https://stems.test/backing.wav",
+    ]);
+    const blocks = (await seen(page)).filter((c) => c.state === "playing" && Number(c.block) >= 0);
+    expect(blocks.map((c) => Number(c.block))).toEqual([0, 1, 2]);
+    blocks.forEach((c, i) => {
+      expect(c.at).toBeGreaterThanOrEqual(fixture.blocks[i].startSeconds);
+      expect(c.at).toBeLessThan(fixture.blocks[i + 1]?.startSeconds ?? fixture.durationSeconds);
+    });
+  });
+
+  test("says so, and frees the controls, when the endpoint refuses", async ({ page }) => {
+    await openAgainstEndpoint(page, { status: 400, body: { error: "unknown exercise" } });
+    await button(page, "Play").click();
+    await expect(box(page).getByRole("alert")).toHaveText(
+      "The drill's audio could not be loaded. Please try again.",
+    );
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    await expect(button(page, "Play")).toBeEnabled();
+    await expect(button(page, "Faster")).toBeEnabled();
+  });
+});

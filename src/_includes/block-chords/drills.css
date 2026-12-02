@@ -1,0 +1,261 @@
+      /* Drills: the exercise above it in every key, to play along with. A purple box, apart from
+         the warm tint of the exercise it follows. */
+      .drills {
+        --drills-primary: #4c2f96;
+        --drills-ink: #231a3d;
+        --drills-muted: #5a5370;
+        --drills-control: #c9bdeb;
+        margin: 1.75rem 0;
+        padding: 1rem 1.1rem 1.1rem;
+        border: 1px solid #d6cdf0;
+        border-radius: 8px;
+        background: #f4f1fb;
+        color: var(--drills-ink);
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .drills [hidden] {
+        display: none !important;
+      }
+      .drills-head {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .drills-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--drills-primary);
+        border-radius: 999px;
+        padding: 0.15rem 0.6rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .drills h2.drills-title {
+        margin: 0;
+        font:
+          600 1rem/1.3 system-ui,
+          sans-serif;
+        color: var(--drills-ink);
+      }
+      .drills p.drills-intro {
+        margin: 0.75rem 0 1rem;
+        /* The lesson's own reading face, as in the exercise's instructions. */
+        font-family: "Accidentals", Georgia, "Times New Roman", serif;
+      }
+      .drills-group-label {
+        margin-bottom: 0.3rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--drills-muted);
+      }
+      .drills button {
+        font: inherit;
+        color: var(--drills-ink);
+        cursor: pointer;
+        min-height: 44px;
+        border: 1px solid var(--drills-control);
+        border-radius: 10px;
+        background: #fff;
+      }
+      .drills button:focus-visible {
+        outline: 2px solid var(--drills-primary);
+        outline-offset: 2px;
+      }
+      .drills button:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      /* Twelve keys on one line where there is room, two rows of six on a phone. */
+      .drills-keys {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .drills-keys button {
+        min-height: 52px;
+        padding: 6px 2px;
+        text-align: center;
+        /* Not started: every key, until results are tracked. */
+        border: 1px dashed #b5a8de;
+      }
+      .drills-key-name,
+      .drills-key-tempo {
+        display: block;
+      }
+      .drills-key-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .drills-key-tempo {
+        font-size: 0.75rem;
+        color: var(--drills-muted);
+      }
+      .drills-keys button[aria-pressed="true"] {
+        box-shadow:
+          0 0 0 2px #f4f1fb,
+          0 0 0 4px var(--drills-ink);
+      }
+      .drills-keys button:disabled[aria-pressed="true"] {
+        opacity: 1; /* the key being played stays readable while the others are locked */
+      }
+      .drills-panel {
+        margin-top: 1rem;
+        padding: 0.75rem;
+        border-radius: 6px;
+        background: #fff;
+      }
+      .drills-panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.75rem;
+        min-height: 1.5rem;
+      }
+      .drills-chord {
+        font:
+          600 1rem "Accidentals",
+          Georgia,
+          serif;
+      }
+      .drills-note {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--drills-primary);
+        text-align: right;
+      }
+      .drills-score {
+        position: relative;
+      }
+      .drills-score img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      /* The block being played: a band over the score, moved by the audio's own clock. */
+      .drills-cursor {
+        position: absolute;
+        top: 4%;
+        bottom: 4%;
+        width: 4.6%;
+        transform: translateX(-50%);
+        border-radius: 8px;
+        background: rgba(91, 63, 168, 0.22);
+        pointer-events: none;
+      }
+      .drills-transport {
+        margin-top: 1rem;
+        padding: 0.85rem;
+        border: 1px solid #d6cdf0;
+        border-radius: 10px;
+        background: #fff;
+      }
+      .drills-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0.75rem 1rem;
+      }
+      .drills-controls .drills-play {
+        min-width: 7rem;
+        padding: 0 1.1rem;
+        border: 0;
+        background: var(--drills-primary);
+        color: #fff;
+        font-weight: 600;
+      }
+      .drills-tempo {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .drills-step {
+        width: 44px;
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+      .drills-tempo-read {
+        min-width: 3.5rem;
+        text-align: center;
+      }
+      .drills-tempo-value {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .drills-unit {
+        font-size: 0.75rem;
+        color: var(--drills-muted);
+      }
+      .drills-repeats,
+      .drills-sound {
+        display: flex;
+        gap: 4px;
+      }
+      .drills-repeats button,
+      .drills-sound button {
+        min-width: 52px;
+        padding: 0 0.75rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .drills-repeats button[aria-pressed="true"],
+      .drills-sound button[aria-pressed="true"] {
+        border-color: var(--drills-primary);
+        background: #e4dcf7;
+      }
+      .drills-progress {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 0.85rem;
+      }
+      .drills-progress-track {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: #e7e0f7;
+        overflow: hidden;
+      }
+      .drills-progress-fill {
+        width: 0;
+        height: 100%;
+        border-radius: 3px;
+        background: #5b3fa8;
+      }
+      .drills-status {
+        min-width: 6.5rem;
+        text-align: right;
+        font-size: 0.8rem;
+        color: var(--drills-muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .drills-error {
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+        color: #a3262a;
+      }
+      .drills-standin {
+        margin-top: 0.75rem;
+        font-size: 0.75rem;
+        color: var(--drills-muted);
+      }
+      @media (max-width: 40rem) {
+        .drills-keys {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+        .drills-controls .drills-play {
+          flex: 1 1 100%;
+        }
+      }
+      @media (max-width: 22.5rem) {
+        .drills-keys {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }

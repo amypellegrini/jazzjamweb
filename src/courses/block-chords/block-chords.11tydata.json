@@ -145,7 +145,7 @@
     "tempo": {
       "min": 40,
       "max": 240,
-      "step": 4,
+      "step": 5,
       "start": 60
     },
     "repeats": {

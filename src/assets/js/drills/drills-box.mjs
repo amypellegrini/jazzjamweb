@@ -28,9 +28,8 @@ function initDrillsBox(box) {
     tempo: $(".drills-tempo-value"),
     repeats: $$(".drills-repeats button"),
     stems: $$(".drills-sound button"),
-    progress: $(".drills-progress"),
     fill: $(".drills-progress-fill"),
-    status: $(".drills-status"),
+    status: $(".drills-status-text"),
     error: $(".drills-error"),
   };
 
@@ -76,9 +75,10 @@ function initDrillsBox(box) {
       button.disabled = locked;
     }
     el.tempo.textContent = state.tempo;
+    // A step stops at the end of the range, so both ends are reached exactly.
     for (const button of el.steps) {
-      const next = state.tempo + Number(button.dataset.step) * config.tempo.step;
-      button.disabled = locked || next < config.tempo.min || next > config.tempo.max;
+      const end = Number(button.dataset.step) < 0 ? config.tempo.min : config.tempo.max;
+      button.disabled = locked || state.tempo === end;
     }
     for (const button of el.repeats) {
       button.setAttribute("aria-pressed", String(Number(button.dataset.repeats) === state.repeats));
@@ -87,9 +87,9 @@ function initDrillsBox(box) {
     // The sound toggles stay live while playing: that is how the student takes over the piano.
     for (const button of el.stems)
       button.setAttribute("aria-pressed", String(!state.muted[button.dataset.stem]));
-    el.note.hidden = !state.muted.piano;
+    const { piano, backing } = state.muted;
+    el.note.dataset.muted = piano && backing ? "both" : piano ? "piano" : backing ? "backing" : "";
     el.play.textContent = locked ? "Stop" : "Play";
-    el.progress.hidden = !locked;
   };
 
   const showKey = () => {
@@ -153,6 +153,7 @@ function initDrillsBox(box) {
     state.mode = "loading";
     el.error.hidden = true;
     // A render the endpoint has not made before takes it many seconds; a repeat is instant.
+    // The box shows a spinner while it waits; these words are for screen readers only.
     el.status.textContent = "Preparing the audio…";
     waiting = setTimeout(() => {
       if (mine === run && state.mode === "loading")

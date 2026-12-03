@@ -131,20 +131,46 @@ test.describe("Drills box on the lesson page", () => {
     await expect(box(page).getByRole("button", { name: "Play", exact: true })).toBeVisible();
   });
 
-  test("keeps the tempo within 40 to 240", async ({ page }) => {
+  test("steps the tempo by 5 bpm and keeps it within 40 to 240", async ({ page }) => {
     await page.goto(LESSON);
+    expect(course.drills.tempo).toMatchObject({ min: 40, max: 240, step: 5, start: 60 });
     const value = box(page).locator(".drills-tempo-value");
     const slower = box(page).getByRole("button", { name: "Slower" });
     const faster = box(page).getByRole("button", { name: "Faster" });
     await faster.click();
-    await expect(value).toHaveText("64");
-    for (let i = 0; i < 10; i++) await slower.click({ force: true });
+    await expect(value).toHaveText("65");
+    await slower.click();
+    await slower.click();
+    await expect(value).toHaveText("55");
+    // Down to the bottom exactly, and no further.
+    for (let i = 0; i < 3; i++) await slower.click();
     await expect(value).toHaveText("40");
     await expect(slower).toBeDisabled();
-    for (let i = 0; i < 55; i++) await faster.click({ force: true });
+    await slower.click({ force: true });
+    await expect(value).toHaveText("40");
+    // Up to the top exactly: forty steps of five from 40.
+    for (let i = 0; i < 40; i++) await faster.click();
     await expect(value).toHaveText("240");
     await expect(faster).toBeDisabled();
-    expect([course.drills.tempo.min, course.drills.tempo.max]).toEqual([40, 240]);
+    await faster.click({ force: true });
+    await expect(value).toHaveText("240");
+  });
+
+  test("lines the tempo's − and + up with the other transport buttons", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(LESSON);
+    const rows = await box(page).locator(".drills-controls").evaluate((el) =>
+      [...el.querySelectorAll("button")].map((b) => {
+        const r = b.getBoundingClientRect();
+        return { name: b.textContent!.trim(), top: Math.round(r.top), bottom: Math.round(r.bottom) };
+      }),
+    );
+    expect(rows.map((r) => r.name)).toEqual(["Play", "−", "+", "1×", "4×", "8×", "Piano", "Backing"]);
+    // One row at desktop width: every button shares the Play button's top and bottom.
+    for (const r of rows) {
+      expect(r.top, r.name).toBe(rows[0].top);
+      expect(r.bottom, r.name).toBe(rows[0].bottom);
+    }
   });
 
   test("leaves the lesson's narration and example numbering alone", async ({ page }) => {

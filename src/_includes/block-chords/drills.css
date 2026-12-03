@@ -124,10 +124,21 @@
           serif;
       }
       .drills-note {
+        display: grid;
+        justify-items: end;
         font-size: 0.8rem;
         font-weight: 600;
         color: var(--drills-primary);
         text-align: right;
+      }
+      .drills-note > span {
+        grid-area: 1 / 1;
+        visibility: hidden;
+      }
+      .drills-note[data-muted="piano"] > [data-when="piano"],
+      .drills-note[data-muted="backing"] > [data-when="backing"],
+      .drills-note[data-muted="both"] > [data-when="both"] {
+        visibility: visible;
       }
       .drills-score {
         position: relative;
@@ -169,9 +180,11 @@
         color: #fff;
         font-weight: 600;
       }
+      /* Bottom-aligned like the labelled groups beside it, so − and + sit level with every other
+         button however tall the tempo reading is. */
       .drills-tempo {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         gap: 0.35rem;
       }
       .drills-step {
@@ -229,12 +242,51 @@
         border-radius: 3px;
         background: #5b3fa8;
       }
+      /* A fixed slot: "Count-in", "Repeat 8 of 8", the spinner or nothing all take the same room. */
       .drills-status {
-        min-width: 6.5rem;
-        text-align: right;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 0 0 7rem;
+        height: 1.25rem;
         font-size: 0.8rem;
+        line-height: 1.25rem;
         color: var(--drills-muted);
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .drills-spinner {
+        display: none;
+        width: 1rem;
+        height: 1rem;
+        box-sizing: border-box;
+        border: 2px solid #e7e0f7;
+        border-top-color: var(--drills-primary);
+        border-radius: 50%;
+        animation: drills-spin 0.8s linear infinite;
+      }
+      .drills[data-state="loading"] .drills-spinner {
+        display: block;
+      }
+      /* While it waits the words are announced, not shown: the spinner says it on screen. */
+      .drills[data-state="loading"] .drills-status-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      @keyframes drills-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .drills-spinner {
+          animation: none;
+        }
       }
       .drills-error {
         margin-top: 0.75rem;

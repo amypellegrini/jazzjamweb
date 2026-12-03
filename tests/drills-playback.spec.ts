@@ -32,7 +32,7 @@ async function open(page: Page) {
 
 /** The fastest drill there is: 240 bpm, so a pass of the exercise takes three seconds. */
 async function fastest(page: Page, repeats: string) {
-  for (let i = 0; i < 45; i++) await button(page, "Faster").click();
+  while (await button(page, "Faster").isEnabled()) await button(page, "Faster").click();
   await expect(box(page).locator(".drills-tempo-value")).toHaveText("240");
   await button(page, repeats).click();
 }
@@ -54,6 +54,28 @@ async function record(page: Page) {
     ).observe(el, { attributes: true, attributeFilter: ["data-state", "data-block", "data-repeat"] });
   });
 }
+/** Waits for the selected key's sheet music, so the score has its final size. */
+async function scoreLoaded(page: Page) {
+  await expect
+    .poll(() => box(page).locator(".drills-score img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+    .toBeGreaterThan(0);
+}
+
+/** Where the transport row, the progress tracker and the score sit on the page, to the pixel. */
+const layout = (page: Page) =>
+  box(page).evaluate((el) =>
+    Object.fromEntries(
+      [".drills-transport", ".drills-progress", ".drills-score"].map((selector) => {
+        const r = el.querySelector(selector)!.getBoundingClientRect();
+        return [selector, [r.left, r.top + window.scrollY, r.width, r.height].map(Math.round)];
+      }),
+    ),
+  );
+
+/** What the muted-sound note reads on screen: the words a sighted student sees. */
+const muted = (page: Page) =>
+  box(page).locator(".drills-note").evaluate((el: HTMLElement) => el.innerText.trim());
+
 const seen = (page: Page): Promise<Seen[]> => page.evaluate(() => (window as any).drillSeen);
 const render = (page: Page): Promise<Render> => box(page).evaluate((el: any) => el.drills.render());
 const audible = (page: Page): Promise<number[]> =>
@@ -133,7 +155,9 @@ test.describe("Drills playback", () => {
     await expect(box(page).locator(".drills-status")).toHaveText("Repeat 4 of 4", { timeout: 20_000 });
     await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
     await expect(button(page, "Play")).toBeVisible();
-    await expect(box(page).locator(".drills-progress")).toBeHidden();
+    // The tracker stays, back at its start, ready for the next run.
+    await expect(box(page).locator(".drills-progress")).toBeVisible();
+    await expect(box(page).locator(".drills-status")).toHaveText("");
 
     const played = await render(page);
     expect(played.blocks).toHaveLength(4 * 9);
@@ -179,7 +203,7 @@ test.describe("Drills playback", () => {
 
     await button(page, "Piano").click();
     await expect(button(page, "Piano")).toHaveAttribute("aria-pressed", "false");
-    await expect(box(page).locator(".drills-note")).toHaveText("Piano muted: your turn");
+    await expect.poll(() => muted(page)).toBe("Piano muted");
     expect(await audible(page)).toEqual([0, 1]);
     // The run carries on: same clock, the cursor keeps moving.
     const before = await box(page).evaluate((el: any) => el.drills.position());
@@ -189,7 +213,7 @@ test.describe("Drills playback", () => {
 
     await button(page, "Piano").click();
     expect(await audible(page)).toEqual([1, 1]);
-    await expect(box(page).locator(".drills-note")).toBeHidden();
+    await expect.poll(() => muted(page)).toBe("");
     await button(page, "Stop").click();
   });
 
@@ -227,6 +251,66 @@ test.describe("Drills playback", () => {
     await expect(box(page)).toHaveAttribute("data-state", "idle");
     await expect.poll(paused).toBe(false);
     await expect(button(page, "Play")).toBeVisible();
+  });
+
+  test("says which sounds are muted, in space kept for it, so nothing moves", async ({ page }) => {
+    await open(page);
+    await scoreLoaded(page);
+    const before = await layout(page);
+    expect(await muted(page)).toBe("");
+    // The toggles keep their names; only the note says what is silent.
+    await button(page, "Piano").click();
+    await expect.poll(() => muted(page)).toBe("Piano muted");
+    expect(await layout(page)).toEqual(before);
+    await button(page, "Backing").click();
+    await expect.poll(() => muted(page)).toBe("Piano muted · Drums muted");
+    expect(await layout(page)).toEqual(before);
+    await button(page, "Piano").click();
+    await expect.poll(() => muted(page)).toBe("Drums muted");
+    expect(await layout(page)).toEqual(before);
+
+    // The same while a drill plays.
+    await fastest(page, "4×");
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 4");
+    expect(await layout(page)).toEqual(before);
+    await button(page, "Piano").click();
+    await expect.poll(() => muted(page)).toBe("Piano muted · Drums muted");
+    expect(await layout(page)).toEqual(before);
+    await button(page, "Backing").click();
+    await expect.poll(() => muted(page)).toBe("Piano muted");
+    expect(await layout(page)).toEqual(before);
+    await button(page, "Piano").click();
+    await expect.poll(() => muted(page)).toBe("");
+    expect(await layout(page)).toEqual(before);
+    await button(page, "Stop").click();
+  });
+
+  test("keeps the progress tracker in place before, during and after a run", async ({ page }) => {
+    await open(page);
+    await fastest(page, "1×");
+    await scoreLoaded(page);
+    const progress = box(page).locator(".drills-progress");
+    // Idle: the tracker is there, at its start.
+    await expect(progress).toBeVisible();
+    await expect(box(page).locator(".drills-progress-fill")).toHaveCSS("width", "0px");
+    const before = await layout(page);
+
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText("Count-in");
+    expect(await layout(page)).toEqual(before);
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 1");
+    expect(await layout(page)).toEqual(before);
+    await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
+    await expect(progress).toBeVisible();
+    expect(await layout(page)).toEqual(before);
+
+    // Stopped by hand, the same.
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 1");
+    await button(page, "Stop").click();
+    await expect(progress).toBeVisible();
+    expect(await layout(page)).toEqual(before);
   });
 
   test("plays on a phone, with nothing spilling sideways", async ({ page }) => {
@@ -371,6 +455,48 @@ test.describe("Drills playback against a render endpoint", () => {
     // …and the count-in began at the start of the stems, not part-way in.
     const first = changes.find((c) => c.state === "playing")!;
     expect(first.at).toBeLessThan(0.3);
+    await button(page, "Stop").click();
+  });
+
+  test("shows a small spinner while it waits, announced to assistive technology, with nothing moving", async ({
+    page,
+  }) => {
+    await openAgainstEndpoint(page, { status: 200, body: fixture, afterMs: 2500 });
+    await scoreLoaded(page);
+    const spinner = box(page).locator(".drills-spinner");
+    await expect(spinner).toBeHidden();
+    const before = await layout(page);
+
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "loading");
+    await expect(spinner).toBeVisible();
+    const size = (await spinner.boundingBox())!;
+    expect(size.width).toBeLessThanOrEqual(24);
+    expect(size.height).toBeLessThanOrEqual(24);
+    // In place of the words on screen, which stay for a screen reader in the status region.
+    const status = box(page).getByRole("status");
+    await expect(status).toHaveText("Preparing the audio…");
+    const words = (await box(page).getByText("Preparing the audio…").boundingBox())!;
+    expect(words.width).toBeLessThanOrEqual(1);
+    expect(await layout(page)).toEqual(before);
+
+    await expect(box(page)).toHaveAttribute("data-state", "playing", { timeout: 10_000 });
+    await expect(spinner).toBeHidden();
+    expect(await layout(page)).toEqual(before);
+    await button(page, "Stop").click();
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    expect(await layout(page)).toEqual(before);
+  });
+
+  test("holds the spinner still for anyone who asks for less motion", async ({ page }) => {
+    await openAgainstEndpoint(page, { status: 200, body: fixture, afterMs: 2500 });
+    await button(page, "Play").click();
+    const spinner = box(page).locator(".drills-spinner");
+    await expect(spinner).toBeVisible();
+    const animation = () => spinner.evaluate((el) => getComputedStyle(el).animationName);
+    expect(await animation()).not.toBe("none");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    expect(await animation()).toBe("none");
     await button(page, "Stop").click();
   });
 

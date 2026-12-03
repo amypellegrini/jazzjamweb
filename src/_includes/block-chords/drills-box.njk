@@ -32,7 +32,13 @@
   <div class="drills-panel">
     <div class="drills-panel-head">
       <div class="drills-chord">{{ firstChord }}</div>
-      <div class="drills-note" hidden>Piano muted: your turn</div>
+      {#- Every wording sits in the same cell and only the one that applies is visible, so the
+          note keeps the room of its longest wording and muting a sound moves nothing. -#}
+      <div class="drills-note" data-muted="">
+        <span data-when="piano">Piano muted</span>
+        <span data-when="backing">Drums muted</span>
+        <span data-when="both">Piano muted · Drums muted</span>
+      </div>
     </div>
     <div class="drills-score">
       <img src="{{ drillsConfig.scores }}{{ firstKey }}.svg" alt="Sheet music for the {{ firstChord }} drill" />
@@ -63,9 +69,10 @@
         </div>
       </div>
     </div>
-    <div class="drills-progress" hidden>
+    {#- Always there, idle before and after a run, so starting or stopping moves nothing. -#}
+    <div class="drills-progress">
       <div class="drills-progress-track"><div class="drills-progress-fill"></div></div>
-      <div class="drills-status" role="status"></div>
+      <div class="drills-status" role="status"><span class="drills-spinner" aria-hidden="true"></span><span class="drills-status-text"></span></div>
     </div>
     <div class="drills-error" role="alert" hidden></div>
     {%- if not drillsRender.endpoint %}

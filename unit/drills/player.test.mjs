@@ -30,7 +30,19 @@ const fakeContext = () => {
       return source;
     },
     createGain() {
-      const gain = { gain: { value: 1 }, connect: (node) => (gain.to = node), disconnect() {} };
+      // An AudioParam: a value now, and the changes scheduled on the clock after it.
+      const param = {
+        value: 1,
+        events: [],
+        setValueAtTime(value, time) {
+          param.events.push({ value, time });
+          param.events.sort((a, b) => a.time - b.time);
+        },
+        cancelScheduledValues(time) {
+          param.events = param.events.filter((event) => event.time < time);
+        },
+      };
+      const gain = { gain: param, connect: (node) => (gain.to = node), disconnect() {} };
       context.gains.push(gain);
       return gain;
     },
@@ -38,7 +50,17 @@ const fakeContext = () => {
   return context;
 };
 const fetch = async (url) => new Response(`audio of ${url}`);
-const render = { durationSeconds: 9, stems: { piano: "https://x/piano.mp3", backing: "https://x/backing.mp3" } };
+// Two seconds of count-in, then the first block.
+const render = {
+  durationSeconds: 9,
+  stems: { piano: "https://x/piano.mp3", backing: "https://x/backing.mp3" },
+  blocks: [{ repeat: 0, index: 0, startSeconds: 2 }],
+};
+/** What a gain lets through at a moment of the clock: its value, unless a change has come by then. */
+const heard = (gain, time) => {
+  const due = gain.gain.events.filter((event) => event.time <= time);
+  return due.length ? due.at(-1).value : gain.gain.value;
+};
 
 test("starts both stems at the same instant of the one clock", async () => {
   const context = fakeContext();
@@ -129,4 +151,66 @@ test("fails to load when a stem cannot be fetched", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch: async () => new Response("", { status: 404 }) });
   await assert.rejects(player.load(render), /404/);
+});
+
+test("plays the count-in with Backing off, and silences the backing exactly when the first block starts", async () => {
+  const context = fakeContext();
+  const player = createPlayer(context, { fetch });
+  player.setMuted("backing", true);
+  await player.load(render);
+  player.start();
+  const t0 = context.sources[0].startedAt;
+  const [piano, backing] = context.gains;
+  assert.equal(heard(backing, t0), 1, "the count-in sounds");
+  assert.equal(heard(backing, t0 + 1.999), 1, "the last count beat is not cut short");
+  assert.equal(heard(backing, t0 + 2), 0, "silent from the first block on, on the audio clock");
+  assert.equal(heard(backing, t0 + 8), 0);
+  assert.equal(heard(piano, t0 + 2), 1, "the piano is untouched");
+});
+
+test("keeps the count-in audible when Backing is turned off during it", async () => {
+  const context = fakeContext();
+  const player = createPlayer(context, { fetch });
+  await player.load(render);
+  player.start();
+  const t0 = context.sources[0].startedAt;
+  const [piano, backing] = context.gains;
+  context.currentTime = t0 + 1;
+  player.setMuted("backing", true);
+  assert.equal(heard(backing, context.currentTime), 1);
+  assert.equal(heard(backing, t0 + 2), 0);
+  // Turned back on before the count-in is over: nothing goes silent at the first block.
+  player.setMuted("backing", false);
+  assert.equal(heard(backing, t0 + 2), 1);
+  assert.equal(heard(backing, t0 + 8), 1);
+  // The Piano mute is not held back by the count-in.
+  player.setMuted("piano", true);
+  assert.equal(heard(piano, context.currentTime), 0);
+});
+
+test("turns the backing off and on at once after the count-in", async () => {
+  const context = fakeContext();
+  const player = createPlayer(context, { fetch });
+  player.setMuted("backing", true);
+  await player.load(render);
+  player.start();
+  const t0 = context.sources[0].startedAt;
+  const [, backing] = context.gains;
+  context.currentTime = t0 + 3;
+  player.setMuted("backing", false);
+  assert.equal(heard(backing, context.currentTime), 1);
+  assert.equal(heard(backing, t0 + 8), 1, "no silence left over from the count-in");
+  player.setMuted("backing", true);
+  assert.equal(heard(backing, context.currentTime), 0);
+  player.setMuted("backing", false);
+  assert.equal(heard(backing, context.currentTime), 1);
+});
+
+test("schedules nothing on the backing when Backing is on", async () => {
+  const context = fakeContext();
+  const player = createPlayer(context, { fetch });
+  await player.load(render);
+  player.start();
+  const t0 = context.sources[0].startedAt;
+  for (const t of [t0, t0 + 2, t0 + 8]) assert.equal(heard(context.gains[1], t), 1);
 });

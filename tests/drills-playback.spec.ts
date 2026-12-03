@@ -217,14 +217,41 @@ test.describe("Drills playback", () => {
     await button(page, "Stop").click();
   });
 
-  test("silences the backing when Backing is off", async ({ page }) => {
+  test("silences the backing when Backing is off, after the count-in, which is always heard", async ({ page }) => {
     await open(page);
     await fastest(page, "4×");
-    // Chosen before Play: the run starts with the backing already silent.
+    // Chosen before Play: the count-in still sounds, and the backing goes silent with the first block.
     await button(page, "Backing").click();
     await button(page, "Play").click();
     await expect(box(page)).toHaveAttribute("data-state", "playing");
+    expect(await audible(page)).toEqual([1, 1]);
+    // Turning Backing on and off again during the count-in does not silence it.
+    await button(page, "Backing").click();
+    await button(page, "Backing").click();
+    expect(await box(page).getAttribute("data-block")).toBe("-1");
+    expect(await audible(page)).toEqual([1, 1]);
+    // It falls silent on the audio clock, at the first block: watched frame by frame, the backing
+    // is up until then and down from then on.
+    const first = (await render(page)).blocks[0].startSeconds;
+    const { lastHeard, firstSilent } = await box(page).evaluate(
+      (el: any) =>
+        new Promise<{ lastHeard: number; firstSilent: number }>((resolve) => {
+          let lastHeard = 0;
+          const backing = (window as any).drillGains.at(-1) as GainNode;
+          const frame = () => {
+            const at = el.drills.position();
+            if (backing.gain.value > 0) lastHeard = at;
+            else return resolve({ lastHeard, firstSilent: at });
+            requestAnimationFrame(frame);
+          };
+          frame();
+        }),
+    );
+    expect(lastHeard).toBeLessThan(first);
+    expect(firstSilent).toBeGreaterThanOrEqual(first);
+    expect(firstSilent - first).toBeLessThan(0.1);
     expect(await audible(page)).toEqual([1, 0]);
+    // After the count-in, Backing works as it always has.
     await button(page, "Backing").click();
     expect(await audible(page)).toEqual([1, 1]);
     await button(page, "Backing").click();

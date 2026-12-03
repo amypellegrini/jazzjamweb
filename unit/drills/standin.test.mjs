@@ -100,6 +100,15 @@ test("counts in on the backing stem: two half notes, then four quarters", async 
   assert.ok(loudest(backing, 4, 4.05) > 1000, "keeps time under the exercise");
 });
 
+test("ends the count-in before the first block, so Backing off cuts no count beat short", async () => {
+  // With Backing off the player silences the backing stem at blocks[0].startSeconds: the last
+  // stick has to have died away by then.
+  const render = await ask({ ...request, repeats: 1 });
+  const backing = await wav(render.stems.backing);
+  const first = render.blocks[0].startSeconds;
+  assert.equal(loudest(backing, 7 * 0.5 + 0.05, first), 0);
+});
+
 test("refuses what the endpoint would refuse, with a 400", async () => {
   for (const wrong of [
     { tempo: 39 },

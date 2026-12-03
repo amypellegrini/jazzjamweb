@@ -5,6 +5,10 @@
 // follows the very clock the audio is scheduled on. Muting a stem turns its gain down; nothing
 // stops or restarts, so the other stem and the clock carry on untouched.
 //
+// The count-in is on the backing stem, and it is always heard: with Backing off, the backing
+// sounds until the first block starts and goes silent at that instant, scheduled on the audio
+// clock so no drum bleeds past the count-in and no count beat is cut short.
+//
 // The stems run longer than the music (the last notes ring out), so when a run is over is the
 // render's durationSeconds on this clock, for the owner to decide. onEnded is only the backstop.
 
@@ -21,6 +25,18 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
   let buffers = null;
   let nodes = null; // { piano: { source, gain }, backing: { source, gain } } while playing
   let startedAt = null;
+  let countIn = 0; // seconds from the start of the stems to the first block
+
+  // Sets a playing stem's gain for its mute state, from now on. The backing stays up until the
+  // count-in is over, then follows Backing.
+  const apply = (stem) => {
+    const { gain } = nodes[stem].gain;
+    const firstBlock = startedAt + countIn;
+    const holding = stem === "backing" && muted.backing && context.currentTime < firstBlock;
+    gain.cancelScheduledValues(0);
+    gain.value = muted[stem] && !holding ? 0 : 1;
+    if (holding) gain.setValueAtTime(0, firstBlock);
+  };
 
   const fetchStem = async (url) => {
     const response = await fetch(url);
@@ -33,6 +49,7 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
     async load(render) {
       const [piano, backing] = await Promise.all(STEMS.map((stem) => fetchStem(render.stems[stem])));
       buffers = { piano, backing };
+      countIn = render.blocks?.[0]?.startSeconds ?? 0;
     },
 
     /** Starts both stems together, a moment from now. */
@@ -44,7 +61,6 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
         const source = context.createBufferSource();
         const gain = context.createGain();
         source.buffer = buffers[stem];
-        gain.gain.value = muted[stem] ? 0 : 1;
         source.connect(gain);
         gain.connect(context.destination);
         run[stem] = { source, gain };
@@ -63,6 +79,7 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
       }
       nodes = run;
       startedAt = when;
+      for (const stem of STEMS) apply(stem);
     },
 
     /** Seconds since the stems started: the drill's clock. 0 until they sound, and when stopped. */
@@ -74,10 +91,13 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
       return nodes !== null;
     },
 
-    /** Silences or restores one stem ("piano" or "backing"), now and for the next start. */
+    /**
+     * Silences or restores one stem ("piano" or "backing"), now and for the next start. The
+     * backing's count-in sounds either way: muted during it, the backing goes silent when it ends.
+     */
     setMuted(stem, on) {
       muted[stem] = on;
-      if (nodes) nodes[stem].gain.gain.value = on ? 0 : 1;
+      if (nodes) apply(stem);
     },
 
     stop() {

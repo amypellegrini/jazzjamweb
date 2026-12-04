@@ -310,6 +310,53 @@ test.describe("Drills playback", () => {
     await listen.click();
   });
 
+  // The first notated example the read-along plays, and its own player.
+  const example = (page: Page) => page.locator("article > figure").filter({ has: page.locator("audio") }).first();
+  const own = (page: Page, action: "play" | "pause") =>
+    example(page)
+      .locator("audio")
+      .evaluate((a: HTMLAudioElement, act) => (act === "play" ? a.play() : a.pause()), action);
+  const sounding = (page: Page) => example(page).locator("audio").evaluate((a: HTMLAudioElement) => !a.paused);
+
+  test("the Listen button follows an example resumed on its own player after a drill paused it", async ({ page }) => {
+    await open(page);
+    const listen = page.locator("#listen");
+    await listen.click();
+    await example(page).locator(".example-title").click();
+    await expect.poll(() => sounding(page)).toBe(true);
+    await expect(listen).toHaveText("❚❚ Pause");
+
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    await expect(listen).toHaveText("▶ Listen");
+    await expect.poll(() => sounding(page)).toBe(false);
+
+    await own(page, "play");
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    await expect(listen).toHaveText("❚❚ Pause");
+    await listen.click();
+    await expect(listen).toHaveText("▶ Listen");
+    await expect.poll(() => sounding(page)).toBe(false);
+  });
+
+  test("the Listen button follows an example paused and resumed on its own player during read-along", async ({
+    page,
+  }) => {
+    await open(page);
+    const listen = page.locator("#listen");
+    await listen.click();
+    await example(page).locator(".example-title").click();
+    await expect.poll(() => sounding(page)).toBe(true);
+
+    await own(page, "pause");
+    await expect(listen).toHaveText("▶ Listen");
+    await own(page, "play");
+    await expect(listen).toHaveText("❚❚ Pause");
+    await listen.click();
+    await expect(listen).toHaveText("▶ Listen");
+    await expect.poll(() => sounding(page)).toBe(false);
+  });
+
   test("shows the cursor once the score's positions arrive, even part-way through a run", async ({ page }) => {
     let release = () => {};
     const held = new Promise<void>((done) => (release = done));

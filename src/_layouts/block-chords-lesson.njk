@@ -661,6 +661,16 @@
           },
           true,
         );
+        // Resumed from outside the button (an example's own controls): read-along plays on.
+        document.addEventListener(
+          "play",
+          (e) => {
+            if (e.target !== media || current < 0 || playing) return;
+            playing = true;
+            setButton();
+          },
+          true,
+        );
 
         // While read-along is on, clicking any block jumps there.
         article.addEventListener("click", (e) => {

@@ -1,0 +1,287 @@
+{
+ "S24": [
+  {
+   "name": "tempo=39",
+   "pass": true,
+   "status": 400,
+   "error": "tempo must be a whole number from 40 to 240, got \"39\""
+  },
+  {
+   "name": "tempo=241",
+   "pass": true,
+   "status": 400,
+   "error": "tempo must be a whole number from 40 to 240, got \"241\""
+  },
+  {
+   "name": "tempo=120.5",
+   "pass": true,
+   "status": 400,
+   "error": "tempo must be a whole number from 40 to 240, got \"120.5\""
+  },
+  {
+   "name": "tempo=abc",
+   "pass": true,
+   "status": 400,
+   "error": "tempo must be a whole number from 40 to 240, got \"abc\""
+  },
+  {
+   "name": "tempo=",
+   "pass": true,
+   "status": 400,
+   "error": "tempo must be a whole number from 40 to 240, got \"\""
+  },
+  {
+   "name": "tempo=-60",
+   "pass": true,
+   "status": 400,
+   "error": "tempo must be a whole number from 40 to 240, got \"-60\""
+  },
+  {
+   "name": "tempo=40 accepted",
+   "pass": true,
+   "status": 200,
+   "firstBlock": 12,
+   "duration": 30
+  },
+  {
+   "name": "tempo=240 accepted",
+   "pass": true,
+   "status": 200,
+   "firstBlock": 2,
+   "duration": 5
+  }
+ ],
+ "S26": [
+  {
+   "name": "repeats=2",
+   "pass": true,
+   "status": 400,
+   "error": "repeats must be 1, 4 or 8, got \"2\""
+  },
+  {
+   "name": "repeats=0",
+   "pass": true,
+   "status": 400,
+   "error": "repeats must be 1, 4 or 8, got \"0\""
+  },
+  {
+   "name": "repeats=16",
+   "pass": true,
+   "status": 400,
+   "error": "repeats must be 1, 4 or 8, got \"16\""
+  },
+  {
+   "name": "repeats=loop",
+   "pass": true,
+   "status": 400,
+   "error": "repeats must be 1, 4 or 8, got \"loop\""
+  },
+  {
+   "name": "repeats=",
+   "pass": true,
+   "status": 400,
+   "error": "repeats must be 1, 4 or 8, got \"\""
+  },
+  {
+   "name": "repeats=1 accepted",
+   "pass": true,
+   "status": 200,
+   "blocks": 9,
+   "duration": 5
+  },
+  {
+   "name": "repeats=4 accepted",
+   "pass": true,
+   "status": 200,
+   "blocks": 36,
+   "duration": 14
+  },
+  {
+   "name": "repeats=8 accepted",
+   "pass": true,
+   "status": 200,
+   "blocks": 72,
+   "duration": 26
+  }
+ ],
+ "S34": [
+  {
+   "name": "foreign origin gets no ACAO",
+   "pass": true,
+   "status": 400,
+   "acao": null
+  },
+  {
+   "name": "foreign origin preflight gets no ACAO",
+   "pass": true,
+   "status": 204
+  },
+  {
+   "name": "own origin preflight",
+   "pass": true,
+   "status": 204
+  },
+  {
+   "name": "bad score /assets/courses/../../etc/passwd.musicxml",
+   "pass": true,
+   "status": 400,
+   "error": "score must be a path on the site under /assets/courses/ ending in .musicxml, got \"/assets/courses/../../etc/passwd.musicxml\""
+  },
+  {
+   "name": "bad score /assets/courses/block-chords/drills/c6-positions/../C.musicxml",
+   "pass": true,
+   "status": 400,
+   "error": "score must be a path on the site under /assets/courses/ ending in .musicxml, got \"/assets/courses/block-chords/drills/c6-positions/../C.musicxml\""
+  },
+  {
+   "name": "bad score /etc/passwd",
+   "pass": true,
+   "status": 400,
+   "error": "score must be a path on the site under /assets/courses/ ending in .musicxml, got \"/etc/passwd\""
+  },
+  {
+   "name": "bad score /assets/articles/x.musicxml",
+   "pass": true,
+   "status": 400,
+   "error": "score must be a path on the site under /assets/courses/ ending in .musicxml, got \"/assets/articles/x.musicxml\""
+  },
+  {
+   "name": "bad score https://evil.example/assets/courses/x.musicxml",
+   "pass": true,
+   "status": 400,
+   "error": "score must be a path on the site under /assets/courses/ ending in .musicxml, got \"https://evil.example/assets/courses/x.musicxml\""
+  },
+  {
+   "name": "bad score /assets/courses/block-chords/drills/c6-positions/C.svg",
+   "pass": true,
+   "status": 400,
+   "error": "score must be a path on the site under /assets/courses/ ending in .musicxml, got \"/assets/courses/block-chords/drills/c6-positions/C.svg\""
+  },
+  {
+   "name": "bad score (empty)",
+   "pass": true,
+   "status": 400,
+   "error": "score must be a path on the site under /assets/courses/ ending in .musicxml, got \"\""
+  },
+  {
+   "name": "missing key",
+   "pass": true,
+   "status": 404,
+   "error": "The site has no score at /assets/courses/block-chords/drills/c6-positions/H.musicxml."
+  },
+  {
+   "name": "POST refused",
+   "pass": true,
+   "status": 405
+  },
+  {
+   "name": "stem traversal refused",
+   "pass": true,
+   "status": 404
+  }
+ ],
+ "S28": [
+  {
+   "name": "stems at 120 bpm",
+   "pass": true,
+   "tempo": 120,
+   "countInBeats": 8,
+   "firstBlock": 4,
+   "countInOnsetsSeconds": [
+    0,
+    1,
+    2,
+    2.5,
+    3,
+    3.5
+   ],
+   "onBeats": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "pianoCountInDb": -120,
+   "pianoFirstBlockDb": -26.1,
+   "backingCountInDb": -40.9,
+   "backingRestDb": -38.2,
+   "stemSeconds": [
+    16.535510204081632,
+    16.535510204081632
+   ],
+   "durationSeconds": 10,
+   "contentType": "audio/mpeg",
+   "stemAcao": "http://localhost:8391"
+  },
+  {
+   "name": "stems at 240 bpm",
+   "pass": true,
+   "tempo": 240,
+   "countInBeats": 8,
+   "firstBlock": 2,
+   "countInOnsetsSeconds": [
+    0,
+    0.5,
+    1,
+    1.25,
+    1.5,
+    1.75
+   ],
+   "onBeats": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "pianoCountInDb": -120,
+   "pianoFirstBlockDb": -23.8,
+   "backingCountInDb": -37.9,
+   "backingRestDb": -35.5,
+   "stemSeconds": [
+    12.120816326530612,
+    12.120816326530612
+   ],
+   "durationSeconds": 5,
+   "contentType": "audio/mpeg",
+   "stemAcao": "http://localhost:8391"
+  },
+  {
+   "name": "stems at 60 bpm",
+   "pass": true,
+   "tempo": 60,
+   "countInBeats": 8,
+   "firstBlock": 8,
+   "countInOnsetsSeconds": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "onBeats": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "pianoCountInDb": -120,
+   "pianoFirstBlockDb": -28.9,
+   "backingCountInDb": -43.9,
+   "backingRestDb": -41.1,
+   "stemSeconds": [
+    25.36780045351474,
+    25.36780045351474
+   ],
+   "durationSeconds": 20,
+   "contentType": "audio/mpeg",
+   "stemAcao": "http://localhost:8391"
+  }
+ ]
+}

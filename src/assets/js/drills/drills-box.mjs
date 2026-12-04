@@ -199,6 +199,9 @@ function initDrillsBox(box) {
         });
         for (const stem of ["piano", "backing"]) player.setMuted(stem, state.muted[stem]);
       }
+      // Still in the click: the clock must start here, not after the awaits below, or iOS Safari
+      // can leave it suspended and the drill silent.
+      player.wake();
       // The endpoint renders the MusicXML the site publishes for the key, the file its sheet
       // music was engraved from, so the score path is the whole of what it needs to know.
       request = {

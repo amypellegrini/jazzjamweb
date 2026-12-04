@@ -340,6 +340,37 @@ test.describe("Drills playback", () => {
     await button(page, "Stop").click();
   });
 
+  test("wakes the audio inside the click that starts a drill, not once it has loaded", async ({ page }) => {
+    // iOS Safari starts a suspended AudioContext only from inside a user gesture: a resume()
+    // after the render and stems have loaded may never start it. Here every context reads as
+    // suspended until it is resumed, and each resume() says whether a click was being handled.
+    await page.addInitScript(() => {
+      const resumes: boolean[] = ((window as any).drillResumes = []);
+      let inClick = false;
+      window.addEventListener("click", () => (inClick = true), true);
+      window.addEventListener("click", () => (inClick = false));
+      const woken = new WeakSet<BaseAudioContext>();
+      const state = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, "state")!;
+      Object.defineProperty(BaseAudioContext.prototype, "state", {
+        get() {
+          return woken.has(this) ? state.get!.call(this) : "suspended";
+        },
+      });
+      const resume = AudioContext.prototype.resume;
+      AudioContext.prototype.resume = function () {
+        resumes.push(inClick);
+        woken.add(this);
+        return resume.call(this);
+      };
+    });
+    await open(page);
+    await fastest(page, "1×");
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    expect(await page.evaluate(() => (window as any).drillResumes[0])).toBe(true);
+    await button(page, "Stop").click();
+  });
+
   test("says which sounds are muted, in space kept for it, so nothing moves", async ({ page }) => {
     await open(page);
     await scoreLoaded(page);

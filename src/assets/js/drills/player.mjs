@@ -47,7 +47,18 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
     return context.decodeAudioData(await response.arrayBuffer());
   };
 
+  // A clock that is not running is resumed; iOS Safari honours that only inside a user gesture.
+  const wake = () => {
+    if (context.state !== "running") context.resume().catch(() => {});
+  };
+
   return {
+    /**
+     * Starts the clock if it is suspended. Call it synchronously in the click that starts a drill,
+     * before anything is awaited: iOS Safari will not start audio from outside the gesture.
+     */
+    wake,
+
     /** Fetches and decodes both stems of a render, and returns them as a track for start(). */
     async load(render) {
       const [piano, backing] = await Promise.all(STEMS.map((stem) => fetchStem(render.stems[stem])));
@@ -58,7 +69,7 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
     start({ buffers, countIn: trackCountIn }) {
       this.stop();
       countIn = trackCountIn;
-      if (context.state === "suspended") context.resume();
+      wake(); // a backstop: the owner has already woken the clock in the click
       const run = {};
       for (const stem of STEMS) {
         const source = context.createBufferSource();

@@ -234,3 +234,22 @@ test("a load that lands late changes nothing about the run that is playing", asy
   assert.equal(heard(backing, context.currentTime), 0, "Backing off after the count-in is silent at once");
   assert.equal(heard(piano, context.currentTime), 1);
 });
+
+test("wakes a suspended clock at once, for the click that is about to load a drill", () => {
+  // iOS Safari only starts audio from inside the gesture, so this cannot wait for a load.
+  const context = fakeContext();
+  let resumed = 0;
+  context.resume = () => {
+    resumed++;
+    context.state = "running";
+    return Promise.resolve();
+  };
+  const player = createPlayer(context, { fetch });
+  player.wake();
+  assert.equal(resumed, 1, "resumed in the same call, with nothing awaited first");
+  player.wake();
+  assert.equal(resumed, 1, "a running clock is left alone");
+  context.state = "interrupted"; // what iOS reports after a call or another app takes the audio
+  player.wake();
+  assert.equal(resumed, 2);
+});

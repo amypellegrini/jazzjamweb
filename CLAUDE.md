@@ -28,6 +28,13 @@ GENERATED — edit the sources, never the outputs:
   `src/assets/articles/<slug>/*.keyboard.svg|keys.json` (compact keyboards from the
   `piano-chord-charts` CLI; `keys.json` lists the keys each chord lights). Re-run it after
   re-rendering the examples; it needs no MuseScore, so it runs anywhere `npm ci` does.
+- Drill scores: an exercise in all twelve keys, for the Drills box under it. The same script
+  transposes the examples named by `exercises[].drill.score` in
+  `src/courses/block-chords/block-chords.11tydata.json` into each of `drills.keys` →
+  `src/assets/courses/block-chords/drills/<score>/<key>.musicxml|svg|cursor.json`
+  (`python3 scripts/sheet-music/block-chords.py drills` renders only these). The `.musicxml` is
+  published as is: the drills render endpoint fetches it from the site and renders the audio from
+  it, so it must stay the exact file the SVG was engraved from — never edit or re-save it.
 - Narration: the article's `h1/h2/h3/p/aside` text → `src/assets/articles/<slug>/narration/`
   (Kokoro TTS). Unchanged paragraphs keep their recording (matched by text hash).
 - Course narration: each built lesson page of `src/courses/block-chords/` →

@@ -1,0 +1,92 @@
+QA run for jazzjamweb#112 at aa50de79be02234a8db5f5fec4690818f00e14bb (PR #143), engine musicpracticepro#861 at 8c1f7e1
+
+Repo suites at the head: worker 42/42, unit 51/51, Playwright 385/385 (ports 8393/8394)
+
+scenario | browser | verdict | check
+---|---|---|---
+S01 | chromium | pass | S01 a exercise box followed by purple drills box
+S01 | chromium | pass | S01 e exercise box followed by purple drills box
+S02 | chromium | pass | S02 exercise box byte-identical to origin/main; no drills inside
+S03 | chromium | pass | S03 no drills box on other lessons
+S04 | chromium | pass | S04 twelve keys, C first and selected, each not started
+S05 | chromium | pass | S05 each key shows its score and chord
+S06 | chromium | pass | S06 a rapid key switch settles on the last key
+S07 | chromium | pass | S07 a key whose SVG fails leaves the box usable
+S08 | chromium | pass | S08 A: 240 bpm 1x, cursor against the clock
+S09 | chromium | pass | S09 E: B♭ 120 bpm 4x, first render
+S10 | chromium | pass | S10 E: E 40 bpm 1x
+S10 | chromium | pass | S10 E: G♭ 200 bpm 1x
+S11 | chromium | pass | S11 a render failures are contained
+S11 | chromium | pass | S11 e render failures are contained
+S12 | chromium | pass | S12 a cursor arrives mid-run; failed positions are asked for again
+S12 | chromium | pass | S12 e cursor arrives mid-run; failed positions are asked for again
+S13 | chromium | pass | S13 A: 240 bpm 4x counts its repeats and stops
+S14 | chromium | pass | S14 E: C 240 bpm 1x
+S14 | chromium | pass | S14 E: C 240 bpm 8x
+S15 | chromium | pass | S15 a piano off before Play and mid-run
+S15 | chromium | pass | S15 e piano off before Play and mid-run
+S16 | chromium | pass | S16 a backing off mid-run and before Play
+S16 | chromium | pass | S16 e backing off mid-run and before Play
+S17 | chromium | pass | S17 A: both off, then back on mid-run
+S18 | chromium | pass | S18 a key, tempo and repeats locked while loading and playing
+S18 | chromium | pass | S18 e key, tempo and repeats locked while loading and playing
+S19 | chromium | pass | S19 320px usable without sideways scroll
+S19 | chromium | pass | S19 360px usable without sideways scroll
+S19 | chromium | pass | S19 375px usable without sideways scroll
+S19 | chromium | pass | S19 390px usable without sideways scroll
+S19 | chromium | pass | S19 414px usable without sideways scroll
+S19 | chromium | pass | S19 430px usable without sideways scroll
+S19 | webkit | pass | S19 320px usable without sideways scroll
+S19 | webkit | pass | S19 360px usable without sideways scroll
+S19 | webkit | pass | S19 375px usable without sideways scroll
+S19 | webkit | pass | S19 390px usable without sideways scroll
+S19 | webkit | pass | S19 414px usable without sideways scroll
+S19 | webkit | pass | S19 430px usable without sideways scroll
+S20 | chromium | pass | S20/S21 Exercise box audio and the drill stop each other
+S22 | chromium | pass | S22 a read-along narration and a drill, both orders
+S22 | chromium | pass | S22 e read-along narration and a drill, both orders
+S23 | chromium | pass | S23 tempo steps of 5, 40 and 240 exact, never outside
+S24 | node | pass | engine asked directly, 8 checks
+S25 | chromium | pass | S25 repeats are exactly 1x 4x 8x, 4x default, no loop
+S26 | node | pass | engine asked directly, 8 checks
+S27 | chromium | pass | S27 a eight-beat count-in at 60, 120, 240
+S27 | chromium | pass | S27 e eight-beat count-in at 60, 120, 240
+S28 | node | pass | engine asked directly, 3 checks
+S30 | chromium | pass | S30 a a stopped run's late render cannot touch the new run
+S30 | chromium | pass | S30 e a stopped run's late render cannot touch the new run
+S30b | chromium | pass | S30b E: a stopped run's late *stems* cannot touch the new run
+S31 | chromium | pass | S31 the clock is woken inside the Play click, before the render answers
+S31 | webkit | pass | S31 the clock is woken inside the Play click, before the render answers
+S32 | chromium | pass | S32 box follows course data (variant build)
+S33 | chromium | pass | S33 stand-in label in A, absent in E
+S34 | node | pass | engine asked directly, 13 checks
+S36 | chromium | pass | S36 320px transport spans the box
+S36 | chromium | pass | S36 375px transport spans the box
+S36 | chromium | pass | S36 430px transport spans the box
+S36 | webkit | pass | S36 320px transport spans the box
+S36 | webkit | pass | S36 375px transport spans the box
+S36 | webkit | pass | S36 430px transport spans the box
+S37 | chromium | pass | S37 nothing moves between states at 375 px (and 320 px for the longest status)
+S38 | chromium | pass | S38 600px around the breakpoint
+S38 | chromium | pass | S38 639px around the breakpoint
+S38 | chromium | pass | S38 640px around the breakpoint
+S38 | chromium | pass | S38 641px around the breakpoint
+S38 | chromium | pass | S38 700px around the breakpoint
+S38 | webkit | pass | S38 600px around the breakpoint
+S38 | webkit | pass | S38 639px around the breakpoint
+S38 | webkit | pass | S38 640px around the breakpoint
+S38 | webkit | pass | S38 641px around the breakpoint
+S38 | webkit | pass | S38 700px around the breakpoint
+S39 | chromium | pass | S39 a Stop while the audio is being prepared
+S39 | chromium | pass | S39 e Stop while the audio is being prepared
+S40 | chromium | FAIL | S40 read-along on an example, paused by a drill, resumed with the example's own controls
+S41 | chromium | pass | S41 a run that ended and is ringing out is stopped by the next player
+S42 | chromium | pass | S42 rapid Play/Stop never doubles a run
+S43 | chromium | pass | S43 the next run carries the settings shown
+S44 | chromium | pass | S44 positions of an earlier key arriving late are not used
+S45 | chromium | n/a (WebKit-only test) | S45 a core flow in WebKit
+S45 | chromium | n/a (WebKit-only test) | S45 e core flow in WebKit
+S45 | webkit | pass | S45 a core flow in WebKit
+S45 | webkit | pass | S45 e core flow in WebKit
+
+per scenario: S01=pass, S02=pass, S03=pass, S04=pass, S05=pass, S06=pass, S07=pass, S08=pass, S09=pass, S10=pass, S11=pass, S12=pass, S13=pass, S14=pass, S15=pass, S16=pass, S17=pass, S18=pass, S19=pass, S20=pass, S22=pass, S23=pass, S24=pass, S25=pass, S26=pass, S27=pass, S28=pass, S30=pass, S31=pass, S32=pass, S33=pass, S34=pass, S36=pass, S37=pass, S38=pass, S39=pass, S40=FAIL, S41=pass, S42=pass, S43=pass, S44=pass, S45=pass

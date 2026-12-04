@@ -11,6 +11,10 @@
 //
 // The stems run longer than the music (the last notes ring out), so when a run is over is the
 // render's durationSeconds on this clock, for the owner to decide. onEnded is only the backstop.
+//
+// load() changes nothing in the player: it hands back a track (both stems and the count-in), and
+// only start(track) makes it the one that plays. A load that lands after a newer one has started,
+// a run the student stopped while it prepared, cannot touch the run that is playing.
 
 const STEMS = ["piano", "backing"];
 const LEAD_SECONDS = 0.1; // time to schedule both stems before either sounds
@@ -22,7 +26,6 @@ const LEAD_SECONDS = 0.1; // time to schedule both stems before either sounds
  */
 export function createPlayer(context, { fetch, onEnded = () => {} }) {
   const muted = { piano: false, backing: false };
-  let buffers = null;
   let nodes = null; // { piano: { source, gain }, backing: { source, gain } } while playing
   let startedAt = null;
   let countIn = 0; // seconds from the start of the stems to the first block
@@ -45,16 +48,16 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
   };
 
   return {
-    /** Fetches and decodes both stems of a render. */
+    /** Fetches and decodes both stems of a render, and returns them as a track for start(). */
     async load(render) {
       const [piano, backing] = await Promise.all(STEMS.map((stem) => fetchStem(render.stems[stem])));
-      buffers = { piano, backing };
-      countIn = render.blocks?.[0]?.startSeconds ?? 0;
+      return { buffers: { piano, backing }, countIn: render.blocks?.[0]?.startSeconds ?? 0 };
     },
 
-    /** Starts both stems together, a moment from now. */
-    start() {
+    /** Starts both stems of a loaded track together, a moment from now. */
+    start({ buffers, countIn: trackCountIn }) {
       this.stop();
+      countIn = trackCountIn;
       if (context.state === "suspended") context.resume();
       const run = {};
       for (const stem of STEMS) {

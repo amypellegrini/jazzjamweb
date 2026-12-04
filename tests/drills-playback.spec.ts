@@ -15,8 +15,8 @@ const box = (page: Page) => page.locator("article section.drills");
 const button = (page: Page, name: string) => box(page).getByRole("button", { name, exact: true });
 const state = (page: Page) => box(page).getAttribute("data-state");
 
-/** Opens the lesson, recording every gain the page creates so a test can read what is audible. */
-async function open(page: Page) {
+/** Records every gain the page creates from now on, so a test can read what is audible. */
+async function recordGains(page: Page) {
   await page.addInitScript(() => {
     const gains: GainNode[] = ((window as any).drillGains = []);
     const create = AudioContext.prototype.createGain;
@@ -26,6 +26,11 @@ async function open(page: Page) {
       return gain;
     };
   });
+}
+
+/** Opens the lesson, recording every gain the page creates. */
+async function open(page: Page) {
+  await recordGains(page);
   await page.goto(LESSON);
   await expect(box(page)).toHaveAttribute("data-state", "idle");
 }
@@ -393,10 +398,8 @@ function silence(seconds: number) {
 const cors = { "Access-Control-Allow-Origin": "*" };
 
 /** The lesson as it is built with DRILLS_RENDER_URL set, and that endpoint served by the test. */
-async function openAgainstEndpoint(
-  page: Page,
-  answer: { status: number; body: unknown; afterMs?: number },
-) {
+type Answer = { status: number; body: unknown; afterMs?: number };
+async function openAgainstEndpoint(page: Page, answer: Answer | ((url: string) => Promise<Answer>)) {
   const calls: string[] = [];
   await page.route(`**${LESSON}`, async (route) => {
     const response = await route.fetch();
@@ -409,9 +412,10 @@ async function openAgainstEndpoint(
     const url = route.request().url();
     calls.push(url);
     if (url.includes("/drills/render")) {
+      const { status, body, afterMs } = typeof answer === "function" ? await answer(url) : answer;
       // A first render takes the engine many seconds; a cached one is instant.
-      if (answer.afterMs) await new Promise((done) => setTimeout(done, answer.afterMs));
-      return route.fulfill({ status: answer.status, json: answer.body, headers: cors });
+      if (afterMs) await new Promise((done) => setTimeout(done, afterMs));
+      return route.fulfill({ status, json: body, headers: cors });
     }
     await route.fulfill({ body: silence(5), contentType: "audio/wav", headers: cors });
   });
@@ -547,6 +551,44 @@ test.describe("Drills playback against a render endpoint", () => {
     await page.waitForTimeout(2500);
     await expect(box(page)).toHaveAttribute("data-state", "idle");
     expect(await box(page).evaluate((el: any) => el.drills.position())).toBe(0);
+  });
+
+  test("keeps the playing run's count-in when a stopped run's render lands after it started", async ({ page }) => {
+    // Play at 60 bpm and Stop while it prepares, then Play at 240: the 60 bpm render (eight
+    // seconds of count-in) is held until the 240 bpm run (two seconds) is playing.
+    let release = () => {};
+    const held = new Promise<void>((done) => (release = done));
+    let landed = () => {};
+    const stale = new Promise<void>((done) => (landed = done));
+    const at = (tempo: number, startSeconds: number, durationSeconds: number) => ({
+      ...fixture,
+      tempo,
+      repeats: 1,
+      durationSeconds,
+      blocks: [0, 1, 2].map((index) => ({ repeat: 0, index, startSeconds: startSeconds + index * 0.5 })),
+    });
+    await recordGains(page);
+    await openAgainstEndpoint(page, async (url) => {
+      if (!url.includes("tempo=60")) return { status: 200, body: at(240, 2, 4.5) };
+      await held;
+      setTimeout(landed, 500); // time for the page to take the answer and fetch what it asks for
+      return { status: 200, body: at(60, 8, 12) };
+    });
+    await button(page, "1×").click();
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "loading");
+    await button(page, "Stop").click();
+    await fastest(page, "1×");
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    release();
+    await stale;
+    // Past the playing run's count-in, Backing off silences the backing at once.
+    await expect.poll(() => box(page).evaluate((el: any) => el.drills.position())).toBeGreaterThan(2.1);
+    await button(page, "Backing").click();
+    expect(await audible(page)).toEqual([1, 0]);
+    expect((await render(page)).blocks[0].startSeconds).toBe(2);
+    await button(page, "Stop").click();
   });
 
   test("says so, and frees the controls, when the endpoint refuses", async ({ page }) => {

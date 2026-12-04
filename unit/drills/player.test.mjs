@@ -65,9 +65,10 @@ const heard = (gain, time) => {
 test("starts both stems at the same instant of the one clock", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
-  await player.load(render);
+  const track = await player.load(render);
   assert.equal(player.position(), 0);
-  player.start();
+  assert.equal(context.sources.length, 0, "loading starts nothing");
+  player.start(track);
   assert.equal(context.state, "running");
   const [piano, backing] = context.sources;
   assert.equal(piano.buffer.decodedFrom, "audio of https://x/piano.mp3");
@@ -84,8 +85,7 @@ test("starts both stems at the same instant of the one clock", async () => {
 test("reads the position off that clock, from the instant the stems start", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
-  await player.load(render);
-  player.start();
+  player.start(await player.load(render));
   const t0 = context.sources[0].startedAt;
   assert.equal(player.position(), 0); // not before the stems sound
   context.currentTime = t0 + 4.25;
@@ -95,8 +95,7 @@ test("reads the position off that clock, from the instant the stems start", asyn
 test("mutes one stem without touching the other or the clock", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
-  await player.load(render);
-  player.start();
+  player.start(await player.load(render));
   context.currentTime += 3;
   const before = player.position();
   player.setMuted("piano", true);
@@ -112,16 +111,14 @@ test("starts with the stems that were muted before Play still muted", async () =
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
   player.setMuted("piano", true);
-  await player.load(render);
-  player.start();
+  player.start(await player.load(render));
   assert.deepEqual(context.gains.map((g) => g.gain.value), [0, 1]);
 });
 
 test("stops both stems and the clock together", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
-  await player.load(render);
-  player.start();
+  player.start(await player.load(render));
   context.currentTime += 2;
   player.stop();
   assert.deepEqual(context.sources.map((s) => s.stopped), [true, true]);
@@ -133,15 +130,15 @@ test("tells its owner when the stems run out on their own, not when it is stoppe
   const context = fakeContext();
   let ended = 0;
   const player = createPlayer(context, { fetch, onEnded: () => ended++ });
-  await player.load(render);
-  player.start();
+  const track = await player.load(render);
+  player.start(track);
   assert.equal(player.playing(), true);
   context.sources[1].onended();
   context.sources[0].onended();
   assert.equal(ended, 1);
   assert.equal(player.playing(), false);
   assert.equal(player.position(), 0);
-  player.start();
+  player.start(track);
   player.stop();
   context.sources[3].onended?.();
   assert.equal(ended, 1);
@@ -157,8 +154,7 @@ test("plays the count-in with Backing off, and silences the backing exactly when
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
   player.setMuted("backing", true);
-  await player.load(render);
-  player.start();
+  player.start(await player.load(render));
   const t0 = context.sources[0].startedAt;
   const [piano, backing] = context.gains;
   assert.equal(heard(backing, t0), 1, "the count-in sounds");
@@ -171,8 +167,7 @@ test("plays the count-in with Backing off, and silences the backing exactly when
 test("keeps the count-in audible when Backing is turned off during it", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
-  await player.load(render);
-  player.start();
+  player.start(await player.load(render));
   const t0 = context.sources[0].startedAt;
   const [piano, backing] = context.gains;
   context.currentTime = t0 + 1;
@@ -192,8 +187,7 @@ test("turns the backing off and on at once after the count-in", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
   player.setMuted("backing", true);
-  await player.load(render);
-  player.start();
+  player.start(await player.load(render));
   const t0 = context.sources[0].startedAt;
   const [, backing] = context.gains;
   context.currentTime = t0 + 3;
@@ -209,8 +203,34 @@ test("turns the backing off and on at once after the count-in", async () => {
 test("schedules nothing on the backing when Backing is on", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch });
-  await player.load(render);
-  player.start();
+  player.start(await player.load(render));
   const t0 = context.sources[0].startedAt;
   for (const t of [t0, t0 + 2, t0 + 8]) assert.equal(heard(context.gains[1], t), 1);
+});
+
+test("a load that lands late changes nothing about the run that is playing", async () => {
+  // Play at 60 bpm, Stop while it loads, Play at 240: the 60 bpm stems arrive after the 240 bpm
+  // run has started. Its eight-second count-in must not take the place of the playing two.
+  const context = fakeContext();
+  let release;
+  const held = new Promise((done) => (release = done));
+  const player = createPlayer(context, {
+    fetch: async (url) => (url.includes("/slow/") ? (await held, new Response(`audio of ${url}`)) : fetch(url)),
+  });
+  const slow = {
+    durationSeconds: 40,
+    stems: { piano: "https://x/slow/piano.mp3", backing: "https://x/slow/backing.mp3" },
+    blocks: [{ repeat: 0, index: 0, startSeconds: 8 }],
+  };
+  const stale = player.load(slow);
+  player.start(await player.load(render));
+  release();
+  await stale;
+  const t0 = context.sources[0].startedAt;
+  const [piano, backing] = context.gains;
+  assert.equal(context.sources[0].buffer.decodedFrom, "audio of https://x/piano.mp3");
+  context.currentTime = t0 + 3;
+  player.setMuted("backing", true);
+  assert.equal(heard(backing, context.currentTime), 0, "Backing off after the count-in is silent at once");
+  assert.equal(heard(piano, context.currentTime), 1);
 });

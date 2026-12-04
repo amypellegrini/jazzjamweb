@@ -184,8 +184,9 @@ function initDrillsBox(box) {
         repeats: state.repeats,
       };
       const loaded = await fetchRender(source, request);
-      await player.load(loaded);
-      if (mine !== run) return; // stopped while loading
+      if (mine !== run) return; // stopped while it rendered: no need for its stems
+      const track = await player.load(loaded);
+      if (mine !== run) return; // stopped while loading; the track is dropped, the player untouched
       clearTimeout(waiting);
       render = loaded;
       const perPass = Math.max(...render.blocks.map((block) => block.index)) + 1;
@@ -195,7 +196,7 @@ function initDrillsBox(box) {
           `Drills: the render has ${perPass} blocks a pass, the score ${positions.length}; playing without a cursor.`,
         );
       // Both stems are fetched and decoded: only now does the clock start.
-      player.start();
+      player.start(track);
       state.mode = "playing";
       showControls();
       follow();

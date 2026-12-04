@@ -310,6 +310,36 @@ test.describe("Drills playback", () => {
     await listen.click();
   });
 
+  test("shows the cursor once the score's positions arrive, even part-way through a run", async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((done) => (release = done));
+    await page.route(`**${SCORES}C.cursor.json`, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await open(page);
+    await fastest(page, "4×");
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 4");
+    await expect(box(page).locator(".drills-cursor")).toBeHidden();
+    release();
+    await expect(box(page).locator(".drills-cursor")).toBeVisible();
+    await button(page, "Stop").click();
+  });
+
+  test("asks again for the score's positions on Play when they failed to load", async ({ page }) => {
+    let asked = 0;
+    await page.route(`**${SCORES}C.cursor.json`, (route) => (++asked === 1 ? route.abort() : route.continue()));
+    await open(page);
+    await expect.poll(() => asked).toBe(1);
+    await fastest(page, "1×");
+    await button(page, "Play").click();
+    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 1");
+    await expect(box(page).locator(".drills-cursor")).toBeVisible();
+    expect(asked).toBe(2);
+    await button(page, "Stop").click();
+  });
+
   test("says which sounds are muted, in space kept for it, so nothing moves", async ({ page }) => {
     await open(page);
     await scoreLoaded(page);

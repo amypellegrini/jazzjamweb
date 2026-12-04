@@ -48,23 +48,36 @@ function initDrillsBox(box) {
   let player = null;
   let render = null;
   let request = null;
-  let positions = []; // where each block of the selected key sits on its score
+  let positions = []; // where each block of the selected key sits on its score, once loaded
+  let positionsKey = null; // the key those positions are for, or are being fetched for
+  let positionsLoad = null; // the fetch in flight, if any
   let run = 0; // every Play and Stop starts a new run, so a slow load cannot start a stopped one
   let frame = 0;
-  let aligned = false; // whether the render's blocks are the score's, one for one
+  let perPass = 0; // blocks a pass in the playing render
+  let warned = false; // whether this run has said its render and score do not match
   let shown = ""; // the repeat and block the page is showing
   let waiting = 0; // the timer behind the "still preparing" message
 
   const chordOf = (key) => config.chord.replace("{key}", flat(key));
 
-  const loadPositions = async (key) => {
+  // Fetches the key's positions unless they are loaded or on their way. Called on every Play, so
+  // a fetch that failed is tried again; a run follows them from whenever they arrive.
+  const loadPositions = (key) => {
+    if (key === positionsKey && (positions.length || positionsLoad)) return;
+    positionsKey = key;
     positions = [];
-    try {
-      const blocks = await (await fetch(`${config.scores}${key}.cursor.json`)).json();
-      if (key === state.key) positions = blocks;
-    } catch {
-      // no positions: the drill still plays, without a cursor
-    }
+    const attempt = (positionsLoad = (async () => {
+      try {
+        const response = await fetch(`${config.scores}${key}.cursor.json`);
+        if (!response.ok) throw new Error(`no positions (${response.status})`);
+        const blocks = await response.json();
+        if (attempt === positionsLoad) positions = blocks;
+      } catch {
+        // no positions yet: the drill plays without a cursor, and the next Play asks again
+      } finally {
+        if (attempt === positionsLoad) positionsLoad = null;
+      }
+    })());
   };
 
   const showControls = () => {
@@ -103,10 +116,18 @@ function initDrillsBox(box) {
   // Called every frame; touches the page only when the drill has moved on to another block.
   const showPosition = (position) => {
     el.fill.style.width = `${Math.round(position.progress * 1000) / 10}%`;
-    const block = `${position.repeat}:${position.index}`;
+    // The positions can arrive part-way through a run: that is a change to show, too.
+    const block = `${position.repeat}:${position.index}:${positions.length}`;
     if (block === shown) return;
     shown = block;
     // The cursor needs the score and the render to be the same exercise, block for block.
+    const aligned = perPass === positions.length;
+    if (!aligned && positions.length && !warned) {
+      warned = true;
+      console.warn(
+        `Drills: the render has ${perPass} blocks a pass, the score ${positions.length}; playing without a cursor.`,
+      );
+    }
     const at = position.phase === "playing" && aligned ? positions[position.index] : null;
     el.cursor.hidden = !at;
     if (at) {
@@ -163,6 +184,7 @@ function initDrillsBox(box) {
     player?.stop(); // a previous run may still be ringing out
     el.fill.style.width = "0";
     showControls();
+    loadPositions(state.key);
     // One player at a time on the page: the lesson's examples and read-along narration stop
     // when a drill starts.
     for (const audio of document.querySelectorAll("audio")) audio.pause();
@@ -190,12 +212,8 @@ function initDrillsBox(box) {
       if (mine !== run) return; // stopped while loading; the track is dropped, the player untouched
       clearTimeout(waiting);
       render = loaded;
-      const perPass = Math.max(...render.blocks.map((block) => block.index)) + 1;
-      aligned = perPass === positions.length;
-      if (!aligned)
-        console.warn(
-          `Drills: the render has ${perPass} blocks a pass, the score ${positions.length}; playing without a cursor.`,
-        );
+      perPass = Math.max(...render.blocks.map((block) => block.index)) + 1;
+      warned = false;
       // Both stems are fetched and decoded: only now does the clock start.
       player.start(track);
       state.mode = "playing";

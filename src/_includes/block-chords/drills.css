@@ -302,8 +302,27 @@
         .drills-keys {
           grid-template-columns: repeat(6, minmax(0, 1fr));
         }
-        .drills-controls .drills-play {
-          flex: 1 1 100%;
+        /* On a phone every control gets a row of its own across the whole transport, its
+           buttons sharing the width equally, instead of each group keeping its desktop width
+           and leaving the right of the box empty. */
+        .drills-controls {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .drills-step,
+        .drills-repeats button,
+        .drills-sound button {
+          flex: 1 1 0;
+          width: auto;
+          min-width: 0;
+          padding: 0 0.5rem;
+        }
+        /* Room for the longest status, "Repeat 8 of 8", and no more, so the track gets the rest. */
+        .drills-progress {
+          gap: 0.6rem;
+        }
+        .drills-status {
+          flex-basis: 5.5rem;
         }
       }
       @media (max-width: 22.5rem) {

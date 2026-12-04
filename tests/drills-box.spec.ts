@@ -215,4 +215,44 @@ test.describe("Drills box on the lesson page", () => {
       expect(rows).toBeGreaterThan(1);
     });
   }
+
+  for (const width of [320, 375, 430]) {
+    test(`spreads the transport across the box on a ${width}px phone`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(LESSON);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflow).toBe(false);
+      const layout = await box(page).locator(".drills-transport").evaluate((el) => {
+        const frame = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        const left = frame.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+        const right =
+          frame.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+        // Each row of controls: the leftmost and rightmost edge of the buttons in it.
+        const rows = new Map<number, { left: number; right: number; names: string[] }>();
+        for (const b of el.querySelectorAll(".drills-controls button")) {
+          const r = b.getBoundingClientRect();
+          const top = Math.round(r.top);
+          const row = rows.get(top) ?? { left: Infinity, right: -Infinity, names: [] };
+          row.left = Math.min(row.left, r.left);
+          row.right = Math.max(row.right, r.right);
+          row.names.push(b.textContent!.trim());
+          rows.set(top, row);
+        }
+        const track = el.querySelector(".drills-progress-track")!.getBoundingClientRect();
+        return { left, right, rows: [...rows.values()], track: track.width };
+      });
+      const inner = layout.right - layout.left;
+      // Every row of buttons runs from one side of the transport to the other.
+      for (const row of layout.rows) {
+        const name = row.names.join(" ");
+        expect(Math.abs(row.left - layout.left), name).toBeLessThanOrEqual(1);
+        expect(Math.abs(row.right - layout.right), name).toBeLessThanOrEqual(1);
+      }
+      // The progress track takes most of its row, beside the status slot.
+      expect(layout.track).toBeGreaterThan(inner * 0.55);
+    });
+  }
 });

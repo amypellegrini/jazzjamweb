@@ -285,6 +285,31 @@ test.describe("Drills playback", () => {
     await expect(button(page, "Play")).toBeVisible();
   });
 
+  test("stops the read-along narration when a drill starts, and the drill when the narration starts", async ({
+    page,
+  }) => {
+    await open(page);
+    const listen = page.locator("#listen");
+    await expect(listen).toBeVisible();
+    const silent = () => page.evaluate(() => [...document.querySelectorAll("audio")].every((a) => a.paused));
+
+    await listen.click();
+    await expect(listen).toHaveText("❚❚ Pause");
+    await expect.poll(silent).toBe(false);
+
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    // The narration has stopped, and its button offers to carry on.
+    await expect(listen).toHaveText("▶ Listen");
+    await expect.poll(silent).toBe(true);
+
+    await listen.click();
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    await expect(listen).toHaveText("❚❚ Pause");
+    await expect.poll(silent).toBe(false);
+    await listen.click();
+  });
+
   test("says which sounds are muted, in space kept for it, so nothing moves", async ({ page }) => {
     await open(page);
     await scoreLoaded(page);

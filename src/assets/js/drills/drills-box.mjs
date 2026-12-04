@@ -163,7 +163,8 @@ function initDrillsBox(box) {
     player?.stop(); // a previous run may still be ringing out
     el.fill.style.width = "0";
     showControls();
-    // One player at a time on the page: the lesson's own examples stop when a drill starts.
+    // One player at a time on the page: the lesson's examples and read-along narration stop
+    // when a drill starts.
     for (const audio of document.querySelectorAll("audio")) audio.pause();
     try {
       // The context is created in this click, as browsers require before any sound.

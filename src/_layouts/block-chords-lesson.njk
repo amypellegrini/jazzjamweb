@@ -568,7 +568,12 @@
         });
 
         const button = document.getElementById("listen");
-        const voice = new Audio();
+        // In the page, not detached: one player at a time is kept by the page's own players
+        // (the Drills box pauses every <audio> in the document when a drill starts, and stops
+        // its drill on any media "play" event), so the narration has to be one of them.
+        const voice = document.createElement("audio");
+        voice.hidden = true;
+        document.body.append(voice);
         let current = -1,
           playing = false,
           media = null,
@@ -644,6 +649,18 @@
           }
           setButton();
         });
+
+        // Paused by something else on the page (a drill starting): the button offers to carry on.
+        // Read-along's own pauses (a block ending, the button) leave it nothing to do here.
+        document.addEventListener(
+          "pause",
+          (e) => {
+            if (e.target !== media || !playing || media.ended || !media.paused) return;
+            playing = false;
+            setButton();
+          },
+          true,
+        );
 
         // While read-along is on, clicking any block jumps there.
         article.addEventListener("click", (e) => {

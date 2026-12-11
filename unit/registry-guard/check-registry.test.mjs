@@ -147,6 +147,22 @@ const fileCases = [
   ["an ssh spec on a look-alike GitHub host fails", 1, {
     "package.json": pkg({ dependencies: { a: "ssh://git@github.com.private.example/team/a.git" } }),
   }],
+  // npm workspaces write link entries without a file: prefix
+  ["a workspace link entry in package-lock.json passes", 0, {
+    "package.json": pkg({ workspaces: ["pkgs/*"] }),
+    "package-lock.json": lock({
+      "node_modules/w": { resolved: "pkgs/w", link: true },
+      "pkgs/w": { version: "1.0.0" },
+    }),
+  }],
+  ["a link entry does not excuse a private URL", 1, {
+    "package-lock.json": lock({
+      "node_modules/w": { resolved: `${PRIVATE}/w/-/w-1.0.0.tgz`, link: true },
+    }),
+  }],
+  ["an upper-case private lockfile URL fails", 1, {
+    "package-lock.json": lock({ "node_modules/a": fromRegistry("a", "HTTPS://npm.private.example") }),
+  }],
 ];
 
 const installedCases = [
@@ -161,6 +177,12 @@ const installedCases = [
   ["a scoped user registry fails", 1, {
     userNpmrc: `${SCOPE}:registry=${PRIVATE}/\n`,
   }],
+  // npm workspaces
+  ["an installed workspace link passes", 0, {
+    untracked: {
+      "node_modules/.package-lock.json": lock({ "node_modules/w": { resolved: "pkgs/w", link: true } }),
+    },
+  }],
 ];
 
 test("tracked files", { concurrency: 8 }, async (t) => {
@@ -171,6 +193,7 @@ test("tracked files", { concurrency: 8 }, async (t) => {
         try {
           const { code, stderr } = await repo.check(mode);
           assert.equal(code, expected, stderr);
+          assert.doesNotMatch(stderr, /npm\.private\.example/i, "no values printed");
         } finally {
           await repo.cleanup();
         }
@@ -187,6 +210,7 @@ test("installed modules and npm config", { concurrency: 8 }, async (t) => {
         try {
           const { code, stderr } = await repo.check(mode);
           assert.equal(code, expected, stderr);
+          assert.doesNotMatch(stderr, /npm\.private\.example/i, "no values printed");
         } finally {
           await repo.cleanup();
         }

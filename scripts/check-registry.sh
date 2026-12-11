@@ -42,12 +42,45 @@ read_file() {
   if [ "$mode" = "--staged" ]; then git show ":$1"; else cat "$1"; fi
 }
 
+# JavaScript shared by every check that runs under node, so the sources they accept cannot drift.
+#   allowedUrl: the public registry, or a GitHub git spec in any form npm accepts
+#   (git+ssh:// and ssh:// with / or the scp-style :, git+https://, git://, and GitHub tarball
+#   URLs). Schemes and hosts match case-insensitively, as npm treats them; the host must end at
+#   the / or :, so a look-alike github.com.example host does not pass.
+js_lib='
+const allowedUrl = (s) => new RegExp("^(https://registry\\.npmjs\\.org/" +
+  "|(git\\+)?ssh://git@github\\.com[:/]" +
+  "|git(\\+https)?://github\\.com/" +
+  "|https://(codeload\\.)?github\\.com/)", "i").test(s);
+const hasScheme = (s) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(s);
+const readJson = () => {
+  try { return JSON.parse(require("fs").readFileSync(0, "utf8")); }
+  catch { console.log("!invalid"); process.exit(0); }
+};
+'
+
+# Reads a package-lock.json (or node_modules/.package-lock.json) on stdin and prints the path of
+# every entry resolved outside the allowed sources; URLs are not printed. Accepted: allowedUrl,
+# file: paths, and workspace links (link: true with a relative path and no scheme).
+lock_outside_registry() {
+  node -e "$js_lib"'
+    const out = [];
+    const walk = (where, v) => {
+      if (!v || typeof v !== "object") return;
+      const r = v.resolved;
+      if (typeof r === "string" && !(allowedUrl(r) || /^file:/i.test(r) ||
+          (v.link === true && !hasScheme(r)))) out.push(where);
+      for (const [k, x] of Object.entries(v)) if (x && typeof x === "object") walk(k, x);
+    };
+    walk("(root)", readJson());
+    console.log(out.join("\n"));'
+}
+
 while IFS= read -r f; do
   [ -n "$f" ] || continue
   case "$f" in
     package-lock.json | */package-lock.json)
-      bad=$(read_file "$f" | grep -oE '"resolved": *"[^"]*"' |
-        grep -vE '"resolved": *"(https://registry\.npmjs\.org/|git\+(ssh://git@|https://)github\.com/|file:)' || true)
+      bad=$(read_file "$f" | lock_outside_registry)
       if [ -n "$bad" ]; then
         echo "registry guard: $f resolves packages outside $allowed:" >&2
         printf '%s\n' "$bad" | sed 's/^/  /' | head -5 >&2
@@ -56,15 +89,8 @@ while IFS= read -r f; do
       fi
       ;;
     package.json | */package.json)
-      bad=$(read_file "$f" | node -e '
-        // GitHub git specs: git+ssh:// and ssh:// (with / or the scp-style :), git+https://,
-        // git://, and GitHub tarball URLs. The host must end at the / or :, so a look-alike
-        // github.com.example host does not pass.
-        const allowed = new RegExp("^(https://registry\\.npmjs\\.org/" +
-          "|(git\\+)?ssh://git@github\\.com[:/]" +
-          "|git(\\+https)?://github\\.com/" +
-          "|https://(codeload\\.)?github\\.com/)", "i");
-        const pkg = JSON.parse(require("fs").readFileSync(0, "utf8"));
+      bad=$(read_file "$f" | node -e "$js_lib"'
+        const pkg = readJson();
         const out = [];
         // publishConfig may name a registry for every package or per scope (@x:registry).
         // Scoped keys are counted, not printed: the scope may name a private organisation.
@@ -77,7 +103,7 @@ while IFS= read -r f; do
         if (scoped) out.push("publishConfig: " + scoped + " scoped registry entr" + (scoped === 1 ? "y" : "ies"));
         const walk = (where, v) => {
           if (typeof v === "string") {
-            if (/^(https?|git\+https?|git\+ssh|git|ssh):/i.test(v) && !allowed.test(v)) out.push(where);
+            if (/^(https?|git\+https?|git\+ssh|git|ssh):/i.test(v) && !allowedUrl(v)) out.push(where);
           } else if (v && typeof v === "object") {
             for (const [k, x] of Object.entries(v)) walk(where + "." + k, x);
           }
@@ -106,8 +132,7 @@ done < <(list_files)
 if [ "$mode" != "--message" ]; then
   root=$(git rev-parse --show-toplevel)
   while IFS= read -r lock; do
-    bad=$(grep -oE '"resolved": *"[^"]*"' "$lock" |
-      grep -vE '"resolved": *"(https://registry\.npmjs\.org/|git\+(ssh://git@|https://)github\.com/|file:)' || true)
+    bad=$(lock_outside_registry < "$lock")
     if [ -n "$bad" ]; then
       echo "registry guard: ${lock#"$root"/} lists packages installed from outside $allowed" >&2
       echo "  Reinstall with: npm ci --registry=$allowed" >&2

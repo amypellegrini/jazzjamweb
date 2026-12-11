@@ -52,6 +52,21 @@ spec.loader.exec_module(module)
 print(len(module.E))
 `;
 
+// block-chords.py puts a backslash inside an f-string expression, a SyntaxError before Python
+// 3.12, so these tests need that version or later; CI pins it with actions/setup-python. Without
+// it the first test fails saying so, and the rest skip instead of failing on the SyntaxError.
+const version = spawnSync("python3", ["-c", "import sys; print(*sys.version_info[:2])"], { encoding: "utf8" });
+const [major, minor] = (version.stdout ?? "").trim().split(" ").map(Number);
+const pythonProblem =
+  version.status !== 0 ? "no python3 on PATH"
+  : major < 3 || (major === 3 && minor < 12) ? `python3 is ${major}.${minor}`
+  : null;
+const needsPython = { skip: pythonProblem ? `needs python3 >= 3.12 (${pythonProblem})` : false };
+
+test("python3 >= 3.12 is on PATH", () => {
+  if (pythonProblem) assert.fail(`unit/sheet-music needs python3 >= 3.12 on PATH (${pythonProblem})`);
+});
+
 function importModule(file) {
   return spawnSync("python3", ["-B", "-c", probe], {
     encoding: "utf8",
@@ -59,7 +74,7 @@ function importModule(file) {
   });
 }
 
-test("importing block-chords.py loads the examples and renders nothing", () => {
+test("importing block-chords.py loads the examples and renders nothing", needsPython, () => {
   const run = importModule(script);
   assert.equal(run.status, 0, run.stderr);
   assert.ok(Number(run.stdout.trim()) > 0, `examples found: ${run.stdout}`);
@@ -105,7 +120,7 @@ function moduleDoing(body) {
 }
 
 for (const [name, body] of Object.entries(sideEffects)) {
-  test(`the import probe refuses ${name}`, () => {
+  test(`the import probe refuses ${name}`, needsPython, () => {
     const { dir, file } = moduleDoing(body);
     try {
       const run = importModule(file);
@@ -117,7 +132,7 @@ for (const [name, body] of Object.entries(sideEffects)) {
   });
 }
 
-test("the import probe lets a module read files", () => {
+test("the import probe lets a module read files", needsPython, () => {
   const { dir, file } = moduleDoing(`import json, pathlib
 open(os.path.join(DIR, "src")).read(); pathlib.Path(DIR, "src").read_text(); os.listdir(DIR)`);
   try {

@@ -172,6 +172,9 @@
         background: #b7791f;
         border-radius: 999px;
         padding: 0.15rem 0.6rem;
+        /* The badge never breaks or gives way: a long title wraps beside it instead. */
+        white-space: nowrap;
+        flex-shrink: 0;
       }
       .exercise-body {
         padding: 0 1.1rem 1rem;
@@ -189,6 +192,8 @@
         border-radius: 6px;
         padding: 0.5rem;
       }
+
+{% include "block-chords/drills.css" %}
 
       /* Read-along mode */
       .score {
@@ -329,7 +334,16 @@
         data-example-start="{{ current.exampleStart }}"
         data-exercise-start="{{ current.exerciseStart }}"
       >
-{{ content | safe }}      </article>
+{#- A Drills box follows each exercise the course data gives a drill (block-chords.11tydata.json:
+     `exercises`, numbered course-wide like the Exercise badges). -#}
+{%- set body = content -%}
+{%- for exercise in exercises -%}
+  {%- if exercise.drill -%}
+    {%- set drillsBox %}{% include "block-chords/drills-box.njk" %}{% endset -%}
+    {%- set body = body | afterExercise(exercise.number - current.exerciseStart, drillsBox) -%}
+  {%- endif -%}
+{%- endfor %}
+{{ body | safe }}      </article>
       <nav class="lesson-nav" aria-label="Previous and next lesson">
         <div class="lesson-nav-steps">
           {% if lesson > 1 %}{% set prev = lessons[lesson - 2] %}
@@ -354,6 +368,7 @@
     </div>
     {% include "block-chords/footer.njk" %}
     <button id="listen" type="button" hidden>▶ Listen</button>
+    <script type="module" src="/assets/js/drills/drills-box.mjs"></script>
 
     <script>
       // Read-along: narrates the lesson (pre-recorded with Kokoro TTS per lesson, see
@@ -553,7 +568,12 @@
         });
 
         const button = document.getElementById("listen");
-        const voice = new Audio();
+        // In the page, not detached: one player at a time is kept by the page's own players
+        // (the Drills box pauses every <audio> in the document when a drill starts, and stops
+        // its drill on any media "play" event), so the narration has to be one of them.
+        const voice = document.createElement("audio");
+        voice.hidden = true;
+        document.body.append(voice);
         let current = -1,
           playing = false,
           media = null,
@@ -629,6 +649,28 @@
           }
           setButton();
         });
+
+        // Paused by something else on the page (a drill starting): the button offers to carry on.
+        // Read-along's own pauses (a block ending, the button) leave it nothing to do here.
+        document.addEventListener(
+          "pause",
+          (e) => {
+            if (e.target !== media || !playing || media.ended || !media.paused) return;
+            playing = false;
+            setButton();
+          },
+          true,
+        );
+        // Resumed from outside the button (an example's own controls): read-along plays on.
+        document.addEventListener(
+          "play",
+          (e) => {
+            if (e.target !== media || current < 0 || playing) return;
+            playing = true;
+            setButton();
+          },
+          true,
+        );
 
         // While read-along is on, clicking any block jumps there.
         article.addEventListener("click", (e) => {

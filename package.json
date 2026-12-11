@@ -6,8 +6,9 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve",
-    "test": "npm run test:worker && npm run test:e2e",
+    "test": "npm run test:worker && npm run test:unit && npm run test:e2e",
     "test:worker": "node --test \"worker/**/*.test.mjs\"",
+    "test:unit": "node --test \"unit/**/*.test.mjs\"",
     "test:e2e": "playwright test",
     "prepare": "husky"
   },
@@ -20,6 +21,6 @@
   "devDependencies": {
     "@playwright/test": "^1.64.1",
     "husky": "^9.1.7",
-    "piano-chord-charts": "github:amypellegrini/piano-chord-charts#194c97b554a35f7eede51df960ec698248201d3d"
+    "piano-chord-charts": "^1.13.3"
   }
 }

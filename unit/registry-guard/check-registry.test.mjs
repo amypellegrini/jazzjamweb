@@ -167,6 +167,13 @@ const fileCases = [
   ["publishConfig.registry without a trailing slash passes", 0, {
     "package.json": pkg({ publishConfig: { registry: PUBLIC } }),
   }],
+  // Unparsable JSON fails closed without echoing the file
+  ["an unparsable package.json fails", 1, {
+    "package.json": '{ "name": "fixture", "token": "LEAKMARKER" ',
+  }],
+  ["an unparsable package-lock.json fails", 1, {
+    "package-lock.json": '{ "lockfileVersion": 3, "token": "LEAKMARKER" ',
+  }],
 ];
 
 const installedCases = [
@@ -201,7 +208,7 @@ test("tracked files", { concurrency: 8 }, async (t) => {
         try {
           const { code, stderr } = await repo.check(mode);
           assert.equal(code, expected, stderr);
-          assert.doesNotMatch(stderr, /npm\.private\.example/i, "no values printed");
+          assert.doesNotMatch(stderr, /npm\.private\.example|LEAKMARKER/i, "no values printed");
         } finally {
           await repo.cleanup();
         }
@@ -224,5 +231,21 @@ test("installed modules and npm config", { concurrency: 8 }, async (t) => {
         }
       });
     }
+  }
+});
+
+test("an unparsable package.json reports one clean line naming the file", async () => {
+  const repo = await fixture({
+    files: { "app/package.json": '{ "name": "fixture", "token": "LEAKMARKER" ' },
+  });
+  try {
+    const { code, stderr } = await repo.check();
+    assert.equal(code, 1, stderr);
+    const lines = stderr.trim().split("\n");
+    assert.equal(lines.length, 1, stderr);
+    assert.match(lines[0], /app\/package\.json/);
+    assert.doesNotMatch(stderr, /LEAKMARKER|SyntaxError|\bat /);
+  } finally {
+    await repo.cleanup();
   }
 });

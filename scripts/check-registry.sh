@@ -42,6 +42,14 @@ read_file() {
   if [ "$mode" = "--staged" ]; then git show ":$1"; else cat "$1"; fi
 }
 
+# The node checks print !invalid when their input is not JSON. Fail closed, naming only the file:
+# a parser error would quote the offending source line.
+invalid_json() { # <bad> <label>
+  [ "$1" = "!invalid" ] || return 1
+  echo "registry guard: $2 is not a valid JSON object, so it could not be checked" >&2
+  status=1
+}
+
 # JavaScript shared by every check that runs under node, so the sources they accept cannot drift.
 #   allowedUrl: the public registry, or a GitHub git spec in any form npm accepts
 #   (git+ssh:// and ssh:// with / or the scp-style :, git+https://, git://, and GitHub tarball
@@ -58,8 +66,10 @@ const isPublicRegistry = (s) =>
   String(s).trim().replace(/\/+$/, "").toLowerCase() === "https://registry.npmjs.org";
 const hasScheme = (s) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(s);
 const readJson = () => {
-  try { return JSON.parse(require("fs").readFileSync(0, "utf8")); }
-  catch { console.log("!invalid"); process.exit(0); }
+  let v;
+  try { v = JSON.parse(require("fs").readFileSync(0, "utf8")); } catch {}
+  if (v && typeof v === "object" && !Array.isArray(v)) return v;
+  console.log("!invalid"); process.exit(0);
 };
 '
 
@@ -85,7 +95,9 @@ while IFS= read -r f; do
   case "$f" in
     package-lock.json | */package-lock.json)
       bad=$(read_file "$f" | lock_outside_registry)
-      if [ -n "$bad" ]; then
+      if invalid_json "$bad" "$f"; then
+        :
+      elif [ -n "$bad" ]; then
         echo "registry guard: $f resolves packages outside $allowed:" >&2
         printf '%s\n' "$bad" | sed 's/^/  /' | head -5 >&2
         echo "  Regenerate it with: npm install --registry=$allowed" >&2
@@ -116,7 +128,9 @@ while IFS= read -r f; do
                            "peerDependencies", "bundleDependencies", "overrides", "resolutions"])
           walk(key, pkg[key]);
         console.log(out.join("\n"));')
-      if [ -n "$bad" ]; then
+      if invalid_json "$bad" "$f"; then
+        :
+      elif [ -n "$bad" ]; then
         echo "registry guard: $f points at a registry outside $allowed:" >&2
         printf '%s\n' "$bad" | sed 's/^/  /' | head -5 >&2
         status=1
@@ -137,7 +151,9 @@ if [ "$mode" != "--message" ]; then
   root=$(git rev-parse --show-toplevel)
   while IFS= read -r lock; do
     bad=$(lock_outside_registry < "$lock")
-    if [ -n "$bad" ]; then
+    if invalid_json "$bad" "${lock#"$root"/}"; then
+      :
+    elif [ -n "$bad" ]; then
       echo "registry guard: ${lock#"$root"/} lists packages installed from outside $allowed" >&2
       echo "  Reinstall with: npm ci --registry=$allowed" >&2
       status=1

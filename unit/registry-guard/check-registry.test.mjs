@@ -365,3 +365,79 @@ test("fixtures run an npm whose builtin config and project root are inside the f
     assert.equal(realpathSync(prefix[1]), realpathSync(path.dirname(repo.repo)), stdout);
   });
 });
+
+// Each check on its own, asserting on the message that names it: a fixture that trips two checks
+// would keep exiting 1 with either of them disabled.
+test("each check fires on its own and says which one it is", { concurrency: 8 }, async (t) => {
+  const cases = [
+    ["a tracked .npmrc with a non-registry key", ["", "--staged"], {
+      files: { "package.json": pkg(), ".npmrc": `registry=${PUBLIC}/\n//npm.private.example/:_authToken=LEAKMARKER\n` },
+    }, /registry guard: \.npmrc may only contain registry=/],
+    ["a plain registry in the user npm config", ["", "--staged", "--installed"], {
+      files: { "package.json": pkg() },
+      userNpmrc: `registry=${PRIVATE}/\n`,
+    }, /^ {2}registry \(user config\)$/m],
+  ];
+  const runs = [];
+  for (const [name, modes, spec, message] of cases) {
+    for (const mode of modes) {
+      runs.push(t.test(`${name} (${mode || "all"})`, () => withFixture(spec, async (repo) => {
+        const { code, stderr } = await repo.check(mode);
+        assert.equal(code, 1, stderr);
+        assert.match(stderr, message);
+        assert.equal((stderr.match(/^registry guard:/gm) || []).length, 1, `only one check fires: ${stderr}`);
+        assert.doesNotMatch(stderr, LEAK);
+      })));
+    }
+  }
+  await Promise.all(runs);
+});
+
+test("the deny-list", { concurrency: 8 }, async (t) => {
+  const denylist = "# a comment line, ignored\nsecret-host\n";
+  const message = async (repo, text) => {
+    const file = path.join(repo.home, "COMMIT_EDITMSG");
+    await writeFile(file, text);
+    return file;
+  };
+  const cases = [
+    ["a commit message naming a deny-listed term fails", 1, async (repo) =>
+      repo.check("--message", await message(repo, "fix: talk to SECRET-HOST\n")),
+      /deny-listed text found in the commit message/],
+    ["a clean commit message passes", 0, async (repo) =>
+      repo.check("--message", await message(repo, "fix: a clean subject\n"))],
+    ["a deny-listed term in a message comment line passes", 0, async (repo) =>
+      repo.check("--message", await message(repo, "fix: clean\n# secret-host\n"))],
+    ["a staged change naming a deny-listed term fails", 1, async (repo) => {
+      await writeFile(path.join(repo.repo, "notes.txt"), "uses secret-host\n");
+      await repo.git("add", "notes.txt");
+      return repo.check("--staged");
+    }, /deny-listed text found in staged changes/],
+    ["the deny-list does not apply in CI mode", 0, async (repo) => {
+      await writeFile(path.join(repo.repo, "notes.txt"), "uses secret-host\n");
+      await repo.git("add", "notes.txt");
+      return repo.check();
+    }],
+    ["the deny-list does not apply with --installed", 0, async (repo) => {
+      await writeFile(path.join(repo.repo, "notes.txt"), "uses secret-host\n");
+      await repo.git("add", "notes.txt");
+      return repo.check("--installed");
+    }],
+  ];
+  const runs = [];
+  for (const [name, expected, act, msg] of cases) {
+    runs.push(t.test(name, () => withFixture({ files: { "package.json": pkg() }, denylist }, async (repo) => {
+      const { code, stderr } = await act(repo);
+      assert.equal(code, expected, stderr);
+      if (msg) assert.match(stderr, msg);
+    })));
+  }
+  runs.push(t.test("a missing deny-list is skipped", () =>
+    withFixture({ files: { "package.json": pkg() } }, async (repo) => {
+      const file = path.join(repo.home, "COMMIT_EDITMSG");
+      await writeFile(file, "fix: secret-host\n");
+      const { code, stderr } = await repo.check("--message", file);
+      assert.equal(code, 0, stderr);
+    })));
+  await Promise.all(runs);
+});

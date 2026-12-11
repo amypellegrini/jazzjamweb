@@ -264,3 +264,16 @@ test("the scoped-registry message names the config level, not the scope", async 
     await repo.cleanup();
   }
 });
+
+test("npm config is checked when package.json lives only in a subdirectory", async () => {
+  const repo = await fixture({
+    files: { "app/package.json": pkg() },
+    userNpmrc: `${SCOPE}:registry=${PRIVATE}/\n`,
+  });
+  try {
+    const { code, stderr } = await repo.check("--installed");
+    assert.equal(code, 1, stderr);
+  } finally {
+    await repo.cleanup();
+  }
+});

@@ -163,12 +163,18 @@ if [ "$mode" != "--message" ]; then
   # Neither values nor scoped key names are printed: a value may name a private host and a scope
   # a private organisation. The decision uses the effective config (--json); the plain listing
   # only attributes each key to the config level that sets it (user, project, env, ...).
-  if [ -f "$root/package.json" ] && command -v npm >/dev/null 2>&1; then
-    cfg_json=$(cd "$root" && npm config ls --json 2>/dev/null || true)
+  # It runs from the repo root whether or not a package.json is there: the user, global and env
+  # levels apply to every npm run in this checkout. It is never skipped silently.
+  if ! command -v npm >/dev/null 2>&1; then
+    echo "registry guard: npm not found, so npm's effective config was not checked" >&2
+  elif ! cfg_json=$(cd "$root" && npm config ls --json 2>/dev/null); then
+    echo "registry guard: could not read npm's effective config (npm config ls failed)" >&2
+    status=1
+  else
     cfg_text=$(cd "$root" && npm config ls 2>/dev/null || true)
     bad=$(CFG_JSON="$cfg_json" CFG_TEXT="$cfg_text" node -e "$js_lib"'
-      let c = {};
-      try { c = JSON.parse(process.env.CFG_JSON || "{}"); } catch {}
+      let c;
+      try { c = JSON.parse(process.env.CFG_JSON); } catch { console.log("!invalid"); process.exit(0); }
       const level = {};
       let cur = "unknown";
       for (const line of (process.env.CFG_TEXT || "").split("\n")) {
@@ -186,7 +192,9 @@ if [ "$mode" != "--message" ]; then
       }
       for (const [at, n] of scoped)
         console.log(n + " scoped registry entr" + (n === 1 ? "y" : "ies") + " (" + at + ")");')
-    if [ -n "$bad" ]; then
+    if invalid_json "$bad" "npm's effective config"; then
+      :
+    elif [ -n "$bad" ]; then
       echo "registry guard: npm's effective config here uses a registry other than $allowed:" >&2
       printf '%s\n' "$bad" | sed 's/^/  /' >&2
       if printf '%s\n' "$bad" | grep -q '^registry '; then

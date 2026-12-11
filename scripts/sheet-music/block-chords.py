@@ -444,12 +444,11 @@ E['m7-chromatic-up-down'] = ("Chromatic, on Dm7, ascending and descending",
                              m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True))
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
-import os, subprocess, glob
+import os, subprocess
 # MSCORE overrides; otherwise the macOS app if present, else `mscore` on PATH (Linux/CI).
 _MAC_MSCORE = "/Applications/MuseScore 4.app/Contents/MacOS/mscore"
 MSCORE = os.environ.get("MSCORE") or (_MAC_MSCORE if os.path.exists(_MAC_MSCORE) else "mscore")
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "articles", "block-chords")
-os.makedirs(OUT, exist_ok=True)
 def add_brackets(k, pairs):
     """Brackets under the score, each from the centre of item `first` to item `last`, its ends
     turned up towards them. The items are the numbers (lyrics) when the score has them, or else
@@ -528,32 +527,32 @@ def write_cursor(k, measures, out=None, timed=True):
     json.dump(events, open(os.path.join(out, f"{k}.cursor.json"), "w"))
 
 MULTI_LINE = {'m7-chromatic-up-down'}  # non-exercise examples laid out like the exercises
-only = set(sys.argv[1:])  # optional example keys: render just those
-for k, (t, m) in E.items():
-    if only and k not in only: continue
-    src = os.path.join(OUT, f"{k}.musicxml")
-    multi = k.startswith('exercise-')
-    xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF)
-    open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
-    # The exercises and other examples on several lines keep their lines close together
-    # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
-    mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
-    style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
-    subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    # Audio from a copy without chord symbols: MuseScore plays a symbol's own realisation over
-    # the notated voicings, and its style setting for that doesn't hold from the command line.
-    import tempfile
-    with tempfile.TemporaryDirectory() as tmp:
-        silent = os.path.join(tmp, f"{k}.musicxml")
-        open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
-        subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+def render_examples(only):
+    for k, (t, m) in E.items():
+        if only and k not in only: continue
+        src = os.path.join(OUT, f"{k}.musicxml")
+        multi = k.startswith('exercise-')
+        xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF)
+        open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
+        # The exercises and other examples on several lines keep their lines close together
+        # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
+        mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
+        style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
+        subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    # MuseScore suffixes page numbers on SVG output; examples are one page each.
-    os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
-    if k in BRACKETS: add_brackets(k, BRACKETS[k])
-    write_cursor(k, m)
-    print("rendered", k)
+        # Audio from a copy without chord symbols: MuseScore plays a symbol's own realisation over
+        # the notated voicings, and its style setting for that doesn't hold from the command line.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            silent = os.path.join(tmp, f"{k}.musicxml")
+            open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
+            subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+        # MuseScore suffixes page numbers on SVG output; examples are one page each.
+        os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
+        if k in BRACKETS: add_brackets(k, BRACKETS[k])
+        write_cursor(k, m)
+        print("rendered", k)
 
 # Drills: an exercise of the course in every key, for the Drills box under its Exercise box.
 # Which exercises, and in which keys, is course data (`exercises[].drill.score` names the example
@@ -594,24 +593,33 @@ def transposed(measures, key):
               [transpose(n, key) for n in c[3]], *c[4:]) for c in meas] for meas in measures]
 COURSE = os.path.join(os.path.dirname(__file__), "..", "..", "src", "courses", "block-chords", "block-chords.11tydata.json")
 DRILLS_OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "courses", "block-chords", "drills")
-if not only or 'drills' in only:
-    course = json.load(open(COURSE))
-    for exercise in course.get("exercises", []):
-        k = exercise.get("drill", {}).get("score")
-        if not k: continue
-        t, m = E[k]
-        out = os.path.join(DRILLS_OUT, k)
-        os.makedirs(out, exist_ok=True)
-        multi = k.startswith('exercise-')
-        mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
-        style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
-        for key in course["drills"]["keys"]:
-            measures = transposed(m, key)
-            xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key])
-            src = os.path.join(out, f"{key}.musicxml")
-            open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
-            subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-            os.replace(os.path.join(out, f"{key}-1.svg"), os.path.join(out, f"{key}.svg"))
-            write_cursor(key, measures, out=out, timed=False)
-            print("rendered drill", k, key)
+def render_drills(only):
+    if not only or 'drills' in only:
+        course = json.load(open(COURSE))
+        for exercise in course.get("exercises", []):
+            k = exercise.get("drill", {}).get("score")
+            if not k: continue
+            t, m = E[k]
+            out = os.path.join(DRILLS_OUT, k)
+            os.makedirs(out, exist_ok=True)
+            multi = k.startswith('exercise-')
+            mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
+            style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
+            for key in course["drills"]["keys"]:
+                measures = transposed(m, key)
+                xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key])
+                src = os.path.join(out, f"{key}.musicxml")
+                open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
+                subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+                os.replace(os.path.join(out, f"{key}-1.svg"), os.path.join(out, f"{key}.svg"))
+                write_cursor(key, measures, out=out, timed=False)
+                print("rendered drill", k, key)
+
+# Rendering only when run as a script: the separate jazzjam-videos pipeline imports this module
+# for its example data, and importing it must not overwrite the site's assets.
+if __name__ == "__main__":
+    only = set(sys.argv[1:])  # optional example keys (or `drills`): render just those
+    os.makedirs(OUT, exist_ok=True)
+    render_examples(only)
+    render_drills(only)

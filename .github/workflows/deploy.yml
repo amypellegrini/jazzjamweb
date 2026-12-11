@@ -22,6 +22,13 @@ jobs:
           node-version: "22"
           cache: "npm"
 
+      # unit/sheet-music imports scripts/sheet-music/block-chords.py, which needs Python 3.12+;
+      # 3.12 is what the Render Assets job gets from its ubuntu-24.04 runner.
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install dependencies
         run: npm ci
 

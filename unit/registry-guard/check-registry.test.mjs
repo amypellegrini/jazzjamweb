@@ -305,6 +305,30 @@ const fileCases = [
   ["bundleDependencies: true passes", 0, {
     "package.json": pkg({ bundleDependencies: true }),
   }],
+  // The tracked .npmrc is parsed the way npm reads it, but may still only set the public registry
+  ...[
+    ["without a trailing slash", `registry=${PUBLIC}\n`],
+    ["with spaces around =", `registry = ${PUBLIC}/\n`],
+    ["with CRLF line endings", `registry=${PUBLIC}/\r\n`],
+    ["with comment and blank lines", `; managed\n# public only\n\n  \nregistry=${PUBLIC}/\n`],
+    ["with a double-quoted value", `registry="${PUBLIC}/"\n`],
+    ["with a single-quoted value", `registry='${PUBLIC}/'\n`],
+    ["with an upper-case host", "registry=HTTPS://REGISTRY.NPMJS.ORG/\n"],
+  ].map(([how, text]) => [`an .npmrc naming the public registry ${how} passes`, 0, {
+    "package.json": pkg(),
+    ".npmrc": text,
+  }]),
+  ...[
+    ["a scoped registry", `${SCOPE}:registry=${PRIVATE}/\r\n`],
+    ["an auth token", `registry=${PUBLIC}/\r\n//npm.private.example/:_authToken=LEAKMARKER\r\n`],
+    ["an environment variable", "registry=${NPM_REGISTRY}\n"],
+    ["another registry", `registry = "${PRIVATE}/"\n`],
+    ["a look-alike host", `registry=${PUBLIC}.private.example/\n`],
+    ["another key", "always-auth = true\n"],
+  ].map(([what, text]) => [`an .npmrc with ${what} fails`, 1, {
+    "package.json": pkg(),
+    ".npmrc": text,
+  }, /registry guard: \.npmrc may only contain registry=/]),
   // Paths git would C-quote (non-ASCII bytes) or that hold spaces are still checked
   ["a private lockfile under a non-ASCII directory fails", 1, {
     "café/package-lock.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),

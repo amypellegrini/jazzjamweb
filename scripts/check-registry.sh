@@ -4,7 +4,8 @@
 # Fails when:
 #   1. a package-lock.json resolves any package from somewhere other than
 #      https://registry.npmjs.org/, a GitHub git URL, a local file: path, or a workspace link
-#   2. an .npmrc sets anything other than registry=https://registry.npmjs.org/
+#   2. an .npmrc sets anything other than registry=https://registry.npmjs.org/ (comments, blank
+#      lines, CRLF, spaces around =, quotes and a missing trailing slash are tolerated)
 #   3. a package.json sets a publishConfig registry (plain or @scope:registry) outside the
 #      public registry, or gives a dependency, override or resolution a spec that is not on the
 #      allow-list (specAllowed below): a non-GitHub git host or hosted-git shortcut (gitlab:,
@@ -188,9 +189,22 @@ while IFS= read -r -d '' f; do
       fi
       ;;
     .npmrc | */.npmrc)
-      bad=$(read_file "$f" | grep -vE '^[[:space:]]*(#.*)?$' | grep -vxF "registry=$allowed" || true)
+      # Read as npm reads it (CRLF, ; and # comments, blank lines, spaces around =, quoted
+      # values, with or without the trailing slash); any key but registry, or a registry other
+      # than the public one, fails. Only line numbers are printed.
+      bad=$(read_file "$f" | node -e "$js_lib"'
+        const text = require("fs").readFileSync(0, "utf8");
+        const out = [];
+        text.split(/\r?\n/).forEach((raw, i) => {
+          const line = raw.trim();
+          if (line === "" || /^[;#]/.test(line)) return;
+          const m = /^registry\s*=\s*(.*)$/.exec(line);
+          const value = m && m[1].replace(/^(["\x27])(.*)\1$/, "$2");
+          if (!m || !isPublicRegistry(value)) out.push(i + 1);
+        });
+        if (out.length) console.log("line" + (out.length > 1 ? "s " : " ") + out.join(", "));')
       if [ -n "$bad" ]; then
-        echo "registry guard: $shown may only contain registry=$allowed" >&2
+        echo "registry guard: $shown may only contain registry=$allowed ($bad)" >&2
         status=1
       fi
       ;;

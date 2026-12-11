@@ -444,7 +444,7 @@ E['m7-chromatic-up-down'] = ("Chromatic, on Dm7, ascending and descending",
                              m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True))
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
-import os, subprocess, glob
+import os, subprocess
 # MSCORE overrides; otherwise the macOS app if present, else `mscore` on PATH (Linux/CI).
 _MAC_MSCORE = "/Applications/MuseScore 4.app/Contents/MacOS/mscore"
 MSCORE = os.environ.get("MSCORE") or (_MAC_MSCORE if os.path.exists(_MAC_MSCORE) else "mscore")

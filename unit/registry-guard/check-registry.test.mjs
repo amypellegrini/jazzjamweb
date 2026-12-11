@@ -766,3 +766,18 @@ test("tracked files missing from the working tree", { concurrency: 8 }, async (t
   }
   await Promise.all(runs);
 });
+
+test("an installed tree is named by its path from the repo root", async () => {
+  await withFixture({
+    files: { "package.json": pkg(), "app/package.json": pkg() },
+    untracked: {
+      "node_modules/.package-lock.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),
+      "app/node_modules/.package-lock.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),
+    },
+  }, async (repo) => {
+    const { code, stderr } = await repo.check("--installed");
+    assert.equal(code, 1, stderr);
+    assert.match(stderr, /^registry guard: node_modules\/\.package-lock\.json lists/m);
+    assert.match(stderr, /^registry guard: app\/node_modules\/\.package-lock\.json lists/m);
+  });
+});

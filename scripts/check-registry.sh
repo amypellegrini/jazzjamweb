@@ -300,7 +300,8 @@ if [ "$mode" != "--message" ]; then
   # package.json at any depth, unless git ignores that directory. An untracked or ignored
   # checkout nested in the tree is not this repo's install.
   while IFS= read -r -d '' dir; do
-    lock="$root/$dir/node_modules/.package-lock.json"
+    if [ "$dir" = . ]; then lock="$root/node_modules/.package-lock.json"
+    else lock="$root/$dir/node_modules/.package-lock.json"; fi
     [ -f "$lock" ] || continue
     if [ "$dir" != "." ] && git -C "$root" check-ignore -q --no-index "$dir/"; then continue; fi
     bad=$(LOCK_BASE="$dir" lock_outside_registry < "$lock")

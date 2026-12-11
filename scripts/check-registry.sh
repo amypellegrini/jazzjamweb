@@ -60,8 +60,15 @@ while IFS= read -r f; do
         const allowed = /^(https:\/\/registry\.npmjs\.org\/|git\+(ssh:\/\/git@|https:\/\/)github\.com\/|https:\/\/(codeload\.)?github\.com\/)/;
         const pkg = JSON.parse(require("fs").readFileSync(0, "utf8"));
         const out = [];
-        const reg = pkg.publishConfig && pkg.publishConfig.registry;
-        if (reg && reg !== "https://registry.npmjs.org/") out.push("publishConfig.registry");
+        // publishConfig may name a registry for every package or per scope (@x:registry).
+        // Scoped keys are counted, not printed: the scope may name a private organisation.
+        let scoped = 0;
+        for (const [k, v] of Object.entries(pkg.publishConfig || {})) {
+          if (!/(^|:)registry$/.test(k) || v === "https://registry.npmjs.org/") continue;
+          if (k === "registry") out.push("publishConfig.registry");
+          else scoped++;
+        }
+        if (scoped) out.push("publishConfig: " + scoped + " scoped registry entr" + (scoped === 1 ? "y" : "ies"));
         const walk = (where, v) => {
           if (typeof v === "string") {
             if (/^(https?|git\+https?|git\+ssh|git|ssh):/.test(v) && !allowed.test(v)) out.push(where);

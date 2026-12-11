@@ -118,7 +118,10 @@ const fileCases = [
   ["an .npmrc with anything but the public registry fails", 1, {
     ".npmrc": `registry=${PUBLIC}/\n${SCOPE}:registry=${PRIVATE}/\n`,
   }],
-
+  // Scoped registries inside publishConfig
+  ["a scoped publishConfig registry fails", 1, {
+    "package.json": pkg({ publishConfig: { [`${SCOPE}:registry`]: `${PRIVATE}/` } }),
+  }],
 ];
 
 const installedCases = [

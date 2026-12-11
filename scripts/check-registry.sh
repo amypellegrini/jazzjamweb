@@ -3,10 +3,11 @@
 #
 # Fails when:
 #   1. a package-lock.json resolves any package from somewhere other than
-#      https://registry.npmjs.org/, a GitHub git URL, or a local file: path
+#      https://registry.npmjs.org/, a GitHub git URL, a local file: path, or a workspace link
 #   2. an .npmrc sets anything other than registry=https://registry.npmjs.org/
-#   3. a package.json sets publishConfig.registry, or names a dependency, override or
-#      resolution by a URL outside the public registry or GitHub
+#   3. a package.json sets a publishConfig registry (plain or @scope:registry) outside the
+#      public registry, or names a dependency, override or resolution by a URL outside the
+#      public registry or GitHub
 #   4. an installed node_modules (its .package-lock.json) holds a package resolved from
 #      outside the public registry, or npm's effective config here points a registry or a
 #      scope at another host (a scoped ~/.npmrc entry beats the project .npmrc)
@@ -14,14 +15,18 @@
 #      deny-list at ${GIT_DENYLIST:-$HOME/.config/git/denylist}
 #      (one extended regex per line, matched case-insensitively; # comments)
 #
+# A package.json or lockfile that is not a JSON object fails too. Checks 1-4 print where a
+# problem is (file, key path, config level), never a registry URL or a scoped registry key.
+#
 # Usage:
 #   scripts/check-registry.sh            check every tracked file (CI)
 #   scripts/check-registry.sh --staged   check the staged version of files (pre-commit)
 #   scripts/check-registry.sh --message <file>   check a commit message (commit-msg)
 #   scripts/check-registry.sh --installed        check node_modules and npm config only
 #
-# Checks 1-3 run on tracked (or staged) files; check 4 runs in every mode but --message, on
-# whatever is installed in this checkout, and is skipped where nothing is installed (CI).
+# Checks 1-3 run on tracked (or staged) files. Check 4 runs in every mode but --message: its
+# node_modules half finds nothing to check where nothing is installed (the CI guard job), while
+# its npm-config half always runs, against the runner's own npm config in CI.
 set -euo pipefail
 
 mode="${1:-all}"

@@ -349,6 +349,61 @@ const fileCases = [
       },
     },
   }],
+  // Lockfile v1 entries name their source in version or from, not only in resolved
+  ...[
+    ["a URL in version", { a: { version: `${PRIVATE}/a/-/a-1.0.0.tgz` } }, "dependencies\\.a"],
+    ["a non-GitHub shortcut in from", { a: { version: "1.0.0", from: "gitlab:team/a" } }, "dependencies\\.a"],
+    ["a name@URL from", { a: { version: "1.0.0", from: "a@git+ssh://git@git.private.example/a.git" } }, "dependencies\\.a"],
+    ["a nested URL in version", {
+      b: { ...fromRegistry("b"), dependencies: { c: { version: `${PRIVATE}/c.tgz` } } },
+    }, "dependencies\\.b\\.dependencies\\.c"],
+  ].map(([what, dependencies, where]) => [`a lockfile v1 entry with ${what} fails`, 1, {
+    "package-lock.json": { name: "fixture", version: "1.0.0", lockfileVersion: 1, dependencies },
+  }, new RegExp(`^ {2}${where}$`, "m")]),
+  ["lockfile v1 versions and froms on the allowed sources pass", 0, {
+    "package-lock.json": {
+      name: "fixture", version: "1.0.0", lockfileVersion: 1,
+      dependencies: {
+        a: fromRegistry("a"),
+        b: { version: "github:npm/cli#0123abc", from: "github:npm/cli" },
+        c: { version: "git+ssh://git@github.com/npm/cli.git#0123abc", from: "c@git+ssh://git@github.com/npm/cli.git" },
+        d: { version: "file:../d" },
+        e: { version: "npm:lodash@4.17.21", resolved: `${PUBLIC}/lodash/-/lodash-4.17.21.tgz` },
+        f: { version: "git+https://github.com/npm/cli.git#0123abc", from: "git+https://github.com/npm/cli.git" },
+        g: { version: "1.0.0", from: `${SCOPE}/g@^1.0.0` },
+      },
+    },
+  }],
+  // npm-shrinkwrap.json is a package-lock.json under another name
+  ["an npm-shrinkwrap.json resolving from a private host fails", 1, {
+    "npm-shrinkwrap.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),
+  }, /npm-shrinkwrap\.json resolves packages outside/],
+  ["a public npm-shrinkwrap.json passes", 0, {
+    "npm-shrinkwrap.json": lock({ "node_modules/a": fromRegistry("a") }),
+  }],
+  // yarn.lock and pnpm-lock.yaml: a line-based scan of their resolved/tarball/registry/repo URLs
+  ["a yarn.lock resolving from a private host fails", 1, {
+    "yarn.lock": `a@^1.0.0:\n  version "1.0.0"\n  resolved "${PRIVATE}/a/-/a-1.0.0.tgz#abc"\n`,
+  }, /yarn\.lock resolves packages outside[^\n]*\n {2}line 3$/m],
+  ["a public yarn.lock passes", 0, {
+    "yarn.lock": `a@^1.0.0:\n  version "1.0.0"\n  resolved "${PUBLIC}/a/-/a-1.0.0.tgz#abc"\n` +
+      `cli@npm/cli:\n  resolved "https://codeload.github.com/npm/cli/tar.gz/0123abc"\n`,
+  }],
+  ["a pnpm-lock.yaml with a private tarball fails", 1, {
+    "app/pnpm-lock.yaml": `packages:\n  a@1.0.0:\n    resolution: {integrity: sha512-AAAA, tarball: ${PRIVATE}/a.tgz}\n`,
+  }, /app\/pnpm-lock\.yaml resolves packages outside[^\n]*\n {2}line 3$/m],
+  ["a pnpm-lock.yaml with a private registry setting fails", 1, {
+    "pnpm-lock.yaml": `settings:\n  registry: ${PRIVATE}/\n`,
+  }, /pnpm-lock\.yaml resolves packages outside/],
+  ["a pnpm-lock.yaml with a git repo on another host fails", 1, {
+    "pnpm-lock.yaml": "packages:\n  a@1.0.0:\n    resolution: {commit: abc, repo: https://git.private.example/a.git, type: git}\n",
+  }, /pnpm-lock\.yaml resolves packages outside/],
+  ["a public pnpm-lock.yaml passes", 0, {
+    "pnpm-lock.yaml": "lockfileVersion: '9.0'\npackages:\n  a@1.0.0:\n    resolution: {integrity: sha512-AAAA}\n" +
+      `  b@1.0.0:\n    resolution: {tarball: ${PUBLIC}/b/-/b-1.0.0.tgz}\n` +
+      "  c@1.0.0:\n    resolution: {commit: abc, repo: https://github.com/npm/cli.git, type: git}\n" +
+      "  d@file:d:\n    resolution: {directory: d, type: directory}\n",
+  }],
   // Paths git would C-quote (non-ASCII bytes) or that hold spaces are still checked
   ["a private lockfile under a non-ASCII directory fails", 1, {
     "café/package-lock.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),

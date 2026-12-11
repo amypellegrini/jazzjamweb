@@ -2,8 +2,13 @@
 # Registry guard: keep private package-registry details out of this repository.
 #
 # Fails when:
-#   1. a package-lock.json resolves any package from somewhere other than
+#   1. a package-lock.json or npm-shrinkwrap.json resolves any package from somewhere other than
 #      https://registry.npmjs.org/, a GitHub git URL, a local file: path, or a workspace link
+#      (resolved fields, and v1 version/from fields); or a yarn.lock or pnpm-lock.yaml has a
+#      resolved, tarball, registry or repo URL outside those. The yarn and pnpm lockfiles are
+#      scanned line by line, not parsed, so only those keys are covered; yarn's own mirror
+#      (registry.yarnpkg.com) counts as outside, and .yarnrc / .yarnrc.yml / pnpm settings
+#      files are not checked.
 #   2. an .npmrc sets anything other than registry=https://registry.npmjs.org/ (comments, blank
 #      lines, CRLF, spaces around =, quotes and a missing trailing slash are tolerated)
 #   3. a package.json sets a publishConfig registry (plain or @scope:registry) outside the
@@ -125,7 +130,8 @@ const readJson = () => {
 # file: paths, and workspace links (link: true with a relative path and no scheme). The lockfile
 # is walked by its structure, so only an entry's own resolved field is read: each entry of
 # "packages" (v2, v3) and each entry of the nested "dependencies" tree (v1, v2), never the
-# dependency maps inside an entry, where a package may be named "resolved".
+# dependency maps inside an entry, where a package may be named "resolved". Tree entries also have
+# their version and from checked against specAllowed.
 lock_outside_registry() {
   node -e "$js_lib"'
     const lock = readJson();
@@ -135,6 +141,14 @@ lock_outside_registry() {
       return typeof r !== "string" || allowedUrl(r) || /^file:/i.test(r) ||
         (v.link === true && !hasScheme(r));
     };
+    // A v1 tree entry may carry its source in version (a URL, git spec or alias) or in from
+    // (a spec, or name@spec), not only in resolved.
+    const sourceOk = (v) => {
+      if (typeof v.version === "string" && !specAllowed(v.version)) return false;
+      if (typeof v.from !== "string" || specAllowed(v.from)) return true;
+      const m = /^((?:@[^\/@\s]+\/)?[^\/@\s:]+)@([\s\S]*)$/.exec(v.from);
+      return Boolean(m && specAllowed(m[2]));
+    };
     const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
     if (isObj(lock.packages))
       for (const [k, v] of Object.entries(lock.packages))
@@ -143,7 +157,7 @@ lock_outside_registry() {
       if (!isObj(deps)) return;
       for (const [name, v] of Object.entries(deps)) {
         if (!isObj(v)) continue;
-        if (!entryOk(v)) out.push(where + name);
+        if (!entryOk(v) || !sourceOk(v)) out.push(where + name);
         tree(where + name + ".dependencies.", v.dependencies);
       }
     };
@@ -155,7 +169,7 @@ while IFS= read -r -d '' f; do
   [ -n "$f" ] || continue
   shown=$(redact "$f")
   case "$f" in
-    package-lock.json | */package-lock.json)
+    package-lock.json | */package-lock.json | npm-shrinkwrap.json | */npm-shrinkwrap.json)
       bad=$(read_file "$f" | lock_outside_registry)
       if invalid_json "$bad" "$shown"; then
         :
@@ -163,6 +177,24 @@ while IFS= read -r -d '' f; do
         echo "registry guard: $shown resolves packages outside $allowed:" >&2
         printf '%s\n' "$bad" | sed 's/^/  /' | head -5 >&2
         echo "  Regenerate it with: npm install --registry=$allowed" >&2
+        status=1
+      fi
+      ;;
+    yarn.lock | */yarn.lock | pnpm-lock.yaml | */pnpm-lock.yaml)
+      # Not parsed: a line-based scan of the URLs after resolved, tarball, registry and repo keys
+      # (yarn v1 "resolved", pnpm "resolution: {tarball: ...}" and "repo:" for git, "registry:").
+      bad=$(read_file "$f" | node -e "$js_lib"'
+        const text = require("fs").readFileSync(0, "utf8");
+        const out = [];
+        const key = /(?:^|[\s{,"\x27])(resolved|tarball|registry|repo)["\x27]?\s*:?\s*["\x27]?([^"\x27\s,}]+)/g;
+        text.split(/\r?\n/).forEach((line, i) => {
+          for (const m of line.matchAll(key))
+            if (!(allowedUrl(m[2]) || /^(file|link):/i.test(m[2]))) { out.push("line " + (i + 1)); break; }
+        });
+        console.log(out.join("\n"));')
+      if [ -n "$bad" ]; then
+        echo "registry guard: $shown resolves packages outside $allowed:" >&2
+        printf '%s\n' "$bad" | sed 's/^/  /' | head -5 >&2
         status=1
       fi
       ;;

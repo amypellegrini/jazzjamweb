@@ -15,8 +15,10 @@
 #      public registry, or gives a dependency, override or resolution a spec that is not on the
 #      allow-list (specAllowed below): a non-GitHub git host or hosted-git shortcut (gitlab:,
 #      bitbucket:) fails in any form, as does any URL outside the public registry or GitHub
-#   4. an installed node_modules (its .package-lock.json) holds a package resolved from
-#      outside the public registry, or npm's effective config here points a registry or a
+#   4. an installed node_modules (its .package-lock.json) of this repo's own packages (the
+#      root's, and the one next to each tracked package.json at any depth, unless git ignores
+#      that directory) holds a package resolved from outside the public registry or a link out
+#      of the repo, or npm's effective config here points a registry or a
 #      scope at another host (a scoped ~/.npmrc entry beats the project's registry= line for
 #      that scope)
 #   5. (hooks only) a staged change matches a pattern in the local, untracked
@@ -127,7 +129,8 @@ const readJson = () => {
 
 # Reads a package-lock.json (or node_modules/.package-lock.json) on stdin and prints the location
 # of every entry resolved outside the allowed sources; URLs are not printed. Accepted: allowedUrl,
-# file: paths, and workspace links (link: true with a relative path and no scheme). The lockfile
+# file: paths, and workspace links (link: true with a relative path, no scheme, that stays inside
+# the repo; LOCK_BASE is the lockfile's project directory relative to the repo root). The lockfile
 # is walked by its structure, so only an entry's own resolved field is read: each entry of
 # "packages" (v2, v3) and each entry of the nested "dependencies" tree (v1, v2), never the
 # dependency maps inside an entry, where a package may be named "resolved". Tree entries also have
@@ -136,10 +139,19 @@ lock_outside_registry() {
   node -e "$js_lib"'
     const lock = readJson();
     const out = [];
+    // A link is a path relative to the lockfile\x27s project (LOCK_BASE, from the repo root): it
+    // may not be absolute or lead out of the repo.
+    const path = require("path").posix;
+    const base = process.env.LOCK_BASE || ".";
+    const linkOk = (r) => {
+      if (hasScheme(r) || /^[\/\\]/.test(r)) return false;
+      const to = path.normalize(path.join(base, r.replace(/\\/g, "/")));
+      return to !== ".." && !to.startsWith("../");
+    };
     const entryOk = (v) => {
       const r = v.resolved;
       return typeof r !== "string" || allowedUrl(r) || /^file:/i.test(r) ||
-        (v.link === true && !hasScheme(r));
+        (v.link === true && linkOk(r));
     };
     // A v1 tree entry may carry its source in version (a URL, git spec or alias) or in from
     // (a spec, or name@spec), not only in resolved.
@@ -183,7 +195,7 @@ while IFS= read -r -d '' f; do
   fi
   case "$kind" in
     lock)
-      bad=$(read_file "$f" | lock_outside_registry)
+      bad=$(read_file "$f" | LOCK_BASE=$(dirname "$f") lock_outside_registry)
       if invalid_json "$bad" "$shown"; then
         :
       elif [ -n "$bad" ]; then
@@ -270,11 +282,28 @@ while IFS= read -r -d '' f; do
   esac
 done < <(list_files)
 
+# The repo root and the directory of each tracked package.json outside node_modules, NUL-delimited.
+own_package_dirs() {
+  printf '.\0'
+  git -C "$1" ls-files -z | while IFS= read -r -d '' f; do
+    case "$f" in
+      node_modules/* | */node_modules/*) ;;
+      */package.json) printf '%s\0' "${f%/package.json}" ;;
+    esac
+  done
+}
+
 # 4. What is installed here, and where npm would fetch from.
 if [ "$mode" != "--message" ]; then
   root=$(git rev-parse --show-toplevel)
-  while IFS= read -r lock; do
-    bad=$(lock_outside_registry < "$lock")
+  # The node_modules of this repo's own packages: the root's, and the one next to each tracked
+  # package.json at any depth, unless git ignores that directory. An untracked or ignored
+  # checkout nested in the tree is not this repo's install.
+  while IFS= read -r -d '' dir; do
+    lock="$root/$dir/node_modules/.package-lock.json"
+    [ -f "$lock" ] || continue
+    if [ "$dir" != "." ] && git -C "$root" check-ignore -q --no-index "$dir/"; then continue; fi
+    bad=$(LOCK_BASE="$dir" lock_outside_registry < "$lock")
     shown=$(redact "${lock#"$root"/}")
     if invalid_json "$bad" "$shown"; then
       :
@@ -283,8 +312,7 @@ if [ "$mode" != "--message" ]; then
       echo "  Reinstall with: npm ci --registry=$allowed" >&2
       status=1
     fi
-  done < <(find "$root" -maxdepth 4 -path '*/node_modules/.package-lock.json' \
-             -not -path '*/node_modules/*/node_modules/*' 2>/dev/null)
+  done < <(own_package_dirs "$root")
   # Neither values nor scoped key names are printed: a value may name a private host and a scope
   # a private organisation. The decision uses the effective config (--json); the plain listing
   # only attributes each key to the config level that sets it (user, project, env, ...).

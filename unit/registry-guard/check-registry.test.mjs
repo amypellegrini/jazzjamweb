@@ -404,6 +404,12 @@ const fileCases = [
       "  c@1.0.0:\n    resolution: {commit: abc, repo: https://github.com/npm/cli.git, type: git}\n" +
       "  d@file:d:\n    resolution: {directory: d, type: directory}\n",
   }],
+  ["a lockfile link escaping the repo fails", 1, {
+    "app/package-lock.json": lock({ "node_modules/w": { resolved: "../../w", link: true } }),
+  }, /app\/package-lock\.json resolves packages[^\n]*\n {2}node_modules\/w$/m],
+  ["a lockfile link to a sibling inside the repo passes", 0, {
+    "app/package-lock.json": lock({ "node_modules/w": { resolved: "../shared/w", link: true } }),
+  }],
   // Paths git would C-quote (non-ASCII bytes) or that hold spaces are still checked
   ["a private lockfile under a non-ASCII directory fails", 1, {
     "café/package-lock.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),
@@ -462,6 +468,41 @@ const installedCases = [
       "node_modules/.package-lock.json": lock({ "node_modules/w": { resolved: "pkgs/w", link: true } }),
     },
   }],
+  // The installed scan covers the node_modules next to each tracked package.json, at any depth,
+  // and nothing else
+  ["a private install next to a deeply nested tracked package fails", 1, {
+    files: { "package.json": pkg(), "a/b/c/d/e/package.json": pkg() },
+    untracked: {
+      "a/b/c/d/e/node_modules/.package-lock.json": lock({ "node_modules/x": fromRegistry("x", PRIVATE) }),
+    },
+  }],
+  ["a private install in an untracked nested checkout is not this repo's", 0, {
+    untracked: {
+      "vendor/other/package.json": pkg(),
+      "vendor/other/node_modules/.package-lock.json": lock({ "node_modules/x": fromRegistry("x", PRIVATE) }),
+    },
+  }],
+  ["a private install under an ignored directory is skipped", 0, {
+    files: { "package.json": pkg(), ".gitignore": "build/\n", "build/package.json": pkg() },
+    untracked: {
+      "build/node_modules/.package-lock.json": lock({ "node_modules/x": fromRegistry("x", PRIVATE) }),
+    },
+  }],
+  // Workspace links must stay inside the repo
+  ...[
+    ["an absolute path", "/srv/w"],
+    ["a path escaping the repo", "../w"],
+    ["a path escaping the repo through a subdirectory", "pkgs/../../w"],
+    ["a Windows absolute path", "C:\\w"],
+  ].map(([what, resolved]) => [`an installed link to ${what} fails`, 1, {
+    untracked: { "node_modules/.package-lock.json": lock({ "node_modules/w": { resolved, link: true } }) },
+  }]),
+  ["an installed link from a nested package to a sibling inside the repo passes", 0, {
+    files: { "package.json": pkg(), "app/package.json": pkg() },
+    untracked: {
+      "app/node_modules/.package-lock.json": lock({ "node_modules/w": { resolved: "../shared/w", link: true } }),
+    },
+  }],
   // The public registry is the public registry with or without a trailing slash
   ["a user registry without a trailing slash passes", 0, {
     userNpmrc: `registry=${PUBLIC}\n`,
@@ -494,7 +535,7 @@ test("installed modules and npm config", { concurrency: 8 }, async (t) => {
   for (const [name, expected, spec] of installedCases) {
     for (const mode of [undefined, "--staged", "--installed"]) {
       runs.push(t.test(`${name} (${mode ?? "all"})`, async () => {
-        const repo = await fixture({ files: { "package.json": pkg() }, ...spec });
+        const repo = await fixture({ ...spec, files: spec.files ?? { "package.json": pkg() } });
         try {
           const { code, stderr } = await repo.check(mode);
           assert.equal(code, expected, stderr);

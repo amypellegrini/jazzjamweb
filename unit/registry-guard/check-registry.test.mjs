@@ -129,6 +129,24 @@ const fileCases = [
   ["an upper-case public registry tarball passes", 0, {
     "package.json": pkg({ dependencies: { a: "HTTPS://REGISTRY.NPMJS.ORG/a/-/a-1.0.0.tgz" } }),
   }],
+  // Every GitHub git spec form is allowed; other hosts are not
+  ["GitHub git specs in every form pass", 0, {
+    "package.json": pkg({
+      dependencies: {
+        a: "git+ssh://git@github.com:npm/cli.git#v1.0.27",
+        b: "git://github.com/npm/cli.git",
+        c: "ssh://git@github.com/npm/cli.git",
+        d: "git+ssh://git@github.com/npm/cli.git",
+        e: "https://codeload.github.com/npm/cli/tar.gz/v1.0.27",
+      },
+    }),
+  }],
+  ["a git+ssh spec on another host fails", 1, {
+    "package.json": pkg({ dependencies: { a: "git+ssh://git@git.private.example:team/a.git" } }),
+  }],
+  ["an ssh spec on a look-alike GitHub host fails", 1, {
+    "package.json": pkg({ dependencies: { a: "ssh://git@github.com.private.example/team/a.git" } }),
+  }],
 ];
 
 const installedCases = [

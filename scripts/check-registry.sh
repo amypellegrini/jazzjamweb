@@ -57,7 +57,13 @@ while IFS= read -r f; do
       ;;
     package.json | */package.json)
       bad=$(read_file "$f" | node -e '
-        const allowed = /^(https:\/\/registry\.npmjs\.org\/|git\+(ssh:\/\/git@|https:\/\/)github\.com\/|https:\/\/(codeload\.)?github\.com\/)/i;
+        // GitHub git specs: git+ssh:// and ssh:// (with / or the scp-style :), git+https://,
+        // git://, and GitHub tarball URLs. The host must end at the / or :, so a look-alike
+        // github.com.example host does not pass.
+        const allowed = new RegExp("^(https://registry\\.npmjs\\.org/" +
+          "|(git\\+)?ssh://git@github\\.com[:/]" +
+          "|git(\\+https)?://github\\.com/" +
+          "|https://(codeload\\.)?github\\.com/)", "i");
         const pkg = JSON.parse(require("fs").readFileSync(0, "utf8"));
         const out = [];
         // publishConfig may name a registry for every package or per scope (@x:registry).

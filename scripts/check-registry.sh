@@ -47,11 +47,15 @@ read_file() {
 #   (git+ssh:// and ssh:// with / or the scp-style :, git+https://, git://, and GitHub tarball
 #   URLs). Schemes and hosts match case-insensitively, as npm treats them; the host must end at
 #   the / or :, so a look-alike github.com.example host does not pass.
+#   isPublicRegistry: a registry setting naming the public registry, in any case, with or without
+#   the trailing slash.
 js_lib='
 const allowedUrl = (s) => new RegExp("^(https://registry\\.npmjs\\.org/" +
   "|(git\\+)?ssh://git@github\\.com[:/]" +
   "|git(\\+https)?://github\\.com/" +
   "|https://(codeload\\.)?github\\.com/)", "i").test(s);
+const isPublicRegistry = (s) =>
+  String(s).trim().replace(/\/+$/, "").toLowerCase() === "https://registry.npmjs.org";
 const hasScheme = (s) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(s);
 const readJson = () => {
   try { return JSON.parse(require("fs").readFileSync(0, "utf8")); }
@@ -96,7 +100,7 @@ while IFS= read -r f; do
         // Scoped keys are counted, not printed: the scope may name a private organisation.
         let scoped = 0;
         for (const [k, v] of Object.entries(pkg.publishConfig || {})) {
-          if (!/(^|:)registry$/.test(k) || v === "https://registry.npmjs.org/") continue;
+          if (!/(^|:)registry$/.test(k) || isPublicRegistry(v)) continue;
           if (k === "registry") out.push("publishConfig.registry");
           else scoped++;
         }
@@ -142,10 +146,10 @@ if [ "$mode" != "--message" ]; then
              -not -path '*/node_modules/*/node_modules/*' 2>/dev/null)
   # Only key names are printed: the values may name a private host.
   if [ -f "$root/package.json" ] && command -v npm >/dev/null 2>&1; then
-    bad=$(cd "$root" && npm config ls --json 2>/dev/null | node -e '
+    bad=$(cd "$root" && npm config ls --json 2>/dev/null | node -e "$js_lib"'
       const c = JSON.parse(require("fs").readFileSync(0, "utf8") || "{}");
       for (const [k, v] of Object.entries(c))
-        if (/(^|:)registry$/.test(k) && v !== "https://registry.npmjs.org/") console.log(k);' || true)
+        if (/(^|:)registry$/.test(k) && !isPublicRegistry(v)) console.log(k);' || true)
     if [ -n "$bad" ]; then
       echo "registry guard: npm's effective config here uses a registry other than $allowed for:" >&2
       printf '%s\n' "$bad" | sed 's/^/  /' >&2

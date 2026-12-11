@@ -163,6 +163,10 @@ const fileCases = [
   ["an upper-case private lockfile URL fails", 1, {
     "package-lock.json": lock({ "node_modules/a": fromRegistry("a", "HTTPS://npm.private.example") }),
   }],
+  // The public registry is the public registry with or without a trailing slash
+  ["publishConfig.registry without a trailing slash passes", 0, {
+    "package.json": pkg({ publishConfig: { registry: PUBLIC } }),
+  }],
 ];
 
 const installedCases = [
@@ -182,6 +186,10 @@ const installedCases = [
     untracked: {
       "node_modules/.package-lock.json": lock({ "node_modules/w": { resolved: "pkgs/w", link: true } }),
     },
+  }],
+  // The public registry is the public registry with or without a trailing slash
+  ["a user registry without a trailing slash passes", 0, {
+    userNpmrc: `registry=${PUBLIC}\n`,
   }],
 ];
 

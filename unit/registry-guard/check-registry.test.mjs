@@ -203,7 +203,7 @@ const installedCases = [
 test("tracked files", { concurrency: 8 }, async (t) => {
   for (const [name, expected, files] of fileCases) {
     for (const mode of FILE_MODES) {
-      await t.test(`${name} (${mode ?? "all"})`, async () => {
+      t.test(`${name} (${mode ?? "all"})`, async () => {
         const repo = await fixture({ files });
         try {
           const { code, stderr } = await repo.check(mode);
@@ -220,7 +220,7 @@ test("tracked files", { concurrency: 8 }, async (t) => {
 test("installed modules and npm config", { concurrency: 8 }, async (t) => {
   for (const [name, expected, spec] of installedCases) {
     for (const mode of [undefined, "--staged", "--installed"]) {
-      await t.test(`${name} (${mode ?? "all"})`, async () => {
+      t.test(`${name} (${mode ?? "all"})`, async () => {
         const repo = await fixture({ files: { "package.json": pkg() }, ...spec });
         try {
           const { code, stderr } = await repo.check(mode);

@@ -201,9 +201,11 @@ const installedCases = [
 ];
 
 test("tracked files", { concurrency: 8 }, async (t) => {
+  // Collect and await the subtests: Node 22 cancels any still running when this function returns.
+  const runs = [];
   for (const [name, expected, files] of fileCases) {
     for (const mode of FILE_MODES) {
-      t.test(`${name} (${mode ?? "all"})`, async () => {
+      runs.push(t.test(`${name} (${mode ?? "all"})`, async () => {
         const repo = await fixture({ files });
         try {
           const { code, stderr } = await repo.check(mode);
@@ -212,15 +214,17 @@ test("tracked files", { concurrency: 8 }, async (t) => {
         } finally {
           await repo.cleanup();
         }
-      });
+      }));
     }
   }
+  await Promise.all(runs);
 });
 
 test("installed modules and npm config", { concurrency: 8 }, async (t) => {
+  const runs = [];
   for (const [name, expected, spec] of installedCases) {
     for (const mode of [undefined, "--staged", "--installed"]) {
-      t.test(`${name} (${mode ?? "all"})`, async () => {
+      runs.push(t.test(`${name} (${mode ?? "all"})`, async () => {
         const repo = await fixture({ files: { "package.json": pkg() }, ...spec });
         try {
           const { code, stderr } = await repo.check(mode);
@@ -229,9 +233,10 @@ test("installed modules and npm config", { concurrency: 8 }, async (t) => {
         } finally {
           await repo.cleanup();
         }
-      });
+      }));
     }
   }
+  await Promise.all(runs);
 });
 
 test("an unparsable package.json reports one clean line naming the file", async () => {

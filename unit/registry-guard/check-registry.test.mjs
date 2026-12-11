@@ -562,3 +562,37 @@ test("without npm on PATH", { concurrency: 8 }, async (t) => {
   }
   await Promise.all(runs);
 });
+
+// Each hint names a fix that works at the level reported: the environment outranks every .npmrc,
+// and a project-level entry is fixed in the project .npmrc, not in ~/.npmrc.
+test("npm config hints match the level they report", { concurrency: 8 }, async (t) => {
+  const cases = [
+    ["a registry set in the environment", {
+      env: { npm_config_registry: `${PRIVATE}/` },
+    }, /^ {2}registry \(env config\)$/m, /npm_config_registry/, /project \.npmrc|~\/\.npmrc/],
+    ["a registry set in the project .npmrc", {
+      untracked: { ".npmrc": `registry=${PRIVATE}/\n` },
+    }, /^ {2}registry \(project config\)$/m, /in the project \.npmrc/, /~\/\.npmrc|npm_config_registry/],
+    ["a registry set in the user config", {
+      userNpmrc: `registry=${PRIVATE}/\n`,
+    }, /^ {2}registry \(user config\)$/m, /user config.*or in the project \.npmrc/s, /npm_config_registry/],
+    ["a scoped registry in the project .npmrc", {
+      untracked: { ".npmrc": `${SCOPE}:registry=${PRIVATE}/\n` },
+    }, /^ {2}1 scoped registry entry \(project config\)$/m, /from the project \.npmrc/, /~\/\.npmrc|user config/],
+    ["a scoped registry in the user config", {
+      userNpmrc: `${SCOPE}:registry=${PRIVATE}/\n`,
+    }, /^ {2}1 scoped registry entry \(user config\)$/m, /~\/\.npmrc, or the file NPM_CONFIG_USERCONFIG names/, /from the project \.npmrc/],
+  ];
+  const runs = [];
+  for (const [name, spec, finding, hint, wrongHint] of cases) {
+    runs.push(t.test(name, () => withFixture({ files: { "package.json": pkg() }, ...spec }, async (repo) => {
+      const { code, stderr } = await repo.check("--installed");
+      assert.equal(code, 1, stderr);
+      assert.match(stderr, finding);
+      assert.match(stderr, hint);
+      assert.doesNotMatch(stderr, wrongHint);
+      assert.doesNotMatch(stderr, LEAK);
+    })));
+  }
+  await Promise.all(runs);
+});

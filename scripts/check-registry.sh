@@ -11,7 +11,8 @@
 #      bitbucket:) fails in any form, as does any URL outside the public registry or GitHub
 #   4. an installed node_modules (its .package-lock.json) holds a package resolved from
 #      outside the public registry, or npm's effective config here points a registry or a
-#      scope at another host (a scoped ~/.npmrc entry beats the project .npmrc)
+#      scope at another host (a scoped ~/.npmrc entry beats the project's registry= line for
+#      that scope)
 #   5. (hooks only) a staged change matches a pattern in the local, untracked
 #      deny-list at ${GIT_DENYLIST:-$HOME/.config/git/denylist}
 #      (one extended regex per line, matched case-insensitively; # comments)
@@ -231,9 +232,13 @@ if [ "$mode" != "--message" ]; then
     status=1
   else
     cfg_text=$(cd "$root" && npm config ls 2>/dev/null || true)
-    bad=$(CFG_JSON="$cfg_json" CFG_TEXT="$cfg_text" node -e "$js_lib"'
+    # Prints each finding, then a hint for each level found that names a fix working at that
+    # level: the environment outranks every .npmrc, the project .npmrc outranks the user,
+    # global and builtin ones, and no level's registry= line overrides a scoped entry.
+    bad=$(CFG_JSON="$cfg_json" CFG_TEXT="$cfg_text" ALLOWED="$allowed" node -e "$js_lib"'
       let c;
       try { c = JSON.parse(process.env.CFG_JSON); } catch { console.log("!invalid"); process.exit(0); }
+      const allowed = process.env.ALLOWED;
       const level = {};
       let cur = "unknown";
       for (const line of (process.env.CFG_TEXT || "").split("\n")) {
@@ -242,28 +247,41 @@ if [ "$mode" != "--message" ]; then
         const m = line.match(/^"?([^";=\s][^"=\s]*)"? = /);
         if (m) level[m[1]] = cur;
       }
+      const plain = [];
       const scoped = new Map();
       for (const [k, v] of Object.entries(c)) {
         if (!/(^|:)registry$/.test(k) || isPublicRegistry(v)) continue;
-        const at = (level[k] || "unknown") + " config";
-        if (k === "registry") console.log("registry (" + at + ")");
+        const at = level[k] || "unknown";
+        if (k === "registry") plain.push(at);
         else scoped.set(at, (scoped.get(at) || 0) + 1);
       }
+      const where = {
+        user: "the user config (~/.npmrc, or the file NPM_CONFIG_USERCONFIG names)",
+        global: "the global config ($PREFIX/etc/npmrc, or the file NPM_CONFIG_GLOBALCONFIG names)",
+        builtin: "the builtin config (the npmrc in npm\u2019s own install directory)",
+      };
+      const lines = [];
+      for (const at of plain) lines.push("  registry (" + at + " config)");
       for (const [at, n] of scoped)
-        console.log(n + " scoped registry entr" + (n === 1 ? "y" : "ies") + " (" + at + ")");')
+        lines.push("  " + n + " scoped registry entr" + (n === 1 ? "y" : "ies") + " (" + at + " config)");
+      for (const at of plain) {
+        if (at === "env") lines.push("  Unset npm_config_registry (or set it to " + allowed + "): the environment outranks every .npmrc.");
+        else if (at === "project") lines.push("  Set registry=" + allowed + " in the project .npmrc.");
+        else if (where[at]) lines.push("  Set registry=" + allowed + " in " + where[at] + ", or in the project .npmrc, which outranks it.");
+        else lines.push("  Set registry=" + allowed + " at the level named.");
+      }
+      for (const at of scoped.keys()) {
+        if (at === "env") lines.push("  Unset the npm_config_@scope:registry variables: the environment outranks every .npmrc.");
+        else if (at === "project") lines.push("  Remove the scoped (@scope:registry) entries from the project .npmrc, which may only hold the registry= line.");
+        else lines.push("  Remove the scoped (@scope:registry) entries from " + (where[at] || "the level named") +
+          ". The project .npmrc cannot override them: its registry= line does not apply to a scope with its own registry, and it may hold nothing else.");
+      }
+      console.log(lines.join("\n"));')
     if invalid_json "$bad" "npm's effective config"; then
       :
     elif [ -n "$bad" ]; then
       echo "registry guard: npm's effective config here uses a registry other than $allowed:" >&2
-      printf '%s\n' "$bad" | sed 's/^/  /' >&2
-      if printf '%s\n' "$bad" | grep -q '^registry '; then
-        echo "  Set registry=$allowed at the level named, or in the project .npmrc." >&2
-      fi
-      if printf '%s\n' "$bad" | grep -q 'scoped'; then
-        echo "  Scoped (@scope:registry) entries cannot be overridden from this repo, since the" >&2
-        echo "  project .npmrc may only hold the registry= line. Remove them at the level named" >&2
-        echo "  (user config: ~/.npmrc, or the file NPM_CONFIG_USERCONFIG names)." >&2
-      fi
+      printf '%s\n' "$bad" >&2
       status=1
     fi
   fi

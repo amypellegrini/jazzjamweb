@@ -27,7 +27,8 @@
 #
 # Checks 1-3 run on tracked (or staged) files. Check 4 runs in every mode but --message: its
 # node_modules half finds nothing to check where nothing is installed (the CI guard job), while
-# its npm-config half always runs, against the runner's own npm config in CI.
+# its npm-config half always runs, against the runner's own npm config in CI. Without npm on
+# PATH that half cannot run: CI and --installed then fail; --staged only says so.
 set -euo pipefail
 
 mode="${1:-all}"
@@ -206,8 +207,16 @@ if [ "$mode" != "--message" ]; then
   # only attributes each key to the config level that sets it (user, project, env, ...).
   # It runs from the repo root whether or not a package.json is there: the user, global and env
   # levels apply to every npm run in this checkout. It is never skipped silently.
+  # Without npm the config check cannot run. CI and --installed exist to run it, so they fail
+  # closed; pre-commit still checked the staged files, and no npm here means no npm config can
+  # have shaped them, so it only notes the gap.
   if ! command -v npm >/dev/null 2>&1; then
-    echo "registry guard: npm not found, so npm's effective config was not checked" >&2
+    if [ "$mode" = "--staged" ]; then
+      echo "registry guard: npm not found, so npm's effective config was not checked" >&2
+    else
+      echo "registry guard: npm not found, so npm's effective config could not be checked" >&2
+      status=1
+    fi
   elif ! cfg_json=$(cd "$root" && npm config ls --json 2>/dev/null); then
     echo "registry guard: could not read npm's effective config (npm config ls failed)" >&2
     status=1

@@ -70,6 +70,18 @@ async function isolatedNpm() {
 }
 const PATH = await isolatedNpm();
 
+// A PATH with node, git and the tools the script uses, but no npm.
+async function pathWithoutNpm() {
+  const bin = path.join(shared, "no-npm-bin");
+  await mkdir(bin);
+  await symlink(process.execPath, path.join(bin, "node"));
+  for (const tool of ["git", "cat", "sed", "grep", "head", "cut", "find", "tr", "dirname", "sort"]) {
+    await symlink(onPath(tool), path.join(bin, tool));
+  }
+  return bin;
+}
+const NO_NPM_PATH = await pathWithoutNpm();
+
 /**
  * Build a fixture repo. If building it fails, its directory is removed before the error is thrown.
  * @param {object} spec
@@ -507,5 +519,28 @@ test("the deny-list", { concurrency: 8 }, async (t) => {
       const { code, stderr } = await repo.check("--message", file);
       assert.equal(code, 0, stderr);
     })));
+  await Promise.all(runs);
+});
+
+test("without npm on PATH", { concurrency: 8 }, async (t) => {
+  const cases = [
+    // CI and --installed exist to check the installed tree and npm's config: fail closed.
+    ["CI mode fails closed", undefined, 1],
+    ["--installed fails closed", "--installed", 1],
+    // Pre-commit still checks the staged files; with no npm here, no npm config can reach them.
+    ["--staged passes with a notice", "--staged", 0],
+  ];
+  const runs = [];
+  for (const [name, mode, expected] of cases) {
+    runs.push(t.test(name, () => withFixture(
+      { files: { "package.json": pkg() }, env: { PATH: NO_NPM_PATH } },
+      async (repo) => {
+        const { code, stderr } = await repo.check(mode);
+        assert.equal(code, expected, stderr);
+        assert.match(stderr, /^registry guard: npm not found/m);
+        assert.equal(stderr.trim().split("\n").length, 1, stderr);
+      },
+    )));
+  }
   await Promise.all(runs);
 });

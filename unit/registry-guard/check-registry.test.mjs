@@ -293,6 +293,19 @@ const fileCases = [
   ["bundleDependencies: true passes", 0, {
     "package.json": pkg({ bundleDependencies: true }),
   }],
+  // Paths git would C-quote (non-ASCII bytes) or that hold spaces are still checked
+  ["a private lockfile under a non-ASCII directory fails", 1, {
+    "café/package-lock.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),
+  }, /café\/package-lock\.json resolves packages/],
+  ["a private package.json under a non-ASCII directory fails", 1, {
+    "café/package.json": pkg({ dependencies: { a: `${PRIVATE}/a.tgz` } }),
+  }, /café\/package\.json points at/],
+  ["an .npmrc under a non-ASCII directory with another key fails", 1, {
+    "café/.npmrc": "always-auth=true\n",
+  }, /café\/\.npmrc may only contain/],
+  ["a private package.json under a directory with spaces fails", 1, {
+    "my app/package.json": pkg({ dependencies: { a: `${PRIVATE}/a.tgz` } }),
+  }, /my app\/package\.json points at/],
   // Unparsable JSON fails closed without echoing the file
   ["an unparsable package.json fails", 1, {
     "package.json": '{ "name": "fixture", "token": "LEAKMARKER" ',

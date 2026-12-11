@@ -34,13 +34,15 @@ mode="${1:-all}"
 allowed='https://registry.npmjs.org/'
 status=0
 
+# NUL-delimited, so git never C-quotes a path (it does for non-ASCII bytes, which would then
+# match no pattern below and be skipped).
 list_files() {
   if [ "$mode" = "--message" ] || [ "$mode" = "--installed" ]; then
     return 0 # a message gets only the deny-list; --installed checks no tracked files
   elif [ "$mode" = "--staged" ]; then
-    git diff --cached --name-only --diff-filter=ACMR
+    git diff --cached --name-only -z --diff-filter=ACMR
   else
-    git ls-files
+    git ls-files -z
   fi
 }
 
@@ -125,7 +127,7 @@ lock_outside_registry() {
     console.log(out.join("\n"));'
 }
 
-while IFS= read -r f; do
+while IFS= read -r -d '' f; do
   [ -n "$f" ] || continue
   case "$f" in
     package-lock.json | */package-lock.json)

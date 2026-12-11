@@ -120,20 +120,34 @@ const readJson = () => {
 };
 '
 
-# Reads a package-lock.json (or node_modules/.package-lock.json) on stdin and prints the path of
-# every entry resolved outside the allowed sources; URLs are not printed. Accepted: allowedUrl,
-# file: paths, and workspace links (link: true with a relative path and no scheme).
+# Reads a package-lock.json (or node_modules/.package-lock.json) on stdin and prints the location
+# of every entry resolved outside the allowed sources; URLs are not printed. Accepted: allowedUrl,
+# file: paths, and workspace links (link: true with a relative path and no scheme). The lockfile
+# is walked by its structure, so only an entry's own resolved field is read: each entry of
+# "packages" (v2, v3) and each entry of the nested "dependencies" tree (v1, v2), never the
+# dependency maps inside an entry, where a package may be named "resolved".
 lock_outside_registry() {
   node -e "$js_lib"'
+    const lock = readJson();
     const out = [];
-    const walk = (where, v) => {
-      if (!v || typeof v !== "object") return;
+    const entryOk = (v) => {
       const r = v.resolved;
-      if (typeof r === "string" && !(allowedUrl(r) || /^file:/i.test(r) ||
-          (v.link === true && !hasScheme(r)))) out.push(where);
-      for (const [k, x] of Object.entries(v)) if (x && typeof x === "object") walk(k, x);
+      return typeof r !== "string" || allowedUrl(r) || /^file:/i.test(r) ||
+        (v.link === true && !hasScheme(r));
     };
-    walk("(root)", readJson());
+    const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+    if (isObj(lock.packages))
+      for (const [k, v] of Object.entries(lock.packages))
+        if (isObj(v) && !entryOk(v)) out.push(k === "" ? "(root)" : k);
+    const tree = (where, deps) => {
+      if (!isObj(deps)) return;
+      for (const [name, v] of Object.entries(deps)) {
+        if (!isObj(v)) continue;
+        if (!entryOk(v)) out.push(where + name);
+        tree(where + name + ".dependencies.", v.dependencies);
+      }
+    };
+    tree("dependencies.", lock.dependencies);
     console.log(out.map(redact).join("\n"));'
 }
 

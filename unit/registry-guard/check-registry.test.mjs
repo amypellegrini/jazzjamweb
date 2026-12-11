@@ -329,6 +329,26 @@ const fileCases = [
     "package.json": pkg(),
     ".npmrc": text,
   }, /registry guard: \.npmrc may only contain registry=/]),
+  // Only an entry's own resolved field is a resolved URL: a dependency named "resolved" is not
+  ["a dependency named resolved in the lockfile root entry passes", 0, {
+    "package-lock.json": {
+      ...lock({ "node_modules/resolved": fromRegistry("resolved") }),
+      packages: {
+        "": { name: "fixture", version: "1.0.0", dependencies: { resolved: "^1.0.0" } },
+        "node_modules/resolved": fromRegistry("resolved"),
+        "node_modules/b": { ...fromRegistry("b"), dependencies: { resolved: "^1.0.0" } },
+      },
+    },
+  }],
+  ["a dependency named resolved in a lockfile v1 tree passes", 0, {
+    "package-lock.json": {
+      name: "fixture", version: "1.0.0", lockfileVersion: 1,
+      dependencies: {
+        resolved: fromRegistry("resolved"),
+        b: { ...fromRegistry("b"), requires: { resolved: "^1.0.0" } },
+      },
+    },
+  }],
   // Paths git would C-quote (non-ASCII bytes) or that hold spaces are still checked
   ["a private lockfile under a non-ASCII directory fails", 1, {
     "café/package-lock.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),

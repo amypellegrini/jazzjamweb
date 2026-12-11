@@ -1,7 +1,8 @@
-import { test } from "node:test";
+import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { existsSync, realpathSync } from "node:fs";
+import { mkdtemp, mkdir, writeFile, rm, readdir, symlink, chmod } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -9,17 +10,24 @@ import { promisify } from "node:util";
 // Fixture-driven tests for scripts/check-registry.sh. Each case builds a throwaway Git repo in
 // the OS temp dir, stages its files, and runs the real script there. Nothing touches the
 // network or this machine's npm config: HOME, the user and global npmrc, and the deny-list are
-// all pointed into the fixture, and inherited npm_config_* variables are dropped.
+// all pointed into the fixture, inherited npm_config_* variables are dropped, npm's builtin
+// config is replaced by an empty one (see isolatedNpm), and a package.json above each fixture
+// repo stops npm's project-root search there.
 // REGISTRY_GUARD_BASH picks the shell (default /bin/bash, which is bash 3.2 on macOS).
+// REGISTRY_GUARD_SCRIPT runs another copy of the script (used to prove the tests bite).
 
 const run = promisify(execFile);
-const script = path.join(import.meta.dirname, "../../scripts/check-registry.sh");
+const script =
+  process.env.REGISTRY_GUARD_SCRIPT ||
+  path.join(import.meta.dirname, "../../scripts/check-registry.sh");
 const bash = process.env.REGISTRY_GUARD_BASH || "/bin/bash";
 
 // Placeholders only: never a real private host or scope.
 const PRIVATE = "https://npm.private.example";
 const SCOPE = "@acme";
 const PUBLIC = "https://registry.npmjs.org";
+// Nothing the fixtures use to stand for a private host, scope or secret may reach stderr.
+const LEAK = /npm\.private\.example|git\.private\.example|acme|LEAKMARKER/i;
 
 const baseEnv = Object.fromEntries(
   Object.entries(process.env).filter(
@@ -27,19 +35,67 @@ const baseEnv = Object.fromEntries(
   ),
 );
 
+const onPath = (name) => {
+  for (const dir of (process.env.PATH || "").split(path.delimiter)) {
+    const file = path.join(dir, name);
+    if (dir && existsSync(file)) return file;
+  }
+  throw new Error(`${name} is not on PATH`);
+};
+
+// Shared by every case, removed after the run.
+const shared = await mkdtemp(path.join(tmpdir(), "registry-guard-shared-"));
+after(() => rm(shared, { recursive: true, force: true }));
+
+// npm reads a "builtin" config from <npm root>/npmrc, and no setting redirects it. This builds a
+// copy of npm's root out of symlinks, without that file, and puts an npm on PATH that runs it with
+// --preserve-symlinks, so npm resolves its root (and the builtin npmrc) inside the copy.
+async function isolatedNpm() {
+  const root = path.dirname(path.dirname(realpathSync(onPath("npm"))));
+  if (!existsSync(path.join(root, "bin", "npm-cli.js"))) throw new Error(`no npm-cli.js in ${root}`);
+  const copy = path.join(shared, "npm");
+  await mkdir(copy);
+  for (const entry of await readdir(root)) {
+    if (entry !== "npmrc") await symlink(path.join(root, entry), path.join(copy, entry));
+  }
+  const bin = path.join(shared, "bin");
+  await mkdir(bin);
+  const cli = path.join(copy, "bin", "npm-cli.js");
+  await writeFile(
+    path.join(bin, "npm"),
+    `#!/bin/sh\nexec "${process.execPath}" --preserve-symlinks --preserve-symlinks-main "${cli}" "$@"\n`,
+  );
+  await chmod(path.join(bin, "npm"), 0o755);
+  return `${bin}${path.delimiter}${process.env.PATH}`;
+}
+const PATH = await isolatedNpm();
+
 /**
- * Build a fixture repo.
+ * Build a fixture repo. If building it fails, its directory is removed before the error is thrown.
  * @param {object} spec
  * @param {Record<string, unknown>} [spec.files] tracked (staged) files; objects are JSON-encoded
  * @param {Record<string, unknown>} [spec.untracked] files written but not staged (node_modules)
  * @param {string} [spec.userNpmrc] contents of the user-level npmrc
+ * @param {string} [spec.denylist] contents of the deny-list (absent when undefined)
+ * @param {Record<string, string>} [spec.env] extra environment for the script
  */
-async function fixture({ files = {}, untracked = {}, userNpmrc = "" } = {}) {
+async function fixture({ files = {}, untracked = {}, userNpmrc = "", denylist, env: extra = {} } = {}) {
   const dir = await mkdtemp(path.join(tmpdir(), "registry-guard-"));
+  try {
+    return await build(dir, { files, untracked, userNpmrc, denylist, extra });
+  } catch (err) {
+    await rm(dir, { recursive: true, force: true });
+    throw err;
+  }
+}
+
+async function build(dir, { files, untracked, userNpmrc, denylist, extra }) {
   const repo = path.join(dir, "repo");
   const home = path.join(dir, "home");
   await mkdir(repo);
   await mkdir(home);
+  // npm walks up from the repo looking for a project root; stop it here, inside the fixture.
+  await writeFile(path.join(dir, "package.json"), "{}\n");
   const write = async (rel, content) => {
     const file = path.join(repo, rel);
     await mkdir(path.dirname(file), { recursive: true });
@@ -49,23 +105,29 @@ async function fixture({ files = {}, untracked = {}, userNpmrc = "" } = {}) {
   for (const [rel, content] of Object.entries(untracked)) await write(rel, content);
   await writeFile(path.join(home, "user.npmrc"), userNpmrc);
   await writeFile(path.join(home, "global.npmrc"), "");
+  if (denylist !== undefined) await writeFile(path.join(home, "denylist"), denylist);
   const env = {
     ...baseEnv,
+    PATH,
     HOME: home,
     NPM_CONFIG_USERCONFIG: path.join(home, "user.npmrc"),
     NPM_CONFIG_GLOBALCONFIG: path.join(home, "global.npmrc"),
-    GIT_DENYLIST: path.join(home, "no-denylist"),
+    GIT_DENYLIST: path.join(home, "denylist"),
     GIT_CONFIG_GLOBAL: path.join(home, "gitconfig"),
     GIT_CONFIG_NOSYSTEM: "1",
+    ...extra,
   };
   await run("git", ["init", "-q"], { cwd: repo, env });
   const tracked = Object.keys(files);
-  if (tracked.length) await run("git", ["add", "--", ...tracked], { cwd: repo, env });
+  if (tracked.length) await run("git", ["add", "-f", "--", ...tracked], { cwd: repo, env });
   return {
-    async check(mode) {
-      const args = mode ? [script, mode] : [script];
+    repo,
+    home,
+    env,
+    git: (...args) => run("git", args, { cwd: repo, env }),
+    async check(...args) {
       try {
-        const { stderr } = await run(bash, args, { cwd: repo, env });
+        const { stderr } = await run(bash, [script, ...args.filter(Boolean)], { cwd: repo, env });
         return { code: 0, stderr };
       } catch (err) {
         if (typeof err.code !== "number") throw err;
@@ -74,6 +136,16 @@ async function fixture({ files = {}, untracked = {}, userNpmrc = "" } = {}) {
     },
     cleanup: () => rm(dir, { recursive: true, force: true }),
   };
+}
+
+// Runs fn against a fixture and always removes it.
+async function withFixture(spec, fn) {
+  const repo = await fixture(spec);
+  try {
+    return await fn(repo);
+  } finally {
+    await repo.cleanup();
+  }
 }
 
 const pkg = (extra = {}) => ({ name: "fixture", version: "1.0.0", ...extra });
@@ -281,4 +353,15 @@ test("npm config is checked when package.json lives only in a subdirectory", asy
   } finally {
     await repo.cleanup();
   }
+});
+
+test("fixtures run an npm whose builtin config and project root are inside the fixture", async () => {
+  await withFixture({ files: { "app/package.json": pkg() } }, async (repo) => {
+    const { stdout } = await run("npm", ["config", "ls"], { cwd: repo.repo, env: repo.env });
+    const builtin = stdout.match(/^; "builtin" config from (.*)$/m);
+    if (builtin) assert.ok(builtin[1].startsWith(shared), stdout);
+    const prefix = stdout.match(/^; npm local prefix = (.*)$/m);
+    assert.ok(prefix, stdout);
+    assert.equal(realpathSync(prefix[1]), realpathSync(path.dirname(repo.repo)), stdout);
+  });
 });

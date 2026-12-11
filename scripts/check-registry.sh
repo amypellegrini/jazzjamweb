@@ -17,7 +17,8 @@
 #      (one extended regex per line, matched case-insensitively; # comments)
 #
 # A package.json or lockfile that is not a JSON object fails too. Checks 1-4 print where a
-# problem is (file, key path, config level), never a registry URL or a scoped registry key.
+# problem is (file, key path, config level), never a registry URL or a scoped registry key; a
+# scope in a printed path or key is shown as @…/ (node_modules/@…/a, dependencies.@…/a).
 #
 # Usage:
 #   scripts/check-registry.sh            check every tracked file (CI)
@@ -46,6 +47,10 @@ list_files() {
     git ls-files -z
   fi
 }
+
+# The same redaction for file paths, which can hold a scope directory too.
+ellipsis=$(printf '\342\200\246')
+redact() { printf '%s' "$1" | LC_ALL=C sed "s#@[^/]*/#@$ellipsis/#g"; }
 
 read_file() {
   if [ "$mode" = "--staged" ]; then git show ":$1"; else cat "$1"; fi
@@ -80,6 +85,8 @@ const allowedUrl = (s) => new RegExp("^(https://registry\\.npmjs\\.org/" +
   "|https://(codeload\\.)?github\\.com/)", "i").test(s);
 const isPublicRegistry = (s) =>
   String(s).trim().replace(/\/+$/, "").toLowerCase() === "https://registry.npmjs.org";
+// A scope may name a private organisation: every location printed shows @…/ in its place.
+const redact = (s) => String(s).replace(/@[^\/]*\//g, "@\u2026/");
 const hasScheme = (s) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(s);
 const registrySpec = (s) => /^[\w.!~*()^<>=|+\s-]*$/.test(s);
 const PKG_NAME = /^(@[a-z0-9][\w.~-]*\/)?[a-z0-9][\w.~-]*$/i;
@@ -125,18 +132,19 @@ lock_outside_registry() {
       for (const [k, x] of Object.entries(v)) if (x && typeof x === "object") walk(k, x);
     };
     walk("(root)", readJson());
-    console.log(out.join("\n"));'
+    console.log(out.map(redact).join("\n"));'
 }
 
 while IFS= read -r -d '' f; do
   [ -n "$f" ] || continue
+  shown=$(redact "$f")
   case "$f" in
     package-lock.json | */package-lock.json)
       bad=$(read_file "$f" | lock_outside_registry)
-      if invalid_json "$bad" "$f"; then
+      if invalid_json "$bad" "$shown"; then
         :
       elif [ -n "$bad" ]; then
-        echo "registry guard: $f resolves packages outside $allowed:" >&2
+        echo "registry guard: $shown resolves packages outside $allowed:" >&2
         printf '%s\n' "$bad" | sed 's/^/  /' | head -5 >&2
         echo "  Regenerate it with: npm install --registry=$allowed" >&2
         status=1
@@ -169,11 +177,11 @@ while IFS= read -r -d '' f; do
         for (const key of ["bundleDependencies", "bundledDependencies"])
           if (Array.isArray(pkg[key]))
             pkg[key].forEach((n, i) => { if (!PKG_NAME.test(String(n))) out.push(key + "." + i); });
-        console.log(out.join("\n"));')
-      if invalid_json "$bad" "$f"; then
+        console.log(out.map(redact).join("\n"));')
+      if invalid_json "$bad" "$shown"; then
         :
       elif [ -n "$bad" ]; then
-        echo "registry guard: $f points at a registry outside $allowed:" >&2
+        echo "registry guard: $shown points at a registry outside $allowed:" >&2
         printf '%s\n' "$bad" | sed 's/^/  /' | head -5 >&2
         status=1
       fi
@@ -181,7 +189,7 @@ while IFS= read -r -d '' f; do
     .npmrc | */.npmrc)
       bad=$(read_file "$f" | grep -vE '^[[:space:]]*(#.*)?$' | grep -vxF "registry=$allowed" || true)
       if [ -n "$bad" ]; then
-        echo "registry guard: $f may only contain registry=$allowed" >&2
+        echo "registry guard: $shown may only contain registry=$allowed" >&2
         status=1
       fi
       ;;
@@ -193,10 +201,11 @@ if [ "$mode" != "--message" ]; then
   root=$(git rev-parse --show-toplevel)
   while IFS= read -r lock; do
     bad=$(lock_outside_registry < "$lock")
-    if invalid_json "$bad" "${lock#"$root"/}"; then
+    shown=$(redact "${lock#"$root"/}")
+    if invalid_json "$bad" "$shown"; then
       :
     elif [ -n "$bad" ]; then
-      echo "registry guard: ${lock#"$root"/} lists packages installed from outside $allowed" >&2
+      echo "registry guard: $shown lists packages installed from outside $allowed" >&2
       echo "  Reinstall with: npm ci --registry=$allowed" >&2
       status=1
     fi

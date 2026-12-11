@@ -318,6 +318,19 @@ const fileCases = [
   ["a private package.json under a directory with spaces fails", 1, {
     "my app/package.json": pkg({ dependencies: { a: `${PRIVATE}/a.tgz` } }),
   }, /my app\/package\.json points at/],
+  // Scope names are redacted wherever a failing entry is located
+  ["a scoped lockfile entry is located without naming its scope", 1, {
+    "package-lock.json": lock({ [`node_modules/${SCOPE}/a`]: fromRegistry(`${SCOPE}/a`, PRIVATE) }),
+  }, /^ {2}node_modules\/@…\/a$/m],
+  ["a scoped dependency is located without naming its scope", 1, {
+    "package.json": pkg({ dependencies: { [`${SCOPE}/a`]: "git@git.private.example:team/a.git" } }),
+  }, /^ {2}dependencies\.@…\/a$/m],
+  ["a scoped override is located without naming its scope", 1, {
+    "package.json": pkg({ overrides: { [`${SCOPE}/a`]: { [`${SCOPE}/b`]: "gitlab:team/b" } } }),
+  }, /^ {2}overrides\.@…\/a\.@…\/b$/m],
+  ["a file under a scoped directory is named without the scope", 1, {
+    [`packages/${SCOPE}/a/package.json`]: pkg({ dependencies: { a: `${PRIVATE}/a.tgz` } }),
+  }, /packages\/@…\/a\/package\.json points at/],
   // Unparsable JSON fails closed without echoing the file
   ["an unparsable package.json fails", 1, {
     "package.json": '{ "name": "fixture", "token": "LEAKMARKER" ',
@@ -334,6 +347,11 @@ const installedCases = [
   ["a private installed tree fails", 1, {
     untracked: {
       "node_modules/.package-lock.json": lock({ "node_modules/a": fromRegistry("a", PRIVATE) }),
+    },
+  }],
+  ["a private scoped installed package fails without naming its scope", 1, {
+    untracked: {
+      "node_modules/.package-lock.json": lock({ [`node_modules/${SCOPE}/a`]: fromRegistry(`${SCOPE}/a`, PRIVATE) }),
     },
   }],
   ["a scoped user registry fails", 1, {
@@ -362,7 +380,7 @@ test("tracked files", { concurrency: 8 }, async (t) => {
           const { code, stderr } = await repo.check(mode);
           assert.equal(code, expected, stderr);
           if (message) assert.match(stderr, message);
-          assert.doesNotMatch(stderr, /npm\.private\.example|LEAKMARKER/i, "no values printed");
+          assert.doesNotMatch(stderr, LEAK, "no private host, scope or value printed");
         } finally {
           await repo.cleanup();
         }
@@ -381,7 +399,7 @@ test("installed modules and npm config", { concurrency: 8 }, async (t) => {
         try {
           const { code, stderr } = await repo.check(mode);
           assert.equal(code, expected, stderr);
-          assert.doesNotMatch(stderr, /npm\.private\.example/i, "no values printed");
+          assert.doesNotMatch(stderr, LEAK, "no private host, scope or value printed");
         } finally {
           await repo.cleanup();
         }

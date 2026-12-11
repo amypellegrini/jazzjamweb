@@ -6,8 +6,9 @@
 #      https://registry.npmjs.org/, a GitHub git URL, a local file: path, or a workspace link
 #   2. an .npmrc sets anything other than registry=https://registry.npmjs.org/
 #   3. a package.json sets a publishConfig registry (plain or @scope:registry) outside the
-#      public registry, or names a dependency, override or resolution by a URL outside the
-#      public registry or GitHub
+#      public registry, or gives a dependency, override or resolution a spec that is not on the
+#      allow-list (specAllowed below): a non-GitHub git host or hosted-git shortcut (gitlab:,
+#      bitbucket:) fails in any form, as does any URL outside the public registry or GitHub
 #   4. an installed node_modules (its .package-lock.json) holds a package resolved from
 #      outside the public registry, or npm's effective config here points a registry or a
 #      scope at another host (a scoped ~/.npmrc entry beats the project .npmrc)
@@ -59,17 +60,46 @@ invalid_json() { # <bad> <label>
 #   allowedUrl: the public registry, or a GitHub git spec in any form npm accepts
 #   (git+ssh:// and ssh:// with / or the scp-style :, git+https://, git://, and GitHub tarball
 #   URLs). Schemes and hosts match case-insensitively, as npm treats them; the host must end at
-#   the / or :, so a look-alike github.com.example host does not pass.
+#   the / (or, for ssh, at a :port or scp path with no @ before the next /), so neither a
+#   look-alike github.com.example host nor a github.com:22@other.host userinfo trick passes.
 #   isPublicRegistry: a registry setting naming the public registry, in any case, with or without
 #   the trailing slash.
+#   specAllowed: an allow-list of what a dependency spec may be: a semver range, version or
+#   dist-tag (no : / @ #, so no host); an npm: alias whose target is one of those; a local path
+#   (file:, link:, portal:, workspace:, ./, ../, ~/, /) with no host; a "$name" override
+#   reference; a GitHub shortcut (github:owner/repo, gist:id, bare owner/repo, whose owner is a
+#   valid GitHub name); an scp-style git@github.com:owner/repo; or an allowedUrl. Anything else,
+#   such as gitlab:, bitbucket:, ftp://, git+file:// or another host in any form, fails.
 js_lib='
 const allowedUrl = (s) => new RegExp("^(https://registry\\.npmjs\\.org/" +
-  "|(git\\+)?ssh://git@github\\.com[:/]" +
+  "|(git\\+)?ssh://git@github\\.com(:[^@/\\s]*)?/" +
   "|git(\\+https)?://github\\.com/" +
   "|https://(codeload\\.)?github\\.com/)", "i").test(s);
 const isPublicRegistry = (s) =>
   String(s).trim().replace(/\/+$/, "").toLowerCase() === "https://registry.npmjs.org";
 const hasScheme = (s) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(s);
+const registrySpec = (s) => /^[\w.!~*()^<>=|+\s-]*$/.test(s);
+const PKG_NAME = /^(@[a-z0-9][\w.~-]*\/)?[a-z0-9][\w.~-]*$/i;
+const localRest = (r) => /^\/\/(localhost)?\//i.test(r) ||
+  (!/^[\/\\]{2}/.test(r) && !/^[a-z][a-z0-9+.-]+:/i.test(r));
+const localSpec = (s) => {
+  const m = /^(file|link|portal|workspace):([\s\S]*)$/i.exec(s);
+  if (m) return localRest(m[2]);
+  return /^(\.|~\/|[\/\\](?![\/\\])|[a-z]:[\/\\](?![\/\\]))/i.test(s);
+};
+const githubShortcut = (s) =>
+  /^((github:)?[a-z0-9-]+\/[\w.-]+|gist:([a-z0-9-]+\/)?[a-z0-9]+)(#.*)?$/i.test(s) ||
+  /^git@github\.com:[^@\/\s]+\//i.test(s);
+const specAllowed = (raw) => {
+  const s = String(raw).trim();
+  if (registrySpec(s) || localSpec(s) || githubShortcut(s) || allowedUrl(s)) return true;
+  if (/^\$(@[^\s\/:@]+\/)?[^\s\/:@]+$/.test(s)) return true;
+  const alias = /^npm:([\s\S]*)$/i.exec(s);
+  if (!alias) return false;
+  const at = alias[1].indexOf("@", 1);
+  const name = at < 0 ? alias[1] : alias[1].slice(0, at);
+  return PKG_NAME.test(name) && registrySpec(at < 0 ? "" : alias[1].slice(at + 1));
+};
 const readJson = () => {
   let v;
   try { v = JSON.parse(require("fs").readFileSync(0, "utf8")); } catch {}
@@ -124,14 +154,18 @@ while IFS= read -r f; do
         if (scoped) out.push("publishConfig: " + scoped + " scoped registry entr" + (scoped === 1 ? "y" : "ies"));
         const walk = (where, v) => {
           if (typeof v === "string") {
-            if (/^(https?|git\+https?|git\+ssh|git|ssh):/i.test(v) && !allowedUrl(v)) out.push(where);
+            if (!specAllowed(v)) out.push(where);
           } else if (v && typeof v === "object") {
             for (const [k, x] of Object.entries(v)) walk(where + "." + k, x);
           }
         };
         for (const key of ["dependencies", "devDependencies", "optionalDependencies",
-                           "peerDependencies", "bundleDependencies", "overrides", "resolutions"])
+                           "peerDependencies", "overrides", "resolutions"])
           walk(key, pkg[key]);
+        // bundleDependencies lists package names, not specs.
+        for (const key of ["bundleDependencies", "bundledDependencies"])
+          if (Array.isArray(pkg[key]))
+            pkg[key].forEach((n, i) => { if (!PKG_NAME.test(String(n))) out.push(key + "." + i); });
         console.log(out.join("\n"));')
       if invalid_json "$bad" "$f"; then
         :

@@ -239,6 +239,60 @@ const fileCases = [
   ["publishConfig.registry without a trailing slash passes", 0, {
     "package.json": pkg({ publishConfig: { registry: PUBLIC } }),
   }],
+  // Dependency specs are an allow-list: registry specs, npm aliases to them, local paths,
+  // GitHub shortcuts, and URLs on the public registry or GitHub. Anything else carrying a host
+  // fails, whatever its scheme.
+  ...[
+    "gitlab:team/a",
+    "bitbucket:team/a",
+    "git+ftp://npm.private.example/a.git",
+    "git+file://git.private.example/a.git",
+    "ftp://npm.private.example/a.tgz",
+    "git@git.private.example:team/a.git",
+    "  https://npm.private.example/a/-/a-1.0.0.tgz",
+    "git+ssh://git@github.com:22@npm.private.example/team/a.git",
+    "ssh://git@github.com:22@npm.private.example/team/a.git",
+    "https://registry.npmjs.org@npm.private.example/a/-/a-1.0.0.tgz",
+    "https://github.com.private.example/team/a",
+    "file://npm.private.example/a.tgz",
+    "//npm.private.example/a.tgz",
+    "npm.private.example/team",
+    "github:npm.private.example/team",
+    "npm:a@https://npm.private.example/a/-/a-1.0.0.tgz",
+    "npm:@acme/a@git+ssh://git@git.private.example/a.git",
+    "npm:https://npm.private.example/a.tgz",
+  ].map((spec) => [`the dependency spec ${JSON.stringify(spec)} fails`, 1, {
+    "package.json": pkg({ dependencies: { a: spec } }),
+  }, /^ {2}dependencies\.a$/m]),
+  ["a non-GitHub hosted-git shortcut in a nested override fails", 1, {
+    "package.json": pkg({ overrides: { a: { b: "gitlab:team/b" } } }),
+  }, /^ {2}overrides\.a\.b$/m],
+  ["a bundled dependency that is not a package name fails", 1, {
+    "package.json": pkg({ bundleDependencies: ["a", `${PRIVATE}/b.tgz`] }),
+  }, /^ {2}bundleDependencies\.1$/m],
+  ["every registry, alias, local and GitHub spec form passes", 0, {
+    "package.json": pkg({
+      dependencies: {
+        a1: "latest", a2: "next", a3: "^1 || ~2", a4: ">=1 <2", a5: "1.x", a6: "*", a7: "",
+        a8: "v1.2.3", a9: "1.0.0-beta.1", a10: "=1.0.0", a11: "~1.2.3-rc.1+build.5",
+        b1: "npm:@scope/pkg@^1", b2: "npm:lodash", b3: "npm:lodash@latest", b4: "npm:Legacy_Name@1.0.0",
+        c1: "file:../local", c2: "file:pkgs/a.tgz", c3: "link:../x", c4: "workspace:*",
+        c5: "workspace:^", c6: "./local", c7: "../local", c8: "~/local", c9: "/abs/path",
+        c10: "file:///abs/path", c11: "portal:../p",
+        d1: "github:npm/cli", d2: "github:npm/cli#v1.0.0", d3: "npm/cli", d4: "npm/cli#semver:^1",
+        d5: "gist:11081aaa281", d6: "git@github.com:npm/cli.git", d7: "GitHub:npm/cli",
+        e1: `${PUBLIC}/a/-/a-1.0.0.tgz`, e2: "https://github.com/npm/cli/archive/v1.tar.gz",
+        e3: "https://codeload.github.com/npm/cli/tar.gz/v1.0.27",
+        e4: "git+ssh://git@github.com:npm/cli.git#v1.0.27", e5: "git+ssh://git@github.com:22/npm/cli.git",
+        e6: "  git+https://github.com/npm/cli.git",
+      },
+      overrides: { a: "$a", b: { ".": "1.0.0", c: "$@scope/c" } },
+      bundleDependencies: ["a1", "@scope/b"],
+    }),
+  }],
+  ["bundleDependencies: true passes", 0, {
+    "package.json": pkg({ bundleDependencies: true }),
+  }],
   // Unparsable JSON fails closed without echoing the file
   ["an unparsable package.json fails", 1, {
     "package.json": '{ "name": "fixture", "token": "LEAKMARKER" ',
@@ -275,13 +329,14 @@ const installedCases = [
 test("tracked files", { concurrency: 8 }, async (t) => {
   // Collect and await the subtests: Node 22 cancels any still running when this function returns.
   const runs = [];
-  for (const [name, expected, files] of fileCases) {
+  for (const [name, expected, files, message] of fileCases) {
     for (const mode of FILE_MODES) {
       runs.push(t.test(`${name} (${mode ?? "all"})`, async () => {
         const repo = await fixture({ files });
         try {
           const { code, stderr } = await repo.check(mode);
           assert.equal(code, expected, stderr);
+          if (message) assert.match(stderr, message);
           assert.doesNotMatch(stderr, /npm\.private\.example|LEAKMARKER/i, "no values printed");
         } finally {
           await repo.cleanup();

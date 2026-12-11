@@ -57,7 +57,7 @@ while IFS= read -r f; do
       ;;
     package.json | */package.json)
       bad=$(read_file "$f" | node -e '
-        const allowed = /^(https:\/\/registry\.npmjs\.org\/|git\+(ssh:\/\/git@|https:\/\/)github\.com\/|https:\/\/(codeload\.)?github\.com\/)/;
+        const allowed = /^(https:\/\/registry\.npmjs\.org\/|git\+(ssh:\/\/git@|https:\/\/)github\.com\/|https:\/\/(codeload\.)?github\.com\/)/i;
         const pkg = JSON.parse(require("fs").readFileSync(0, "utf8"));
         const out = [];
         // publishConfig may name a registry for every package or per scope (@x:registry).
@@ -71,7 +71,7 @@ while IFS= read -r f; do
         if (scoped) out.push("publishConfig: " + scoped + " scoped registry entr" + (scoped === 1 ? "y" : "ies"));
         const walk = (where, v) => {
           if (typeof v === "string") {
-            if (/^(https?|git\+https?|git\+ssh|git|ssh):/.test(v) && !allowed.test(v)) out.push(where);
+            if (/^(https?|git\+https?|git\+ssh|git|ssh):/i.test(v) && !allowed.test(v)) out.push(where);
           } else if (v && typeof v === "object") {
             for (const [k, x] of Object.entries(v)) walk(where + "." + k, x);
           }

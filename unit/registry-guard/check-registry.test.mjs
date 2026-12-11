@@ -122,6 +122,13 @@ const fileCases = [
   ["a scoped publishConfig registry fails", 1, {
     "package.json": pkg({ publishConfig: { [`${SCOPE}:registry`]: `${PRIVATE}/` } }),
   }],
+  // URL schemes and hosts are case-insensitive
+  ["an upper-case HTTPS tarball on a private host fails", 1, {
+    "package.json": pkg({ dependencies: { a: "HTTPS://npm.private.example/a/-/a-1.0.0.tgz" } }),
+  }],
+  ["an upper-case public registry tarball passes", 0, {
+    "package.json": pkg({ dependencies: { a: "HTTPS://REGISTRY.NPMJS.ORG/a/-/a-1.0.0.tgz" } }),
+  }],
 ];
 
 const installedCases = [

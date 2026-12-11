@@ -160,16 +160,43 @@ if [ "$mode" != "--message" ]; then
     fi
   done < <(find "$root" -maxdepth 4 -path '*/node_modules/.package-lock.json' \
              -not -path '*/node_modules/*/node_modules/*' 2>/dev/null)
-  # Only key names are printed: the values may name a private host.
+  # Neither values nor scoped key names are printed: a value may name a private host and a scope
+  # a private organisation. The decision uses the effective config (--json); the plain listing
+  # only attributes each key to the config level that sets it (user, project, env, ...).
   if [ -f "$root/package.json" ] && command -v npm >/dev/null 2>&1; then
-    bad=$(cd "$root" && npm config ls --json 2>/dev/null | node -e "$js_lib"'
-      const c = JSON.parse(require("fs").readFileSync(0, "utf8") || "{}");
-      for (const [k, v] of Object.entries(c))
-        if (/(^|:)registry$/.test(k) && !isPublicRegistry(v)) console.log(k);' || true)
+    cfg_json=$(cd "$root" && npm config ls --json 2>/dev/null || true)
+    cfg_text=$(cd "$root" && npm config ls 2>/dev/null || true)
+    bad=$(CFG_JSON="$cfg_json" CFG_TEXT="$cfg_text" node -e "$js_lib"'
+      let c = {};
+      try { c = JSON.parse(process.env.CFG_JSON || "{}"); } catch {}
+      const level = {};
+      let cur = "unknown";
+      for (const line of (process.env.CFG_TEXT || "").split("\n")) {
+        const h = line.match(/^; "([^"]+)" config from/);
+        if (h) cur = h[1];
+        const m = line.match(/^"?([^";=\s][^"=\s]*)"? = /);
+        if (m) level[m[1]] = cur;
+      }
+      const scoped = new Map();
+      for (const [k, v] of Object.entries(c)) {
+        if (!/(^|:)registry$/.test(k) || isPublicRegistry(v)) continue;
+        const at = (level[k] || "unknown") + " config";
+        if (k === "registry") console.log("registry (" + at + ")");
+        else scoped.set(at, (scoped.get(at) || 0) + 1);
+      }
+      for (const [at, n] of scoped)
+        console.log(n + " scoped registry entr" + (n === 1 ? "y" : "ies") + " (" + at + ")");')
     if [ -n "$bad" ]; then
-      echo "registry guard: npm's effective config here uses a registry other than $allowed for:" >&2
+      echo "registry guard: npm's effective config here uses a registry other than $allowed:" >&2
       printf '%s\n' "$bad" | sed 's/^/  /' >&2
-      echo "  Set registry=$allowed in the project .npmrc and remove the scoped entries." >&2
+      if printf '%s\n' "$bad" | grep -q '^registry '; then
+        echo "  Set registry=$allowed at the level named, or in the project .npmrc." >&2
+      fi
+      if printf '%s\n' "$bad" | grep -q 'scoped'; then
+        echo "  Scoped (@scope:registry) entries cannot be overridden from this repo, since the" >&2
+        echo "  project .npmrc may only hold the registry= line. Remove them at the level named" >&2
+        echo "  (user config: ~/.npmrc, or the file NPM_CONFIG_USERCONFIG names)." >&2
+      fi
       status=1
     fi
   fi

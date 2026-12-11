@@ -249,3 +249,18 @@ test("an unparsable package.json reports one clean line naming the file", async 
     await repo.cleanup();
   }
 });
+
+test("the scoped-registry message names the config level, not the scope", async () => {
+  const repo = await fixture({
+    files: { "package.json": pkg() },
+    userNpmrc: `${SCOPE}:registry=${PRIVATE}/\n@other:registry=${PRIVATE}/\n`,
+  });
+  try {
+    const { code, stderr } = await repo.check("--installed");
+    assert.equal(code, 1, stderr);
+    assert.doesNotMatch(stderr, /acme|@other/i);
+    assert.match(stderr, /2 scoped registry entries \(user config\)/);
+  } finally {
+    await repo.cleanup();
+  }
+});

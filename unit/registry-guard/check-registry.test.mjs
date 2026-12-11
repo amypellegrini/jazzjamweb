@@ -695,3 +695,33 @@ test("npm config hints match the level they report", { concurrency: 8 }, async (
   }
   await Promise.all(runs);
 });
+
+// A tracked file missing from the working tree (deleted without git rm, sparse checkout) is
+// reported in one line and the remaining files are still checked.
+test("tracked files missing from the working tree", { concurrency: 8 }, async (t) => {
+  const runs = [];
+  for (const missing of ["package-lock.json", "package.json", ".npmrc", "yarn.lock", "app/npm-shrinkwrap.json"]) {
+    runs.push(t.test(missing, () => withFixture({
+      files: {
+        "package.json": pkg(),
+        "package-lock.json": lock({ "node_modules/a": fromRegistry("a") }),
+        ".npmrc": `registry=${PUBLIC}/\n`,
+        "yarn.lock": "",
+        "app/npm-shrinkwrap.json": lock({}),
+        "z/package.json": pkg({ dependencies: { a: `${PRIVATE}/a.tgz` } }),
+      },
+    }, async (repo) => {
+      await rm(path.join(repo.repo, missing));
+      const { code, stderr } = await repo.check();
+      assert.equal(code, 1, stderr);
+      const escaped = missing.replace(/[.]/g, "\\.");
+      assert.match(stderr, new RegExp(`^registry guard: ${escaped} is tracked but missing from the working tree`, "m"));
+      assert.match(stderr, /^registry guard: z\/package\.json points at/m, "later files are still checked");
+      assert.doesNotMatch(stderr, /No such file|cat:/);
+      // The pre-commit mode reads the index, so the same file is checked there and passes.
+      const staged = await repo.check("--staged");
+      assert.doesNotMatch(staged.stderr, /missing from the working tree/);
+    })));
+  }
+  await Promise.all(runs);
+});

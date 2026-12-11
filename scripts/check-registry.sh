@@ -167,9 +167,22 @@ lock_outside_registry() {
 
 while IFS= read -r -d '' f; do
   [ -n "$f" ] || continue
-  shown=$(redact "$f")
   case "$f" in
-    package-lock.json | */package-lock.json | npm-shrinkwrap.json | */npm-shrinkwrap.json)
+    package-lock.json | */package-lock.json | npm-shrinkwrap.json | */npm-shrinkwrap.json) kind=lock ;;
+    yarn.lock | */yarn.lock | pnpm-lock.yaml | */pnpm-lock.yaml) kind=textlock ;;
+    package.json | */package.json) kind=package ;;
+    .npmrc | */.npmrc) kind=npmrc ;;
+    *) continue ;;
+  esac
+  shown=$(redact "$f")
+  # Tracked but deleted without git rm, or outside a sparse checkout: say so, check the rest.
+  if [ "$mode" != "--staged" ] && [ ! -f "$f" ]; then
+    echo "registry guard: $shown is tracked but missing from the working tree, so it was not checked" >&2
+    status=1
+    continue
+  fi
+  case "$kind" in
+    lock)
       bad=$(read_file "$f" | lock_outside_registry)
       if invalid_json "$bad" "$shown"; then
         :
@@ -180,7 +193,7 @@ while IFS= read -r -d '' f; do
         status=1
       fi
       ;;
-    yarn.lock | */yarn.lock | pnpm-lock.yaml | */pnpm-lock.yaml)
+    textlock)
       # Not parsed: a line-based scan of the URLs after resolved, tarball, registry and repo keys
       # (yarn v1 "resolved", pnpm "resolution: {tarball: ...}" and "repo:" for git, "registry:").
       bad=$(read_file "$f" | node -e "$js_lib"'
@@ -198,7 +211,7 @@ while IFS= read -r -d '' f; do
         status=1
       fi
       ;;
-    package.json | */package.json)
+    package)
       bad=$(read_file "$f" | node -e "$js_lib"'
         const pkg = readJson();
         const out = [];
@@ -234,7 +247,7 @@ while IFS= read -r -d '' f; do
         status=1
       fi
       ;;
-    .npmrc | */.npmrc)
+    npmrc)
       # Read as npm reads it (CRLF, ; and # comments, blank lines, spaces around =, quoted
       # values, with or without the trailing slash); any key but registry, or a registry other
       # than the public one, fails. Only line numbers are printed.

@@ -2,6 +2,7 @@ name: Render Assets
 
 # Renders the generated article assets in the cloud, so content can be edited from any device:
 #   - sheet music: scripts/sheet-music/*.py -> MusicXML, SVG, MP3 and cursor timings (MuseScore 4),
+#     and the course's drilled exercises in every key (named in src/courses/**/*.11tydata.json),
 #     then scripts/keyboards/keyboard.js -> a keyboard chart + the keys of each chord (piano-chord-charts)
 #   - narration:  the article's text -> per-block MP3 + word timings (Kokoro TTS), and the same
 #     for each lesson of the block chords course, from its built page
@@ -76,7 +77,8 @@ jobs:
           changed=$(git diff --name-only "$BEFORE" "$AFTER")
           echo "$changed"
           # A change to this workflow re-runs both, to prove the pipeline still works.
-          echo "sheet=$(grep -qE '^(scripts/sheet-music/|scripts/keyboards/|\.github/workflows/render-assets\.yml$)' <<<"$changed" && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          # The course data names the exercises drilled in every key, so it is a sheet music source too.
+          echo "sheet=$(grep -qE '^(scripts/sheet-music/|scripts/keyboards/|src/courses/.*\.11tydata\.json$|\.github/workflows/render-assets\.yml$)' <<<"$changed" && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "narration=$(grep -qE '^(scripts/narration/|src/articles/.*/index\.html$|src/courses/|\.github/workflows/render-assets\.yml$)' <<<"$changed" && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Install system packages

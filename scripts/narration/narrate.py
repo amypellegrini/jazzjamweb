@@ -64,13 +64,24 @@ def speak_chord(core):
     name = "[A](/ˈA/)" if letter == "A" else letter
     return name + ACC[acc] + QUALITY[q]
 
+def is_note(name):
+    """A bare note name (G♯, A♭, E), as opposed to a chord with a quality (Am7, G7)."""
+    m = CHORD.fullmatch(name)
+    return bool(m) and not m[3]
+
 def speak_word(word):
     """Display word -> spoken text, keeping surrounding punctuation for prosody."""
     lead, core, trail = re.fullmatch(r"([(\[]*)(.*?)([).,;:!?\]]*)", word).groups()
     for sep, joiner in (("–", ", "), ("/", " or ")):
         if sep in core:
-            parts = [speak_chord(p) for p in core.split(sep)]
-            if all(parts): return lead + joiner.join(parts) + trail
+            names = core.split(sep)
+            parts = [speak_chord(p) for p in names]
+            if not all(parts): continue
+            # A slash chord (Am7/E) is a chord over a bass note; two bare notes (G♯/A♭) are
+            # enharmonic spellings of one note.
+            if sep == "/" and len(names) == 2 and not is_note(names[0]) and is_note(names[1]):
+                joiner = " over "
+            return lead + joiner.join(parts) + trail
     spoken = speak_chord(core)
     return lead + (spoken if spoken else core) + trail
 

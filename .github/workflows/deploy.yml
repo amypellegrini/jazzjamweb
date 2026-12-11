@@ -48,6 +48,9 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          # Base URL of the drills render endpoint; unset, the Drills box plays its stand-in.
+          DRILLS_RENDER_URL: ${{ vars.DRILLS_RENDER_URL }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -82,6 +85,9 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          # Base URL of the drills render endpoint; unset, the Drills box plays its stand-in.
+          DRILLS_RENDER_URL: ${{ vars.DRILLS_RENDER_URL }}
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v4

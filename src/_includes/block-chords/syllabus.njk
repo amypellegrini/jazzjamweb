@@ -46,12 +46,20 @@
       saved = JSON.parse(localStorage.getItem(KEY) || "[]");
     } catch {}
     const done = new Set(Array.isArray(saved) ? saved : []);
-    const render = () =>
+    const render = () => {
       document.querySelectorAll(".track-station").forEach((station) => {
         const on = done.has(station.dataset.lesson);
         station.classList.toggle("is-completed", on);
         station.querySelector(".track-stop").setAttribute("aria-pressed", String(on));
       });
+      document.querySelectorAll(".course-part:not(.is-coming-soon)").forEach((part) => {
+        const stations = [...part.querySelectorAll(".track-station")];
+        part.classList.toggle(
+          "is-completed",
+          stations.length > 0 && stations.every((s) => done.has(s.dataset.lesson)),
+        );
+      });
+    };
     document.querySelectorAll(".track-stop").forEach((stop) =>
       stop.addEventListener("click", () => {
         const lesson = stop.closest(".track-station").dataset.lesson;

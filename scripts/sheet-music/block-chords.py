@@ -157,7 +157,7 @@ V = {
  'D.maj9': ['D5','B4','G4','E4'], 'B.maj9': ['B5','G5','E5','D5'],
  'D.dim': ['D5','B4','Ab4','F4'], 'F.dim': ['F5','D5','B4','Ab4'], 'Ab.dim': ['Ab5','F5','D5','B4'], 'B.dim': ['B5','Ab5','F5','D5'],
  'D.G7': ['D5','B4','G4','F4'], 'F.G7': ['F5','D5','B4','G4'], 'B.G7': ['B5','G5','F5','D5'], 'A.Dm7': ['A5','F5','D5','C5'],
- 'G#.C#m7': ['G#5','E5','C#5','B4'],  # Dm7's A-F-D-C voicing a half step lower
+ 'G#.C#m7': ['G#5','E5','C#5','B4'],  # Dm7's C-D-F-A voicing a half step lower
  'Ab.m7': ['Ab5','Gb5','Eb5','Cb5'], 'G#.m7': ['G#5','F#5','D#5','B4'], 'B.6': ['B5','G#5','F#5','D#5'], 'Ab.Bbm7': ['Ab5','F5','Db5','Bb4'], 'F.Bbm7': ['F5','Db5','Bb4','Ab4'],
 }
 def run(steps, dur):
@@ -297,8 +297,8 @@ M = {
  # and takes G7 (G-B-D-F).
  'E.Am7': ['E5','C5','A4','G4'], 'G.Am7': ['G5','E5','C5','A4'], 'B.G7': ['B5','G5','F5','D5'],
  # Chromatic, from below: the target's Dm7 voicing a half step lower, a C#m7.
- 'E.C#m7': ['E5','C#5','B4','G#4'],   # F's voicing (F-D-C-A) down a half step
- 'B.C#m7': ['B5','G#5','E5','C#5'],   # C's voicing (C-A-F-D) down a half step
+ 'E.C#m7': ['E5','C#5','B4','G#4'],   # F's voicing (A-C-D-F) down a half step
+ 'B.C#m7': ['B5','G#5','E5','C#5'],   # C's voicing (D-F-A-C) down a half step
 }
 def m_blk(d, sym, v, plain=False):
     """A Part 2 block: blue when its melody note is a passing tone, unless `plain`."""
@@ -309,7 +309,7 @@ def group_bar(steps, plain=False):
     """One group of 7 in a bar: six eighth notes, then the seventh note held for the last beat."""
     return m_run(steps[:-1], 1, plain) + m_run(steps[-1:], 2, plain)
 
-# The Dm7 block on its own, a whole note: melody D on top, D-C-A-F, the melody doubled an octave
+# The Dm7 block on its own, a whole note: melody D on top, D-F-A-C-D, the melody doubled an octave
 # lower (on one treble staff, like the C6 basic shape).
 E['detail-m7-block'] = ("The Dm7 block chord", [[chord(8, 'Dm7', ['D5','C5','A4','F4','D4'])]])
 E['m7-positions'] = ("Dm7 in every position", [
@@ -525,29 +525,30 @@ def write_cursor(k, measures):
     json.dump(events, open(os.path.join(OUT, f"{k}.cursor.json"), "w"))
 
 MULTI_LINE = {'m7-chromatic-up-down'}  # non-exercise examples laid out like the exercises
-only = set(sys.argv[1:])  # optional example keys: render just those
-for k, (t, m) in E.items():
-    if only and k not in only: continue
-    src = os.path.join(OUT, f"{k}.musicxml")
-    multi = k.startswith('exercise-')
-    xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF)
-    open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
-    # The exercises and other examples on several lines keep their lines close together
-    # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
-    mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
-    style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
-    subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    # Audio from a copy without chord symbols: MuseScore plays a symbol's own realisation over
-    # the notated voicings, and its style setting for that doesn't hold from the command line.
-    import tempfile
-    with tempfile.TemporaryDirectory() as tmp:
-        silent = os.path.join(tmp, f"{k}.musicxml")
-        open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
-        subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+if __name__ == "__main__":
+    only = set(sys.argv[1:])  # optional example keys: render just those
+    for k, (t, m) in E.items():
+        if only and k not in only: continue
+        src = os.path.join(OUT, f"{k}.musicxml")
+        multi = k.startswith('exercise-')
+        xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF)
+        open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
+        # The exercises and other examples on several lines keep their lines close together
+        # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
+        mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
+        style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
+        subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    # MuseScore suffixes page numbers on SVG output; examples are one page each.
-    os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
-    if k in BRACKETS: add_brackets(k, BRACKETS[k])
-    write_cursor(k, m)
-    print("rendered", k)
+        # Audio from a copy without chord symbols: MuseScore plays a symbol's own realisation over
+        # the notated voicings, and its style setting for that doesn't hold from the command line.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            silent = os.path.join(tmp, f"{k}.musicxml")
+            open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
+            subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+        # MuseScore suffixes page numbers on SVG output; examples are one page each.
+        os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
+        if k in BRACKETS: add_brackets(k, BRACKETS[k])
+        write_cursor(k, m)
+        print("rendered", k)

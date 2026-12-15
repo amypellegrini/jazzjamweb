@@ -88,6 +88,46 @@
       "exampleStart": 34,
       "exerciseStart": 10,
       "part": 2
+    },
+    {
+      "url": "/courses/block-chords/dominant-seventh-block-chords/",
+      "slug": "dominant-seventh-block-chords",
+      "title": "Building the dominant block chords",
+      "exampleStart": 40,
+      "exerciseStart": 11,
+      "part": 3
+    },
+    {
+      "url": "/courses/block-chords/dominant-seventh-group-of-7/",
+      "slug": "dominant-seventh-group-of-7",
+      "title": "The dominant group of 7",
+      "exampleStart": 41,
+      "exerciseStart": 12,
+      "part": 3
+    },
+    {
+      "url": "/courses/block-chords/dominant-seventh-diminished-passing-tones/",
+      "slug": "dominant-seventh-diminished-passing-tones",
+      "title": "Diminished passing tones for the dominant",
+      "exampleStart": 44,
+      "exerciseStart": 13,
+      "part": 3
+    },
+    {
+      "url": "/courses/block-chords/dominant-seventh-diatonic-passing-tones/",
+      "slug": "dominant-seventh-diatonic-passing-tones",
+      "title": "Diatonic passing tones for the dominant",
+      "exampleStart": 48,
+      "exerciseStart": 14,
+      "part": 3
+    },
+    {
+      "url": "/courses/block-chords/dominant-seventh-chromatic-passing-tones/",
+      "slug": "dominant-seventh-chromatic-passing-tones",
+      "title": "Chromatic passing tones for the dominant",
+      "exampleStart": 53,
+      "exerciseStart": 15,
+      "part": 3
     }
   ],
   "parts": [
@@ -101,15 +141,7 @@
     },
     {
       "number": 3,
-      "title": "Harmonising a dominant 7th chord",
-      "comingSoon": true,
-      "planned": [
-        "Building the dominant block chords",
-        "The dominant bebop scale",
-        "Diminished passing tones for the dominant",
-        "Diatonic passing tones for the dominant",
-        "Chromatic passing tones for the dominant"
-      ]
+      "title": "Harmonising a dominant 7th chord"
     },
     {
       "number": 4,

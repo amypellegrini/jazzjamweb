@@ -701,12 +701,13 @@ test.describe("Block chords course Part 3", () => {
   });
 
   // Like Part 2's first lesson, Part 3's does not teach the block again: it says why the dominant
-  // comes next (the 5 of the 2 5 1, after Dm7) and goes straight to G7 in every position.
+  // comes next (the 5 of the 2 5 1, after the minor seventh and the major sixth) and goes straight
+  // to G7 in every position.
   test("opens on the 5 of the 2 5 1, then the G7 positions exercise", async ({ page }) => {
     await page.goto(part3[0].path);
     const article = page.locator("article");
     await expect(article.locator("> p").filter({ hasText: "2 5 1" }).first()).toContainText("G7");
-    await expect(article.locator("> p").first()).toContainText("Dm7");
+    await expect(article.locator("> p").first()).toContainText("minor seventh chord");
     await expect(article.locator("> figure")).toHaveCount(1);
     await expect(article.locator("> figure audio")).toHaveAttribute(
       "src",

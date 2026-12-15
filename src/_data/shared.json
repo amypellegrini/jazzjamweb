@@ -20,7 +20,7 @@
         "id": "all-keys-cycle",
         "glyph": "12K",
         "name": "All Keys Cycle",
-        "description": "Cycle any chart through all 12 keys"
+        "description": "Cycle any chart through all 12 keys, by semitones, fourths or fifths (ascending or descending)"
       },
       {
         "id": "export-midi",

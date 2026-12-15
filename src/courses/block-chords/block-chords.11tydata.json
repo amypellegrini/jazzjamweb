@@ -193,12 +193,104 @@
     {
       "id": "block-chords/c6-positions",
       "number": 1,
+      "title": "Preparation for block chords scale in C6",
+      "lesson": "building-block-chords",
       "drill": {
         "title": "Block chords scale in all keys",
         "intro": "The same exercise in every key. Pick a key, set a tempo and play along.",
         "chord": "{key}6",
         "score": "c6-positions"
       }
+    },
+    {
+      "id": "block-chords/exercise-scale-chord-tones",
+      "number": 2,
+      "title": "Scale in the left hand, up and down",
+      "lesson": "sixth-diminished-scale"
+    },
+    {
+      "id": "block-chords/exercise-diminished",
+      "number": 3,
+      "title": "C major bebop scale with block chords, ascending and descending",
+      "lesson": "diminished-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-diatonic",
+      "number": 4,
+      "title": "Diatonic passing tones, up and down",
+      "lesson": "diatonic-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-chromatic",
+      "number": 5,
+      "title": "Chromatic passing tones, up and down",
+      "lesson": "chromatic-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-two-five-one",
+      "number": 6,
+      "title": "2 5 1 passing tones, up and down",
+      "lesson": "two-five-one-passing-tones"
+    },
+    {
+      "id": "block-chords/m7-positions",
+      "number": 7,
+      "title": "Preparation for block chords in Dm7",
+      "lesson": "minor-seventh-block-chords"
+    },
+    {
+      "id": "block-chords/exercise-m7-group-chord-tones",
+      "number": 8,
+      "title": "D Dorian group of 7 blocks on chord tones",
+      "lesson": "minor-seventh-group-of-7"
+    },
+    {
+      "id": "block-chords/exercise-m7-diminished",
+      "number": 9,
+      "title": "Group of 7 with diminished passing tones, ascending and descending",
+      "lesson": "minor-seventh-diminished-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-m7-diatonic",
+      "number": 10,
+      "title": "Diatonic passing tones for the minor 7th, ascending and descending",
+      "lesson": "minor-seventh-diatonic-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-m7-chromatic",
+      "number": 11,
+      "title": "Chromatic passing tones for the minor 7th, ascending and descending",
+      "lesson": "minor-seventh-chromatic-passing-tones"
+    },
+    {
+      "id": "block-chords/dom7-positions",
+      "number": 12,
+      "title": "Preparation for block chords in G7",
+      "lesson": "dominant-seventh-block-chords"
+    },
+    {
+      "id": "block-chords/exercise-dom7-group-chord-tones",
+      "number": 13,
+      "title": "G Mixolydian group of 7 blocks on chord tones",
+      "lesson": "dominant-seventh-group-of-7"
+    },
+    {
+      "id": "block-chords/exercise-dom7-diminished",
+      "number": 14,
+      "title": "Dominant group of 7 with diminished passing tones, ascending and descending",
+      "lesson": "dominant-seventh-diminished-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-dom7-diatonic",
+      "number": 15,
+      "title": "Diatonic passing tones for the dominant, ascending and descending",
+      "lesson": "dominant-seventh-diatonic-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-dom7-chromatic",
+      "number": 16,
+      "title": "Chromatic passing tones for the dominant, ascending and descending",
+      "lesson": "dominant-seventh-chromatic-passing-tones"
     }
   ]
 }

@@ -546,8 +546,8 @@ BRACKETS.update({'dom7-mixolydian-dm7': [(0, 4)], 'dom7-c-diatonic': [(0, 1)]})
 STEMLESS.update({'dom7-mixolydian-dm7': 7, 'dom7-c-diatonic': 7})
 # G7 next to Dm7, half notes in one compact bar: D and F, the tones both chords share, highlighted.
 E['detail-dom7-g7-dm7'] = ("G7 and Dm7", [
- [chord(4, 'G7', ['F5','D5','B4','G4'], {'rh': [SHARED, SHARED, None, None], 'lh': None, 'stem': 'down'}),
-  chord(4, 'Dm7', ['C6','A5','F5','D5'], {'rh': [None, None, SHARED, SHARED], 'lh': None})]])
+ [chord(4, 'G7', ['F4','D4','B3','G3'], {'rh': [SHARED, SHARED, None, None], 'lh': None, 'stem': 'up'}),
+  chord(4, 'Dm7', ['C5','A4','F4','D4'], {'rh': [None, None, SHARED, SHARED], 'lh': None})]])
 def dom_hl(steps, lit):
     """A group of 7 bar: `steps` are (voicing key or None for a lone melody note, symbol, melody);
     blocks whose melody is in `lit` are highlighted blue, the rest plain."""

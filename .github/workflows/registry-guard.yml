@@ -13,5 +13,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lockfiles and .npmrc only use the public npm registry
+      - name: Lockfiles, .npmrc, package.json and npm config only use the public npm registry
         run: bash scripts/check-registry.sh

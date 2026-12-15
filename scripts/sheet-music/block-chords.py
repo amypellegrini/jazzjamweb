@@ -64,7 +64,7 @@ def number(opts, xml):
     if 'num' not in opts: return xml
     return xml.replace('</note>', f'<lyric number="1"><syllabic>single</syllabic><text>{opts["num"]}</text></lyric></note>', 1)
 def one_staff(measures): return all(not c[3] for meas in measures for c in meas)
-def build(title, measures, lines=False, bass=False):
+def build(title, measures, lines=False, bass=False, fifths=0):
     # measures: list of list of (dur, symbol, rh_notes(top first), lh_notes[, overrides])
     # overrides: {'rh': colour or per-note colours, 'lh': colour, 'text': (words, colour)}
     # Right hand only (no left-hand note anywhere): one treble staff instead of the grand staff.
@@ -72,7 +72,7 @@ def build(title, measures, lines=False, bass=False):
     staves = '<clef><sign>G</sign><line>2</line></clef>' if single else '<staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef>' + ('<clef number="2"><sign>F</sign><line>4</line></clef>' if bass else '<clef number="2"><sign>G</sign><line>2</line></clef>')
     body=[]
     for mi,meas in enumerate(measures,1):
-        attrs = f"<attributes><divisions>2</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time>{staves}</attributes>" if mi==1 else ''
+        attrs = f"<attributes><divisions>2</divisions><key><fifths>{fifths}</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time>{staves}</attributes>" if mi==1 else ''
         rh=''.join(label(o(c), 1 if single else 2)+harmony(c[1])+black_stem(o(c), number(o(c), notes(c[2],c[0],1,1,o(c).get('rh',default_color(c[2]))))) for c in meas)
         tot=sum(c[0] for c in meas)
         lh=''.join(notes(c[3],c[0],2,5,o(c).get('lh',default_color(c[2]))) for c in meas)
@@ -595,12 +595,11 @@ E['dom7-chromatic-ascending-descending'] = ("Chromatic, on G7, ascending and des
                                d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True))
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
-import os, subprocess, glob
+import os, subprocess
 # MSCORE overrides; otherwise the macOS app if present, else `mscore` on PATH (Linux/CI).
 _MAC_MSCORE = "/Applications/MuseScore 4.app/Contents/MacOS/mscore"
 MSCORE = os.environ.get("MSCORE") or (_MAC_MSCORE if os.path.exists(_MAC_MSCORE) else "mscore")
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "articles", "block-chords")
-os.makedirs(OUT, exist_ok=True)
 def add_brackets(k, pairs):
     """Brackets under the score, each from the centre of item `first` to item `last`, its ends
     turned up towards them. The items are the numbers (lyrics) when the score has them, or else
@@ -630,13 +629,14 @@ def add_brackets(k, pairs):
         svg = svg.replace('</svg>', f'<polyline class="Bracket" fill="none" stroke="#000000" stroke-width="12.40" '
                           f'stroke-linejoin="miter" points="{x0:.3f},{top:.3f} {x0:.3f},{line:.3f} {x1:.3f},{line:.3f} {x1:.3f},{top:.3f}" />\n</svg>')
     open(path, 'w').write(svg)
-def write_cursor(k, measures):
+def write_cursor(k, measures, out=None, timed=True):
     """Chord timings (from the score durations) + x positions (from the SVG's right-hand
     noteheads: every chord has a right hand, while the left hand may rest). The heads, in
     reading order, are dealt out to the chords by each chord's note count; a chord with a
     second displaces one head sideways, so the cursor sits at the centre of the chord's heads."""
     import json
-    svg = open(os.path.join(OUT, f"{k}.svg")).read()
+    out = out or OUT
+    svg = open(os.path.join(out, f"{k}.svg")).read()
     width = float(re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).group(1))
     # Each notehead path starts at its left edge; centre the cursor on it (heads are ~107 units wide).
     height = float(re.search(r'viewBox="0 0 [\d.]+ ([\d.]+)"', svg).group(1))
@@ -673,32 +673,104 @@ def write_cursor(k, measures):
             e["bottom"] = round(min(height, systems[i][3] + pad) / height * 100, 2)
         events.append(e)
         t += d * eighth
-    json.dump(events, open(os.path.join(OUT, f"{k}.cursor.json"), "w"))
+    if not timed:  # a drill's timing comes from the render it is played with: positions only
+        events = [{f: v for f, v in e.items() if f not in ("t", "end")} for e in events]
+    json.dump(events, open(os.path.join(out, f"{k}.cursor.json"), "w"))
 
 MULTI_LINE = {'m7-chromatic-up-down', 'dom7-chromatic-ascending-descending'}  # non-exercise examples laid out like the exercises
-only = set(sys.argv[1:])  # optional example keys: render just those
-for k, (t, m) in E.items():
-    if only and k not in only: continue
-    src = os.path.join(OUT, f"{k}.musicxml")
-    multi = k.startswith('exercise-')
-    xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF)
-    open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
-    # The exercises and other examples on several lines keep their lines close together
-    # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
-    mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
-    style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
-    subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    # Audio from a copy without chord symbols: MuseScore plays a symbol's own realisation over
-    # the notated voicings, and its style setting for that doesn't hold from the command line.
-    import tempfile
-    with tempfile.TemporaryDirectory() as tmp:
-        silent = os.path.join(tmp, f"{k}.musicxml")
-        open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
-        subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+def render_examples(only):
+    for k, (t, m) in E.items():
+        if only and k not in only: continue
+        src = os.path.join(OUT, f"{k}.musicxml")
+        multi = k.startswith('exercise-')
+        xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF)
+        open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
+        # The exercises and other examples on several lines keep their lines close together
+        # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
+        mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
+        style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
+        subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.svg"), "-T", "10", src],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    # MuseScore suffixes page numbers on SVG output; examples are one page each.
-    os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
-    if k in BRACKETS: add_brackets(k, BRACKETS[k])
-    write_cursor(k, m)
-    print("rendered", k)
+        # Audio from a copy without chord symbols: MuseScore plays a symbol's own realisation over
+        # the notated voicings, and its style setting for that doesn't hold from the command line.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            silent = os.path.join(tmp, f"{k}.musicxml")
+            open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
+            subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+        # MuseScore suffixes page numbers on SVG output; examples are one page each.
+        os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))
+        if k in BRACKETS: add_brackets(k, BRACKETS[k])
+        write_cursor(k, m)
+        print("rendered", k)
+
+# Drills: an exercise of the course in every key, for the Drills box under its Exercise box.
+# Which exercises, and in which keys, is course data (`exercises[].drill.score` names the example
+# above to transpose; `drills.keys` lists the keys), so a new drill is a data change and a re-run:
+#   python3 scripts/sheet-music/block-chords.py drills     renders only these
+# Writes src/assets/courses/block-chords/drills/<score>/<key>.musicxml, the <key>.svg MuseScore
+# engraves from that very file, and <key>.cursor.json (the x position of each block; a drill has no
+# timings of its own, the audio's render supplies them). The MusicXML is published as it is: the
+# drills render endpoint fetches it from the site and renders the audio from it (contract v2,
+# amypellegrini/musicpracticepro#859), so the sheet music and the sound come from one file.
+import json
+LETTERS = 'CDEFGAB'
+KEY_FIFTHS = {'C': 0, 'F': -1, 'Bb': -2, 'Eb': -3, 'Ab': -4, 'Db': -5, 'Gb': -6,
+              'B': 5, 'E': 4, 'A': 3, 'D': 2, 'G': 1}
+ALTER = {'bb': -2, 'b': -1, '': 0, '#': 1}
+SPELL = {v: a for a, v in ALTER.items()}
+def interval(key):
+    """(letter steps, semitones) from C to the key's tonic: up as far as F (a fourth), down from
+    G flat on, so every key's exercise stays within a tritone of where it is written in C."""
+    steps, semis = LETTERS.index(key[0]), STEP[key[0]] + ALTER[key[1:]]
+    return (steps, semis) if semis <= 5 else (steps - 7, semis - 12)
+def transpose(n, key):
+    """A note name (`Ab4`) moved to the key, keeping its letter distance so the spelling follows
+    the key signature."""
+    letter, alt, octave = re.fullmatch(r'([A-G])(bb|b|#)?(\d)', n).groups()
+    steps, semis = interval(key)
+    d = int(octave) * 7 + LETTERS.index(letter) + steps
+    midi = int(octave) * 12 + STEP[letter] + ALTER[alt or ''] + semis
+    alter = midi - (d // 7 * 12 + STEP[LETTERS[d % 7]])
+    assert alter in SPELL, f"{n} in {key} needs an accidental the generator cannot write"
+    return f"{LETTERS[d % 7]}{SPELL[alter]}{d // 7}"
+def transpose_symbol(sym, key):
+    """A chord symbol's root (and slash bass) moved to the key: C6 -> Bb6."""
+    if not sym: return sym
+    return re.sub(r'(^|/)([A-G](?:b|#)?)', lambda m: m[1] + transpose(m[2] + '4', key)[:-1], sym)
+def transposed(measures, key):
+    return [[(c[0], transpose_symbol(c[1], key), [transpose(n, key) for n in c[2]],
+              [transpose(n, key) for n in c[3]], *c[4:]) for c in meas] for meas in measures]
+COURSE = os.path.join(os.path.dirname(__file__), "..", "..", "src", "courses", "block-chords", "block-chords.11tydata.json")
+DRILLS_OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "courses", "block-chords", "drills")
+def render_drills(only):
+    if not only or 'drills' in only:
+        course = json.load(open(COURSE))
+        for exercise in course.get("exercises", []):
+            k = exercise.get("drill", {}).get("score")
+            if not k: continue
+            t, m = E[k]
+            out = os.path.join(DRILLS_OUT, k)
+            os.makedirs(out, exist_ok=True)
+            multi = k.startswith('exercise-')
+            mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
+            style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
+            for key in course["drills"]["keys"]:
+                measures = transposed(m, key)
+                xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key])
+                src = os.path.join(out, f"{key}.musicxml")
+                open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
+                subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+                os.replace(os.path.join(out, f"{key}-1.svg"), os.path.join(out, f"{key}.svg"))
+                write_cursor(key, measures, out=out, timed=False)
+                print("rendered drill", k, key)
+
+# Rendering only when run as a script: the separate jazzjam-videos pipeline imports this module
+# for its example data, and importing it must not overwrite the site's assets.
+if __name__ == "__main__":
+    only = set(sys.argv[1:])  # optional example keys (or `drills`): render just those
+    os.makedirs(OUT, exist_ok=True)
+    render_examples(only)
+    render_drills(only)

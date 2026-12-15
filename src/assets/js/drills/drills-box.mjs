@@ -1,0 +1,280 @@
+// The Drills box of a lesson: pick a key, a tempo and a number of repeats, then play along with
+// the rendered piano stem and drums backing while a cursor follows the score.
+//
+// The markup and its settings come from course data (src/_includes/block-chords/drills-box.njk).
+// The audio comes from the render endpoint through render-api.mjs, or from the stand-in when the
+// site is built without one. Playback is player.mjs: both stems on one clock, which this file
+// reads every frame to place the cursor (timeline.mjs).
+
+import { fetchRender } from "./render-api.mjs";
+import { createPlayer } from "./player.mjs";
+import { positionAt } from "./timeline.mjs";
+import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
+
+const flat = (key) => key.replace("b", "♭");
+
+function initDrillsBox(box) {
+  const config = JSON.parse(box.querySelector(".drills-config").textContent);
+  const $ = (selector) => box.querySelector(selector);
+  const $$ = (selector) => [...box.querySelectorAll(selector)];
+  const el = {
+    keys: $$(".drills-keys button"),
+    chord: $(".drills-chord"),
+    note: $(".drills-note"),
+    score: $(".drills-score img"),
+    cursor: $(".drills-cursor"),
+    play: $(".drills-play"),
+    steps: $$(".drills-step"),
+    tempo: $(".drills-tempo-value"),
+    repeats: $$(".drills-repeats button"),
+    stems: $$(".drills-sound button"),
+    fill: $(".drills-progress-fill"),
+    status: $(".drills-status-text"),
+    error: $(".drills-error"),
+  };
+
+  // With no endpoint configured, the stand-in answers the same contract from inside the page.
+  const source = config.endpoint
+    ? { endpoint: config.endpoint, fetch: (...args) => fetch(...args) }
+    : { endpoint: STANDIN_ENDPOINT, fetch: createStandinFetch() };
+
+  const state = {
+    mode: "idle", // idle | loading | playing
+    key: config.keys[0],
+    tempo: config.tempo.start,
+    repeats: config.repeats.start,
+    muted: { piano: false, backing: false },
+  };
+  let player = null;
+  let render = null;
+  let request = null;
+  let positions = []; // where each block of the selected key sits on its score, once loaded
+  let positionsKey = null; // the key those positions are for, or are being fetched for
+  let positionsLoad = null; // the fetch in flight, if any
+  let run = 0; // every Play and Stop starts a new run, so a slow load cannot start a stopped one
+  let frame = 0;
+  let perPass = 0; // blocks a pass in the playing render
+  let warned = false; // whether this run has said its render and score do not match
+  let shown = ""; // the repeat and block the page is showing
+  let waiting = 0; // the timer behind the "still preparing" message
+
+  const chordOf = (key) => config.chord.replace("{key}", flat(key));
+
+  // Fetches the key's positions unless they are loaded or on their way. Called on every Play, so
+  // a fetch that failed is tried again; a run follows them from whenever they arrive.
+  const loadPositions = (key) => {
+    if (key === positionsKey && (positions.length || positionsLoad)) return;
+    positionsKey = key;
+    positions = [];
+    const attempt = (positionsLoad = (async () => {
+      try {
+        const response = await fetch(`${config.scores}${key}.cursor.json`);
+        if (!response.ok) throw new Error(`no positions (${response.status})`);
+        const blocks = await response.json();
+        if (attempt === positionsLoad) positions = blocks;
+      } catch {
+        // no positions yet: the drill plays without a cursor, and the next Play asks again
+      } finally {
+        if (attempt === positionsLoad) positionsLoad = null;
+      }
+    })());
+  };
+
+  const showControls = () => {
+    const locked = state.mode !== "idle";
+    box.dataset.state = state.mode;
+    for (const button of el.keys) {
+      button.setAttribute("aria-pressed", String(button.dataset.key === state.key));
+      button.disabled = locked;
+    }
+    el.tempo.textContent = state.tempo;
+    // A step stops at the end of the range, so both ends are reached exactly.
+    for (const button of el.steps) {
+      const end = Number(button.dataset.step) < 0 ? config.tempo.min : config.tempo.max;
+      button.disabled = locked || state.tempo === end;
+    }
+    for (const button of el.repeats) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.repeats) === state.repeats));
+      button.disabled = locked;
+    }
+    // The sound toggles stay live while playing: that is how the student takes over the piano.
+    for (const button of el.stems)
+      button.setAttribute("aria-pressed", String(!state.muted[button.dataset.stem]));
+    const { piano, backing } = state.muted;
+    el.note.dataset.muted = piano && backing ? "both" : piano ? "piano" : backing ? "backing" : "";
+    el.play.textContent = locked ? "Stop" : "Play";
+  };
+
+  const showKey = () => {
+    const chord = chordOf(state.key);
+    el.chord.textContent = chord;
+    el.score.src = `${config.scores}${state.key}.svg`;
+    el.score.alt = `Sheet music for the ${chord} drill`;
+    loadPositions(state.key);
+  };
+
+  // Called every frame; touches the page only when the drill has moved on to another block.
+  const showPosition = (position) => {
+    el.fill.style.width = `${Math.round(position.progress * 1000) / 10}%`;
+    // The positions can arrive part-way through a run: that is a change to show, too.
+    const block = `${position.repeat}:${position.index}:${positions.length}`;
+    if (block === shown) return;
+    shown = block;
+    // The cursor needs the score and the render to be the same exercise, block for block.
+    const aligned = perPass === positions.length;
+    if (!aligned && positions.length && !warned) {
+      warned = true;
+      console.warn(
+        `Drills: the render has ${perPass} blocks a pass, the score ${positions.length}; playing without a cursor.`,
+      );
+    }
+    const at = position.phase === "playing" && aligned ? positions[position.index] : null;
+    el.cursor.hidden = !at;
+    if (at) {
+      el.cursor.style.left = `${at.x}%`;
+      // A score on several lines says which line each block is on.
+      el.cursor.style.top = at.top == null ? "" : `${at.top}%`;
+      el.cursor.style.bottom = at.bottom == null ? "" : `${100 - at.bottom}%`;
+    }
+    box.dataset.repeat = position.repeat;
+    box.dataset.block = position.index;
+    el.status.textContent =
+      position.phase === "count-in"
+        ? "Count-in"
+        : `Repeat ${position.repeat + 1} of ${state.repeats}`;
+  };
+
+  // The end of a run. Stopped by hand, the sound stops with it; at the end of the music the
+  // stems are left to ring out, as they were rendered.
+  const stop = ({ ringOut = false } = {}) => {
+    run++;
+    cancelAnimationFrame(frame);
+    clearTimeout(waiting);
+    if (!ringOut) player?.stop();
+    state.mode = "idle";
+    shown = "";
+    el.cursor.hidden = true;
+    box.removeAttribute("data-block");
+    box.removeAttribute("data-repeat");
+    el.status.textContent = "";
+    el.fill.style.width = "0";
+    showControls();
+  };
+
+  const follow = () => {
+    const position = positionAt(render, player.position());
+    // The run is over when the render says the music is, on the audio's own clock.
+    if (position.phase === "ended") return stop({ ringOut: true });
+    showPosition(position);
+    frame = requestAnimationFrame(follow);
+  };
+
+  const play = async () => {
+    const mine = ++run;
+    state.mode = "loading";
+    el.error.hidden = true;
+    // A render the endpoint has not made before takes it many seconds; a repeat is instant.
+    // The box shows a spinner while it waits; these words are for screen readers only.
+    el.status.textContent = "Preparing the audio…";
+    waiting = setTimeout(() => {
+      if (mine === run && state.mode === "loading")
+        el.status.textContent =
+          "Still preparing: a new key or tempo can take half a minute the first time.";
+    }, 4000);
+    player?.stop(); // a previous run may still be ringing out
+    el.fill.style.width = "0";
+    showControls();
+    loadPositions(state.key);
+    // One player at a time on the page: the lesson's examples and read-along narration stop
+    // when a drill starts.
+    for (const audio of document.querySelectorAll("audio")) audio.pause();
+    try {
+      // The context is created in this click, as browsers require before any sound.
+      if (!player) {
+        const context = new (window.AudioContext || window.webkitAudioContext)();
+        player = createPlayer(context, {
+          fetch: (...args) => fetch(...args),
+          // Backstop: the stems ran out before the clock reached the end of the render.
+          onEnded: () => state.mode === "playing" && stop(),
+        });
+        for (const stem of ["piano", "backing"]) player.setMuted(stem, state.muted[stem]);
+      }
+      // Still in the click: the clock must start here, not after the awaits below, or iOS Safari
+      // can leave it suspended and the drill silent.
+      player.wake();
+      // The endpoint renders the MusicXML the site publishes for the key, the file its sheet
+      // music was engraved from, so the score path is the whole of what it needs to know.
+      request = {
+        score: `${config.scores}${state.key}.musicxml`,
+        tempo: state.tempo,
+        repeats: state.repeats,
+      };
+      const loaded = await fetchRender(source, request);
+      if (mine !== run) return; // stopped while it rendered: no need for its stems
+      const track = await player.load(loaded);
+      if (mine !== run) return; // stopped while loading; the track is dropped, the player untouched
+      clearTimeout(waiting);
+      render = loaded;
+      perPass = Math.max(...render.blocks.map((block) => block.index)) + 1;
+      warned = false;
+      // Both stems are fetched and decoded: only now does the clock start.
+      player.start(track);
+      state.mode = "playing";
+      showControls();
+      follow();
+    } catch (error) {
+      if (mine !== run) return;
+      console.error(error);
+      stop();
+      el.error.textContent = "The drill's audio could not be loaded. Please try again.";
+      el.error.hidden = false;
+    }
+  };
+
+  box.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button || button.disabled) return;
+    if (button === el.play) return state.mode === "idle" ? play() : stop();
+    if (button.dataset.stem) {
+      const stem = button.dataset.stem;
+      state.muted[stem] = !state.muted[stem];
+      player?.setMuted(stem, state.muted[stem]);
+      return showControls();
+    }
+    if (state.mode !== "idle") return; // key, tempo and repeats are locked while playing
+    if (button.dataset.key) {
+      state.key = button.dataset.key;
+      showKey();
+    } else if (button.dataset.step) {
+      const next = state.tempo + Number(button.dataset.step) * config.tempo.step;
+      state.tempo = Math.max(config.tempo.min, Math.min(config.tempo.max, next));
+    } else if (button.dataset.repeats) {
+      state.repeats = Number(button.dataset.repeats);
+    }
+    showControls();
+  });
+
+  // …and a drill stops when anything else on the page starts playing. Media events do not
+  // bubble, so this listens on the way down.
+  document.addEventListener(
+    "play",
+    (event) => {
+      if (!(event.target instanceof HTMLMediaElement)) return;
+      if (state.mode !== "idle") stop();
+      else player?.stop(); // a finished run that is still ringing out
+    },
+    true,
+  );
+
+  // For tests and debugging: the clock and render behind what the box is showing.
+  box.drills = {
+    position: () => (player ? player.position() : 0),
+    render: () => render,
+    request: () => request,
+  };
+
+  loadPositions(state.key);
+  showControls();
+}
+
+for (const box of document.querySelectorAll("section.drills")) initDrillsBox(box);

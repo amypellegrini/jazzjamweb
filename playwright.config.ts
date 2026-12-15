@@ -34,7 +34,12 @@ export default defineConfig({
         // holds up the page's load event until the test times out. Resolving the host
         // to nothing fails it at once instead; tests that need Plausible stub it with
         // page.route, which answers before any DNS lookup.
-        launchOptions: { args: ["--host-resolver-rules=MAP plausible.io ~NOTFOUND"] },
+        // Audio goes to Chromium's own null output instead of the machine's sound device: the
+        // Drills tests read an AudioContext's clock, which stalls when the device does not
+        // start (several browsers opening it at once), and a test run should be silent anyway.
+        launchOptions: {
+          args: ["--host-resolver-rules=MAP plausible.io ~NOTFOUND", "--disable-audio-output"],
+        },
       },
     },
   ],

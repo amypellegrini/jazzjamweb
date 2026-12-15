@@ -6,12 +6,23 @@
 // site is built without one. Playback is player.mjs: both stems on one clock, which this file
 // reads every frame to place the cursor (timeline.mjs).
 
-import { fetchRender } from "./render-api.mjs";
+import { fetchRender, DrillRenderError } from "./render-api.mjs";
 import { createPlayer } from "./player.mjs";
 import { positionAt } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
+import { createTracker } from "./tracking.mjs";
 
 const flat = (key) => key.replace("b", "♭");
+
+// The error the box shows, named for the usage report: a fixed word, never the message itself.
+const errorCode = (error) =>
+  !(error instanceof DrillRenderError)
+    ? "audio_failed" // the stems would not load or decode
+    : error.status === 0
+      ? "render_unreachable"
+      : error.status >= 400
+        ? "render_refused"
+        : "render_unusable";
 
 function initDrillsBox(box) {
   const config = JSON.parse(box.querySelector(".drills-config").textContent);
@@ -37,6 +48,9 @@ function initDrillsBox(box) {
   const source = config.endpoint
     ? { endpoint: config.endpoint, fetch: (...args) => fetch(...args) }
     : { endpoint: STANDIN_ENDPOINT, fetch: createStandinFetch() };
+  // Usage events go to the same service (amypellegrini/jazzjamweb#153). With the stand-in there is
+  // no service, and the tracker does nothing. It never throws, whatever happens to a report.
+  const tracker = createTracker({ endpoint: config.endpoint });
 
   const state = {
     mode: "idle", // idle | loading | playing
@@ -57,6 +71,26 @@ function initDrillsBox(box) {
   let warned = false; // whether this run has said its render and score do not match
   let shown = ""; // the repeat and block the page is showing
   let waiting = 0; // the timer behind the "still preparing" message
+  let waitStarted = 0; // when the visitor pressed Play, for how long they waited for the audio
+
+  const scorePath = () => `${config.scores}${state.key}.musicxml`;
+  const report = (type, props) => tracker.track(type, scorePath(), props);
+  const setup = () => ({ key: state.key, tempo: state.tempo, repeats: state.repeats });
+  const waited = () => Math.max(0, Math.round(performance.now() - waitStarted));
+  let reported = run; // the run whose end has been reported, so none is reported twice
+
+  // Reports how the current run ended: played to the end, stopped early, or given up while its
+  // audio was on its way. `finished` says the music reached its end, or an error ended the wait.
+  const reportEnd = (finished) => {
+    if (reported === run || state.mode === "idle") return;
+    reported = run;
+    if (state.mode === "playing")
+      report(finished ? "drill_finished" : "drill_stopped", {
+        ...setup(),
+        ...(finished ? {} : { playedMs: Math.round((player?.position() ?? 0) * 1000) }),
+      });
+    else if (!finished) report("wait_abandoned", { waitMs: waited() });
+  };
 
   const chordOf = (key) => config.chord.replace("{key}", flat(key));
 
@@ -146,7 +180,8 @@ function initDrillsBox(box) {
 
   // The end of a run. Stopped by hand, the sound stops with it; at the end of the music the
   // stems are left to ring out, as they were rendered.
-  const stop = ({ ringOut = false } = {}) => {
+  const stop = ({ ringOut = false, finished = ringOut } = {}) => {
+    reportEnd(finished);
     run++;
     cancelAnimationFrame(frame);
     clearTimeout(waiting);
@@ -171,6 +206,7 @@ function initDrillsBox(box) {
 
   const play = async () => {
     const mine = ++run;
+    waitStarted = performance.now();
     state.mode = "loading";
     el.error.hidden = true;
     // A render the endpoint has not made before takes it many seconds; a repeat is instant.
@@ -195,7 +231,7 @@ function initDrillsBox(box) {
         player = createPlayer(context, {
           fetch: (...args) => fetch(...args),
           // Backstop: the stems ran out before the clock reached the end of the render.
-          onEnded: () => state.mode === "playing" && stop(),
+          onEnded: () => state.mode === "playing" && stop({ finished: true }),
         });
         for (const stem of ["piano", "backing"]) player.setMuted(stem, state.muted[stem]);
       }
@@ -219,13 +255,16 @@ function initDrillsBox(box) {
       warned = false;
       // Both stems are fetched and decoded: only now does the clock start.
       player.start(track);
+      report("audio_ready", { waitMs: waited() });
       state.mode = "playing";
+      report("drill_started", setup());
       showControls();
       follow();
     } catch (error) {
       if (mine !== run) return;
       console.error(error);
-      stop();
+      stop({ finished: true }); // not given up: the error ended the wait
+      report("error_shown", { code: errorCode(error) });
       el.error.textContent = "The drill's audio could not be loaded. Please try again.";
       el.error.hidden = false;
     }
@@ -239,9 +278,11 @@ function initDrillsBox(box) {
       const stem = button.dataset.stem;
       state.muted[stem] = !state.muted[stem];
       player?.setMuted(stem, state.muted[stem]);
+      report("mute_changed", { track: stem, muted: state.muted[stem] });
       return showControls();
     }
     if (state.mode !== "idle") return; // key, tempo and repeats are locked while playing
+    const before = setup();
     if (button.dataset.key) {
       state.key = button.dataset.key;
       showKey();
@@ -251,6 +292,8 @@ function initDrillsBox(box) {
     } else if (button.dataset.repeats) {
       state.repeats = Number(button.dataset.repeats);
     }
+    for (const setting of ["key", "tempo", "repeats"])
+      if (state[setting] !== before[setting]) report("setting_changed", { setting, value: state[setting] });
     showControls();
   });
 
@@ -265,6 +308,17 @@ function initDrillsBox(box) {
     },
     true,
   );
+
+  // Leaving the page counts as stopping a drill that is playing or waiting (the drill itself is
+  // left alone), and sends what has not been sent. A hidden tab sends it too, as a page may never
+  // be shown again.
+  window.addEventListener("pagehide", () => {
+    reportEnd(false);
+    tracker.flush();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") tracker.flush();
+  });
 
   // For tests and debugging: the clock and render behind what the box is showing.
   box.drills = {

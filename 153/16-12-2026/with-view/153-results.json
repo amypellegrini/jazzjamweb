@@ -1,0 +1,407 @@
+[
+ {
+  "id": "T1",
+  "posts": 1,
+  "events": [
+   {
+    "type": "setting_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "setting": "key",
+    "value": "F"
+   },
+   {
+    "type": "setting_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "setting": "tempo",
+    "value": 65
+   },
+   {
+    "type": "setting_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "setting": "repeats",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "T2",
+  "events": [
+   {
+    "type": "mute_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "track": "piano",
+    "muted": true
+   },
+   {
+    "type": "mute_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "track": "backing",
+    "muted": true
+   }
+  ]
+ },
+ {
+  "id": "T3",
+  "ms": 23131,
+  "events": [
+   {
+    "type": "audio_ready",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "waitMs": 2047
+   },
+   {
+    "type": "drill_started",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "key": "F",
+    "tempo": 65,
+    "repeats": 1
+   },
+   {
+    "type": "drill_finished",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "key": "F",
+    "tempo": 65,
+    "repeats": 1
+   }
+  ]
+ },
+ {
+  "id": "T4",
+  "playedWallMs": 3040,
+  "events": [
+   {
+    "type": "audio_ready",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "waitMs": 53
+   },
+   {
+    "type": "drill_started",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "key": "F",
+    "tempo": 65,
+    "repeats": 1
+   },
+   {
+    "type": "drill_stopped",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+    "key": "F",
+    "tempo": 65,
+    "repeats": 1,
+    "playedMs": 2948
+   }
+  ]
+ },
+ {
+  "id": "T5",
+  "events": [
+   {
+    "type": "setting_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Bb.musicxml",
+    "setting": "key",
+    "value": "Bb"
+   },
+   {
+    "type": "wait_abandoned",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Bb.musicxml",
+    "waitMs": 466
+   }
+  ],
+  "state": "idle"
+ },
+ {
+  "id": "T6",
+  "events": [
+   {
+    "type": "setting_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.musicxml",
+    "setting": "key",
+    "value": "Eb"
+   }
+  ],
+  "gaveUp": [
+   1,
+   2
+  ],
+  "errors": [
+   0,
+   0
+  ]
+ },
+ {
+  "id": "T7",
+  "gaveUp": [
+   2,
+   3
+  ],
+  "errors": [
+   0,
+   0
+  ]
+ },
+ {
+  "id": "T8",
+  "events": [
+   {
+    "type": "setting_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/D.musicxml",
+    "setting": "key",
+    "value": "D"
+   },
+   {
+    "type": "error_shown",
+    "score": "/assets/courses/block-chords/drills/c6-positions/D.musicxml",
+    "code": "render_unreachable"
+   }
+  ]
+ },
+ {
+  "id": "T9",
+  "events": [
+   {
+    "type": "setting_changed",
+    "score": "/assets/courses/block-chords/drills/c6-positions/G.musicxml",
+    "setting": "key",
+    "value": "G"
+   },
+   {
+    "type": "error_shown",
+    "score": "/assets/courses/block-chords/drills/c6-positions/G.musicxml",
+    "code": "render_refused"
+   }
+  ]
+ },
+ {
+  "id": "T11",
+  "fullPlayMs": 18714,
+  "blockedPosts": 3,
+  "pageErrors": [],
+  "boxError": false,
+  "startedBefore": 2,
+  "startedAfter": 2
+ },
+ {
+  "id": "T12",
+  "drillsRequests": [
+   "http://localhost:8088/assets/courses/block-chords/drills/c6-positions/C.svg",
+   "http://localhost:8088/assets/js/drills/drills-box.mjs",
+   "http://localhost:8088/assets/js/drills/render-api.mjs",
+   "http://localhost:8088/assets/js/drills/player.mjs",
+   "http://localhost:8088/assets/js/drills/timeline.mjs",
+   "http://localhost:8088/assets/js/drills/standin.mjs",
+   "http://localhost:8088/assets/js/drills/tracking.mjs",
+   "http://localhost:8088/assets/js/drills/musicxml.mjs",
+   "http://localhost:8088/assets/courses/block-chords/drills/c6-positions/C.cursor.json",
+   "http://localhost:8088/assets/courses/block-chords/drills/c6-positions/C.musicxml"
+  ],
+  "console": [
+   "warning: Ignoring Event: localhost"
+  ],
+  "standinNote": true
+ },
+ {
+  "id": "T13",
+  "stats": {
+   "period": {
+    "from": "2026-11-17",
+    "to": "2026-12-16"
+   },
+   "drills": {
+    "started": 2,
+    "finished": 1,
+    "stoppedEarly": 1,
+    "byScore": [
+     {
+      "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+      "started": 2,
+      "finished": 1,
+      "stoppedEarly": 1
+     }
+    ]
+   },
+   "waits": {
+    "audioReady": {
+     "count": 2,
+     "medianMs": 53,
+     "p90Ms": 2047,
+     "buckets": [
+      {
+       "label": "under 1 s",
+       "count": 1
+      },
+      {
+       "label": "1–3 s",
+       "count": 1
+      },
+      {
+       "label": "3–10 s",
+       "count": 0
+      },
+      {
+       "label": "10–30 s",
+       "count": 0
+      },
+      {
+       "label": "30–60 s",
+       "count": 0
+      },
+      {
+       "label": "60 s or more",
+       "count": 0
+      }
+     ]
+    },
+    "abandoned": {
+     "count": 3,
+     "medianMs": 409,
+     "p90Ms": 466,
+     "buckets": [
+      {
+       "label": "under 1 s",
+       "count": 3
+      },
+      {
+       "label": "1–3 s",
+       "count": 0
+      },
+      {
+       "label": "3–10 s",
+       "count": 0
+      },
+      {
+       "label": "10–30 s",
+       "count": 0
+      },
+      {
+       "label": "30–60 s",
+       "count": 0
+      },
+      {
+       "label": "60 s or more",
+       "count": 0
+      }
+     ]
+    }
+   },
+   "errorsShown": {
+    "count": 2,
+    "byCode": [
+     {
+      "value": "render_refused",
+      "count": 1
+     },
+     {
+      "value": "render_unreachable",
+      "count": 1
+     }
+    ]
+   },
+   "renders": {
+    "requests": 8,
+    "served": 5,
+    "servedCached": 3,
+    "failures": 0,
+    "byOutcome": [
+     {
+      "value": "served",
+      "count": 5
+     },
+     {
+      "value": "abandoned",
+      "count": 2
+     },
+     {
+      "value": "score-not-found",
+      "count": 1
+     }
+    ],
+    "renderedMedianMs": 1624,
+    "cachedMedianMs": 3
+   },
+   "setup": {
+    "started": {
+     "keys": [
+      {
+       "value": "F",
+       "count": 2
+      }
+     ],
+     "tempos": [
+      {
+       "value": "65",
+       "count": 2
+      }
+     ],
+     "repeats": [
+      {
+       "value": "1",
+       "count": 2
+      }
+     ]
+    },
+    "changed": {
+     "keys": [
+      {
+       "value": "Ab",
+       "count": 1
+      },
+      {
+       "value": "Bb",
+       "count": 1
+      },
+      {
+       "value": "D",
+       "count": 1
+      },
+      {
+       "value": "Eb",
+       "count": 1
+      },
+      {
+       "value": "F",
+       "count": 1
+      },
+      {
+       "value": "G",
+       "count": 1
+      }
+     ],
+     "tempos": [
+      {
+       "value": "65",
+       "count": 1
+      }
+     ],
+     "repeats": [
+      {
+       "value": "1",
+       "count": 1
+      }
+     ]
+    },
+    "mutes": {
+     "piano": {
+      "muted": 1,
+      "unmuted": 1
+     },
+     "backing": {
+      "muted": 1,
+      "unmuted": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "T14",
+  "started": 0,
+  "requests": 0,
+  "period": {
+   "from": "2026-11-01",
+   "to": "2026-11-30"
+  }
+ },
+ {
+  "id": "T1-T9 page errors",
+  "pageErrors": []
+ }
+]

@@ -24,7 +24,9 @@ npm run build
 The site is served by a Cloudflare Worker (`wrangler.jsonc`): the Eleventy build as static
 assets, plus the account routes under `/auth/` in `worker/`. Accounts use Supabase; the
 one-time project, Google sign-in and Worker secret setup is in
-[docs/supabase-setup.md](docs/supabase-setup.md).
+[docs/supabase-setup.md](docs/supabase-setup.md). Purchases use the RevenueCat Web SDK
+with Paddle: how a purchase is tied to an account, the webhook, and the manual setup are
+in [docs/billing-setup.md](docs/billing-setup.md).
 
 ## Drills
 

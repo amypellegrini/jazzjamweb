@@ -280,6 +280,22 @@ test.describe("Drill usage tracking", () => {
     expect(sent(posts)[0]).toEqual({ type: "error_shown", at: expect.any(String), score: scoreOf("C"), code: "render_refused" });
   });
 
+  test("reports a render the service fails with as refused, and one that cannot be reached as unreachable", async ({
+    page,
+  }) => {
+    const posts = await open(page, { status: 500 });
+    await button(page, "Play").click();
+    await expect(box(page).getByRole("alert")).toBeVisible();
+    await expect.poll(() => sent(posts).map((event) => event.code)).toEqual(["render_refused"]);
+    // The network fails while the visitor stays on the page: a real error, shown and reported.
+    await page.context().route("https://render.test/**/drills/render**", (route) => route.abort("connectionreset"));
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    await expect(box(page).getByRole("alert")).toBeVisible();
+    await expect.poll(() => sent(posts).map((event) => event.code)).toEqual(["render_refused", "render_unreachable"]);
+    expect(types(posts)).toEqual(["error_shown", "error_shown"]);
+  });
+
   test("never breaks a drill: with every report blocked, or the browser refusing to send one, it plays as before", async ({
     page,
   }) => {

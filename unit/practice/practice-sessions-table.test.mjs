@@ -67,6 +67,18 @@ test("a student cannot change or remove another student's sessions", async () =>
   assert.deepEqual(rows, [{ user_id: bob, tempo_bpm: 70 }]);
 });
 
+test("a student cannot change or remove their own sessions", async () => {
+  const { addUser, as, db } = await createSupabaseStandIn();
+  const ann = await addUser("ann@example.com");
+  await as(ann, INSERT, ["block-chords/c6-positions", "C", 60, 4]);
+
+  await assert.rejects(as(ann, "update public.practice_sessions set tempo_bpm = 200"), /permission denied/);
+  await assert.rejects(as(ann, "delete from public.practice_sessions"), /permission denied/);
+
+  const { rows } = await db.query("select user_id, tempo_bpm from public.practice_sessions");
+  assert.deepEqual(rows, [{ user_id: ann, tempo_bpm: 60 }]);
+});
+
 test("deleting a student's account deletes their sessions with it", async () => {
   const { addUser, as, db } = await createSupabaseStandIn();
   const ann = await addUser("ann@example.com");
@@ -99,7 +111,9 @@ test("a session must name one of the twelve keys, a tempo and at least one repea
   for (const [key, tempo, repeats] of [
     ["H", 60, 4],
     ["C", 0, 4],
+    ["C", -60, 4],
     ["C", 60, 0],
+    ["C", 60, -4],
   ]) {
     await assert.rejects(as(ann, INSERT, ["block-chords/c6-positions", key, tempo, repeats]), /check constraint/);
   }

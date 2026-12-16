@@ -158,7 +158,7 @@ function clearSessionCookies() {
 // the refresh token gets a new pair, which is what keeps a student signed in
 // across browser restarts. Cookies to send back ride along in setCookies.
 const TOKEN_REJECTED = new Set([400, 401, 403]);
-async function currentUser(supabase, cookies) {
+export async function currentUser(supabase, cookies) {
   const access = cookies[COOKIES.access];
   const refresh = cookies[COOKIES.refresh];
   if (access) {
@@ -290,14 +290,17 @@ const routes = {
   },
 };
 
+// The Supabase client for this Worker's project, or null until it is configured.
+export function supabaseFor(env, fetch) {
+  return env.SUPABASE_URL && env.SUPABASE_ANON_KEY
+    ? createSupabaseAuth({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch })
+    : null;
+}
+
 export async function handleAuth(request, env, { fetch }) {
   const url = new URL(request.url);
   const route = routes[`${request.method} ${url.pathname}`];
   if (!route) return new Response("Not found", { status: 404 });
   if (request.method === "POST" && crossSite(request, url)) return new Response("Forbidden", { status: 403 });
-  const supabase =
-    env.SUPABASE_URL && env.SUPABASE_ANON_KEY
-      ? createSupabaseAuth({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch })
-      : null;
-  return route({ request, url, env, supabase, cookies: parseCookies(request.headers.get("cookie")) });
+  return route({ request, url, env, supabase: supabaseFor(env, fetch), cookies: parseCookies(request.headers.get("cookie")) });
 }

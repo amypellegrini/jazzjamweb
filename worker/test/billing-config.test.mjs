@@ -1,0 +1,162 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { setup } from "./helpers.mjs";
+
+const EMAIL = "student@example.com";
+// RevenueCat's Paddle keys start pdl_ in sandbox and live alike, so the two are
+// told apart by which setting holds them, never by how they look.
+const LIVE_KEY = "pdl_LiveKeyForJazzJam";
+const SANDBOX_KEY = "pdl_SandboxKeyForJazzJam";
+
+async function context({ signedIn = true, env: overrides = {} } = {}) {
+  const made = setup();
+  Object.assign(made.env, { REVENUECAT_API_KEY_LIVE: LIVE_KEY, REVENUECAT_API_KEY_SANDBOX: SANDBOX_KEY }, overrides);
+  for (const [name, value] of Object.entries(overrides)) if (value === undefined) delete made.env[name];
+  if (signedIn) {
+    made.supabase.addUser(EMAIL, "correct horse");
+    await made.request("/auth/sign-in", { method: "POST", form: { email: EMAIL, password: "correct horse" } });
+  }
+  const errors = [];
+  async function config() {
+    const original = console.error;
+    console.error = (line) => errors.push(String(line));
+    try {
+      return await made.request("/billing/config");
+    } finally {
+      console.error = original;
+    }
+  }
+  return { ...made, config, errors };
+}
+
+test("a signed-in student is given the RevenueCat key with their Supabase user id as the app user id", async () => {
+  const { config, supabase } = await context();
+  const response = await config();
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.deepEqual(await response.json(), {
+    apiKey: LIVE_KEY,
+    appUserId: supabase.users.get(EMAIL).id,
+    email: EMAIL,
+    environment: "production",
+  });
+});
+
+test("a signed-out visitor is given nothing to start a purchase with", async () => {
+  const { config } = await context({ signedIn: false });
+  const response = await config();
+  assert.equal(response.status, 401);
+  const body = await response.text();
+  assert.deepEqual(JSON.parse(body), { error: "signed_out" });
+  assert.equal(body.includes("pdl_"), false);
+});
+
+test("a student whose session Supabase no longer honours is signed out here too", async () => {
+  const { config, jar } = await context({ signedIn: false });
+  jar.set("jj_at", "revoked-access");
+  jar.set("jj_rt", "revoked-refresh");
+  const response = await config();
+  assert.equal(response.status, 401);
+  assert.equal(jar.has("jj_at"), false);
+});
+
+test("a student whose access token has expired is still given their own id, and keeps the new session", async () => {
+  const { config, supabase, jar } = await context();
+  const before = jar.get("jj_at");
+  supabase.expireAccessTokens();
+  const response = await config();
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).appUserId, supabase.users.get(EMAIL).id);
+  assert.notEqual(jar.get("jj_at"), before);
+});
+
+test("without Supabase nobody can be signed in, so purchases are unavailable", async () => {
+  const { config } = await context({ env: { SUPABASE_URL: undefined } });
+  const response = await config();
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "unavailable" });
+});
+
+test("purchases are unavailable until the environment's key is set", async () => {
+  const { config } = await context({ env: { REVENUECAT_API_KEY_LIVE: undefined } });
+  const response = await config();
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "unavailable" });
+});
+
+test("production never hands out the sandbox key, even when it is the only key set", async () => {
+  for (const BILLING_ENVIRONMENT of [undefined, "", "production", "live", "Sandbox", "sandbox ", "SANDBOX", "staging"]) {
+    const { config } = await context({ env: { BILLING_ENVIRONMENT, REVENUECAT_API_KEY_LIVE: undefined } });
+    const response = await config();
+    const body = await response.text();
+    assert.equal(response.status, 503, `BILLING_ENVIRONMENT=${JSON.stringify(BILLING_ENVIRONMENT)}`);
+    assert.equal(body.includes(SANDBOX_KEY), false);
+  }
+});
+
+test("production refuses a live setting that holds a key marked as a sandbox or test key", async () => {
+  for (const key of ["rcb_sb_WebBillingSandbox", "strp_sb_StripeSandbox", "test_TestStore"]) {
+    const { config, errors } = await context({ env: { REVENUECAT_API_KEY_LIVE: key } });
+    const response = await config();
+    const body = await response.text();
+    assert.equal(response.status, 503, key);
+    assert.deepEqual(JSON.parse(body), { error: "misconfigured" });
+    assert.equal(body.includes(key), false);
+    assert.ok(errors.some((line) => line.includes("REVENUECAT_API_KEY_LIVE")));
+    assert.equal(errors.some((line) => line.includes(key)), false);
+  }
+});
+
+test("production refuses a live setting that holds the same key as the sandbox setting", async () => {
+  const { config, errors } = await context({ env: { REVENUECAT_API_KEY_LIVE: SANDBOX_KEY } });
+  const response = await config();
+  const body = await response.text();
+  assert.equal(response.status, 503);
+  assert.deepEqual(JSON.parse(body), { error: "misconfigured" });
+  assert.equal(body.includes(SANDBOX_KEY), false);
+  assert.equal(errors.length, 1);
+});
+
+test("the sandbox environment hands out the sandbox key and never the live one", async () => {
+  const { config, supabase } = await context({ env: { BILLING_ENVIRONMENT: "sandbox" } });
+  const response = await config();
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    apiKey: SANDBOX_KEY,
+    appUserId: supabase.users.get(EMAIL).id,
+    email: EMAIL,
+    environment: "sandbox",
+  });
+
+  const liveOnly = await context({ env: { BILLING_ENVIRONMENT: "sandbox", REVENUECAT_API_KEY_SANDBOX: undefined } });
+  const refused = await liveOnly.config();
+  assert.equal(refused.status, 503);
+  assert.equal((await refused.text()).includes(LIVE_KEY), false);
+
+  const same = await context({ env: { BILLING_ENVIRONMENT: "sandbox", REVENUECAT_API_KEY_SANDBOX: LIVE_KEY } });
+  const mixedUp = await same.config();
+  assert.equal(mixedUp.status, 503);
+  assert.deepEqual(await mixedUp.json(), { error: "misconfigured" });
+});
+
+test("a misconfigured key is not reported to someone who is signed out", async () => {
+  const { config, errors } = await context({ signedIn: false, env: { REVENUECAT_API_KEY_LIVE: SANDBOX_KEY } });
+  assert.equal((await config()).status, 401);
+  assert.deepEqual(errors, []);
+});
+
+test("only GET /billing/config exists under /billing/", async () => {
+  const { request } = await context();
+  assert.equal((await request("/billing/config", { method: "POST", form: {} })).status, 404);
+  assert.equal((await request("/billing/other")).status, 404);
+});
+
+test("the deployed Worker declares itself production", () => {
+  const source = readFileSync(new URL("../../wrangler.jsonc", import.meta.url), "utf8");
+  const config = JSON.parse(source.replace(/^\s*\/\/.*$/gm, ""));
+  assert.equal(config.vars.BILLING_ENVIRONMENT, "production");
+  // No key is committed: the keys are set on the Worker itself (docs/billing-setup.md).
+  assert.deepEqual(Object.keys(config.vars), ["BILLING_ENVIRONMENT"]);
+  assert.equal(/pdl_|rcb_|strp_/.test(source), false);
+});

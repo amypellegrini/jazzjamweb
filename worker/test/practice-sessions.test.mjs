@@ -54,7 +54,7 @@ test("reads back the student's sessions and their standing in each exercise and 
   assert.equal(body.sessions.length, 2);
   assert.deepEqual(
     { ...body.standing["block-chords/c6-positions"].Eb, lastPractisedAt: undefined },
-    { sessions: 2, repeats: 12, lastTempoBpm: 90, lastPractisedAt: undefined },
+    { sessions: 2, repeats: 12, lastTempoBpm: 90, lastPractisedAt: undefined, status: null, statusTempoBpm: null, statusAt: null },
   );
 });
 

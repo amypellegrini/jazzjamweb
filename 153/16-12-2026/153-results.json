@@ -1,0 +1,773 @@
+{
+  "S1": {
+    "postsAfterMs": 1063,
+    "postCount": 1,
+    "events": [
+      {
+        "type": "setting_changed",
+        "at": "2026-12-16T10:13:49.381Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+        "setting": "key",
+        "value": "F"
+      },
+      {
+        "type": "setting_changed",
+        "at": "2026-12-16T10:13:49.432Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+        "setting": "tempo",
+        "value": 65
+      },
+      {
+        "type": "setting_changed",
+        "at": "2026-12-16T10:13:49.463Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/F.musicxml",
+        "setting": "repeats",
+        "value": 1
+      }
+    ]
+  },
+  "S2": {
+    "eventsAfterNoopClicks": []
+  },
+  "S3": {
+    "idle": [
+      "mute_changed{\"track\":\"piano\",\"muted\":true}",
+      "mute_changed{\"track\":\"backing\",\"muted\":true}"
+    ],
+    "midPlay": [
+      "audio_ready{\"waitMs\":164}",
+      "drill_started{\"key\":\"F\",\"tempo\":65,\"repeats\":1}",
+      "mute_changed{\"track\":\"piano\",\"muted\":false}",
+      "drill_stopped{\"key\":\"F\",\"tempo\":65,\"repeats\":1,\"playedMs\":277}"
+    ],
+    "errors": []
+  },
+  "S4": {
+    "posts": [
+      [
+        {
+          "type": "audio_ready",
+          "at": "2026-12-16T10:13:59.709Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 21
+        },
+        {
+          "type": "drill_started",
+          "at": "2026-12-16T10:13:59.709Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "key": "C",
+          "tempo": 60,
+          "repeats": 1
+        }
+      ],
+      [
+        {
+          "type": "drill_finished",
+          "at": "2026-12-16T10:14:03.369Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "key": "C",
+          "tempo": 60,
+          "repeats": 1
+        }
+      ]
+    ],
+    "statusMid": "Repeat 1 of 1",
+    "error": null,
+    "errors": []
+  },
+  "S4b": {
+    "events": [
+      {
+        "type": "audio_ready",
+        "at": "2026-12-16T10:14:06.761Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+        "waitMs": 1507
+      },
+      {
+        "type": "drill_started",
+        "at": "2026-12-16T10:14:06.761Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+        "key": "C",
+        "tempo": 60,
+        "repeats": 1
+      },
+      {
+        "type": "drill_finished",
+        "at": "2026-12-16T10:14:10.419Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+        "key": "C",
+        "tempo": 60,
+        "repeats": 1
+      }
+    ]
+  },
+  "S5": {
+    "wallMsSincePlayingState": 2035,
+    "clockAtStopMs": 1920,
+    "events": [
+      {
+        "type": "audio_ready",
+        "at": "2026-12-16T10:14:12.639Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+        "waitMs": 51
+      },
+      {
+        "type": "drill_started",
+        "at": "2026-12-16T10:14:12.639Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+        "key": "C",
+        "tempo": 60,
+        "repeats": 4
+      },
+      {
+        "type": "drill_stopped",
+        "at": "2026-12-16T10:14:14.687Z",
+        "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+        "key": "C",
+        "tempo": 60,
+        "repeats": 4,
+        "playedMs": 1949
+      }
+    ],
+    "state": "idle",
+    "error": null
+  },
+  "S5b": {
+    "events": [
+      "audio_ready{\"waitMs\":24}",
+      "drill_started{\"key\":\"C\",\"tempo\":60,\"repeats\":4}",
+      "drill_stopped{\"key\":\"C\",\"tempo\":60,\"repeats\":4,\"playedMs\":1113}"
+    ]
+  },
+  "S6": {
+    "statusWaiting": "Preparing the audio…",
+    "afterStop": [
+      "wait_abandoned{\"waitMs\":1433}"
+    ],
+    "afterLateRender": [
+      "wait_abandoned{\"waitMs\":1433}"
+    ],
+    "state": "idle",
+    "error": null,
+    "errors": []
+  },
+  "S7a": [
+    {
+      "run": 1,
+      "mode": {
+        "renderHang": true
+      },
+      "url": "http://localhost:8083/",
+      "posts": [
+        [
+          "wait_abandoned{\"waitMs\":1057}"
+        ]
+      ],
+      "events": [
+        {
+          "type": "wait_abandoned",
+          "at": "2026-12-16T10:14:37.683Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 1057
+        }
+      ],
+      "renderRequestCancelledByBrowser": [
+        true
+      ]
+    },
+    {
+      "run": 2,
+      "mode": {
+        "renderHang": true
+      },
+      "url": "http://localhost:8083/",
+      "posts": [
+        [
+          "wait_abandoned{\"waitMs\":818}"
+        ]
+      ],
+      "events": [
+        {
+          "type": "wait_abandoned",
+          "at": "2026-12-16T10:14:41.565Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 818
+        }
+      ],
+      "renderRequestCancelledByBrowser": [
+        true
+      ]
+    },
+    {
+      "run": 3,
+      "mode": {
+        "renderHang": true
+      },
+      "url": "http://localhost:8083/",
+      "posts": [
+        [
+          "wait_abandoned{\"waitMs\":812}"
+        ]
+      ],
+      "events": [
+        {
+          "type": "wait_abandoned",
+          "at": "2026-12-16T10:14:45.250Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 812
+        }
+      ],
+      "renderRequestCancelledByBrowser": [
+        true
+      ]
+    },
+    {
+      "run": 4,
+      "mode": {
+        "renderHang": true
+      },
+      "url": "http://localhost:8083/",
+      "posts": [
+        [
+          "wait_abandoned{\"waitMs\":813}"
+        ]
+      ],
+      "events": [
+        {
+          "type": "wait_abandoned",
+          "at": "2026-12-16T10:14:48.948Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 813
+        }
+      ],
+      "renderRequestCancelledByBrowser": [
+        true
+      ]
+    },
+    {
+      "run": 5,
+      "mode": {
+        "renderHang": true
+      },
+      "url": "http://localhost:8083/",
+      "posts": [
+        [
+          "wait_abandoned{\"waitMs\":813}"
+        ]
+      ],
+      "events": [
+        {
+          "type": "wait_abandoned",
+          "at": "2026-12-16T10:14:52.651Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 813
+        }
+      ],
+      "renderRequestCancelledByBrowser": [
+        true
+      ]
+    },
+    {
+      "run": 6,
+      "mode": {
+        "renderDelayMs": 6000
+      },
+      "url": "http://localhost:8083/",
+      "posts": [
+        [
+          "wait_abandoned{\"waitMs\":820}"
+        ]
+      ],
+      "events": [
+        {
+          "type": "wait_abandoned",
+          "at": "2026-12-16T10:14:56.354Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 820
+        }
+      ],
+      "renderRequestCancelledByBrowser": [
+        true
+      ]
+    },
+    {
+      "run": 7,
+      "mode": {
+        "renderDelayMs": 6000
+      },
+      "url": "http://localhost:8083/",
+      "posts": [
+        [
+          "wait_abandoned{\"waitMs\":813}"
+        ]
+      ],
+      "events": [
+        {
+          "type": "wait_abandoned",
+          "at": "2026-12-16T10:15:05.103Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 813
+        }
+      ],
+      "renderRequestCancelledByBrowser": [
+        true
+      ]
+    },
+    {
+      "run": 8,
+      "mode": {
+        "renderDelayMs": 6000
+      },
+      "url": "http://localhost:8083/",
+      "posts": [
+        [
+          "wait_abandoned{\"waitMs\":809}"
+        ]
+      ],
+      "events": [
+        {
+          "type": "wait_abandoned",
+          "at": "2026-12-16T10:15:13.800Z",
+          "score": "/assets/courses/block-chords/drills/c6-positions/C.musicxml",
+          "waitMs": 809
+        }
+      ],
+      "renderRequestCancelledByBrowser": [
+        true
+      ]
+    }
+  ],
+  "S7b": [
+    {
+      "run": 1,
+      "how": "link click /",
+      "url": "http://localhost:8083/",
+      "events": [
+        "wait_abandoned{\"waitMs\":738}"
+      ]
+    },
+    {
+      "run": 2,
+      "how": "link click /",
+      "url": "http://localhost:8083/",
+      "events": [
+        "wait_abandoned{\"waitMs\":755}"
+      ]
+    },
+    {
+      "run": 3,
+      "how": "link click /",
+      "url": "http://localhost:8083/",
+      "events": [
+        "wait_abandoned{\"waitMs\":736}"
+      ]
+    },
+    {
+      "run": 4,
+      "how": "reload",
+      "url": "http://localhost:8083/courses/block-chords/building-block-chords/",
+      "events": [
+        "wait_abandoned{\"waitMs\":716}"
+      ],
+      "stateAfter": "idle"
+    },
+    {
+      "run": 5,
+      "how": "reload",
+      "url": "http://localhost:8083/courses/block-chords/building-block-chords/",
+      "events": [
+        "wait_abandoned{\"waitMs\":710}"
+      ],
+      "stateAfter": "idle"
+    }
+  ],
+  "S7c": [
+    {
+      "run": 1,
+      "how": "page.close()",
+      "events": [
+        "wait_abandoned{\"waitMs\":706}"
+      ]
+    },
+    {
+      "run": 2,
+      "how": "page.close()",
+      "events": [
+        "wait_abandoned{\"waitMs\":707}"
+      ]
+    },
+    {
+      "run": 3,
+      "how": "page.close({runBeforeUnload:true})",
+      "events": [
+        "wait_abandoned{\"waitMs\":706}"
+      ]
+    }
+  ],
+  "S8": {
+    "a_500": {
+      "mode": {
+        "renderStatus": 500
+      },
+      "message": "The drill's audio could not be loaded. Please try again.",
+      "state": "idle",
+      "events": [
+        "error_shown{\"code\":\"render_refused\"}"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "a_retry": {
+      "errorHiddenOnRetry": true,
+      "events": [
+        "audio_ready{\"waitMs\":21}",
+        "drill_started{\"key\":\"C\",\"tempo\":60,\"repeats\":4}",
+        "drill_stopped{\"key\":\"C\",\"tempo\":60,\"repeats\":4,\"playedMs\":0}"
+      ]
+    },
+    "a_404": {
+      "mode": {
+        "renderStatus": 404
+      },
+      "message": "The drill's audio could not be loaded. Please try again.",
+      "state": "idle",
+      "events": [
+        "error_shown{\"code\":\"render_refused\"}"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "b_connection_dropped": {
+      "mode": {
+        "renderDestroy": true
+      },
+      "message": "The drill's audio could not be loaded. Please try again.",
+      "state": "idle",
+      "events": [
+        "error_shown{\"code\":\"render_unreachable\"}"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "b_route_abort_connectionrefused": {
+      "mode": {},
+      "message": "The drill's audio could not be loaded. Please try again.",
+      "state": "idle",
+      "events": [
+        "error_shown{\"code\":\"render_unreachable\"}"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "c_unusable": {
+      "mode": {
+        "renderUnusable": true
+      },
+      "message": "The drill's audio could not be loaded. Please try again.",
+      "state": "idle",
+      "events": [
+        "error_shown{\"code\":\"render_unusable\"}"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "c_stem_404": {
+      "mode": {
+        "stemStatus": 404
+      },
+      "message": "The drill's audio could not be loaded. Please try again.",
+      "state": "idle",
+      "events": [
+        "error_shown{\"code\":\"audio_failed\"}"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "d_slow_then_500": {
+      "mode": {
+        "renderDelayMs": 2000,
+        "renderStatus": 500
+      },
+      "message": "The drill's audio could not be loaded. Please try again.",
+      "state": "idle",
+      "events": [
+        "error_shown{\"code\":\"render_refused\"}"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  },
+  "S9": {
+    "cookiesAvailableForRenderHost": [
+      "sb-access-token",
+      "sb-refresh-token",
+      "session",
+      "visitor_id"
+    ],
+    "postCount": 4,
+    "eventTypes": [
+      "setting_changed",
+      "mute_changed",
+      "audio_ready",
+      "drill_started",
+      "drill_stopped",
+      "drill_finished",
+      "error_shown",
+      "wait_abandoned"
+    ],
+    "headerNamesSeen": [
+      "accept",
+      "accept-encoding",
+      "connection",
+      "content-length",
+      "content-type",
+      "host",
+      "origin",
+      "referer",
+      "sec-ch-ua",
+      "sec-ch-ua-mobile",
+      "sec-ch-ua-platform",
+      "sec-fetch-dest",
+      "sec-fetch-mode",
+      "sec-fetch-site",
+      "user-agent"
+    ],
+    "referers": [
+      "http://localhost:8083/"
+    ],
+    "origins": [
+      "http://localhost:8083"
+    ],
+    "urls": [
+      "/drills/events"
+    ],
+    "renderRequestsCarriedCookie": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "violations": []
+  },
+  "S10": {
+    "eventsRequestsBlocked": 3,
+    "reachedStub": 0,
+    "statusesSeen": [
+      "Count-in",
+      "Repeat 1 of 1"
+    ],
+    "cursorSeen": true,
+    "errorAfterFinish": null,
+    "errorAfterStop": null,
+    "state": "idle",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "consoleAll": 5
+  },
+  "S11": {
+    "404": {
+      "playedToEndMs": 3650,
+      "errorAfterFinish": null,
+      "errorAfterStop": null,
+      "state": "idle",
+      "postsReceived": 2,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "500": {
+      "playedToEndMs": 3636,
+      "errorAfterFinish": null,
+      "errorAfterStop": null,
+      "state": "idle",
+      "postsReceived": 2,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    "never_answers": {
+      "playedToEndMs": 3651,
+      "errorAfterFinish": null,
+      "errorAfterStop": null,
+      "state": "idle",
+      "postsReceived": 2,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  },
+  "S8b_service_down": {
+    "message": "The drill's audio could not be loaded. Please try again.",
+    "state": "idle",
+    "eventsAttempted": [
+      [
+        "error_shown{\"code\":\"render_unreachable\"}"
+      ]
+    ],
+    "pageErrors": []
+  },
+  "S7d": [
+    {
+      "mode": {
+        "renderDelayMs": 4000
+      },
+      "pageshowPersisted": [
+        false,
+        true
+      ],
+      "notRestoredReasons": "null",
+      "atLeave": [
+        "wait_abandoned{\"waitMs\":1058}"
+      ],
+      "stateRestored": "idle",
+      "playLabel": "Play",
+      "errVisible": false,
+      "afterWait5s": [
+        "wait_abandoned{\"waitMs\":1058}"
+      ],
+      "stateLater": "idle",
+      "playTrace": [
+        "playing|Count-in"
+      ],
+      "playAfterRestore": [
+        "audio_ready{\"waitMs\":22}",
+        "drill_started{\"key\":\"C\",\"tempo\":60,\"repeats\":4}",
+        "drill_stopped{\"key\":\"C\",\"tempo\":60,\"repeats\":4,\"playedMs\":515}"
+      ],
+      "errorAfter": false,
+      "errors": []
+    },
+    {
+      "mode": {
+        "renderHang": true
+      },
+      "pageshowPersisted": [
+        false,
+        true
+      ],
+      "notRestoredReasons": "null",
+      "atLeave": [
+        "wait_abandoned{\"waitMs\":818}"
+      ],
+      "stateRestored": "idle",
+      "playLabel": "Play",
+      "errVisible": false,
+      "afterWait5s": [
+        "wait_abandoned{\"waitMs\":818}"
+      ],
+      "stateLater": "idle",
+      "playTrace": [
+        "loading|Preparing the audio…",
+        "loading|Preparing the audio…",
+        "loading|Preparing the audio…",
+        "loading|Preparing the audio…",
+        "loading|Preparing the audio…",
+        "loading|Preparing the audio…",
+        "loading|Preparing the audio…",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time.",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time.",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time.",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time.",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time.",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time.",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time.",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time.",
+        "loading|Still preparing: a new key or tempo can take half a minute the first time."
+      ],
+      "playAfterRestore": [
+        "wait_abandoned{\"waitMs\":8382}"
+      ],
+      "errorAfter": false,
+      "errors": []
+    }
+  ],
+  "S7d2": {
+    "other-tempo": {
+      "pageshowPersisted": [
+        false,
+        true
+      ],
+      "firstRenderRequestClosedAtLeave": [
+        false
+      ],
+      "reachedPlaying": true,
+      "tookMs": 62,
+      "events": [
+        "setting_changed{\"setting\":\"tempo\",\"value\":65}",
+        "audio_ready{\"waitMs\":23}",
+        "drill_started{\"key\":\"C\",\"tempo\":65,\"repeats\":4}",
+        "drill_stopped{\"key\":\"C\",\"tempo\":65,\"repeats\":4,\"playedMs\":0}"
+      ],
+      "requests": [
+        "GET /drills/render?score=%2Fassets",
+        "GET /stems/piano.wav?d=4",
+        "GET /stems/backing.wav?d=4",
+        "POST /drills/events"
+      ],
+      "error": null
+    },
+    "same-request-wait-30s": {
+      "pageshowPersisted": [
+        false,
+        true
+      ],
+      "firstRenderRequestClosedAtLeave": [
+        false
+      ],
+      "reachedPlaying": true,
+      "tookMs": 20057,
+      "events": [
+        "audio_ready{\"waitMs\":20018}",
+        "drill_started{\"key\":\"C\",\"tempo\":60,\"repeats\":4}",
+        "drill_stopped{\"key\":\"C\",\"tempo\":60,\"repeats\":4,\"playedMs\":0}"
+      ],
+      "requests": [
+        "GET /drills/render?score=%2Fassets",
+        "GET /stems/piano.wav?d=4",
+        "GET /stems/backing.wav?d=4",
+        "POST /drills/events"
+      ],
+      "error": null
+    }
+  },
+  "S12": {
+    "standinNote": "Preview sound: a stand-in tone and click, until the real piano and drums render is connected.",
+    "endpointInPage": "",
+    "eventsOrStubRequests": [],
+    "stubLogEntries": 0,
+    "totalRequests": 50,
+    "console": [],
+    "consoleAll": [
+      "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "log: [11ty][10:20:55.904 UTC] Connected",
+      "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "log: [11ty][10:20:59.516 UTC] Connected"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "tMs": 183856,
+    "iso": "2026-12-16T10:16:20.542Z",
+    "method": "POST",
+    "url": "/drills/events",
+    "headers": {
+      "host": "localhost:8093",
+      "connection": "keep-alive",
+      "content-length": "946",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"8\", \"Chromium\";v=\"156\", \"HeadlessChrome\";v=\"156\"",
+      "content-type": "text/plain;charset=UTF-8",
+      "sec-ch-ua-mobile": "?0",
+      "accept": "*/*",
+      "origin": "http://localhost:8083",
+      "sec-fetch-site": "same-site",
+      "sec-fetch-mode": "no-cors",
+      "sec-fetch-dest": "empty",
+      "referer": "http://localhost:8083/",
+      "accept-encoding": "gzip, deflate, br, zstd"
+    },
+    "body": "{\"events\":[{\"type\":\"setting_changed\",\"at\":\"2026-12-16T10:16:19.541Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"setting\":\"key\",\"value\":\"Bb\"},{\"type\":\"setting_changed\",\"at\":\"2026-12-16T10:16:19.588Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"setting\":\"tempo\",\"value\":55},{\"type\":\"setting_changed\",\"at\":\"2026-12-16T10:16:19.624Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"setting\":\"repeats\",\"value\":1},{\"type\":\"mute_changed\",\"at\":\"2026-12-16T10:16:19.656Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"track\":\"piano\",\"muted\":true},{\"type\":\"audio_ready\",\"at\":\"2026-12-16T10:16:19.710Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"waitMs\":20},{\"type\":\"drill_started\",\"at\":\"2026-12-16T10:16:19.710Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"key\":\"Bb\",\"tempo\":55,\"repeats\":1}]}"
+  },
+  {
+    "tMs": 184873,
+    "iso": "2026-12-16T10:16:21.559Z",
+    "method": "POST",
+    "url": "/drills/events",
+    "headers": {
+      "host": "localhost:8093",
+      "connection": "keep-alive",
+      "content-length": "489",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"8\", \"Chromium\";v=\"156\", \"HeadlessChrome\";v=\"156\"",
+      "content-type": "text/plain;charset=UTF-8",
+      "sec-ch-ua-mobile": "?0",
+      "accept": "*/*",
+      "origin": "http://localhost:8083",
+      "sec-fetch-site": "same-site",
+      "sec-fetch-mode": "no-cors",
+      "sec-fetch-dest": "empty",
+      "referer": "http://localhost:8083/",
+      "accept-encoding": "gzip, deflate, br, zstd"
+    },
+    "body": "{\"events\":[{\"type\":\"drill_stopped\",\"at\":\"2026-12-16T10:16:20.557Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"key\":\"Bb\",\"tempo\":55,\"repeats\":1,\"playedMs\":748},{\"type\":\"audio_ready\",\"at\":\"2026-12-16T10:16:20.610Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"waitMs\":19},{\"type\":\"drill_started\",\"at\":\"2026-12-16T10:16:20.610Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"key\":\"Bb\",\"tempo\":55,\"repeats\":1}]}"
+  },
+  {
+    "tMs": 188572,
+    "iso": "2026-12-16T10:16:25.258Z",
+    "method": "POST",
+    "url": "/drills/events",
+    "headers": {
+      "host": "localhost:8093",
+      "connection": "keep-alive",
+      "content-length": "325",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"8\", \"Chromium\";v=\"156\", \"HeadlessChrome\";v=\"156\"",
+      "content-type": "text/plain;charset=UTF-8",
+      "sec-ch-ua-mobile": "?0",
+      "accept": "*/*",
+      "origin": "http://localhost:8083",
+      "sec-fetch-site": "same-site",
+      "sec-fetch-mode": "no-cors",
+      "sec-fetch-dest": "empty",
+      "referer": "http://localhost:8083/",
+      "accept-encoding": "gzip, deflate, br, zstd"
+    },
+    "body": "{\"events\":[{\"type\":\"drill_finished\",\"at\":\"2026-12-16T10:16:24.256Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"key\":\"Bb\",\"tempo\":55,\"repeats\":1},{\"type\":\"error_shown\",\"at\":\"2026-12-16T10:16:24.306Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"code\":\"render_refused\"}]}"
+  },
+  {
+    "tMs": 189628,
+    "iso": "2026-12-16T10:16:26.314Z",
+    "method": "POST",
+    "url": "/drills/events",
+    "headers": {
+      "host": "localhost:8093",
+      "connection": "keep-alive",
+      "content-length": "154",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"8\", \"Chromium\";v=\"156\", \"HeadlessChrome\";v=\"156\"",
+      "content-type": "text/plain;charset=UTF-8",
+      "sec-ch-ua-mobile": "?0",
+      "accept": "*/*",
+      "origin": "http://localhost:8083",
+      "sec-fetch-site": "same-site",
+      "sec-fetch-mode": "no-cors",
+      "sec-fetch-dest": "empty",
+      "referer": "http://localhost:8083/",
+      "accept-encoding": "gzip, deflate, br, zstd"
+    },
+    "body": "{\"events\":[{\"type\":\"wait_abandoned\",\"at\":\"2026-12-16T10:16:26.313Z\",\"score\":\"/assets/courses/block-chords/drills/c6-positions/Bb.musicxml\",\"waitMs\":507}]}"
+  }
+]

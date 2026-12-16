@@ -30,6 +30,11 @@ and nothing else.
   does that: signed out, the Worker answers 401, the SDK is not even fetched, and
   `startPurchase()` sends the visitor to sign in and back. The module also refuses an
   SDK that reports itself anonymous or as anyone else.
+- **Checked again before every purchase.** A page can outlive the session it was
+  opened in: one student signs out and another signs in from a second tab. So
+  `startPurchase()` asks the Worker who is signed in each time, reconfigures the SDK
+  when the answer has changed, and only opens a checkout as the student the Worker
+  just named.
 - **No Paddle custom data.** The SDK starts the Paddle checkout through RevenueCat,
   which already knows the app user id, so the site passes nothing extra to Paddle.
 

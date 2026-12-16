@@ -16,25 +16,61 @@ const OFFERINGS = {
 };
 
 // The slice of @revenuecat/purchases-js the site uses, recording what it is asked.
-function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, userId } = {}) {
-  const calls = { configure: [], purchase: [] };
+function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, userId, driftsTo } = {}) {
+  // purchasedAs: the app user id of the instance each checkout was opened on.
+  const calls = { configure: [], purchase: [], purchasedAs: [] };
   const Purchases = {
     configure(config) {
       calls.configure.push(config);
+      let current = userId ?? config.appUserId;
       return {
-        getAppUserId: () => userId ?? config.appUserId,
+        getAppUserId: () => current,
         isAnonymous: () => anonymous,
         isSandbox: () => sandbox,
-        getOfferings: async () => offerings,
+        getOfferings: async () => {
+          // Something else on the page changing the SDK's user while a purchase is being set up.
+          if (driftsTo) current = driftsTo;
+          return offerings;
+        },
         purchase: async (params) => {
           calls.purchase.push(params);
-          return { customerInfo: { originalAppUserId: config.appUserId } };
+          calls.purchasedAs.push(current);
+          return { customerInfo: { originalAppUserId: current } };
         },
       };
     },
   };
   return { Purchases, calls };
 }
+
+// A page whose signed-in account can change under it, the way it does when someone
+// signs out and another person signs in from a second tab. who.current is the
+// /billing/config answer: a config, or { status, error } for a refusal.
+function page(first, sdk = fakeSdk()) {
+  const who = { current: first };
+  const visited = [];
+  let requests = 0;
+  let loads = 0;
+  const billing = createBilling({
+    fetch: async () => {
+      requests++;
+      const { status, error } = who.current;
+      return error
+        ? new Response(JSON.stringify({ error }), { status })
+        : new Response(JSON.stringify(who.current));
+    },
+    loadSdk: async () => {
+      loads++;
+      return { Purchases: sdk.Purchases };
+    },
+    location: { pathname: "/courses/block-chords/", search: "", assign: (to) => visited.push(to) },
+  });
+  return { billing, who, visited, sdk, requests: () => requests, loads: () => loads };
+}
+
+const OTHER_ID = "9a2c7d40-1b5e-4c8f-a3d6-7e0f1b2c3d4e";
+const OTHER = { ...CONFIG, appUserId: OTHER_ID, email: "other@example.com" };
+const SIGNED_OUT = { status: 401, error: "signed_out" };
 
 function harness({ status = 200, body = CONFIG, sdk = fakeSdk(), fetchFails = false } = {}) {
   const requests = [];
@@ -73,14 +109,101 @@ test("the SDK is configured with the signed-in student's Supabase user id as its
   assert.deepEqual(sdk.calls.configure, [{ apiKey: "pdl_SandboxKey", appUserId: USER_ID }]);
 });
 
-test("the SDK is configured once, however many times it is asked for", async () => {
+test("for the same student the SDK is configured once, however many times it is asked for", async () => {
   const { billing, requests, sdk, loads } = harness();
   const [first, second] = await Promise.all([billing.purchases(), billing.purchases()]);
   assert.equal(first, second);
   assert.equal(await billing.purchases(), first);
-  assert.equal(requests.length, 1);
   assert.equal(loads(), 1);
   assert.equal(sdk.calls.configure.length, 1);
+  // ...but who is signed in is asked every time.
+  assert.equal(requests.length, 3);
+});
+
+test("the same student buying twice is checked twice and configured once", async () => {
+  const { billing, sdk, requests, loads } = page(CONFIG);
+  await billing.startPurchase();
+  await billing.startPurchase();
+  assert.equal(requests(), 2);
+  assert.equal(loads(), 1);
+  assert.equal(sdk.calls.configure.length, 1);
+  assert.deepEqual(sdk.calls.purchasedAs, [USER_ID, USER_ID]);
+});
+
+// The page was opened by one student; by the time Buy is pressed another is signed
+// in (the first signed out, the second signed in, in another tab).
+test("when the account has changed since the page configured the SDK, the checkout is the new student's", async () => {
+  const { billing, who, sdk } = page(CONFIG);
+  await billing.purchases();
+  who.current = OTHER;
+  await billing.startPurchase();
+  assert.deepEqual(sdk.calls.configure, [
+    { apiKey: "pdl_SandboxKey", appUserId: USER_ID },
+    { apiKey: "pdl_SandboxKey", appUserId: OTHER_ID },
+  ]);
+  assert.deepEqual(sdk.calls.purchasedAs, [OTHER_ID]);
+  assert.deepEqual(sdk.calls.purchase, [{ rcPackage: monthly, customerEmail: "other@example.com" }]);
+});
+
+test("when the account changes between two purchases, the second is never the first student's", async () => {
+  const { billing, who, sdk } = page(CONFIG);
+  await billing.startPurchase();
+  who.current = OTHER;
+  await billing.startPurchase();
+  assert.deepEqual(sdk.calls.purchasedAs, [USER_ID, OTHER_ID]);
+  assert.deepEqual(
+    sdk.calls.purchase.map(({ customerEmail }) => customerEmail),
+    ["student@example.com", "other@example.com"],
+  );
+});
+
+test("after a sign-out, a page that had the SDK configured sends the visitor to sign in and opens no checkout", async () => {
+  const { billing, who, visited, sdk } = page(CONFIG);
+  await billing.startPurchase();
+  who.current = SIGNED_OUT;
+  assert.equal(await refusal(billing.startPurchase()), "signed_out");
+  assert.deepEqual(visited, ["/account/sign-in/?next=%2Fcourses%2Fblock-chords%2F"]);
+  assert.equal(sdk.calls.purchase.length, 1);
+  assert.equal(await refusal(billing.purchases()), "signed_out");
+
+  // Whoever signs in next gets an SDK of their own, never the one left behind.
+  who.current = OTHER;
+  await billing.startPurchase();
+  assert.deepEqual(sdk.calls.purchasedAs, [USER_ID, OTHER_ID]);
+});
+
+test("when who is signed in cannot be checked, a page that had the SDK configured opens no checkout", async () => {
+  const { billing, who, visited, sdk } = page(CONFIG);
+  await billing.purchases();
+  who.current = { status: 503, error: "unavailable" };
+  assert.equal(await refusal(billing.startPurchase()), "unavailable");
+  assert.deepEqual(visited, []);
+  assert.deepEqual(sdk.calls.purchase, []);
+});
+
+test("purchases() gives the SDK of whoever is signed in when it is called", async () => {
+  const { billing, who } = page(CONFIG);
+  const first = await billing.purchases();
+  who.current = OTHER;
+  const second = await billing.purchases();
+  assert.equal(first.getAppUserId(), USER_ID);
+  assert.equal(second.getAppUserId(), OTHER_ID);
+  assert.notEqual(first, second);
+});
+
+test("an SDK whose user changed while the purchase was being set up opens no checkout", async () => {
+  const sdk = fakeSdk({ driftsTo: OTHER_ID });
+  const { billing } = page(CONFIG, sdk);
+  assert.equal(await refusal(billing.startPurchase()), "unavailable");
+  assert.deepEqual(sdk.calls.purchase, []);
+});
+
+test("two purchases started together are both the signed-in student's, on one configured SDK", async () => {
+  const { billing, sdk, requests } = page(CONFIG);
+  await Promise.all([billing.startPurchase(), billing.startPurchase()]);
+  assert.deepEqual(sdk.calls.purchasedAs, [USER_ID, USER_ID]);
+  assert.equal(sdk.calls.configure.length, 1);
+  assert.equal(requests(), 2);
 });
 
 test("signed out, the SDK is never loaded or configured, so there is nothing to buy with", async () => {

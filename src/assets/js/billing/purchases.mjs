@@ -3,7 +3,9 @@
 //
 // Every purchase belongs to a signed-in student: the SDK is configured with the
 // app user id the Worker reads from the student's session (GET /billing/config,
-// worker/billing.mjs), which is their Supabase user id. Signed out, the Worker
+// worker/billing.mjs), which is their Supabase user id. The Worker is asked again
+// before every purchase, so a page left open across a change of account buys for
+// whoever is signed in now, not whoever opened it. Signed out, the Worker
 // hands over nothing, the SDK is never loaded, and startPurchase sends the visitor
 // to sign in instead. RevenueCat is never left to make up an anonymous id, so no
 // payment ends up without an owner.
@@ -37,7 +39,20 @@ export class PurchaseUnavailableError extends Error {
 const REFUSALS = new Set(["signed_out", "unavailable", "misconfigured"]);
 
 export function createBilling({ fetch, loadSdk, location }) {
-  let ready = null;
+  // The SDK as last configured on this page, and for whom: { instance, apiKey,
+  // appUserId }. Only ever reused for the same student, never trusted on its own:
+  // who is signed in can change under an open page (a sign-out and another sign-in
+  // from a second tab), so the Worker is asked again every time.
+  let configured = null;
+  let queue = Promise.resolve();
+
+  // One at a time, so two calls landing together cannot configure the SDK twice
+  // or cross over each other's accounts.
+  function inTurn(task) {
+    const run = queue.then(task);
+    queue = run.catch(() => {});
+    return run;
+  }
 
   async function config() {
     let response;
@@ -54,9 +69,10 @@ export function createBilling({ fetch, loadSdk, location }) {
     return body;
   }
 
-  async function configure() {
-    const { apiKey, appUserId, email, environment } = await config();
+  async function configure({ apiKey, appUserId, environment }) {
     const { Purchases } = await loadSdk();
+    // Configuring again replaces the SDK's instance, which is how the page moves
+    // from one student to the next.
     const instance = Purchases.configure({ apiKey, appUserId });
     // Belt and braces: whatever the SDK did with it, the buyer must be this student.
     if (instance.isAnonymous() || instance.getAppUserId() !== appUserId) {
@@ -65,26 +81,42 @@ export function createBilling({ fetch, loadSdk, location }) {
     // The Worker keeps sandbox keys out of production; this catches the keys the
     // SDK itself can tell are sandbox ones.
     if (environment === "production" && instance.isSandbox()) throw new PurchaseUnavailableError("misconfigured");
-    return { instance, email };
+    return { instance, apiKey, appUserId };
   }
 
-  // The configured SDK and the student's email, set up once per page. A refusal is
-  // not kept, so asking again after signing in starts afresh.
+  // Asks the Worker who is signed in now, and answers with the SDK configured as
+  // exactly that student: the one already here if it is theirs, a fresh one if not.
+  // Any refusal drops the SDK left on the page, so it cannot be bought with later.
   function session() {
-    ready ??= configure().catch((error) => {
-      ready = null;
-      throw error;
+    return inTurn(async () => {
+      let answer;
+      try {
+        answer = await config();
+      } catch (error) {
+        configured = null;
+        throw error;
+      }
+      if (configured?.appUserId !== answer.appUserId || configured?.apiKey !== answer.apiKey) {
+        configured = null;
+        configured = await configure(answer);
+      }
+      return { instance: configured.instance, appUserId: answer.appUserId, email: answer.email };
     });
-    return ready;
   }
 
-  // The RevenueCat SDK, configured as the signed-in student.
+  // The RevenueCat SDK, configured as the student who is signed in at the moment of
+  // the call (the Worker is asked each time; the same student gets the same
+  // instance). That is all it promises: the instance is not re-checked afterwards,
+  // so do not keep it to buy with later. To buy, call startPurchase, which checks
+  // again itself.
   async function purchases() {
     return (await session()).instance;
   }
 
   // Opens the checkout for one package: the current offering's first one unless
-  // told otherwise. Resolves with the SDK's purchase result.
+  // told otherwise. Resolves with the SDK's purchase result. Who is signed in is
+  // checked on every call, and the checkout is only ever opened as the student the
+  // Worker just named.
   async function startPurchase({ offeringId, packageId } = {}) {
     let current;
     try {
@@ -96,12 +128,16 @@ export function createBilling({ fetch, loadSdk, location }) {
       }
       throw error;
     }
-    const { instance, email } = current;
+    const { instance, appUserId, email } = current;
     const offerings = await instance.getOfferings();
     const offering = offeringId ? offerings.all?.[offeringId] : offerings.current;
     const packages = offering?.availablePackages ?? [];
     const rcPackage = packageId ? packages.find((item) => item.identifier === packageId) : packages[0];
     if (!rcPackage) throw new PurchaseUnavailableError("not_offered");
+    // The last look before money moves: the SDK must still be this student's.
+    if (instance.isAnonymous() || instance.getAppUserId() !== appUserId) {
+      throw new PurchaseUnavailableError("unavailable");
+    }
     return instance.purchase(email ? { rcPackage, customerEmail: email } : { rcPackage });
   }
 

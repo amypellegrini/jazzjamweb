@@ -89,6 +89,53 @@ test.describe("Purchases", () => {
     expect(configuredWith).toEqual({ apiKey: "pdl_PlaywrightSandboxKey", appUserId: userId });
   });
 
+  // One student opens the page; they sign out and another signs in from a second tab;
+  // the purchase is then started on the first page, which was never reloaded.
+  test("a page left open across a change of account opens the checkout as whoever is signed in now", async ({
+    page,
+    context,
+  }) => {
+    const first = await signIn(context);
+    await page.route(`**${SDK}`, (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: `window.__purchasedAs = [];
+        export const Purchases = {
+          configure(config) {
+            return {
+              getAppUserId: () => config.appUserId,
+              isAnonymous: () => false,
+              isSandbox: () => false,
+              getOfferings: async () => ({ current: { availablePackages: [{ identifier: "test" }] }, all: {} }),
+              purchase: async ({ customerEmail }) => {
+                window.__purchasedAs.push({ appUserId: config.appUserId, customerEmail });
+                return {};
+              },
+            };
+          },
+        };`,
+      }),
+    );
+    await page.goto(LESSON);
+    const configuredAs = await page.evaluate(async (module) => {
+      const { purchases } = await import(module);
+      return (await purchases()).getAppUserId();
+    }, MODULE);
+    expect(configuredAs).toBe(first.userId);
+
+    await context.clearCookies();
+    const second = await signIn(context);
+    expect(second.userId).not.toBe(first.userId);
+
+    await page.evaluate(async (module) => {
+      const { startPurchase } = await import(module);
+      await startPurchase();
+    }, MODULE);
+
+    const purchasedAs = await page.evaluate(() => (window as unknown as { __purchasedAs: unknown }).__purchasedAs);
+    expect(purchasedAs).toEqual([{ appUserId: second.userId, customerEmail: second.email }]);
+  });
+
   test("the SDK the site serves accepts that configuration and is not anonymous", async ({ page, context }) => {
     const { userId } = await signIn(context);
     await page.goto(LESSON);

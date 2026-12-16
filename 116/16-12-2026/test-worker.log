@@ -1,0 +1,66 @@
+
+> jazzjamweb@1.0.0 test:worker
+> node --test "worker/**/*.test.mjs"
+
+✔ signing up where Supabase issues a session at once signs the visitor in (14.054417ms)
+✔ signing up where Supabase asks for confirmation sends the visitor to check their email (0.688125ms)
+✔ the confirmation link signs the new student in (1.161375ms)
+✔ an expired or reused confirmation link explains itself on the sign-in page (0.42875ms)
+✔ sign-up errors go back to the form with a code the page explains (0.594167ms)
+✔ signing in with the right password signs the student in (0.47475ms)
+✔ signing in returns to the page the student came from, but only on this site (2.093ms)
+✔ a wrong password goes back to the sign-in form, signed out (0.251583ms)
+✔ the session cookies are HttpOnly, Secure, SameSite=Lax and outlive the browser (0.286375ms)
+✔ refuses a form posted from another site (0.17175ms)
+✔ sign-in says the service is unavailable when Supabase is not configured (0.113167ms)
+✔ a mail scanner opening the confirmation link does not use it up (0.496291ms)
+✔ a confirmation link with a type Supabase does not send is refused (0.057875ms)
+✔ a confirmation link without a token is refused (0.047834ms)
+✔ the confirmation page escapes the token it carries (0.118542ms)
+✔ Continue with Google sends the browser to Supabase's Google sign-in with a PKCE challenge (14.5965ms)
+✔ coming back from Google signs the student in, creating the account the first time (2.821208ms)
+✔ a callback without the browser's verifier does not sign anyone in (0.688958ms)
+✔ a student who cancels on Google's screen lands back on sign-in (0.405667ms)
+✔ a tampered verifier cookie fails the sign-in safely instead of crashing (1.327625ms)
+✔ serves every non-auth request from the static assets (10.914333ms)
+✔ stores a signed-in student's run with its exercise, key, tempo and repeats, and when it was played (14.634667ms)
+✔ reads back the student's sessions and their standing in each exercise and key (1.814792ms)
+✔ a student reads only their own sessions (1.047ms)
+✔ nothing is stored or read for someone who is not signed in (0.168584ms)
+✔ refuses a run that names no catalogued exercise, an unknown key, a tempo out of range or no repeats (1.652833ms)
+✔ refuses a post from another site (0.306ms)
+✔ keeps a student whose access token expired signed in, and stores the run (0.459125ms)
+✔ says storage is unavailable when Supabase is not configured (0.107708ms)
+✔ unknown API routes are not found (0.089667ms)
+✔ no sessions means nothing has been practised (0.56775ms)
+✔ sums the sessions and repeats per exercise and key, and keeps the latest run's tempo (0.144209ms)
+✔ the latest run is the latest in time, whatever order the sessions arrive in (0.0715ms)
+✔ asking for a reset link says one was sent, whether or not the account exists (12.852458ms)
+✔ the reset link signs the student in and asks for a new password (2.386625ms)
+✔ setting the new password lets the student sign back in with it (1.419167ms)
+✔ a too-short new password goes back to the reset form (0.598375ms)
+✔ setting a password without a session sends the visitor to ask for a new link (0.137292ms)
+✔ a visitor with no session cookies is signed out (11.775208ms)
+✔ a visitor whose access token Supabase accepts is signed in as that user (1.300084ms)
+✔ reports signed out, rather than failing, when Supabase is not configured (0.401166ms)
+✔ unknown auth routes are not found (0.169583ms)
+✔ a student whose access token has expired stays signed in on the refresh token (1.700084ms)
+✔ a session Supabase no longer honours is signed out and its cookies cleared (0.324416ms)
+✔ an outage at Supabase does not sign the student out for good (0.164042ms)
+✔ a rate limit at Supabase does not sign the student out for good (0.196958ms)
+✔ a malformed cookie elsewhere on the site does not break the auth routes (0.350667ms)
+✔ signing out clears the session and returns to the page the student was on (13.323125ms)
+✔ signing out revokes the session at Supabase, so a copied cookie stops working (1.142ms)
+✔ signing out goes home when there is no page to return to, or it is off-site (1.135542ms)
+✔ signing out still clears the cookies when Supabase is unreachable (0.48075ms)
+✔ signing out after the access token expired still revokes the session (0.582417ms)
+✔ sends the project key as apikey, and a bearer token only for the user's own calls (12.453417ms)
+✔ maps Supabase's error codes, old and new, onto the codes the pages explain (0.984167ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.501084

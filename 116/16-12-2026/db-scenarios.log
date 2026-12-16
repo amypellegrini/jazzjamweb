@@ -1,0 +1,7 @@
+PASS S6 — row {"id":1,"user_id":"d489fe6a-7d62-48cd-b593-5d37c07bdfed","practised_at":"2026-12-16T13:36:30.680Z","exercise_id":"block-chords/c6-positions","key":"Eb","tempo_bpm":80,"repeats":4}
+PASS S7 — {"key_H":"new row for relation \"practice_sessions\" violates check constraint \"practice_sessions_key_check\"","tempo0":"new row for relation \"practice_sessions\" violates check constraint \"practice_sessions_tempo_bpm_check\"","repeats0":"new row for relation \"practice_sessions\" violates check constraint \"practice_sessions_repeats_check\"","exerciseNoSlash":"new row for relation \"practice_sessions\" violates check constraint \"practice_sessions_exercise_id_check\"","exerciseUpper":"new row for relation \"practice_sessions\" violates check constraint \"practice_sessions_exercise_id_check\""}
+PASS S12 — Bob selecting Ann's user_id -> 0 rows; Bob select * -> [G]; Bob inserting as Ann -> new row violates row-level security policy for table "practice_sessions"; Ann still has 2 rows
+PASS S13 — {"annUpdateOwn":"permission denied for table practice_sessions","annDeleteOwn":"permission denied for table practice_sessions","annUpdateBob":"permission denied for table practice_sessions","annDeleteBob":"permission denied for table practice_sessions"}; rows unchanged: true
+PASS S17 — anon select -> permission denied for table practice_sessions; anon insert -> permission denied for table practice_sessions
+PASS S15 — before account deletion {ann:2 bob:1}; after deleting Ann from auth.users {bob:1}
+{"pass":6,"fail":0}

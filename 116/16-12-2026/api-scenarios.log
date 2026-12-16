@@ -1,0 +1,13 @@
+PASS S1 — status 201; stored {"id":1,"user_id":"user-1-4hlhgf20","practised_at":"2026-12-16T13:36:11.523Z","exercise_id":"block-chords/c6-positions","key":"Eb","tempo_bpm":80,"repeats":4}; auth Bearer access-…
+PASS S2 — statuses {"35":400,"40":201,"240":201,"245":400}; rows 2
+PASS S3 — 12 keys -> 201; H 400, eb 400; rows 12
+PASS S4 — {"unknownExercise":"400 invalid_session","tempoFloat":"400 invalid_session","tempoString":"400 invalid_session","repeats0":"400 invalid_session","repeatsNeg":"400 invalid_session","missingKey":"400 invalid_session","arrayBody":"400 invalid_session","malformedJson":"400 invalid_session","emptyBody":"400"}; rows 0
+PASS S5 — status 403; rows 0
+PASS S8 — standing {"block-chords/c6-positions":{"Eb":{"sessions":2,"repeats":5,"lastTempoBpm":70,"lastPractisedAt":"2026-12-16T13:36:11.530Z"}},"block-chords/m7-positions":{"C":{"sessions":1,"repeats":8,"lastTempoBpm":100,"lastPractisedAt":"2026-12-16T13:36:11.530Z"}}}
+PASS S9 — empty {}; out-of-order -> {"sessions":2,"repeats":5,"lastTempoBpm":120,"lastPractisedAt":"2026-12-16T10:00:00Z"}
+PASS S10 — status 200; {"sessions":[],"standing":{}}
+PASS S11 — Ann sees Eb,F; Bob sees G; table holds 3 rows for 2 user_ids
+PASS S16 — POST 401 signed_out; GET 401 signed_out; Data API calls 0; rows 0
+PASS S18 — status 503 unavailable; rows 0
+PASS S19 — before sign-out 201; after 401 signed_out; rows 1
+{"pass":12,"fail":0}

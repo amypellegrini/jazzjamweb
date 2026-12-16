@@ -6,8 +6,7 @@ const BASE = "/courses/block-chords/";
 // Part 1 is the block chords article cut into lessons, each ending on its exercise, behind a
 // landing page at BASE; Part 2 carries on from it with the minor 7th chord, and Part 3 with the
 // dominant 7th. firstExample pins the
-// course-wide example numbering, which the lessons continue (lesson 6's text refers back to
-// "Example 16" in lesson 5).
+// course-wide example numbering, which the lessons continue.
 const lessons = [
   {
     path: `${BASE}building-block-chords/`,
@@ -862,6 +861,36 @@ test.describe("Block chords course lesson 1", () => {
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(overflow).toBe(false);
+  });
+});
+
+// Coming down, the A-flat passing tone is named for the C6/G it approaches, on the page itself
+// rather than by an example on another lesson's page (amypellegrini/jazzjamweb#92).
+test.describe("Block chords course lesson 6", () => {
+  const path = `${BASE}two-five-one-passing-tones/`;
+
+  test("names the falling A-flat chord without pointing to another lesson", async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator("article > p", { hasText: "Coming down the scale" })).toHaveText(
+      "Coming down the scale, the G♯/A♭ chromatic passing tone approaches the upcoming C6/G as D♭6/A♭ (or Am7/G as B♭m7/A♭).",
+      { useInnerText: true },
+    );
+    await expect(page.locator("article")).not.toContainText("Example 16");
+  });
+
+  test("captions the falling example with C6/G and D♭6/A♭", async ({ page }) => {
+    await page.goto(path);
+    const fig = page.locator("article figure", {
+      has: page.locator('audio[src$="/two-five-one-descending.mp3"]'),
+    });
+    await expect(fig.locator("figcaption")).toContainText("C6/G on G");
+    await expect(fig.locator("figcaption")).toContainText("D♭6/A♭ on A♭");
+    await expect(fig.locator("figcaption")).not.toContainText("B♭m7");
+    // The page inlines the score's SVG in place of its <img>, the alt text becoming its label.
+    const alt = await fig.locator(".score svg").getAttribute("aria-label");
+    expect(alt).toContain("C6 over G on G");
+    expect(alt).toContain("D flat 6 over A flat on A flat");
+    expect(alt).not.toContain("B flat minor seventh");
   });
 });
 

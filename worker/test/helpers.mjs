@@ -6,8 +6,8 @@ import { createFakeSupabase, FAKE_ANON_KEY } from "../../tests/support/fake-supa
 export const ORIGIN = "https://jazzjam.app";
 export const SUPABASE_URL = "https://project.supabase.test";
 
-export function setup(fakeOptions = {}) {
-  const supabase = createFakeSupabase({ basePath: "", ...fakeOptions });
+// Pass an existing fake as `supabase` for a second browser on the same project.
+export function setup(fakeOptions = {}, supabase = createFakeSupabase({ basePath: "", ...fakeOptions })) {
   const env = {
     SUPABASE_URL,
     SUPABASE_ANON_KEY: FAKE_ANON_KEY,
@@ -35,8 +35,13 @@ export function setup(fakeOptions = {}) {
     }
   }
 
-  async function request(path, { method = "GET", form, headers = {} } = {}) {
+  async function request(path, { method = "GET", form, json, headers = {} } = {}) {
     const init = { method, headers: { cookie: cookieHeader(), ...headers }, redirect: "manual" };
+    if (json !== undefined) {
+      init.body = JSON.stringify(json);
+      init.headers["content-type"] = "application/json";
+      init.headers.origin ??= ORIGIN;
+    }
     if (form) {
       init.body = new URLSearchParams(form);
       init.headers["content-type"] = "application/x-www-form-urlencoded";

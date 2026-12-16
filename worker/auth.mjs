@@ -32,7 +32,7 @@ const EMAIL_LINK_LANDING = {
   recovery: PAGES.resetPassword,
 };
 
-function json(body, init = {}) {
+export function json(body, init = {}) {
   return new Response(JSON.stringify(body), {
     ...init,
     headers: { "content-type": "application/json", "cache-control": "no-store", ...init.headers },
@@ -133,7 +133,7 @@ function sessionCookies(session) {
 }
 
 // A form post from another site (login CSRF) is refused before it reaches Supabase.
-function crossSite(request, url) {
+export function crossSite(request, url) {
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return true;
   const origin = request.headers.get("origin");
@@ -158,7 +158,7 @@ function clearSessionCookies() {
 // the refresh token gets a new pair, which is what keeps a student signed in
 // across browser restarts. Cookies to send back ride along in setCookies.
 const TOKEN_REJECTED = new Set([400, 401, 403]);
-async function currentUser(supabase, cookies) {
+export async function currentUser(supabase, cookies) {
   const access = cookies[COOKIES.access];
   const refresh = cookies[COOKIES.refresh];
   if (access) {

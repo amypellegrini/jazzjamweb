@@ -145,7 +145,39 @@ The automated tests never use a real project: `npm test` runs the Worker's unit 
 (`worker/test/`) and the Playwright account tests (`tests/auth.spec.ts`) against an
 in-memory fake of the Supabase Auth API (`tests/support/fake-supabase.mjs`).
 
-## 8. Check it works
+## 8. Practice sessions table
+
+Every drill run a signed-in student finishes is stored in `public.practice_sessions`
+(issue #116), created by the migrations in `supabase/migrations/`. Apply each one, in
+file-name order, once per project:
+
+- **Dashboard:** **SQL Editor → New query**, paste the file's contents, **Run**.
+- **or the Supabase CLI**, from a checkout: `supabase link --project-ref <project-ref>`,
+  then `supabase db push`.
+
+The table's row-level security lets a signed-in student read and add only their own
+sessions; nobody edits or removes them through the API, and they are deleted with the
+account. Visitors who are not signed in can neither read nor store any. The Worker
+reaches the table at `/api/practice-sessions` with the student's own access token, so
+it needs no new secret. The tests apply the same migration to an in-process Postgres
+(`unit/practice/`), never to a real project.
+
+To check it, with two test accounts: post a run for each from the browser's console on
+the deployed site (signed in as that account):
+
+```js
+await fetch("/api/practice-sessions", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ exerciseId: "block-chords/c6-positions", key: "Eb", tempoBpm: 80, repeats: 4 }),
+}).then((r) => r.json());
+```
+
+See both rows in **Table Editor → practice_sessions**; `GET /api/practice-sessions` for
+each account lists only its own. Delete one account under **Authentication → Users**
+and its rows go with it.
+
+## 9. Check it works
 
 On the deployed site (or `wrangler dev`), walk the issue's manual verification:
 

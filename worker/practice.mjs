@@ -1,0 +1,67 @@
+// The practice-session API (amypellegrini/jazzjamweb#116). A finished drill run is
+// posted here as JSON and stored in public.practice_sessions; GET returns the signed-in
+// student's sessions and their standing in each exercise and key. Every Supabase call
+// carries the student's own access token, so row-level security keeps each student to
+// their own rows. Nothing is stored or read for a visitor who is not signed in.
+import course from "../src/courses/block-chords/block-chords.11tydata.json" with { type: "json" };
+import { crossSite, currentUser, json } from "./auth.mjs";
+import { parseCookies } from "./cookies.mjs";
+import { practiceStanding } from "./practice-standing.mjs";
+import { createSupabaseAuth, createSupabaseData } from "./supabase.mjs";
+
+const EXERCISES = new Set(course.exercises.map((exercise) => exercise.id));
+const KEYS = new Set(course.drills.keys);
+const TEMPO = course.drills.tempo;
+
+const isWholeNumber = (value, min, max = Infinity) => Number.isInteger(value) && value >= min && value <= max;
+
+// The row to insert, or null when the run isn't one the Drills box could have played.
+function practiceSession(body) {
+  if (!body || typeof body !== "object") return null;
+  const { exerciseId, key, tempoBpm, repeats } = body;
+  if (!EXERCISES.has(exerciseId) || !KEYS.has(key)) return null;
+  if (!isWholeNumber(tempoBpm, TEMPO.min, TEMPO.max) || !isWholeNumber(repeats, 1)) return null;
+  return { exercise_id: exerciseId, key, tempo_bpm: tempoBpm, repeats };
+}
+
+async function readJson(request) {
+  try {
+    return await request.json();
+  } catch {
+    return null;
+  }
+}
+
+function withCookies(response, setCookies) {
+  for (const cookie of setCookies) response.headers.append("set-cookie", cookie);
+  return response;
+}
+
+const routes = {
+  "POST /api/practice-sessions": async ({ request, data, access }) => {
+    const session = practiceSession(await readJson(request));
+    if (!session) return json({ error: "invalid_session" }, { status: 400 });
+    const result = await data.insertPracticeSession(access, session);
+    if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
+    return json({ session: result.data }, { status: 201 });
+  },
+
+  "GET /api/practice-sessions": async ({ data, access }) => {
+    const result = await data.listPracticeSessions(access);
+    if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
+    return json({ sessions: result.data, standing: practiceStanding(result.data) });
+  },
+};
+
+export async function handleApi(request, env, { fetch }) {
+  const url = new URL(request.url);
+  const route = routes[`${request.method} ${url.pathname}`];
+  if (!route) return new Response("Not found", { status: 404 });
+  if (request.method === "POST" && crossSite(request, url)) return new Response("Forbidden", { status: 403 });
+  if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return json({ error: "unavailable" }, { status: 503 });
+  const config = { url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch };
+  const { user, access, setCookies } = await currentUser(createSupabaseAuth(config), parseCookies(request.headers.get("cookie")));
+  if (!user) return withCookies(json({ error: "signed_out" }, { status: 401 }), setCookies);
+  const response = await route({ request, data: createSupabaseData(config), access });
+  return withCookies(response, setCookies);
+}

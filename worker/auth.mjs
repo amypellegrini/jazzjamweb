@@ -32,7 +32,7 @@ const EMAIL_LINK_LANDING = {
   recovery: PAGES.resetPassword,
 };
 
-function json(body, init = {}) {
+export function json(body, init = {}) {
   return new Response(JSON.stringify(body), {
     ...init,
     headers: { "content-type": "application/json", "cache-control": "no-store", ...init.headers },
@@ -133,7 +133,7 @@ function sessionCookies(session) {
 }
 
 // A form post from another site (login CSRF) is refused before it reaches Supabase.
-function crossSite(request, url) {
+export function crossSite(request, url) {
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return true;
   const origin = request.headers.get("origin");

@@ -1,8 +1,10 @@
 // An in-memory stand-in for the slice of the Supabase Auth (GoTrue) HTTP API the
-// Worker calls. CI can't reach a real Supabase project, so both the Worker's unit
+// Worker calls, and of the Data (PostgREST) API for public.practice_sessions. CI can't reach a real Supabase project, so both the Worker's unit
 // tests (worker/test/) and the Playwright auth harness (tests/support/auth-harness.mjs)
 // run against this. It mirrors the request and response shapes of the real API
-// closely enough to pin them, not its every rule.
+// closely enough to pin them, not its every rule. The table's own rules (row-level
+// security, constraints) are tested against the real migration in unit/practice/;
+// here a token simply sees and adds its own user's rows.
 //
 // Test-only controls live beside the API under /__control:
 //   GET  /__control/outbox?email=…        the latest email "sent" to that address
@@ -38,6 +40,8 @@ export function createFakeSupabase({
   const emailTokens = new Map(); // token_hash -> { email, type }
   const outbox = [];
   const calls = [];
+  const practiceSessions = []; // rows of public.practice_sessions
+  let practiceSessionId = 0;
   let counter = 0;
   const next = (prefix) => `${prefix}-${++counter}-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -188,6 +192,31 @@ export function createFakeSupabase({
       return new Response(null, { status: 204 });
     },
 
+    "POST /rest/v1/practice_sessions": async (request) => {
+      const email = accessTokens.get(bearer(request));
+      if (!email) return json({ code: "PGRST301", message: "JWT expired" }, 401);
+      const { exercise_id, key, tempo_bpm, repeats } = await body(request);
+      const row = {
+        id: ++practiceSessionId,
+        user_id: users.get(email).id,
+        practised_at: new Date().toISOString(),
+        exercise_id,
+        key,
+        tempo_bpm,
+        repeats,
+      };
+      practiceSessions.push(row);
+      const representation = request.headers.get("prefer")?.includes("return=representation");
+      return representation ? json([row], 201) : new Response(null, { status: 201 });
+    },
+
+    "GET /rest/v1/practice_sessions": async (request) => {
+      const email = accessTokens.get(bearer(request));
+      if (!email) return json({ code: "PGRST301", message: "JWT expired" }, 401);
+      const id = users.get(email).id;
+      return json(practiceSessions.filter((row) => row.user_id === id));
+    },
+
     "GET /__control/outbox": async (_request, url) => {
       const message = latestEmail(url.searchParams.get("email"));
       return message ? json(message) : json({ error: "no email sent" }, 404);
@@ -222,7 +251,7 @@ export function createFakeSupabase({
     const route = routes[`${request.method} ${path}`];
     if (!route) return apiError(404, "not_found", `No fake for ${request.method} ${path}`);
     // The browser itself opens /authorize, without the API key; every server call carries it.
-    const needsKey = path.startsWith("/auth/v1/") && path !== "/auth/v1/authorize";
+    const needsKey = (path.startsWith("/auth/v1/") && path !== "/auth/v1/authorize") || path.startsWith("/rest/v1/");
     if (needsKey && request.headers.get("apikey") !== FAKE_ANON_KEY) {
       return json({ message: "No API key found in request" }, 401);
     }
@@ -234,6 +263,7 @@ export function createFakeSupabase({
     calls,
     outbox,
     users,
+    practiceSessions,
     latestEmail,
     // Same signature as the global fetch, answered by the fake.
     fetch: (input, init) => handle(new Request(input, init)),

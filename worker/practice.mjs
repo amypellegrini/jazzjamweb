@@ -12,16 +12,23 @@ import { createSupabaseAuth, createSupabaseData } from "./supabase.mjs";
 const EXERCISES = new Set(course.exercises.map((exercise) => exercise.id));
 const KEYS = new Set(course.drills.keys);
 const TEMPO = course.drills.tempo;
+// The student's answer to "Were you able to play at least 4 reps at {tempo} bpm without
+// committing mistakes?" (#118), asked only after a run of at least this many repeats.
+const ASSESSMENTS = new Set(["done", "progress", "attempted"]);
+const ASSESSED_REPEATS = 4;
 
 const isWholeNumber = (value, min, max = Infinity) => Number.isInteger(value) && value >= min && value <= max;
 
 // The row to insert, or null when the run isn't one the Drills box could have played.
 function practiceSession(body) {
   if (!body || typeof body !== "object") return null;
-  const { exerciseId, key, tempoBpm, repeats } = body;
+  const { exerciseId, key, tempoBpm, repeats, assessment } = body;
   if (!EXERCISES.has(exerciseId) || !KEYS.has(key)) return null;
   if (!isWholeNumber(tempoBpm, TEMPO.min, TEMPO.max) || !isWholeNumber(repeats, 1)) return null;
-  return { exercise_id: exerciseId, key, tempo_bpm: tempoBpm, repeats };
+  const session = { exercise_id: exerciseId, key, tempo_bpm: tempoBpm, repeats };
+  if (assessment === undefined) return session;
+  if (!ASSESSMENTS.has(assessment) || repeats < ASSESSED_REPEATS) return null;
+  return { ...session, assessment };
 }
 
 async function readJson(request) {

@@ -102,10 +102,12 @@ test.describe("Purchases", () => {
     expect(configured).toEqual({ appUserId: userId, anonymous: false });
   });
 
-  test("the site serves the SDK itself", async ({ page }) => {
+  // The build puts the SDK at this path. The content type here is the Eleventy dev
+  // server's: what Cloudflare sends in production is not something this can show.
+  test("the build includes the SDK at the path the purchase code loads it from", async ({ page }) => {
     const response = await page.request.get(SDK);
     expect(response.status()).toBe(200);
-    expect(response.headers()["content-type"]).toContain("javascript");
+    expect(await response.text()).toContain("Purchases");
   });
 
   test("no page loads the purchase code until there is something to buy", async ({ page }) => {

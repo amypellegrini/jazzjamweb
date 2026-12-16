@@ -71,6 +71,66 @@ test("a student whose access token has expired is still given their own id, and 
   assert.notEqual(jar.get("jj_at"), before);
 });
 
+// The student is signed in; Supabase just cannot say so right now. Sending them to
+// sign in again would be wrong, and would fail too.
+test("an outage at Supabase is purchases being unavailable, not the student being signed out", async () => {
+  const { config, env, jar } = await context();
+  const before = { access: jar.get("jj_at"), refresh: jar.get("jj_rt") };
+  env.SUPABASE_URL = "https://down.supabase.test"; // the test fetch throws for any other host
+  const response = await config();
+  const body = await response.text();
+  assert.equal(response.status, 503);
+  assert.deepEqual(JSON.parse(body), { error: "unavailable" });
+  assert.equal(body.includes("pdl_"), false);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  // The session is left for the next visit to try again.
+  assert.deepEqual({ access: jar.get("jj_at"), refresh: jar.get("jj_rt") }, before);
+});
+
+test("a Supabase error or rate limit is purchases being unavailable too", async () => {
+  for (const [status, error_code] of [
+    [500, "unexpected_failure"],
+    [503, "unexpected_failure"],
+    [429, "over_request_rate_limit"],
+  ]) {
+    const { config, supabase, jar } = await context();
+    supabase.fetch = async () =>
+      new Response(JSON.stringify({ code: status, error_code }), {
+        status,
+        headers: { "content-type": "application/json" },
+      });
+    const response = await config();
+    assert.equal(response.status, 503, `Supabase answered ${status}`);
+    assert.deepEqual(await response.json(), { error: "unavailable" });
+    assert.equal(jar.has("jj_rt"), true);
+  }
+});
+
+test("an outage with only an access token left is unavailable as well", async () => {
+  const { config, env, jar } = await context();
+  jar.delete("jj_rt");
+  env.SUPABASE_URL = "https://down.supabase.test";
+  const response = await config();
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "unavailable" });
+  assert.equal(jar.has("jj_at"), true);
+});
+
+test("a refresh token Supabase turns down is signed out, even if the access check hit an outage", async () => {
+  const { config, supabase, jar } = await context({ signedIn: false });
+  jar.set("jj_at", "some-access");
+  jar.set("jj_rt", "revoked-refresh");
+  const answer = supabase.fetch;
+  supabase.fetch = async (input, init) => {
+    const url = new URL(input instanceof Request ? input.url : input);
+    if (url.pathname.endsWith("/user")) return new Response("{}", { status: 500 });
+    return answer(input, init);
+  };
+  const response = await config();
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: "signed_out" });
+});
+
 test("without Supabase nobody can be signed in, so purchases are unavailable", async () => {
   const { config } = await context({ env: { SUPABASE_URL: undefined } });
   const response = await config();

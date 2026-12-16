@@ -55,7 +55,10 @@ export async function handleBilling(request, env, { fetch }) {
 
   const supabase = supabaseFor(env, fetch);
   if (!supabase) return json({ error: "unavailable" }, 503);
-  const { user, setCookies } = await currentUser(supabase, parseCookies(request.headers.get("cookie")));
+  const { user, setCookies, unavailable } = await currentUser(supabase, parseCookies(request.headers.get("cookie")));
+  // Supabase could not be asked: the student may well be signed in, so this is not
+  // the 401 that sends them to the sign-in page, and their cookies are left alone.
+  if (unavailable) return json({ error: "unavailable" }, 503);
   if (!user?.id) return json({ error: "signed_out" }, 401, setCookies);
 
   const { environment, key, error } = revenueCatKey(env);

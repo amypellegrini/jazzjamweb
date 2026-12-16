@@ -22,7 +22,8 @@ const SIGN_IN = "/account/sign-in/";
 
 // Why a purchase could not go ahead. code is one of:
 //   signed_out     nobody is signed in
-//   unavailable    purchases are not set up, or the Worker could not be reached
+//   unavailable    purchases are not set up, or the Worker could not be reached or
+//                  could not check who is signed in; never a reason to sign in again
 //   misconfigured  the site's keys are wrong for its environment
 //   not_offered    RevenueCat has no such offering or package
 export class PurchaseUnavailableError extends Error {

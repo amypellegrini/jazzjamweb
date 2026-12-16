@@ -130,6 +130,36 @@ test("the Worker's own refusals are passed on by their code", async () => {
   }
 });
 
+// What the Worker answers when Supabase cannot be reached: the student may well be
+// signed in, so the sign-in page is the wrong place to send them.
+test("a 503 from the Worker never sends a student to sign in; it is an error for the page to show", async () => {
+  const { billing, visited, sdk, loads } = harness({ status: 503, body: { error: "unavailable" } });
+  const error = await billing.startPurchase().then(
+    () => null,
+    (caught) => caught,
+  );
+  assert.ok(error instanceof PurchaseUnavailableError);
+  assert.equal(error.code, "unavailable");
+  assert.equal(error.name, "PurchaseUnavailableError");
+  assert.deepEqual(visited, []);
+  assert.equal(loads(), 0);
+  assert.deepEqual(sdk.calls.purchase, []);
+});
+
+test("a 503 with no code the page knows, or a 401 that is not signed_out, does not send anyone to sign in", async () => {
+  for (const [status, body] of [
+    [503, {}],
+    [503, { error: "signed_out_ish" }],
+    [401, {}],
+    [401, { error: "unauthorized" }],
+    [500, "<html>"],
+  ]) {
+    const { billing, visited } = harness({ status, body });
+    assert.equal(await refusal(billing.startPurchase()), "unavailable");
+    assert.deepEqual(visited, []);
+  }
+});
+
 test("no answer from the Worker, or one that is not JSON, means purchases are unavailable", async () => {
   assert.equal(await refusal(harness({ fetchFails: true }).billing.purchases()), "unavailable");
   assert.equal(await refusal(harness({ status: 404, body: "<html>" }).billing.purchases()), "unavailable");

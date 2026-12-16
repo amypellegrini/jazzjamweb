@@ -290,9 +290,22 @@ test.describe("Privacy Policy", () => {
     await expect(body).toContainText(
       "when you practised, which exercise, the key, the tempo, and how many repeats"
     );
+    // Other students cannot see them, but "only you" would be false: we, as the
+    // operator, and Supabase, which stores them for us, can access them.
     await expect(body).toContainText(
+      "Other students cannot see your practice sessions"
+    );
+    await expect(body).toContainText(
+      "Only we, as the operator of this site, and Supabase, which stores them for us, can access them"
+    );
+    await expect(body).not.toContainText(
       "Only you can see your practice sessions"
     );
+    await expect(
+      page.locator("li").filter({
+        hasText: /^Account data and practice sessions for jazzjam\.app accounts/,
+      })
+    ).toContainText("stored by Supabase, our authentication provider and database");
     await expect(body).toContainText(
       "deleted together with your account"
     );

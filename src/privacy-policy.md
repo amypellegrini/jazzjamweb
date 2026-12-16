@@ -41,7 +41,7 @@ Your account data is stored with Supabase (Supabase Auth), our authentication pr
 
 ### Practice Sessions
 
-When you are signed in and finish a drill on the website, we record that practice session against your account: when you practised, which exercise, the key, the tempo, and how many repeats. We use these records only to show you your own progress through the course. Only you can see your practice sessions; they are stored with Supabase, in the same project as your account, and they are deleted together with your account. Nothing is recorded when you are not signed in.
+When you are signed in and finish a drill on the website, we record that practice session against your account: when you practised, which exercise, the key, the tempo, and how many repeats. We use these records only to show you your own progress through the course. Other students cannot see your practice sessions. Only we, as the operator of this site, and Supabase, which stores them for us, can access them. They are stored with Supabase in the same project as your account, and they are deleted together with your account. Nothing is recorded when you are not signed in.
 
 ### Cookies
 
@@ -101,7 +101,7 @@ We use the following third-party services:
 
 - App data is stored locally on your device
 - Website data (email addresses) is stored securely by our third-party providers (MailerLite and Google)
-- Account data and practice sessions for jazzjam.app accounts are stored by Supabase, our authentication provider. Passwords are stored only in hashed form
+- Account data and practice sessions for jazzjam.app accounts are stored by Supabase, our authentication provider and database. Passwords are stored only in hashed form
 
 ## Your Rights
 

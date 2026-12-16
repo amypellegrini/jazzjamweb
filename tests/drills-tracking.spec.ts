@@ -1,9 +1,11 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { test, expect, type Page, type Request } from "@playwright/test";
 
 // Drill usage tracking (amypellegrini/jazzjamweb#153). The Drills box posts anonymous events to
 // the render service it gets its audio from: POST <endpoint>/drills/events, {"events":[…]} as
 // text/plain (amypellegrini/musicpracticepro#867 stores them). These tests build the lesson as it
-// is with DRILLS_RENDER_URL set and answer that endpoint here; no real server is called.
+// is with DRILLS_RENDER_URL set and answer that endpoint here; no real service is called.
 const LESSON = "/courses/block-chords/building-block-chords/";
 const SCORES = "/assets/courses/block-chords/drills/c6-positions/";
 const ENDPOINT = "https://render.test/v1";
@@ -191,6 +193,71 @@ test.describe("Drill usage tracking", () => {
     // Sent right away, not after the usual gathering delay: the page may be gone a moment later.
     await expect.poll(() => types(posts), { timeout: 500 }).toEqual(["wait_abandoned"]);
     expect(sent(posts)[0].waitMs).toBeGreaterThanOrEqual(250);
+  });
+
+  test("reports a wait given up by navigating away as that alone, not as an error", async ({ page }) => {
+    // Navigating away cancels the render request on its way. The visitor never sees an error for
+    // that, so none is reported (QA S7). The report leaves with the page, out of the browser's
+    // routing, so a real server on this machine stands in for the service and records it.
+    const received: Event[] = [];
+    const service = createServer((request, response) => {
+      // The render never answers: the page is gone first.
+      if (request.url?.startsWith("/v1/drills/render")) return;
+      let body = "";
+      request.on("data", (chunk) => (body += chunk));
+      request.on("end", () => {
+        if (request.method === "POST" && request.url === "/v1/drills/events") received.push(...JSON.parse(body).events);
+        response.writeHead(204, cors).end();
+      });
+    });
+    await new Promise<void>((done) => service.listen(0, done));
+    const endpoint = `http://localhost:${(service.address() as AddressInfo).port}/v1`;
+    try {
+      await page.route(`**${LESSON}`, async (route) => {
+        const response = await route.fetch();
+        const html = (await response.text())
+          .replace('"endpoint":""', `"endpoint":"${endpoint}"`)
+          .replace(/<div class="drills-standin">[^<]*<\/div>/, "");
+        await route.fulfill({ response, body: html });
+      });
+      // The lesson is answered by the routing above, which Chromium counts as a public page; a
+      // public page reaches a service on this machine only with the visitor's leave.
+      await page.context().grantPermissions(["local-network-access"]);
+      await page.goto(LESSON);
+      // Nothing is routed from here on: a page's report as it goes is lost to routing.
+      await page.unrouteAll();
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "loading");
+      await page.waitForTimeout(800);
+      await page.goto("/");
+      await expect.poll(() => received.map((event) => event.type)).toContain("wait_abandoned");
+      await page.waitForTimeout(1500);
+      expect(received.map((event) => event.type)).toEqual(["wait_abandoned"]);
+    } finally {
+      service.closeAllConnections();
+      await new Promise((done) => service.close(done));
+    }
+  });
+
+  test("a wait given up by leaving the page starts nothing if the page comes back", async ({ page }) => {
+    // A page kept in the back/forward cache keeps its run going: the render request it was
+    // waiting for fails or lands while it is away. Either way it must not report anything more.
+    let failRender: () => void = () => {};
+    const rendering = new Promise<void>((done) => (failRender = done));
+    const posts = await open(page);
+    await page.context().route("https://render.test/**/drills/render**", async (route) => {
+      await rendering;
+      await route.abort("connectionreset");
+    });
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "loading");
+    await page.waitForTimeout(300);
+    await leave(page);
+    failRender();
+    await page.waitForTimeout(1500);
+    expect(types(posts)).toEqual(["wait_abandoned"]);
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    await expect(box(page).locator(".drills-error")).toBeHidden();
   });
 
   test("reports a drill stopped by leaving the page while it plays, and only once", async ({ page }) => {

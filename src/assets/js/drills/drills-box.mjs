@@ -309,11 +309,14 @@ function initDrillsBox(box) {
     true,
   );
 
-  // Leaving the page counts as stopping a drill that is playing or waiting (the drill itself is
-  // left alone), and sends what has not been sent. A hidden tab sends it too, as a page may never
-  // be shown again.
+  // Leaving the page counts as stopping a drill that is playing or waiting, and sends what has not
+  // been sent. A drill that plays is left alone. A wait is given up for good: leaving cancels the
+  // render request on its way, and that failure is no error the visitor was shown. A page that
+  // comes back (the back button) shows the box ready to play again. A hidden tab sends what has
+  // not been sent too, as a page may never be shown again.
   window.addEventListener("pagehide", () => {
-    reportEnd(false);
+    if (state.mode === "loading") stop();
+    else reportEnd(false);
     tracker.flush();
   });
   document.addEventListener("visibilitychange", () => {

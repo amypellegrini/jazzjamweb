@@ -123,7 +123,7 @@ test.describe("Privacy Policy", () => {
 
   test("shows when the policy was last updated", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: November 24, 2026"
+      "Last Updated: December 16, 2026"
     );
   });
 
@@ -275,5 +275,35 @@ test.describe("Privacy Policy", () => {
       "href",
       "https://policies.google.com/privacy"
     );
+  });
+
+  // Practice sessions (amypellegrini/jazzjamweb#116) are the first course data
+  // stored against an account, so the policy names them, what they hold, where
+  // they live and that they go with the account.
+  test("discloses that practice sessions are stored with the account", async ({
+    page,
+  }) => {
+    const body = page.locator("body");
+    await expect(
+      page.getByRole("heading", { name: "Practice Sessions" })
+    ).toBeVisible();
+    await expect(body).toContainText(
+      "when you practised, which exercise, the key, the tempo, and how many repeats"
+    );
+    await expect(body).toContainText(
+      "Only you can see your practice sessions"
+    );
+    await expect(body).toContainText(
+      "deleted together with your account"
+    );
+    await expect(body).not.toContainText(
+      /in future, link your account to your course progress/i
+    );
+    const services = page.locator("li").filter({
+      has: page.locator("strong"),
+    });
+    await expect(
+      services.filter({ hasText: /^Supabase:/ })
+    ).toContainText("practice sessions");
   });
 });

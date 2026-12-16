@@ -543,6 +543,8 @@ async function openAgainstEndpoint(page: Page, answer: Answer | ((url: string) =
   });
   await page.route("https://render.test/**", async (route) => {
     const url = route.request().url();
+    // Usage reports go to the same endpoint; drills-tracking.spec.ts covers them.
+    if (url.endsWith("/drills/events")) return route.fulfill({ status: 204, headers: cors });
     calls.push(url);
     if (url.includes("/drills/render")) {
       const { status, body, afterMs } = typeof answer === "function" ? await answer(url) : answer;

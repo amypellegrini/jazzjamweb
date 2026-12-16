@@ -27,8 +27,9 @@ function errorCode(status, data) {
   return "unknown";
 }
 
-export function createSupabaseAuth({ url, anonKey, fetch = globalThis.fetch }) {
-  const base = `${url.replace(/\/+$/, "")}/auth/v1`;
+// One Supabase HTTP API (Auth at /auth/v1, Data at /rest/v1) as a call function.
+function apiClient({ url, anonKey, fetch, prefix }) {
+  const base = `${url.replace(/\/+$/, "")}${prefix}`;
 
   function endpoint(path, query = {}) {
     const target = new URL(base + path);
@@ -36,10 +37,10 @@ export function createSupabaseAuth({ url, anonKey, fetch = globalThis.fetch }) {
     return target;
   }
 
-  async function call(path, { method = "POST", body, token, query } = {}) {
+  async function call(path, { method = "POST", body, token, query, headers: extra = {} } = {}) {
     // The key goes in apikey only: Supabase's newer publishable keys are not JWTs,
     // so Authorization carries nothing but a signed-in user's own access token.
-    const headers = { apikey: anonKey };
+    const headers = { apikey: anonKey, ...extra };
     if (token) headers.authorization = `Bearer ${token}`;
     if (body !== undefined) headers["content-type"] = "application/json";
     let response;
@@ -61,6 +62,12 @@ export function createSupabaseAuth({ url, anonKey, fetch = globalThis.fetch }) {
     }
     return response.ok ? { ok: true, data } : { ok: false, status: response.status, error: errorCode(response.status, data) };
   }
+
+  return { endpoint, call };
+}
+
+export function createSupabaseAuth({ url, anonKey, fetch = globalThis.fetch }) {
+  const { endpoint, call } = apiClient({ url, anonKey, fetch, prefix: "/auth/v1" });
 
   return {
     signUp: ({ email, password, redirectTo }) =>
@@ -85,5 +92,32 @@ export function createSupabaseAuth({ url, anonKey, fetch = globalThis.fetch }) {
     getUser: (accessToken) => call("/user", { method: "GET", token: accessToken }),
     refreshSession: (refreshToken) =>
       call("/token", { query: { grant_type: "refresh_token" }, body: { refresh_token: refreshToken } }),
+  };
+}
+
+// The Data API, always as the signed-in student: their access token is what the
+// tables' row-level security checks, so the Worker can only ever reach their own rows.
+const PRACTICE_SESSION_COLUMNS = "id,practised_at,exercise_id,key,tempo_bpm,repeats";
+
+export function createSupabaseData({ url, anonKey, fetch = globalThis.fetch }) {
+  const { call } = apiClient({ url, anonKey, fetch, prefix: "/rest/v1" });
+  return {
+    // The row as stored, with the time Postgres gave it; user_id is filled in by the
+    // database from the token (it defaults to auth.uid()).
+    insertPracticeSession: async (accessToken, session) => {
+      const result = await call("/practice_sessions", {
+        token: accessToken,
+        query: { select: PRACTICE_SESSION_COLUMNS },
+        headers: { prefer: "return=representation" },
+        body: session,
+      });
+      return result.ok ? { ok: true, data: result.data[0] } : result;
+    },
+    listPracticeSessions: (accessToken) =>
+      call("/practice_sessions", {
+        method: "GET",
+        token: accessToken,
+        query: { select: PRACTICE_SESSION_COLUMNS, order: "practised_at.asc" },
+      }),
   };
 }

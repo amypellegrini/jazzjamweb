@@ -1,0 +1,3 @@
+Tested SHA: 08f9ba5584f0ff1250b3a60cab8ff79c966b004b
+Eleventy: 8084 (8083 taken by another worktree), auth harness: 8797
+Built without DRILLS_RENDER_URL

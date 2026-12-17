@@ -1,0 +1,53 @@
+{
+  "id": "S19",
+  "ok": true,
+  "checks": [
+    {
+      "label": "answer 1 → done",
+      "ok": true
+    },
+    {
+      "label": "answer 2 → attempted",
+      "ok": true
+    },
+    {
+      "label": "answer 3 → progress",
+      "ok": true
+    },
+    {
+      "label": "each new answer changed the colour",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "sequence": [
+      {
+        "status": "done",
+        "aria": "A6, done at 240 bpm",
+        "tempo": "✓ 240",
+        "bg": "rgb(76, 47, 150)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(76, 47, 150)"
+      },
+      {
+        "status": "attempted",
+        "aria": "A6, attempted at 240 bpm",
+        "tempo": "↓ 240",
+        "bg": "rgb(251, 233, 200)",
+        "color": "rgb(61, 42, 5)",
+        "border": "rgb(217, 164, 65)"
+      },
+      {
+        "status": "progress",
+        "aria": "A6, in progress at 240 bpm",
+        "tempo": "240",
+        "bg": "rgb(220, 210, 245)",
+        "color": "rgb(35, 26, 61)",
+        "border": "rgb(185, 165, 238)"
+      }
+    ]
+  },
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

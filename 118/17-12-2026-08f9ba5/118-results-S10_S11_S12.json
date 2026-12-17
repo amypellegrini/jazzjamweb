@@ -1,0 +1,100 @@
+{
+  "id": "S10_S11_S12",
+  "ok": true,
+  "checks": [
+    {
+      "label": "S10 POST 201",
+      "ok": true
+    },
+    {
+      "label": "S10 answer sent",
+      "ok": true
+    },
+    {
+      "label": "S10 status survives reload",
+      "ok": true
+    },
+    {
+      "label": "S10 same colour after reload",
+      "ok": true
+    },
+    {
+      "label": "S10 other keys still not started",
+      "ok": true
+    },
+    {
+      "label": "S11 status shown in a fresh signed-in context",
+      "ok": true
+    },
+    {
+      "label": "S12 another student sees all keys not started",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "abBefore": {
+      "status": null,
+      "aria": "A♭6, not started",
+      "tempo": "–",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(181, 168, 222)"
+    },
+    "post": {
+      "status": 201,
+      "sent": {
+        "exerciseId": "block-chords/c6-positions",
+        "key": "Ab",
+        "tempoBpm": 240,
+        "repeats": 4,
+        "assessment": "progress"
+      }
+    },
+    "abAnswered": {
+      "status": "progress",
+      "aria": "A♭6, in progress at 240 bpm",
+      "tempo": "240",
+      "bg": "rgb(220, 210, 245)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(185, 165, 238)"
+    },
+    "abReloaded": {
+      "status": "progress",
+      "aria": "A♭6, in progress at 240 bpm",
+      "tempo": "240",
+      "bg": "rgb(220, 210, 245)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(185, 165, 238)"
+    },
+    "cReloaded": {
+      "status": null,
+      "aria": "C6, not started",
+      "tempo": "–",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(181, 168, 222)"
+    },
+    "abLater": {
+      "status": "progress",
+      "aria": "A♭6, in progress at 240 bpm",
+      "tempo": "240",
+      "bg": "rgb(220, 210, 245)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(185, 165, 238)"
+    },
+    "otherStatuses": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "S14",
+  "ok": true,
+  "checks": [
+    {
+      "label": "signed out POST → 401",
+      "ok": true
+    },
+    {
+      "label": "threeRepeats → 400",
+      "ok": true
+    },
+    {
+      "label": "unknownAnswer → 400",
+      "ok": true
+    },
+    {
+      "label": "nullAnswer → 400",
+      "ok": true
+    },
+    {
+      "label": "nothing stored by the rejected posts",
+      "ok": true
+    },
+    {
+      "label": "a valid answer → 201",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "signedOut": 401,
+    "threeRepeats": {
+      "status": 400,
+      "body": "{\"error\":\"invalid_session\"}"
+    },
+    "unknownAnswer": {
+      "status": 400,
+      "body": "{\"error\":\"invalid_session\"}"
+    },
+    "nullAnswer": {
+      "status": 400,
+      "body": "{\"error\":\"invalid_session\"}"
+    },
+    "storedAfter": 0,
+    "valid": 201
+  }
+}

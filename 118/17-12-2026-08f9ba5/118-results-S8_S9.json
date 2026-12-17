@@ -1,0 +1,98 @@
+{
+  "id": "S8_S9",
+  "ok": true,
+  "checks": [
+    {
+      "label": "S9 legend visible",
+      "ok": true
+    },
+    {
+      "label": "S9 legend labels",
+      "ok": true
+    },
+    {
+      "label": "S8 D = done, colour equals the \"Done\" swatch",
+      "ok": true
+    },
+    {
+      "label": "S8 F = progress, colour equals the \"In progress\" swatch",
+      "ok": true
+    },
+    {
+      "label": "S8 G = attempted, colour equals the \"Attempted\" swatch",
+      "ok": true
+    },
+    {
+      "label": "S8 four distinct colours incl. not started",
+      "ok": true
+    },
+    {
+      "label": "S9 un-started key colour equals the Not started swatch",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "legend": {
+      "visible": true,
+      "items": [
+        {
+          "label": "Done",
+          "swatch": "rgb(76, 47, 150)",
+          "swatchBorder": "rgb(76, 47, 150)"
+        },
+        {
+          "label": "In progress",
+          "swatch": "rgb(220, 210, 245)",
+          "swatchBorder": "rgb(185, 165, 238)"
+        },
+        {
+          "label": "Attempted",
+          "swatch": "rgb(251, 233, 200)",
+          "swatchBorder": "rgb(217, 164, 65)"
+        },
+        {
+          "label": "Not started",
+          "swatch": "rgb(255, 255, 255)",
+          "swatchBorder": "rgb(181, 168, 222)"
+        }
+      ]
+    },
+    "unstarted": {
+      "status": null,
+      "aria": "C6, not started",
+      "tempo": "–",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(181, 168, 222)"
+    },
+    "keys": {
+      "D": {
+        "status": "done",
+        "aria": "D6, done at 240 bpm",
+        "tempo": "✓ 240",
+        "bg": "rgb(76, 47, 150)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(76, 47, 150)"
+      },
+      "F": {
+        "status": "progress",
+        "aria": "F6, in progress at 240 bpm",
+        "tempo": "240",
+        "bg": "rgb(220, 210, 245)",
+        "color": "rgb(35, 26, 61)",
+        "border": "rgb(185, 165, 238)"
+      },
+      "G": {
+        "status": "attempted",
+        "aria": "G6, attempted at 240 bpm",
+        "tempo": "↓ 240",
+        "bg": "rgb(251, 233, 200)",
+        "color": "rgb(61, 42, 5)",
+        "border": "rgb(217, 164, 65)"
+      }
+    }
+  },
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "S2",
+  "ok": true,
+  "checks": [
+    {
+      "label": "question names the run's own tempo",
+      "ok": true
+    },
+    {
+      "label": "key records that tempo",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "tempo": 230,
+    "question": {
+      "hidden": false,
+      "visible": true,
+      "text": "Were you able to play at least 4 reps at 230 bpm without committing mistakes?",
+      "answers": [
+        "Yes, I can play at least 4 reps without mistakes",
+        "Almost, I had a few mistakes (I need more reps)",
+        "I can't play this exercise (too difficult)"
+      ],
+      "values": [
+        "done",
+        "progress",
+        "attempted"
+      ]
+    },
+    "c": {
+      "status": "progress",
+      "aria": "C6, in progress at 230 bpm",
+      "tempo": "230",
+      "bg": "rgb(220, 210, 245)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(185, 165, 238)"
+    }
+  },
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

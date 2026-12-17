@@ -1,0 +1,30 @@
+[11ty] Writing ./_site/index.html from ./src/index.html (njk)
+[11ty] Writing ./_site/articles/block-chords/index.html from ./src/articles/block-chords/index.html (njk)
+[11ty] Writing ./_site/courses/block-chords/building-block-chords/index.html from ./src/courses/block-chords/building-block-chords.html (njk)
+[11ty] Writing ./_site/courses/block-chords/chromatic-passing-tones/index.html from ./src/courses/block-chords/chromatic-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/diatonic-passing-tones/index.html from ./src/courses/block-chords/diatonic-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/diminished-passing-tones/index.html from ./src/courses/block-chords/diminished-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/dominant-seventh-block-chords/index.html from ./src/courses/block-chords/dominant-seventh-block-chords.html (njk)
+[11ty] Writing ./_site/courses/block-chords/dominant-seventh-chromatic-passing-tones/index.html from ./src/courses/block-chords/dominant-seventh-chromatic-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/dominant-seventh-diatonic-passing-tones/index.html from ./src/courses/block-chords/dominant-seventh-diatonic-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/dominant-seventh-diminished-passing-tones/index.html from ./src/courses/block-chords/dominant-seventh-diminished-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/dominant-seventh-group-of-7/index.html from ./src/courses/block-chords/dominant-seventh-group-of-7.html (njk)
+[11ty] Writing ./_site/courses/block-chords/minor-seventh-block-chords/index.html from ./src/courses/block-chords/minor-seventh-block-chords.html (njk)
+[11ty] Writing ./_site/courses/block-chords/minor-seventh-chromatic-passing-tones/index.html from ./src/courses/block-chords/minor-seventh-chromatic-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/minor-seventh-diatonic-passing-tones/index.html from ./src/courses/block-chords/minor-seventh-diatonic-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/minor-seventh-diminished-passing-tones/index.html from ./src/courses/block-chords/minor-seventh-diminished-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/minor-seventh-group-of-7/index.html from ./src/courses/block-chords/minor-seventh-group-of-7.html (njk)
+[11ty] Writing ./_site/courses/block-chords/sixth-diminished-scale/index.html from ./src/courses/block-chords/sixth-diminished-scale.html (njk)
+[11ty] Writing ./_site/courses/block-chords/two-five-one-passing-tones/index.html from ./src/courses/block-chords/two-five-one-passing-tones.html (njk)
+[11ty] Writing ./_site/courses/block-chords/index.html from ./src/courses/block-chords/index.html (njk)
+[11ty] Writing ./_site/account/forgot-password/index.html from ./src/account/forgot-password.njk
+[11ty] Writing ./_site/account/index.html from ./src/account/index.njk
+[11ty] Writing ./_site/account/reset-password/index.html from ./src/account/reset-password.njk
+[11ty] Writing ./_site/account/sign-in/index.html from ./src/account/sign-in.njk
+[11ty] Writing ./_site/account/sign-up/index.html from ./src/account/sign-up.njk
+[11ty] Writing ./_site/license/index.html from ./src/license.md (njk)
+[11ty] Writing ./_site/privacy-policy/index.html from ./src/privacy-policy.md (njk)
+[11ty] Writing ./_site/terms-of-service/index.html from ./src/terms-of-service.md (njk)
+[11ty] Copied 637 Wrote 27 files in 0.28 seconds (v3.1.6)
+[11ty] Watching…
+[11ty] Server at http://localhost:8084/

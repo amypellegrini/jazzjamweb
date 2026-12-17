@@ -1,0 +1,93 @@
+{
+  "id": "S20_S21",
+  "ok": true,
+  "checks": [
+    {
+      "label": "S20 first answer stored (MV3)",
+      "ok": true
+    },
+    {
+      "label": "S20 answering again changes the colour (MV4)",
+      "ok": true
+    },
+    {
+      "label": "S20 newest answer after reload",
+      "ok": true
+    },
+    {
+      "label": "S21 short run leaves the colour on the page",
+      "ok": true
+    },
+    {
+      "label": "S21 un-asked session leaves the stored status",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "post1": 201,
+    "after1": {
+      "status": "attempted",
+      "aria": "B6, attempted at 240 bpm",
+      "tempo": "↓ 240",
+      "bg": "rgb(251, 233, 200)",
+      "color": "rgb(61, 42, 5)",
+      "border": "rgb(217, 164, 65)"
+    },
+    "reload1": {
+      "status": "attempted",
+      "aria": "B6, attempted at 240 bpm",
+      "tempo": "↓ 240",
+      "bg": "rgb(251, 233, 200)",
+      "color": "rgb(61, 42, 5)",
+      "border": "rgb(217, 164, 65)"
+    },
+    "post2": 201,
+    "after2": {
+      "status": "done",
+      "aria": "B6, done at 230 bpm",
+      "tempo": "✓ 230",
+      "bg": "rgb(76, 47, 150)",
+      "color": "rgb(255, 255, 255)",
+      "border": "rgb(76, 47, 150)"
+    },
+    "reload2": {
+      "status": "done",
+      "aria": "B6, done at 230 bpm",
+      "tempo": "✓ 230",
+      "bg": "rgb(76, 47, 150)",
+      "color": "rgb(255, 255, 255)",
+      "border": "rgb(76, 47, 150)"
+    },
+    "afterShortRun": {
+      "status": "done",
+      "aria": "B6, done at 230 bpm",
+      "tempo": "✓ 230",
+      "bg": "rgb(76, 47, 150)",
+      "color": "rgb(255, 255, 255)",
+      "border": "rgb(76, 47, 150)"
+    },
+    "plainSession": 201,
+    "reload3": {
+      "status": "done",
+      "aria": "B6, done at 230 bpm",
+      "tempo": "✓ 230",
+      "bg": "rgb(76, 47, 150)",
+      "color": "rgb(255, 255, 255)",
+      "border": "rgb(76, 47, 150)"
+    },
+    "sessions": [
+      "B 240bpm x4 attempted",
+      "B 230bpm x4 done",
+      "B 200bpm x2 null"
+    ],
+    "standingB": {
+      "sessions": 3,
+      "repeats": 10,
+      "lastTempoBpm": 200,
+      "lastPractisedAt": "2026-12-17T15:13:44.626Z",
+      "status": "done",
+      "statusTempoBpm": 230,
+      "statusAt": "2026-12-17T15:13:37.954Z"
+    }
+  }
+}

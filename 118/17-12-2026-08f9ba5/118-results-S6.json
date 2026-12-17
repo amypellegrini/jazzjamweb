@@ -1,0 +1,52 @@
+{
+  "id": "S6",
+  "ok": true,
+  "checks": [
+    {
+      "label": "answer inside the box",
+      "ok": true
+    },
+    {
+      "label": "answer inside the box",
+      "ok": true
+    },
+    {
+      "label": "answer inside the box",
+      "ok": true
+    },
+    {
+      "label": "no horizontal overflow at 320px",
+      "ok": true
+    },
+    {
+      "label": "three answers at 320px",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "overflow": false,
+    "answers": [
+      {
+        "x": 61,
+        "w": 198,
+        "h": 102,
+        "visible": true
+      },
+      {
+        "x": 61,
+        "w": 198,
+        "h": 102,
+        "visible": true
+      },
+      {
+        "x": 61,
+        "w": 198,
+        "h": 102,
+        "visible": true
+      }
+    ]
+  },
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "S3",
+  "ok": true,
+  "checks": [
+    {
+      "label": "question after stop with 4 complete",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "state": "assess",
+    "question": {
+      "hidden": false,
+      "visible": true,
+      "text": "Were you able to play at least 4 reps at 240 bpm without committing mistakes?",
+      "answers": [
+        "Yes, I can play at least 4 reps without mistakes",
+        "Almost, I had a few mistakes (I need more reps)",
+        "I can't play this exercise (too difficult)"
+      ],
+      "values": [
+        "done",
+        "progress",
+        "attempted"
+      ]
+    }
+  },
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "S1_S4_S5_S7",
+  "ok": true,
+  "checks": [
+    {
+      "label": "question hidden before any run",
+      "ok": true
+    },
+    {
+      "label": "S1 question text with the run's tempo 240",
+      "ok": true
+    },
+    {
+      "label": "S4 exactly three answers",
+      "ok": true
+    },
+    {
+      "label": "S4 labels character for character, in order",
+      "ok": true
+    },
+    {
+      "label": "S5 key/tempo/repeats/Play disabled while asked",
+      "ok": true
+    },
+    {
+      "label": "S5 question closes on answer",
+      "ok": true
+    },
+    {
+      "label": "S5 Play enabled again",
+      "ok": true
+    },
+    {
+      "label": "S7 Eb coloured Done",
+      "ok": true
+    },
+    {
+      "label": "S7 other key unchanged",
+      "ok": true
+    }
+  ],
+  "notes": {
+    "questionBefore": {
+      "hidden": true,
+      "visible": false,
+      "text": "Were you able to play at least 4 reps at  bpm without committing mistakes?",
+      "answers": [
+        "Yes, I can play at least 4 reps without mistakes",
+        "Almost, I had a few mistakes (I need more reps)",
+        "I can't play this exercise (too difficult)"
+      ],
+      "values": [
+        "done",
+        "progress",
+        "attempted"
+      ]
+    },
+    "ebBefore": {
+      "status": null,
+      "aria": "E♭6, not started",
+      "tempo": "–",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(181, 168, 222)"
+    },
+    "question": {
+      "hidden": false,
+      "visible": true,
+      "text": "Were you able to play at least 4 reps at 240 bpm without committing mistakes?",
+      "answers": [
+        "Yes, I can play at least 4 reps without mistakes",
+        "Almost, I had a few mistakes (I need more reps)",
+        "I can't play this exercise (too difficult)"
+      ],
+      "values": [
+        "done",
+        "progress",
+        "attempted"
+      ]
+    },
+    "locked": [
+      "C–:true",
+      "F–:true",
+      "B♭–:true",
+      "E♭–:true",
+      "A♭–:true",
+      "D♭–:true",
+      "G♭–:true",
+      "B–:true",
+      "E–:true",
+      "A–:true",
+      "D–:true",
+      "G–:true",
+      "Play:true",
+      "−:true",
+      "+:true",
+      "1×:true",
+      "4×:true",
+      "8×:true"
+    ],
+    "ebAfter": {
+      "status": "done",
+      "aria": "E♭6, done at 240 bpm",
+      "tempo": "✓ 240",
+      "bg": "rgb(76, 47, 150)",
+      "color": "rgb(255, 255, 255)",
+      "border": "rgb(76, 47, 150)"
+    },
+    "cAfter": {
+      "status": null,
+      "aria": "C6, not started",
+      "tempo": "–",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(35, 26, 61)",
+      "border": "rgb(181, 168, 222)"
+    }
+  },
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

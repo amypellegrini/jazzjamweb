@@ -1277,3 +1277,16 @@ test.describe("Block chords course header", () => {
     });
   }
 });
+
+test.describe("Retired block chords article", () => {
+  for (const path of ["/articles/block-chords/", "/articles/block-chords"]) {
+    test(`${path} redirects permanently to the course`, async ({ page, request }) => {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status()).toBe(301);
+      expect(response.headers()["location"]).toBe(BASE);
+
+      await page.goto(path);
+      await expect(page).toHaveURL(new RegExp(`${BASE}$`));
+    });
+  }
+});

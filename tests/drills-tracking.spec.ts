@@ -199,10 +199,33 @@ test.describe("Drill usage tracking", () => {
     // Navigating away cancels the render request on its way. The visitor never sees an error for
     // that, so none is reported (QA S7). The report leaves with the page, out of the browser's
     // routing, so a real server on this machine stands in for the service and records it.
+    //
+    // That server serves the lesson too, from the site, so the page and the service share a
+    // local origin. A routed lesson would not do: Chromium counts a routed page as public, and a
+    // public page's report to this machine goes through a Local Network Access check that, under
+    // load, sometimes drops the report as the page closes. The live site and the render service
+    // are both public, so that check is no part of what the visitor gets.
     const received: Event[] = [];
+    const site = test.info().project.use.baseURL!;
     const service = createServer((request, response) => {
       // The render never answers: the page is gone first.
       if (request.url?.startsWith("/v1/drills/render")) return;
+      if (!request.url?.startsWith("/v1/")) {
+        // Everything else is the site's, the lesson given this endpoint in place of the stand-in.
+        void fetch(new URL(request.url ?? "/", site)).then(async (answer) => {
+          let body = Buffer.from(await answer.arrayBuffer());
+          if (request.url === LESSON)
+            body = Buffer.from(
+              body
+                .toString()
+                .replace('"endpoint":""', `"endpoint":"${endpoint}"`)
+                .replace(/<div class="drills-standin">[^<]*<\/div>/, ""),
+            );
+          const type = answer.headers.get("content-type");
+          response.writeHead(answer.status, type ? { "Content-Type": type } : {}).end(body);
+        }, () => response.writeHead(502).end());
+        return;
+      }
       let body = "";
       request.on("data", (chunk) => (body += chunk));
       request.on("end", () => {
@@ -211,21 +234,10 @@ test.describe("Drill usage tracking", () => {
       });
     });
     await new Promise<void>((done) => service.listen(0, done));
-    const endpoint = `http://localhost:${(service.address() as AddressInfo).port}/v1`;
+    const local = `http://localhost:${(service.address() as AddressInfo).port}`;
+    const endpoint = `${local}/v1`;
     try {
-      await page.route(`**${LESSON}`, async (route) => {
-        const response = await route.fetch();
-        const html = (await response.text())
-          .replace('"endpoint":""', `"endpoint":"${endpoint}"`)
-          .replace(/<div class="drills-standin">[^<]*<\/div>/, "");
-        await route.fulfill({ response, body: html });
-      });
-      // The lesson is answered by the routing above, which Chromium counts as a public page; a
-      // public page reaches a service on this machine only with the visitor's leave.
-      await page.context().grantPermissions(["local-network-access"]);
-      await page.goto(LESSON);
-      // Nothing is routed from here on: a page's report as it goes is lost to routing.
-      await page.unrouteAll();
+      await page.goto(`${local}${LESSON}`);
       await button(page, "Play").click();
       await expect(box(page)).toHaveAttribute("data-state", "loading");
       await page.waitForTimeout(800);

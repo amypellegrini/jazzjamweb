@@ -34,17 +34,17 @@ def harmony(sym):
     if not sym: return ''
     sym, _, bass = sym.partition('/')   # slash chord: "Bbm7/Ab" plays Bbm7 over A-flat
     m=re.fullmatch(r'([A-G])(b|#)?(.*)',sym); r,a,k=m.groups()
-    if k == '7b9':  # dominant seventh with a flattened ninth
-        alt={'b':-1,'#':1,None:0}[a]
-        return (f"<harmony><root><root-step>{r}</root-step>{f'<root-alter>{alt}</root-alter>' if alt else ''}</root>"
-                f"<kind text=\"7(b9)\">dominant</kind><degree><degree-value>9</degree-value><degree-alter>-1</degree-alter>"
-                f"<degree-type>add</degree-type></degree></harmony>")
-    kind={'6':('major-sixth','6'),'dim7':('diminished-seventh','o7'),'maj9':('major-ninth','maj9'),'m7':('minor-seventh','m7'),'7':('dominant','7'),'maj7':('major-seventh','maj7'),'m7b5':('half-diminished','m7b5'),'':('major','')}[k]
-    alt={'b':-1,'#':1,None:0}[a]
     b=''
     if bass:
         bm=re.fullmatch(r'([A-G])(b|#)?',bass); balt={'b':-1,'#':1,None:0}[bm[2]]
         b=f"<bass><bass-step>{bm[1]}</bass-step>{f'<bass-alter>{balt}</bass-alter>' if balt else ''}</bass>"
+    if k == '7b9':  # dominant seventh with a flattened ninth
+        alt={'b':-1,'#':1,None:0}[a]
+        return (f"<harmony><root><root-step>{r}</root-step>{f'<root-alter>{alt}</root-alter>' if alt else ''}</root>"
+                f"<kind text=\"7(b9)\">dominant</kind>{b}<degree><degree-value>9</degree-value><degree-alter>-1</degree-alter>"
+                f"<degree-type>add</degree-type></degree></harmony>")
+    kind={'6':('major-sixth','6'),'dim7':('diminished-seventh','o7'),'maj9':('major-ninth','maj9'),'m7':('minor-seventh','m7'),'7':('dominant','7'),'maj7':('major-seventh','maj7'),'m7b5':('half-diminished','m7b5'),'':('major','')}[k]
+    alt={'b':-1,'#':1,None:0}[a]
     return f"<harmony><root><root-step>{r}</root-step>{f'<root-alter>{alt}</root-alter>' if alt else ''}</root><kind text=\"{kind[1]}\">{kind[0]}</kind>{b}</harmony>"
 def o(c): return c[4] if len(c) > 4 else {}  # optional per-chord overrides
 def default_color(rh): return PASSING_COLOR if is_passing(rh) else None
@@ -663,7 +663,8 @@ def p_chord_tones(line):
         bar = []
         for i, n in enumerate(ns):
             d = 8 if len(ns) == 1 else 2 if i == len(ns) - 1 else 1
-            name = sym if i == 0 else None
+            # Inverted blocks name their bass, the melody note doubled below: Dm7/C, G7/F.
+            name = (sym if n[:-1] == sym[0] else f'{sym}/{n[:-1]}') if i == 0 else None
             if sym == 'C6': bar.append((d, 'C6/E' if n == 'E5' else 'C6', V[n[:-1]], [oct_down(n)], PLAIN)); continue
             if n[:-1] not in P_TONES[sym]: bar.append((d, name, [], [oct_down(n)], PLAIN)); continue
             table, key = (M, 'C' if n == 'C6' else n[:-1]) if sym == 'Dm7' else (D7, n[:-1])
@@ -676,10 +677,12 @@ E['exercise-progression-chord-tones'] = ("Exercise: 2 5 1 lines, blocks on the c
 
 # Each technique on line A, every block named, then the exercise on lines A and B, each bar's
 # first block named. Dm7's passing tones take Part 2's chords, G7's take Part 3's.
-P_DIM_A = ([('C','Dm7'),('B.dim','Ddim7'),('A','Dm7'),('G.dim','A7b9'),('F','Dm7'),('E.dim','A7b9'),('D','Dm7')],
-           [('G','G7'),('A.dim','D7b9'),('B','G7'),('C.dim','D7b9'),('D','G7'),('E.dim','Gdim7'),('F','G7')], C6_AFTER_A)
-P_DIM_B = ([('D','Dm7'),('E.dim','A7b9'),('F','Dm7'),('G.dim','A7b9'),('A','Dm7'),('B.dim','Ddim7'),('C','Dm7')],
-           [('F','G7'),('E.dim','Gdim7'),('D','G7'),('C.dim','D7b9'),('B','G7'),('A.dim','D7b9'),('G','G7')], C6_AFTER_B)
+# Every inverted block names its bass (owner ruling: these scores carry C6/E, so every inverted
+# block is a slash chord), the passing chords included: A7b9/G, Ddim7/B, D7b9/A, Gdim7/E.
+P_DIM_A = ([('C','Dm7/C'),('B.dim','Ddim7/B'),('A','Dm7/A'),('G.dim','A7b9/G'),('F','Dm7/F'),('E.dim','A7b9/E'),('D','Dm7')],
+           [('G','G7'),('A.dim','D7b9/A'),('B','G7/B'),('C.dim','D7b9/C'),('D','G7/D'),('E.dim','Gdim7/E'),('F','G7/F')], C6_AFTER_A)
+P_DIM_B = ([('D','Dm7'),('E.dim','A7b9/E'),('F','Dm7/F'),('G.dim','A7b9/G'),('A','Dm7/A'),('B.dim','Ddim7/B'),('C','Dm7/C')],
+           [('F','G7/F'),('E.dim','Gdim7/E'),('D','G7/D'),('C.dim','D7b9/C'),('B','G7/B'),('A.dim','D7b9/A'),('G','G7')], C6_AFTER_B)
 P_DIA_A = ([('C','Dm7/C'),('B.G7','G7/B'),('A','Dm7/A'),('G.Am7','Am7/G'),('F','Dm7/F'),('E.Am7','Am7/E'),('D','Dm7')],
            [('G','G7'),('A.Dm7','Dm7/A'),('B','G7/B'),('C.Dm7','Dm7/C'),('D','G7/D'),('E.C6','C6/E'),('F','G7/F')], C6_AFTER_A)
 P_DIA_B = ([('D','Dm7'),('E.Am7','Am7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.G7','G7/B'),('C','Dm7/C')],

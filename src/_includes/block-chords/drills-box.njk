@@ -88,9 +88,9 @@
     <div class="drills-assess" role="group" aria-labelledby="drills-assess-{{ exercise.number }}" hidden>
       <p class="drills-assess-question" id="drills-assess-{{ exercise.number }}">Were you able to play at least 4 reps at <span class="drills-assess-tempo"></span> bpm without committing mistakes?</p>
       <div class="drills-answers">
-        <button type="button" data-assessment="done"><span class="drills-swatch" data-status="done" aria-hidden="true"></span>Yes</button>
-        <button type="button" data-assessment="progress"><span class="drills-swatch" data-status="progress" aria-hidden="true"></span>Almost, I had a few mistakes. I need more reps</button>
-        <button type="button" data-assessment="attempted"><span class="drills-swatch" data-status="attempted" aria-hidden="true"></span>I can't play this exercise</button>
+        <button type="button" data-assessment="done"><span class="drills-swatch" data-status="done" aria-hidden="true"></span>Yes, I can play at least 4 reps without mistakes</button>
+        <button type="button" data-assessment="progress"><span class="drills-swatch" data-status="progress" aria-hidden="true"></span>Almost, I had a few mistakes (I need more reps)</button>
+        <button type="button" data-assessment="attempted"><span class="drills-swatch" data-status="attempted" aria-hidden="true"></span>I can't play this exercise (too difficult)</button>
       </div>
     </div>
     {%- if not drillsRender.endpoint %}

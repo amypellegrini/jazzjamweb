@@ -10,7 +10,11 @@ const AUTH_ORIGIN = `http://localhost:${process.env.PLAYWRIGHT_AUTH_PORT ?? 8788
 const FAKE = `${AUTH_ORIGIN}/__fake-supabase`;
 const QUESTION = (tempo: number) =>
   `Were you able to play at least 4 reps at ${tempo} bpm without committing mistakes?`;
-const ANSWERS = ["Yes", "Almost, I had a few mistakes. I need more reps", "I can't play this exercise"];
+// The owner's wording, verbatim (sign-off 17-12-2026), in the order done / progress / attempted.
+const YES = "Yes, I can play at least 4 reps without mistakes";
+const ALMOST = "Almost, I had a few mistakes (I need more reps)";
+const CANT = "I can't play this exercise (too difficult)";
+const ANSWERS = [YES, ALMOST, CANT];
 
 const box = (page: Page) => page.locator("article section.drills");
 const button = (page: Page, name: string) => box(page).getByRole("button", { name, exact: true });
@@ -84,7 +88,7 @@ test.describe("Drills self-assessment", () => {
       await expect(control).toBeDisabled();
     await expect(button(page, "Piano")).toBeEnabled();
 
-    await question(page).getByRole("button", { name: "Yes", exact: true }).click();
+    await question(page).getByRole("button", { name: YES, exact: true }).click();
     await expect(box(page)).toHaveAttribute("data-state", "idle");
     await expect(question(page)).toBeHidden();
     await expect(button(page, "Play")).toBeEnabled();
@@ -122,7 +126,7 @@ test.describe("Drills self-assessment", () => {
     await expect(key(page, "Eb")).toHaveAttribute("aria-label", "E♭6, not started");
 
     await playFour(page, "Eb");
-    await question(page).getByRole("button", { name: "Yes", exact: true }).click();
+    await question(page).getByRole("button", { name: YES, exact: true }).click();
     await expect(key(page, "Eb")).toHaveAttribute("data-status", "done");
     await expect(key(page, "Eb")).toHaveAttribute("aria-label", "E♭6, done at 240 bpm");
     await expect(key(page, "Eb").locator(".drills-key-tempo")).toHaveText("✓ 240");
@@ -132,14 +136,14 @@ test.describe("Drills self-assessment", () => {
     await expect(key(page, "C")).toHaveAttribute("aria-label", "C6, not started");
 
     await playFour(page, "Eb");
-    await question(page).getByRole("button", { name: "I can't play this exercise" }).click();
+    await question(page).getByRole("button", { name: CANT, exact: true }).click();
     await expect(key(page, "Eb")).toHaveAttribute("data-status", "attempted");
     await expect(key(page, "Eb")).toHaveAttribute("aria-label", "E♭6, attempted at 240 bpm");
     await expect(key(page, "Eb").locator(".drills-key-tempo")).toHaveText("↓ 240");
     await expect(key(page, "Eb")).toHaveCSS("background-color", "rgb(251, 233, 200)");
 
     await playFour(page, "Eb");
-    await question(page).getByRole("button", { name: /^Almost/ }).click();
+    await question(page).getByRole("button", { name: ALMOST, exact: true }).click();
     await expect(key(page, "Eb")).toHaveAttribute("data-status", "progress");
     await expect(key(page, "Eb")).toHaveAttribute("aria-label", "E♭6, in progress at 240 bpm");
     await expect(key(page, "Eb").locator(".drills-key-tempo")).toHaveText("240");
@@ -169,7 +173,7 @@ test.describe("Drills self-assessment", () => {
       const stored = page.waitForResponse(
         (response) => response.url().endsWith("/api/practice-sessions") && response.request().method() === "POST",
       );
-      await question(page).getByRole("button", { name: /^Almost/ }).click();
+      await question(page).getByRole("button", { name: ALMOST, exact: true }).click();
       const response = await stored;
       expect(response.status()).toBe(201);
       expect(response.request().postDataJSON()).toEqual({

@@ -158,7 +158,8 @@ test.describe("Drills playback", () => {
     await button(page, "Play").click();
     await expect(button(page, "Stop")).toBeVisible();
     await expect(box(page).locator(".drills-status")).toHaveText("Repeat 4 of 4", { timeout: 20_000 });
-    await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
+    // Four repeats played through: the run ends asking the student how it went (#118).
+    await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 15_000 });
     await expect(button(page, "Play")).toBeVisible();
     // The tracker stays, back at its start, ready for the next run.
     await expect(box(page).locator(".drills-progress")).toBeVisible();

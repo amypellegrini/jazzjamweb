@@ -54,7 +54,7 @@ test("reads back the student's sessions and their standing in each exercise and 
   assert.equal(body.sessions.length, 2);
   assert.deepEqual(
     { ...body.standing["block-chords/c6-positions"].Eb, lastPractisedAt: undefined },
-    { sessions: 2, repeats: 12, lastTempoBpm: 90, lastPractisedAt: undefined },
+    { sessions: 2, repeats: 12, lastTempoBpm: 90, lastPractisedAt: undefined, status: null, statusTempoBpm: null, statusAt: null },
   );
 });
 
@@ -105,6 +105,36 @@ test("refuses a run that names no catalogued exercise, an unknown key, a tempo o
     const response = await post(context, body);
     assert.equal(response.status, 400, JSON.stringify(body));
     assert.deepEqual(await response.json(), { error: "invalid_session" });
+  }
+  assert.deepEqual(restCalls(context.supabase), []);
+});
+
+test("stores the student's answer to a run of four or more repeats", async () => {
+  const context = setup();
+  await signIn(context, "student@example.com");
+
+  for (const assessment of ["done", "progress", "attempted"]) {
+    const response = await post(context, { ...RUN, assessment });
+    assert.equal(response.status, 201);
+    assert.equal((await response.json()).session.assessment, assessment);
+  }
+  assert.deepEqual(
+    context.supabase.practiceSessions.map((row) => row.assessment),
+    ["done", "progress", "attempted"],
+  );
+});
+
+test("refuses an answer the question does not offer, or one to a run under four repeats", async () => {
+  const context = setup();
+  await signIn(context, "student@example.com");
+
+  for (const body of [
+    { ...RUN, assessment: "mastered" },
+    { ...RUN, assessment: "" },
+    { ...RUN, repeats: 1, assessment: "done" },
+  ]) {
+    const response = await post(context, body);
+    assert.equal(response.status, 400, JSON.stringify(body));
   }
   assert.deepEqual(restCalls(context.supabase), []);
 });

@@ -97,7 +97,7 @@ export function createSupabaseAuth({ url, anonKey, fetch = globalThis.fetch }) {
 
 // The Data API, always as the signed-in student: their access token is what the
 // tables' row-level security checks, so the Worker can only ever reach their own rows.
-const PRACTICE_SESSION_COLUMNS = "id,practised_at,exercise_id,key,tempo_bpm,repeats";
+const PRACTICE_SESSION_COLUMNS = "id,practised_at,exercise_id,key,tempo_bpm,repeats,assessment";
 
 export function createSupabaseData({ url, anonKey, fetch = globalThis.fetch }) {
   const { call } = apiClient({ url, anonKey, fetch, prefix: "/rest/v1" });

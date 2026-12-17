@@ -195,7 +195,7 @@ export function createFakeSupabase({
     "POST /rest/v1/practice_sessions": async (request) => {
       const email = accessTokens.get(bearer(request));
       if (!email) return json({ code: "PGRST301", message: "JWT expired" }, 401);
-      const { exercise_id, key, tempo_bpm, repeats } = await body(request);
+      const { exercise_id, key, tempo_bpm, repeats, assessment = null } = await body(request);
       const row = {
         id: ++practiceSessionId,
         user_id: users.get(email).id,
@@ -204,6 +204,7 @@ export function createFakeSupabase({
         key,
         tempo_bpm,
         repeats,
+        assessment,
       };
       practiceSessions.push(row);
       const representation = request.headers.get("prefer")?.includes("return=representation");

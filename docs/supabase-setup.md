@@ -177,6 +177,26 @@ See both rows in **Table Editor → practice_sessions**; `GET /api/practice-sess
 each account lists only its own. Delete one account under **Authentication → Users**
 and its rows go with it.
 
+### Self-assessment (issue #118)
+
+`20261216140000_practice_session_assessment.sql` adds `assessment` to the table: the
+student's answer to the question the Drills box asks after a run of four or more repeats
+(`done`, `progress` or `attempted`; empty for a run that was not asked). The first
+migration was applied by hand in the SQL Editor, so apply this one the same way, after
+it. **Until it is applied, every answer a signed-in student gives fails to store** (the
+Worker answers 503 and the key keeps its colour only until the page is reloaded).
+
+To check it, post a run with an answer from the console, then see `assessment` filled in
+on its row and the key's `status` in `GET /api/practice-sessions`:
+
+```js
+await fetch("/api/practice-sessions", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ exerciseId: "block-chords/c6-positions", key: "Eb", tempoBpm: 80, repeats: 4, assessment: "done" }),
+}).then((r) => r.json());
+```
+
 ## 9. Check it works
 
 On the deployed site (or `wrangler dev`), walk the issue's manual verification:

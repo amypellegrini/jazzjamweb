@@ -6,6 +6,7 @@
     engraved from.
     Not a <figure>, and none inside: figures are the lesson's notated examples. -#}
 {%- set drillsConfig = {
+  exerciseId: exercise.id,
   chord: exercise.drill.chord,
   scores: "/assets/courses/block-chords/drills/" + exercise.drill.score + "/",
   keys: drills.keys,
@@ -29,6 +30,13 @@
     <button type="button" data-key="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ exercise.drill.chord | replace('{key}', name) }}, not started"><span class="drills-key-name">{{ name }}</span><span class="drills-key-tempo" aria-hidden="true">–</span></button>
     {%- endfor %}
   </div>
+  {#- What a key's colour says: its latest self-assessment, or none yet. -#}
+  <ul class="drills-legend" aria-label="Key status">
+    <li><span class="drills-swatch" data-status="done" aria-hidden="true"></span>Done</li>
+    <li><span class="drills-swatch" data-status="progress" aria-hidden="true"></span>In progress</li>
+    <li><span class="drills-swatch" data-status="attempted" aria-hidden="true"></span>Attempted</li>
+    <li><span class="drills-swatch" aria-hidden="true"></span>Not started</li>
+  </ul>
   <div class="drills-panel">
     <div class="drills-panel-head">
       <div class="drills-chord">{{ firstChord }}</div>
@@ -75,6 +83,16 @@
       <div class="drills-status" role="status"><span class="drills-spinner" aria-hidden="true"></span><span class="drills-status-text"></span></div>
     </div>
     <div class="drills-error" role="alert" hidden></div>
+    {#- After a run of four or more completed repeats: how did it go? The answer is the key's new
+        status. The tempo is the run's, filled in by the script. -#}
+    <div class="drills-assess" role="group" aria-labelledby="drills-assess-{{ exercise.number }}" hidden>
+      <p class="drills-assess-question" id="drills-assess-{{ exercise.number }}">Were you able to play at least 4 reps at <span class="drills-assess-tempo"></span> bpm without committing mistakes?</p>
+      <div class="drills-answers">
+        <button type="button" data-assessment="done"><span class="drills-swatch" data-status="done" aria-hidden="true"></span>Yes, I can play at least 4 reps without mistakes</button>
+        <button type="button" data-assessment="progress"><span class="drills-swatch" data-status="progress" aria-hidden="true"></span>Almost, I had a few mistakes (I need more reps)</button>
+        <button type="button" data-assessment="attempted"><span class="drills-swatch" data-status="attempted" aria-hidden="true"></span>I can't play this exercise (too difficult)</button>
+      </div>
+    </div>
     {%- if not drillsRender.endpoint %}
     <div class="drills-standin">Preview sound: a stand-in tone and click, until the real piano and drums render is connected.</div>
     {%- endif %}

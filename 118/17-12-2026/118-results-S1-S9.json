@@ -1,0 +1,343 @@
+[
+  {
+    "id": "S1_S4_S5_S7",
+    "ok": true,
+    "checks": [
+      {
+        "label": "question hidden before any run",
+        "ok": true
+      },
+      {
+        "label": "S1 question text with the run's tempo 240",
+        "ok": true
+      },
+      {
+        "label": "S4 exactly three answers",
+        "ok": true
+      },
+      {
+        "label": "S5 key/tempo/repeats/Play disabled while asked",
+        "ok": true
+      },
+      {
+        "label": "S5 question closes on answer",
+        "ok": true
+      },
+      {
+        "label": "S5 Play enabled again",
+        "ok": true
+      },
+      {
+        "label": "S7 Eb coloured Done",
+        "ok": true
+      },
+      {
+        "label": "S7 other key unchanged",
+        "ok": true
+      }
+    ],
+    "notes": {
+      "questionBefore": {
+        "hidden": true,
+        "visible": false,
+        "text": "Were you able to play at least 4 reps at  bpm without committing mistakes?",
+        "answers": [
+          "Yes",
+          "Almost, I had a few mistakes. I need more reps",
+          "I can't play this exercise"
+        ],
+        "values": [
+          "done",
+          "progress",
+          "attempted"
+        ]
+      },
+      "ebBefore": {
+        "status": null,
+        "aria": "E♭6, not started",
+        "tempo": "–",
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(35, 26, 61)",
+        "border": "rgb(181, 168, 222)"
+      },
+      "question": {
+        "hidden": false,
+        "visible": true,
+        "text": "Were you able to play at least 4 reps at 240 bpm without committing mistakes?",
+        "answers": [
+          "Yes",
+          "Almost, I had a few mistakes. I need more reps",
+          "I can't play this exercise"
+        ],
+        "values": [
+          "done",
+          "progress",
+          "attempted"
+        ]
+      },
+      "locked": [
+        "C–:true",
+        "F–:true",
+        "B♭–:true",
+        "E♭–:true",
+        "A♭–:true",
+        "D♭–:true",
+        "G♭–:true",
+        "B–:true",
+        "E–:true",
+        "A–:true",
+        "D–:true",
+        "G–:true",
+        "Play:true",
+        "−:true",
+        "+:true",
+        "1×:true",
+        "4×:true",
+        "8×:true"
+      ],
+      "ebAfter": {
+        "status": "done",
+        "aria": "E♭6, done at 240 bpm",
+        "tempo": "✓ 240",
+        "bg": "rgb(76, 47, 150)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(76, 47, 150)"
+      },
+      "cAfter": {
+        "status": null,
+        "aria": "C6, not started",
+        "tempo": "–",
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(35, 26, 61)",
+        "border": "rgb(181, 168, 222)"
+      }
+    },
+    "console": [
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "id": "S2",
+    "ok": true,
+    "checks": [
+      {
+        "label": "question names the run's own tempo",
+        "ok": true
+      },
+      {
+        "label": "key records that tempo",
+        "ok": true
+      }
+    ],
+    "notes": {
+      "tempo": 230,
+      "question": {
+        "hidden": false,
+        "visible": true,
+        "text": "Were you able to play at least 4 reps at 230 bpm without committing mistakes?",
+        "answers": [
+          "Yes",
+          "Almost, I had a few mistakes. I need more reps",
+          "I can't play this exercise"
+        ],
+        "values": [
+          "done",
+          "progress",
+          "attempted"
+        ]
+      },
+      "c": {
+        "status": "progress",
+        "aria": "C6, in progress at 230 bpm",
+        "tempo": "230",
+        "bg": "rgb(220, 210, 245)",
+        "color": "rgb(35, 26, 61)",
+        "border": "rgb(185, 165, 238)"
+      }
+    },
+    "console": [
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "id": "S3",
+    "ok": true,
+    "checks": [
+      {
+        "label": "question after stop with 4 complete",
+        "ok": true
+      }
+    ],
+    "notes": {
+      "state": "assess",
+      "question": {
+        "hidden": false,
+        "visible": true,
+        "text": "Were you able to play at least 4 reps at 240 bpm without committing mistakes?",
+        "answers": [
+          "Yes",
+          "Almost, I had a few mistakes. I need more reps",
+          "I can't play this exercise"
+        ],
+        "values": [
+          "done",
+          "progress",
+          "attempted"
+        ]
+      }
+    },
+    "console": [
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "id": "S6",
+    "ok": true,
+    "checks": [
+      {
+        "label": "answer inside the box",
+        "ok": true
+      },
+      {
+        "label": "answer inside the box",
+        "ok": true
+      },
+      {
+        "label": "answer inside the box",
+        "ok": true
+      },
+      {
+        "label": "no horizontal overflow at 320px",
+        "ok": true
+      },
+      {
+        "label": "three answers at 320px",
+        "ok": true
+      }
+    ],
+    "notes": {
+      "overflow": false,
+      "answers": [
+        {
+          "x": 61,
+          "w": 198,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "x": 61,
+          "w": 198,
+          "h": 102,
+          "visible": true
+        },
+        {
+          "x": 61,
+          "w": 198,
+          "h": 74,
+          "visible": true
+        }
+      ]
+    },
+    "console": [
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "id": "S8_S9",
+    "ok": true,
+    "checks": [
+      {
+        "label": "S9 legend visible",
+        "ok": true
+      },
+      {
+        "label": "S9 legend labels",
+        "ok": true
+      },
+      {
+        "label": "S8 D = done, colour equals the \"Done\" swatch",
+        "ok": true
+      },
+      {
+        "label": "S8 F = progress, colour equals the \"In progress\" swatch",
+        "ok": true
+      },
+      {
+        "label": "S8 G = attempted, colour equals the \"Attempted\" swatch",
+        "ok": true
+      },
+      {
+        "label": "S8 four distinct colours incl. not started",
+        "ok": true
+      },
+      {
+        "label": "S9 un-started key colour equals the Not started swatch",
+        "ok": true
+      }
+    ],
+    "notes": {
+      "legend": {
+        "visible": true,
+        "items": [
+          {
+            "label": "Done",
+            "swatch": "rgb(76, 47, 150)",
+            "swatchBorder": "rgb(76, 47, 150)"
+          },
+          {
+            "label": "In progress",
+            "swatch": "rgb(220, 210, 245)",
+            "swatchBorder": "rgb(185, 165, 238)"
+          },
+          {
+            "label": "Attempted",
+            "swatch": "rgb(251, 233, 200)",
+            "swatchBorder": "rgb(217, 164, 65)"
+          },
+          {
+            "label": "Not started",
+            "swatch": "rgb(255, 255, 255)",
+            "swatchBorder": "rgb(181, 168, 222)"
+          }
+        ]
+      },
+      "unstarted": {
+        "status": null,
+        "aria": "C6, not started",
+        "tempo": "–",
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(35, 26, 61)",
+        "border": "rgb(181, 168, 222)"
+      },
+      "keys": {
+        "D": {
+          "status": "done",
+          "aria": "D6, done at 240 bpm",
+          "tempo": "✓ 240",
+          "bg": "rgb(76, 47, 150)",
+          "color": "rgb(255, 255, 255)",
+          "border": "rgb(76, 47, 150)"
+        },
+        "F": {
+          "status": "progress",
+          "aria": "F6, in progress at 240 bpm",
+          "tempo": "240",
+          "bg": "rgb(220, 210, 245)",
+          "color": "rgb(35, 26, 61)",
+          "border": "rgb(185, 165, 238)"
+        },
+        "G": {
+          "status": "attempted",
+          "aria": "G6, attempted at 240 bpm",
+          "tempo": "↓ 240",
+          "bg": "rgb(251, 233, 200)",
+          "color": "rgb(61, 42, 5)",
+          "border": "rgb(217, 164, 65)"
+        }
+      }
+    },
+    "console": [
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  }
+]

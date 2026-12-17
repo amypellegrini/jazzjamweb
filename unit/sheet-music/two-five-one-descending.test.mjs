@@ -1,53 +1,33 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { example, highlighted, needsPython, soundingNotes } from "./probe.mjs";
 
 // Lesson 6's falling 2 5 1 (amypellegrini/jazzjamweb#92): the A-flat passing tone approaches the
-// upcoming C6/G as Db6/Ab. Only the chord symbols are renamed; the blocks under them, and so the
-// audio MuseScore renders from the symbol-free copy, stay exactly as committed.
-const script = path.join(import.meta.dirname, "../../scripts/sheet-music/block-chords.py");
-const committed = path.join(
-  import.meta.dirname,
-  "../../src/assets/articles/block-chords/two-five-one-descending.musicxml",
-);
-const probe = `
-import importlib.util, json, os, sys
-sys.argv = ["importer"]
-spec = importlib.util.spec_from_file_location("block_chords", os.environ["PROBE_MODULE"])
-m = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m)
-k = "two-five-one-descending"
-t, measures = m.E[k]
-print(json.dumps({
-    "blocks": [[c[2][0], c[1]] for meas in measures for c in meas],
-    "xml": m.build(t, measures, lines=k in m.MULTI_LINE, bass=k in m.BASS_CLEF),
-}))
-`;
-
-const version = spawnSync("python3", ["-c", "import sys; print(*sys.version_info[:2])"], { encoding: "utf8" });
-const [major, minor] = (version.stdout ?? "").trim().split(" ").map(Number);
-const needsPython = {
-  skip: version.status !== 0 || major < 3 || (major === 3 && minor < 12) ? "needs python3 >= 3.12" : false,
-};
-
-function example() {
-  const run = spawnSync("python3", ["-B", "-c", probe], {
-    encoding: "utf8",
-    env: { ...process.env, MSCORE: "/usr/bin/false", PROBE_MODULE: script },
-  });
-  assert.equal(run.status, 0, run.stderr);
-  return JSON.parse(run.stdout);
-}
-const withoutSymbols = (xml) => xml.replace(/<harmony>.*?<\/harmony>/gs, "");
+// upcoming C6/G as Db6/Ab. Only the chord symbols and colours change; the blocks under them, and
+// so the audio MuseScore renders from the symbol-free copy, stay exactly as committed.
+const key = "two-five-one-descending";
+const committed = path.join(import.meta.dirname, `../../src/assets/articles/block-chords/${key}.musicxml`);
+// The notes as first committed (3f644ed): the audio has not changed since.
+const committedNotes = soundingNotes(readFileSync(committed, "utf8"));
 
 test("labels A-flat Db6/Ab and G C6/G on the way down", needsPython, () => {
-  const symbols = Object.fromEntries(example().blocks.map(([melody, symbol]) => [melody, symbol]));
+  const symbols = Object.fromEntries(example(key).blocks.map(([melody, symbol]) => [melody, symbol]));
   assert.equal(symbols.Ab5, "Db6/Ab");
   assert.equal(symbols.G5, "C6/G");
 });
 
+// The text explains the A-flat approaching C6/G, so only those two chords are highlighted,
+// whole blocks in both hands; every other block, passing tone or not, is black.
+test("highlights only the Db6/Ab and C6/G blocks", needsPython, () => {
+  const { blocks } = example(key);
+  assert.deepEqual(highlighted(blocks), ["Db6/Ab", "C6/G"]);
+  for (const [, symbol, rh, lh] of blocks.filter(([, s]) => ["Db6/Ab", "C6/G"].includes(s))) {
+    assert.ok(rh.every(Boolean) && lh, `${symbol} is highlighted in both hands`);
+  }
+});
+
 test("keeps every note of the committed example, so its audio is unchanged", needsPython, () => {
-  assert.equal(withoutSymbols(example().xml), withoutSymbols(readFileSync(committed, "utf8")));
+  assert.equal(soundingNotes(example(key).xml), committedNotes);
 });

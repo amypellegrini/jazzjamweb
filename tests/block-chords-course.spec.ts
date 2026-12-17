@@ -892,6 +892,36 @@ test.describe("Block chords course lesson 6", () => {
     expect(alt).toContain("D flat 6 over A flat on A flat");
     expect(alt).not.toContain("B flat minor seventh");
   });
+
+  // Highlighting marks only the chords the text explains, never every passing tone, and the
+  // caption says which chords those are (amypellegrini/jazzjamweb#92).
+  for (const { audio, chords, note, spoken } of [
+    {
+      audio: "two-five-one.mp3",
+      chords: ["C♯m7", "Dm7"],
+      note: "C♯m7 and the Dm7 it approaches are highlighted.",
+      spoken: "C sharp minor seventh and Dm7 are highlighted in blue",
+    },
+    {
+      audio: "two-five-one-descending.mp3",
+      chords: ["C6/G", "D♭6/A♭"],
+      note: "D♭6/A♭ and the C6/G it approaches are highlighted.",
+      spoken: "D flat 6 over A flat and C6 over G are highlighted in blue",
+    },
+  ]) {
+    test(`captions ${audio.replace(".mp3", "")} with only its highlighted chords`, async ({ page }) => {
+      await page.goto(path);
+      const fig = page.locator("article figure", {
+        has: page.locator(`audio[src$="/${audio}"]`),
+      });
+      const caption = fig.locator("figcaption");
+      await expect(caption.locator(".passing")).toHaveText(chords);
+      await expect(caption).toContainText(note);
+      await expect(caption).not.toContainText("Passing tones in blue");
+      await expect(caption).not.toContainText("Coming down");
+      expect(await fig.locator(".score svg").getAttribute("aria-label")).toContain(spoken);
+    });
+  }
 });
 
 test.describe("Block chords course landing page", () => {

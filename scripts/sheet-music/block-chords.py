@@ -14,8 +14,10 @@ def acc(n):
     a = 'flat' if 'b' in n[1:] else 'sharp' if '#' in n else None
     return a
 TYPES={1:'eighth',2:'quarter',3:'quarter',4:'half',6:'half',8:'whole'}
-# Passing tones: any melody note outside the C6 chord tones. Their whole block (both hands)
-# is painted in PASSING_COLOR so the harmonised passing tones stand out in the notation.
+# Passing tones: any melody note outside the C6 chord tones. Many older figures paint every
+# passing-tone block in PASSING_COLOR by default (`default_color`). That default is legacy, not the
+# intent: a figure highlights only the notes or chords its text explains and leaves the rest black
+# (see `lit` and CLAUDE.md, "Highlighting in sheet music").
 CHORD_TONES = {'C', 'E', 'G', 'A'}
 PASSING_COLOR = '#2563EB'
 def is_passing(rh): return bool(rh) and rh[0][:-1] not in CHORD_TONES
@@ -141,15 +143,21 @@ E['chromatic']=("Chromatic",[[
 
 # 2 5 1: chord tones C, E, G on C6 (the I); the 2nd, 4th and 7th degrees (D, F, B) on G7, the
 # dominant of the 5th degree; the 6th degree (A) on Dm7, the ii. Each inverted to put the melody on
-# top. Here A is a passing tone too, so its Dm7 block is marked like the others. The bebop
-# scale's extra note, spelled G-sharp, approaches Dm7 chromatically from a half step below: C#m7.
+# top. The bebop scale's extra note, spelled G-sharp, approaches Dm7 chromatically from a half step
+# below: C#m7. The text before this figure introduces that C#m7, so only C#m7 and the Dm7 it
+# approaches are highlighted (amypellegrini/jazzjamweb#92).
 def p_blk(d, sym, rh): return blk(d, sym, rh) + ({'rh': [PASSING_COLOR] * 4, 'lh': PASSING_COLOR},)
-E['two-five-one']=("2 5 1 passing tones",[[
+BLACK, BLUE = {'rh': None, 'lh': None}, {'rh': PASSING_COLOR, 'lh': PASSING_COLOR}
+def lit(measures, chords):
+    """Highlight only the blocks whose chord symbol is in `chords` (both hands); every other block
+    black, passing tone or not. For figures whose text explains particular chords."""
+    return [[b[:4] + (BLUE if b[1] in chords else BLACK,) for b in meas] for meas in measures]
+E['two-five-one']=("2 5 1 passing tones", lit([[
  blk(1,'C6',['C5','A4','G4','E4']), blk(1,'G7',['D5','B4','G4','F4']),
  blk(1,'C6',['E5','C5','A4','G4']), blk(1,'G7',['F5','D5','B4','G4']),
  blk(1,'C6',['G5','E5','C5','A4']), blk(1,'C#m7',['G#5','E5','C#5','B4']),
- p_blk(1,'Dm7',['A5','F5','D5','C5']), blk(1,'G7',['B5','G5','F5','D5'])],
- [blk(8,'C6',['C6','A5','G5','E5'])]])
+ blk(1,'Dm7',['A5','F5','D5','C5']), blk(1,'G7',['B5','G5','F5','D5'])],
+ [blk(8,'C6',['C6','A5','G5','E5'])]], {'C#m7', 'Dm7'}))
 
 # Block voicings by melody note (right hand top-first; the left hand doubles the top note).
 V = {
@@ -180,14 +188,15 @@ CHROM_DOWN = [("C'",'C6'), ('B.maj9','Cmaj9'), ('A','C6'), ('Ab.Bbm7','Bbm7/Ab')
 E['chromatic-descending']=("Chromatic, descending", bars_of(run(CHROM_DOWN, 1)) + [[blk(8,'C6',V['C'])]])
 # 2 5 1, descending: every note keeps its ascending chord except A-flat, which now approaches G
 # from above with the descending chromatic voicing, named for the C6/G it approaches: Db6/Ab (the
-# same notes as the chromatic section's Bbm7/Ab).
+# same notes as the chromatic section's Bbm7/Ab). The text explains that approach, so only Db6/Ab
+# and C6/G are highlighted (amypellegrini/jazzjamweb#92).
 TFO_DOWN = [("C'",'C6'), ('B.G7','G7'), ('A.Dm7','Dm7'), ('Ab.Bbm7','Db6/Ab'),
             ('G','C6/G'), ('F.G7','G7'), ('E','C6'), ('D.G7','G7')]
-E['two-five-one-descending']=("2 5 1 passing tones, descending", bars_of(run(TFO_DOWN, 1)) + [[blk(8,'C6',V['C'])]])
+E['two-five-one-descending']=("2 5 1 passing tones, descending",
+                              lit(bars_of(run(TFO_DOWN, 1)) + [[blk(8,'C6',V['C'])]], {'Db6/Ab', 'C6/G'}))
 
 # Detail figures: the chords the text spells out or compares, shown side by side, half or whole
 # notes. Spelled chords (no melody) sit in the right hand alone; blocks keep the left-hand doubling.
-BLACK, BLUE = {'rh': None, 'lh': None}, {'rh': PASSING_COLOR, 'lh': PASSING_COLOR}
 def chord(d, sym, notes_, opts=BLACK): return (d, sym, notes_, [], opts)
 # Barry Harris's sixth-diminished scale (the C major bebop scale), melody only: in eighth notes the
 # C6 chord tones fall on the beat and the passing tones (blue) on the offbeats.
@@ -303,7 +312,8 @@ M = {
  'B.C#m7': ['B5','G#5','E5','C#5'],   # C's voicing (D-F-A-C) down a half step
 }
 def m_blk(d, sym, v, plain=False):
-    """A Part 2 block: blue when its melody note is a passing tone, unless `plain`."""
+    """A Part 2 block. Legacy: colours every passing-tone block blue unless `plain`. Existing figures
+    keep that; a new figure passes `plain=True` and highlights only what its text explains."""
     rh = M[v]
     return blk(d, sym, rh) + (BLUE if m7_passing(rh[0]) and not plain else BLACK,)
 def m_run(steps, dur, plain=False): return [m_blk(dur, sym, v, plain) for v, sym in steps]
@@ -470,7 +480,8 @@ D7 = {
  'E.F#7': ['E5','C#5','A#4','F#4'], 'C.Ab7': ['C5','Ab4','Gb4','Eb4'],
 }
 def d_blk(d, sym, v, plain=False):
-    """A Part 3 block: blue when its melody note is a passing tone, unless `plain`."""
+    """A Part 3 block. Legacy: colours every passing-tone block blue unless `plain`. Existing figures
+    keep that; a new figure passes `plain=True` and highlights only what its text explains."""
     rh = D7[v]
     return blk(d, sym, rh) + (BLUE if dom_passing(rh[0]) and not plain else BLACK,)
 def d_run(steps, dur, plain=False): return [d_blk(dur, sym, v, plain) for v, sym in steps]

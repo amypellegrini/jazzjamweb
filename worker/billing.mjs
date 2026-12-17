@@ -17,6 +17,13 @@ const KEY_SETTING = { production: "REVENUECAT_API_KEY_LIVE", sandbox: "REVENUECA
 // setting can only be a mistake.
 const TEST_KEY = /^(rcb_sb_|strp_sb_|test_)/;
 
+// Keys that must never reach a browser, in either environment. Paddle's own API keys
+// (pdl_sdbx_apikey_…, pdl_live_apikey_…) start pdl_ just like RevenueCat's public
+// Paddle keys, so a pasted Paddle key looks plausible; it belongs only in RevenueCat's
+// Paddle app settings. sk_ is a RevenueCat secret key.
+const PADDLE_API_KEY = /_apikey_/;
+const REVENUECAT_SECRET_KEY = /^sk_/;
+
 // Production unless the Worker says "sandbox" in so many words: a typo or a missing
 // setting must land on the side that refuses sandbox keys.
 export function billingEnvironment(env) {
@@ -31,7 +38,9 @@ export function revenueCatKey(env) {
   const key = env[KEY_SETTING[environment]];
   if (!key) return { environment, error: "unavailable" };
   let problem = null;
-  if (key === env[KEY_SETTING[other]]) problem = `holds the same key as ${KEY_SETTING[other]}`;
+  if (PADDLE_API_KEY.test(key)) problem = "looks like a Paddle API key";
+  else if (REVENUECAT_SECRET_KEY.test(key)) problem = "looks like a RevenueCat secret key";
+  else if (key === env[KEY_SETTING[other]]) problem = `holds the same key as ${KEY_SETTING[other]}`;
   else if (environment === "production" && TEST_KEY.test(key)) problem = "holds a sandbox or test key";
   if (problem) {
     console.error(`billing: ${KEY_SETTING[environment]} ${problem}; purchases are off until it is corrected`);

@@ -200,6 +200,50 @@ test("the sandbox environment hands out the sandbox key and never the live one",
   assert.deepEqual(await mixedUp.json(), { error: "misconfigured" });
 });
 
+// Paddle's own API keys start pdl_ too, and RevenueCat has secret keys of its own.
+// Either one pasted where the public key belongs would be handed to every browser.
+// Clearly fake values, shaped like the real thing.
+const SECRET_KEYS = [
+  ["pdl_sdbx_apikey_FAKE0000notarealkey0000FAKE", "looks like a Paddle API key"],
+  ["pdl_live_apikey_FAKE0000notarealkey0000FAKE", "looks like a Paddle API key"],
+  ["sk_FAKE0000notarealkey0000FAKE", "looks like a RevenueCat secret key"],
+];
+
+// No run of six characters from the key, so neither the key nor a slice of it.
+function leaksPartOf(line, key) {
+  for (let i = 0; i + 6 <= key.length; i++) if (line.includes(key.slice(i, i + 6))) return true;
+  return false;
+}
+
+for (const [BILLING_ENVIRONMENT, setting] of [
+  ["sandbox", "REVENUECAT_API_KEY_SANDBOX"],
+  ["production", "REVENUECAT_API_KEY_LIVE"],
+]) {
+  test(`${BILLING_ENVIRONMENT} refuses a secret key in ${setting} and never serves it`, async () => {
+    for (const [key, reason] of SECRET_KEYS) {
+      const { config, errors } = await context({ env: { BILLING_ENVIRONMENT, [setting]: key } });
+      const response = await config();
+      const body = await response.text();
+      assert.equal(response.status, 503, key);
+      assert.deepEqual(JSON.parse(body), { error: "misconfigured" });
+      assert.equal(leaksPartOf(body, key), false);
+      assert.equal(errors.length, 1, key);
+      assert.ok(errors[0].includes(setting), errors[0]);
+      assert.ok(errors[0].includes(reason), errors[0]);
+      assert.equal(leaksPartOf(errors[0], key), false, errors[0]);
+    }
+  });
+
+  test(`${BILLING_ENVIRONMENT} still serves a RevenueCat public Paddle key from ${setting}`, async () => {
+    const key = "pdl_FAKEpublicKeyNotReal0123456789ab";
+    const { config, errors } = await context({ env: { BILLING_ENVIRONMENT, [setting]: key } });
+    const response = await config();
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).apiKey, key);
+    assert.deepEqual(errors, []);
+  });
+}
+
 test("a misconfigured key is not reported to someone who is signed out", async () => {
   const { config, errors } = await context({ signedIn: false, env: { REVENUECAT_API_KEY_LIVE: SANDBOX_KEY } });
   assert.equal((await config()).status, 401);

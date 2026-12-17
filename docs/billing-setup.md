@@ -86,6 +86,8 @@ about a key says which one it is. So the Worker goes by which setting a key is i
   counts as production.
 - Production also refuses a live setting that holds the same key as the sandbox
   setting, or a key RevenueCat marks as test-only (`rcb_sb_`, `strp_sb_`, `test_`).
+  Either environment refuses a key that looks like a Paddle API key (`_apikey_`) or a
+  RevenueCat secret key (`sk_`), so neither can be handed to a browser.
   It answers 503 `misconfigured` and logs which setting is at fault, never the key.
 - The sandbox environment is the mirror image: it reads only the sandbox setting.
 - **What no test can catch:** the sandbox `pdl_` key pasted into
@@ -105,6 +107,12 @@ In order. None of it is in the repository.
    key that does not expire. Paddle must approve jazzjam.app as a domain for live;
    sandbox needs no approval. Turn off Paddle's abandoned-cart emails: their recovery
    link cannot reopen a checkout RevenueCat started.
+
+   > **Two keys start `pdl_`.** The Paddle API key (`pdl_sdbx_apikey_…` or
+   > `pdl_live_apikey_…`) is a secret: it goes only into RevenueCat's **Set secret**
+   > field for the Paddle app, and never into any env var or Worker secret.
+   > `REVENUECAT_API_KEY_SANDBOX` and `REVENUECAT_API_KEY_LIVE` take only the
+   > RevenueCat **public** API key of that Paddle app.
 2. **Create the sandbox test product.** In sandbox Paddle only: one subscription
    product. In RevenueCat, add it to the sandbox app, attach it to a throwaway
    entitlement, and put it in an offering marked current, so `startPurchase()` finds

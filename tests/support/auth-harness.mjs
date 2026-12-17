@@ -22,6 +22,10 @@ const supabase = createFakeSupabase({ basePath: FAKE_BASE, confirmEmail: true })
 const env = {
   SUPABASE_URL: `${ORIGIN}${FAKE_BASE}`,
   SUPABASE_ANON_KEY: FAKE_ANON_KEY,
+  // Billing in its sandbox environment, with a made-up key in the shape of RevenueCat's
+  // Paddle keys: the tests never reach RevenueCat (tests/billing.spec.ts).
+  BILLING_ENVIRONMENT: "sandbox",
+  REVENUECAT_API_KEY_SANDBOX: "pdl_PlaywrightSandboxKey",
   ASSETS: {
     fetch: async (request) => {
       const { pathname, search } = new URL(request.url);

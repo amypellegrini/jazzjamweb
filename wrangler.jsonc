@@ -4,6 +4,12 @@
   "compatibility_date": "2026-11-08",
   "workers_dev": true,
   "preview_urls": false,
+  // The deployed Worker is the live site: it only ever hands the browser the live
+  // RevenueCat key (worker/billing.mjs). Local development sets this to "sandbox"
+  // in .dev.vars. The keys themselves are Worker secrets (docs/billing-setup.md).
+  "vars": {
+    "BILLING_ENVIRONMENT": "production"
+  },
   "assets": {
     "directory": "./_site",
     "binding": "ASSETS"

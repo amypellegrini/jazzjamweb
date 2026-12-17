@@ -4,8 +4,8 @@ import { createHash } from "node:crypto";
 const BASE = "/courses/block-chords/";
 
 // Part 1 is the block chords article cut into lessons, each ending on its exercise, behind a
-// landing page at BASE; Part 2 carries on from it with the minor 7th chord, and Part 3 with the
-// dominant 7th. firstExample pins the
+// landing page at BASE; Part 2 carries on from it with the minor 7th chord, Part 3 with the
+// dominant 7th, and Part 4 puts the three chords together as a 2 5 1. firstExample pins the
 // course-wide example numbering, which the lessons continue (lesson 6's text refers back to
 // "Example 16" in lesson 5).
 const lessons = [
@@ -117,12 +117,50 @@ const lessons = [
     firstExample: 54,
     examples: 4,
   },
+  {
+    path: `${BASE}two-five-one-block-chords/`,
+    h1: "Building the 2 5 1 block chords",
+    part: 4,
+    // Like the opening lessons of Parts 2 and 3: the goal, one example, then its exercise.
+    firstExample: 58,
+    examples: 1,
+  },
+  {
+    path: `${BASE}two-five-one-groups-of-7/`,
+    h1: "Connecting the groups of 7",
+    part: 4,
+    firstExample: 59,
+    examples: 2,
+  },
+  {
+    path: `${BASE}two-five-one-diminished-passing-tones/`,
+    h1: "Diminished passing tones on a 2 5 1",
+    part: 4,
+    firstExample: 61,
+    examples: 1,
+  },
+  {
+    path: `${BASE}two-five-one-diatonic-passing-tones/`,
+    h1: "Diatonic passing tones on a 2 5 1",
+    part: 4,
+    firstExample: 62,
+    examples: 1,
+  },
+  {
+    path: `${BASE}two-five-one-chromatic-passing-tones/`,
+    h1: "Chromatic passing tones on a 2 5 1",
+    part: 4,
+    firstExample: 63,
+    examples: 2,
+  },
 ];
 const lastOfPart1 = lessons.findLastIndex((l) => l.part === 1);
 
 const lastOfPart2 = lessons.findLastIndex((l) => l.part === 2);
 
-// The course's parts, in order. Parts 1 to 3 are the lessons above; the rest are announced as
+const lastOfPart3 = lessons.findLastIndex((l) => l.part === 3);
+
+// The course's parts, in order. Parts 1 to 4 are the lessons above; the rest are announced as
 // coming soon until their lessons are written, and link nowhere until then.
 // Lessons planned for parts still to come: listed on the line by title, unlinked, with no
 // completion toggle, until they are written. No part still to come has its lessons planned yet.
@@ -143,7 +181,11 @@ const parts = [
     title: "Harmonising a dominant 7th chord",
     lessons: lessons.filter((l) => l.part === 3),
   },
-  { number: "Part 4", title: "Harmonising a 2 5 1 progression", lessons: [] },
+  {
+    number: "Part 4",
+    title: "Harmonising a 2 5 1 progression",
+    lessons: lessons.filter((l) => l.part === 4),
+  },
   { number: "Part 5", title: "Harmonising a minor 2 5 1 progression", lessons: [] },
   { number: "Part 6", title: "Arranging a jazz standard", lessons: [] },
 ];
@@ -295,7 +337,7 @@ test.describe("Block chords course", () => {
           await expect(prev.locator(".lesson-nav-title")).toHaveText(lessons[i - 1].h1);
         }
         if (i === lessons.length - 1) {
-          // The last written lesson points ahead to the part after its own (Part 4), announced
+          // The last written lesson points ahead to the part after its own (Part 5), announced
           // but not yet linked.
           const ahead = parts[lesson.part];
           expect(ahead.lessons).toEqual([]);
@@ -788,6 +830,210 @@ test.describe("Block chords course Part 3", () => {
   });
 });
 
+// Part 4, "Harmonising a 2 5 1 progression": five lessons that put Part 2's Dm7, Part 3's G7 and
+// Part 1's C6 together, harmonising one melody line over the whole progression.
+test.describe("Block chords course Part 4", () => {
+  const part3 = lessons.filter((l) => l.part === 3);
+  const part4 = lessons.filter((l) => l.part === 4);
+  const titles = [
+    "Building the 2 5 1 block chords",
+    "Connecting the groups of 7",
+    "Diminished passing tones on a 2 5 1",
+    "Diatonic passing tones on a 2 5 1",
+    "Chromatic passing tones on a 2 5 1",
+  ];
+  // What a reader is told, read or shown: the lesson's text and the alt text of its scores.
+  const lessonText = (page: import("@playwright/test").Page) =>
+    page.locator("article").evaluate((el) => {
+      const alts = [...el.querySelectorAll("img[alt]")].map((i) => i.getAttribute("alt"));
+      return [el.textContent ?? "", ...alts].join("\n");
+    });
+  const scores = (page: import("@playwright/test").Page) =>
+    page
+      .locator("article figure audio")
+      .evaluateAll((els) => els.map((el) => el.getAttribute("src")!.replace(/\.mp3$/, "")));
+
+  test("is five published lessons, reachable from the outline", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(BASE);
+    const item = page.locator("nav.course-index .course-part").nth(3);
+    await expect(item.locator(".course-part-title")).toHaveText("Harmonising a 2 5 1 progression");
+    await expect(item.locator(".coming-soon")).toHaveCount(0);
+    await expect(item.locator(".planned-lesson")).toHaveCount(0);
+    await expect(item.locator(".course-track a")).toHaveText(titles);
+    expect(part4.map((l) => l.h1)).toEqual(titles);
+    for (const [i, lesson] of part4.entries()) {
+      await page.goto(BASE);
+      await item.locator("summary").click();
+      await item.locator(".course-track a").nth(i).click();
+      await expect(page).toHaveURL(new RegExp(`${lesson.path}$`));
+      await expect(page.locator("article h1")).toHaveText(lesson.h1);
+      await expect(page.locator(".course-eyebrow")).toContainText("Part 4");
+    }
+  });
+
+  test("follows on from the last Part 3 lesson", async ({ page }) => {
+    await page.goto(lessons[lastOfPart3].path);
+    const nav = page.locator("nav.lesson-nav");
+    // No longer announced as coming soon: a link to the first Part 4 lesson.
+    await expect(nav.locator(".lesson-nav-upcoming")).toHaveCount(0);
+    const next = nav.locator('a[rel="next"]');
+    await expect(next).toHaveAttribute("href", part4[0].path);
+    await next.click();
+    await expect(page.locator("article h1")).toHaveText(part4[0].h1);
+    await expect(page.locator(".course-eyebrow")).toContainText("Part 4");
+    await expect(page.locator('nav.lesson-nav a[rel="prev"]')).toHaveAttribute(
+      "href",
+      lessons[lastOfPart3].path,
+    );
+  });
+
+  // Like the first lessons of Parts 2 and 3, Part 4's does not teach the block again: it names the
+  // three chords of the 2 5 1 and goes straight to connecting them.
+  test("opens on the three chords of the 2 5 1, then the 2 5 1 positions exercise", async ({ page }) => {
+    await page.goto(part4[0].path);
+    const article = page.locator("article");
+    const opening = article.locator("> p").first();
+    for (const chord of ["Dm7", "G7", "C6"]) await expect(opening).toContainText(chord);
+    await expect(article.locator("> figure")).toHaveCount(1);
+    await expect(article).not.toContainText("three chord tones");
+    const exercise = article.locator("details.exercise");
+    await expect(exercise.locator("summary")).toContainText(
+      "Preparation for block chords in a 2 5 1",
+    );
+  });
+
+  test("numbers its examples without a gap, straight on from Part 3", async () => {
+    let next = part3.at(-1)!.firstExample + part3.at(-1)!.examples!;
+    for (const lesson of part4) {
+      expect(lesson.firstExample, lesson.path).toBe(next);
+      next += lesson.examples!;
+    }
+  });
+
+  for (const lesson of part4) {
+    test(`numbers the ${lesson.examples} examples of “${lesson.h1}”, then one exercise`, async ({
+      page,
+    }) => {
+      await page.goto(lesson.path);
+      await expect(page.locator("article .example-title")).toHaveCount(lesson.examples!);
+      await expect(page.locator("article .example-title").last()).toHaveText(
+        `Example ${lesson.firstExample + lesson.examples! - 1}`,
+      );
+      await expect(page.locator("article details.exercise figure")).toHaveCount(1);
+    });
+
+    test(`plays every example of “${lesson.h1}” from its own score, keys and timings`, async ({
+      page,
+      request,
+    }) => {
+      await page.goto(lesson.path);
+      const bases = await scores(page);
+      expect(bases.length).toBeGreaterThan(0);
+      await expect(page.locator("article details.exercise figure audio")).toHaveCount(1);
+      for (const base of bases) {
+        for (const ext of [".mp3", ".svg", ".cursor.json", ".keys.json", ".keyboard.svg"])
+          expect((await request.get(base + ext)).status(), base + ext).toBe(200);
+        const cursor = await (await request.get(`${base}.cursor.json`)).json();
+        const keys = await (await request.get(`${base}.keys.json`)).json();
+        expect(cursor.length).toBeGreaterThan(0);
+        expect(keys.chords.length).toBe(cursor.length);
+      }
+    });
+  }
+
+  // The point of the part: a melody harmonised in block chords over the whole progression, the
+  // Dm7 bar, then G7, then C6, every melody note with its own block.
+  test("harmonises a melody in block chords over the whole Dm7–G7–C6 progression", async ({
+    page,
+    request,
+  }) => {
+    let found = 0;
+    for (const lesson of part4.slice(2)) {
+      await page.goto(lesson.path);
+      for (const base of await scores(page)) {
+        const xml = await (await request.get(`${base}.musicxml`)).text();
+        const bars = xml.split("<measure ").slice(1);
+        const roots = bars.map((bar) => bar.match(/<root-step>([A-G])<\/root-step>/)?.[1]);
+        if (roots.slice(0, 3).join("") !== "DGC") continue;
+        // Every right-hand note sounds in a block of at least four notes.
+        for (const bar of bars.slice(0, 3)) {
+          const rh = [...bar.matchAll(/<note\b[^>]*>([\s\S]*?)<\/note>/g)]
+            .map((m) => m[1])
+            .filter((n) => n.includes("<staff>1</staff>") && !n.includes("<rest/>"));
+          const heads = rh.filter((n) => !n.includes("<chord/>")).length;
+          expect(heads, base).toBeGreaterThan(0);
+          expect(rh.length, base).toBeGreaterThanOrEqual(heads * 4);
+        }
+        found++;
+      }
+    }
+    expect(found).toBeGreaterThanOrEqual(3);
+  });
+
+  // Part 4 keeps each chord's own group of 7, as Parts 2 and 3 do, and no bebop scale.
+  test("builds the line from the D Dorian and G Mixolydian groups of 7, not a bebop scale", async ({
+    page,
+  }) => {
+    await page.goto(part4[1].path);
+    const article = page.locator("article");
+    await expect(article).toContainText("D Dorian");
+    await expect(article).toContainText("G Mixolydian");
+    await expect(article).toContainText("group of 7");
+    for (const lesson of part4) {
+      await page.goto(lesson.path);
+      expect((await lessonText(page)).match(/bebop/gi) ?? [], lesson.path).toEqual([]);
+    }
+  });
+
+  test("describes direction as ascending or descending only", async ({ page }) => {
+    for (const lesson of part4) {
+      await page.goto(lesson.path);
+      const text = await lessonText(page);
+      expect(text.match(/\b(up|down|upwards?|downwards?)\b/gi) ?? [], lesson.path).toEqual([]);
+    }
+  });
+
+  test("spells every block voicing from the bottom, under its slash chord", async ({ page }) => {
+    let seen = 0;
+    for (const lesson of part4) {
+      await page.goto(lesson.path);
+      const text = await lessonText(page);
+      for (const [, symbol, notes] of text.matchAll(
+        /([A-G][♭♯]?(?:m7|°7|7♭9|7|6))(?:\/[A-G][♭♯]?)? \(((?:[A-G][♭♯]?–){4}[A-G][♭♯]?)\)/g,
+      )) {
+        const spelled = notes.split("–");
+        seen++;
+        expect(spelled[0], `${symbol} (${notes}) in ${lesson.path}`).toBe(spelled[4]);
+      }
+      for (const [whole, root, bass, notes] of text.matchAll(
+        /([A-G][♭♯]?)(?:m7|7|6)\/([A-G][♭♯]?) \(((?:[A-G][♭♯]?–){4}[A-G][♭♯]?)\)/g,
+      )) {
+        expect(notes.split("–")[0], `${whole} in ${lesson.path}`).toBe(bass);
+        expect(notes.split("–").slice(1, 4), `${whole} in ${lesson.path}`).toContain(root);
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  // Owner ruling, 17-12-2026: colour in a score only what the text around it explains. Part 4
+  // paints no passing tone blue by habit: only the chromatic lesson colours its approach chords,
+  // the ones its text names, and no caption announces "passing tones in blue".
+  test("colours only the chords its text explains", async ({ page, request }) => {
+    const explained = new Set(["progression-chromatic-a", "progression-chromatic-b"]);
+    for (const lesson of part4) {
+      await page.goto(lesson.path);
+      await expect(page.locator("article .passing")).toHaveCount(0);
+      for (const base of await scores(page)) {
+        const xml = await (await request.get(`${base}.musicxml`)).text();
+        const colours = xml.match(/color="#[0-9A-Fa-f]{6}"/g) ?? [];
+        if (explained.has(base.split("/").pop()!)) expect(colours.length, base).toBeGreaterThan(0);
+        else expect(colours, base).toEqual([]);
+      }
+    }
+  });
+});
+
 // Course-wide wording: the course always says "melody", never "tune".
 test.describe("Block chords course wording", () => {
   for (const path of [BASE, ...lessons.map((l) => l.path)]) {
@@ -1093,6 +1339,7 @@ test.describe("Block chords course sidebar", () => {
     ["a Part 1 lesson", lessons[3].path, 0],
     ["a Part 2 lesson", lessons[lastOfPart1 + 2].path, 1],
     ["a Part 3 lesson", lessons[lastOfPart2 + 2].path, 2],
+    ["a Part 4 lesson", lessons[lastOfPart3 + 2].path, 3],
     ["the landing page", BASE, 0],
   ] as const) {
     test(`opens only the part you are in on ${name}`, async ({ page }) => {
@@ -1115,16 +1362,16 @@ test.describe("Block chords course sidebar", () => {
     await page.goto(lessons[0].path);
     // A part still to come says it is coming soon on its heading, folded or not, and unfolds
     // to no lesson: none is written, and none is planned by title yet.
-    const part4 = page.locator("nav.course-index .course-part").nth(3);
-    await expect(part4.locator("summary .coming-soon")).toBeVisible();
-    await expect(part4.locator("details")).not.toHaveAttribute("open");
-    await part4.locator("summary").click();
-    await expect(part4.locator("details")).toHaveAttribute("open", "");
-    await expect(part4.locator("summary .coming-soon")).toBeVisible();
-    await expect(part4.locator("a")).toHaveCount(0);
-    await expect(part4.locator(".track-stop")).toHaveCount(0);
-    await part4.locator("summary").click();
-    await expect(part4.locator("details")).not.toHaveAttribute("open");
+    const part5 = page.locator("nav.course-index .course-part").nth(4);
+    await expect(part5.locator("summary .coming-soon")).toBeVisible();
+    await expect(part5.locator("details")).not.toHaveAttribute("open");
+    await part5.locator("summary").click();
+    await expect(part5.locator("details")).toHaveAttribute("open", "");
+    await expect(part5.locator("summary .coming-soon")).toBeVisible();
+    await expect(part5.locator("a")).toHaveCount(0);
+    await expect(part5.locator(".track-stop")).toHaveCount(0);
+    await part5.locator("summary").click();
+    await expect(part5.locator("details")).not.toHaveAttribute("open");
 
     // A written part unfolds to its lessons, each a link with its own stop.
     const part2 = page.locator("nav.course-index .course-part").nth(1);

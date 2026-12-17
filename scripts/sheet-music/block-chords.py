@@ -77,8 +77,8 @@ def build(title, measures, lines=False, bass=False, fifths=0, breaks=None):
         rh=''.join(label(o(c), 1 if single else 2)+harmony(c[1])+black_stem(o(c), number(o(c), notes(c[2],c[0],1,1,o(c).get('rh',default_color(c[2]))))) for c in meas)
         tot=sum(c[0] for c in meas)
         lh=''.join(notes(c[3],c[0],2,5,o(c).get('lh',default_color(c[2]))) for c in meas)
-        # Exercises: the way up on its own line, then down + the final chord. `breaks` names the
-        # measures that start a line instead, for longer examples.
+        # Exercises: the ascending run on its own line, then the descending run + the final chord.
+        # `breaks` names the measures that start a line instead, for longer examples.
         brk='<print new-system="yes"/>' if (mi in breaks if breaks is not None else lines and mi == 2) else ''
         bar='<barline location="right"><bar-style>light-heavy</bar-style></barline>' if mi==len(measures) else ''
         hands = rh if single else f'{rh}<backup><duration>{tot}</duration></backup>{lh}'
@@ -285,7 +285,7 @@ E['exercise-two-five-one'] = ("Exercise: 2 5 1",    up_down(TFO_UP, desc(TFO_UP)
 # chords (A7(b9) and D dim7, Am7, G7 on B, C#m7) only on the passing tones in between. The
 # material is the "group of 7", the mode from the root up to the seventh, D E F G A B C. In
 # eighth notes the chord tones D, F, A, C fall on the beat and the passing tones E, G, B between
-# them, both on the way up and (from C) on the way back down; the last note fills its beat.
+# them, both ascending and (from C) descending; the last note fills its beat.
 # Colours are explicit here: the default passing-tone test above only knows C6.
 M7_TONES = {'D', 'F', 'A', 'C'}
 def m7_passing(n): return n[:-1] not in M7_TONES

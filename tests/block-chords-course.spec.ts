@@ -822,6 +822,38 @@ test.describe("Block chords course wording", () => {
   }
 });
 
+// A caption bolds, in the blue of the sheet music, exactly the chords its figure lights: those the
+// lesson text explains (docs/course-style-guide.md; unit/sheet-music/figure-colours.test.mjs pins
+// the sheet music side). A plain figure's caption bolds nothing in that blue.
+test.describe("Block chords course explained chords", () => {
+  const explained: Record<string, string[]> = {
+    "chromatic.mp3": ["G♯m7", "Am7", "B6", "C6"],
+    "chromatic-descending.mp3": ["B♭m7/A♭", "Am7/G", "B♭m7/F", "Am7/E"],
+    "two-five-one.mp3": ["C♯m7", "Dm7"],
+    "two-five-one-descending.mp3": ["C6/G", "D♭6/A♭"],
+    "m7-dorian-am7.mp3": ["Am7 (A–C–E–G)"],
+    "m7-c-diatonic.mp3": ["Am7"],
+    "m7-group-am7.mp3": ["Am7"],
+    "m7-group-g7.mp3": ["G7"],
+    "dom7-mixolydian-dm7.mp3": ["Dm7 (D–F–A–C)"],
+    "dom7-c-diatonic.mp3": ["Dm7"],
+    "dom7-group-dm7.mp3": ["Dm7"],
+    "dom7-group-c6.mp3": ["C6"],
+  };
+  for (const path of lessons.map((l) => l.path)) {
+    test(`bolds only the explained chords in the captions on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const figures = await page.locator("article figure:has(audio)").evaluateAll((all) =>
+        all.map((fig) => ({
+          audio: (fig.querySelector("audio")?.getAttribute("src") ?? "").split("/").pop() ?? "",
+          bold: [...fig.querySelectorAll("figcaption .explained")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim()),
+        })),
+      );
+      for (const { audio, bold } of figures) expect(bold, audio).toEqual(explained[audio] ?? []);
+    });
+  }
+});
+
 test.describe("Block chords course lesson 1", () => {
   const path = `${BASE}building-block-chords/`;
 

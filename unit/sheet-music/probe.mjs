@@ -13,8 +13,8 @@ spec = importlib.util.spec_from_file_location("block_chords", os.environ["PROBE_
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 def colours(c):
-    rh = m.o(c).get("rh", m.default_color(c[2]))
-    return [rh if isinstance(rh, list) else [rh] * len(c[2]), m.o(c).get("lh", m.default_color(c[2]))]
+    rh = m.o(c).get("rh")
+    return [rh if isinstance(rh, list) else [rh] * len(c[2]), m.o(c).get("lh")]
 def xml(k, t, measures):  # exactly as render_examples writes the example's .musicxml
     x = m.build(t, measures, lines=k.startswith("exercise-") or k in m.MULTI_LINE, bass=k in m.BASS_CLEF)
     return m.stemless(x, m.STEMLESS[k]) if k in m.STEMLESS else x

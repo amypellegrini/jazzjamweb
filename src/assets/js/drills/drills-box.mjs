@@ -56,6 +56,7 @@ function initDrillsBox(box) {
     error: $(".drills-error"),
     assess: $(".drills-assess"),
     assessTempo: $(".drills-assess-tempo"),
+    signin: $(".drills-signin"),
   };
 
   // With no endpoint configured, the stand-in answers the same contract from inside the page.
@@ -413,6 +414,12 @@ function initDrillsBox(box) {
   // The statuses stored for this exercise, for a signed-in student; whether they are signed in.
   // A key answered on the page before they arrive keeps its newer answer.
   const account = (async () => {
+    const signedIn = await loadStanding();
+    // Signed out, the box invites them to sign in so their answers are kept (#139).
+    el.signin.hidden = signedIn;
+    return signedIn;
+  })();
+  async function loadStanding() {
     try {
       const response = await fetch(SESSIONS, { headers: { accept: "application/json" } });
       if (!response.ok) return false;
@@ -425,7 +432,7 @@ function initDrillsBox(box) {
     } catch {
       return false;
     }
-  })();
+  }
 
   loadPositions(state.key);
   showControls();

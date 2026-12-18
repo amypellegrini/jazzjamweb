@@ -1,0 +1,117 @@
+import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+
+// "Log in to save your progress" on the Drills box (amypellegrini/jazzjamweb#139). A signed-out
+// student is invited to sign in, and comes back to the lesson they left; the drills still play
+// without it. The signed-in tests run against the auth harness (tests/support/auth-harness.mjs):
+// the real Worker in front of a fake Supabase. The site plays the stand-in render.
+const LESSON = "/courses/block-chords/building-block-chords/";
+const AUTH_ORIGIN = `http://localhost:${process.env.PLAYWRIGHT_AUTH_PORT ?? 8788}`;
+const FAKE = `${AUTH_ORIGIN}/__fake-supabase`;
+const CTA = "Log in to save your progress";
+const ALMOST = "Almost, I had a few mistakes (I need more reps)";
+
+const box = (page: Page) => page.locator("article section.drills");
+const cta = (page: Page) => box(page).getByRole("link", { name: CTA, exact: true });
+const button = (page: Page, name: string) => box(page).getByRole("button", { name, exact: true });
+const key = (page: Page, name: string) => box(page).locator(`.drills-keys button[data-key="${name}"]`);
+
+let counter = 0;
+const uniqueEmail = () => `drills-signin-${Date.now()}-${++counter}@example.com`;
+
+async function open(page: Page, path = LESSON) {
+  await page.route("https://plausible.io/**", (route) => route.fulfill({ body: "" }));
+  await page.goto(path);
+  await expect(box(page)).toHaveAttribute("data-state", "idle");
+}
+
+// Signs the browser in the way a finished sign-in leaves it: the Worker's two cookies.
+async function seedSession(context: BrowserContext, email: string) {
+  const response = await context.request.post(`${FAKE}/__control/sessions`, { data: { email } });
+  const session = await response.json();
+  await context.addCookies([
+    { name: "jj_at", value: session.access_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
+    { name: "jj_rt", value: session.refresh_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
+  ]);
+}
+
+test.describe("Log in to save your progress", () => {
+  test.describe.configure({ timeout: 60_000 });
+
+  test("invites a signed-out student to sign in, and back to this lesson afterwards", async ({ page }) => {
+    await open(page);
+    await expect(cta(page)).toBeVisible();
+    await expect(cta(page)).toHaveAttribute("href", `/account/sign-in/?next=${encodeURIComponent(LESSON)}`);
+  });
+
+  for (const width of [320, 390]) {
+    test(`shows the invitation on a ${width}px phone, without sideways scrolling`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await open(page);
+      await expect(cta(page)).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(overflow).toBe(false);
+      const frame = (await box(page).boundingBox())!;
+      const link = (await cta(page).boundingBox())!;
+      expect(link.x).toBeGreaterThanOrEqual(frame.x);
+      expect(link.x + link.width).toBeLessThanOrEqual(frame.x + frame.width);
+      // Big enough to hit with a thumb.
+      expect(link.height).toBeGreaterThanOrEqual(44);
+    });
+  }
+
+  test.describe("with the Worker", () => {
+    test.use({ baseURL: AUTH_ORIGIN });
+
+    test("a signed-out student still plays the drills, with the invitation in view", async ({ page }) => {
+      await open(page);
+      await expect(cta(page)).toBeVisible();
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "playing", { timeout: 15_000 });
+      await button(page, "Stop").click();
+      await expect(box(page)).toHaveAttribute("data-state", "idle");
+    });
+
+    test("a signed-in student is not invited", async ({ page, context }) => {
+      await seedSession(context, uniqueEmail());
+      await open(page);
+      // Their stored progress has been asked for and answered, so the box knows who they are.
+      await expect(key(page, "C")).toHaveAttribute("aria-label", "C6, not started");
+      await page.waitForLoadState("networkidle");
+      await expect(cta(page)).toBeHidden();
+    });
+
+    test("following the invitation signs the student in, back on the lesson, where a drilled key is saved", async ({
+      page,
+    }) => {
+      const email = uniqueEmail();
+      await page.request.post(`${FAKE}/__control/users`, { data: { email, password: "correct horse battery" } });
+      await open(page);
+      await cta(page).click();
+      await expect(page).toHaveURL(/\/account\/sign-in\//);
+      await page.getByLabel("Email").fill(email);
+      await page.getByLabel("Password").fill("correct horse battery");
+      await page.getByRole("button", { name: "Sign in" }).click();
+
+      await expect(page).toHaveURL(`${AUTH_ORIGIN}${LESSON}`);
+      await expect(box(page)).toHaveAttribute("data-state", "idle");
+      await page.waitForLoadState("networkidle");
+      await expect(cta(page)).toBeHidden();
+
+      // Four repeats at 240 bpm in E, answered, then the page again.
+      await key(page, "E").click();
+      while (await button(page, "Faster").isEnabled()) await button(page, "Faster").click();
+      await button(page, "4×").click();
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+      const stored = page.waitForResponse(
+        (response) => response.url().endsWith("/api/practice-sessions") && response.request().method() === "POST",
+      );
+      await box(page).getByRole("button", { name: ALMOST, exact: true }).click();
+      expect((await stored).status()).toBe(201);
+
+      await page.reload();
+      await expect(key(page, "E")).toHaveAttribute("aria-label", "E6, in progress at 240 bpm");
+      await expect(cta(page)).toBeHidden();
+    });
+  });
+});

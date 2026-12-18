@@ -67,7 +67,12 @@ export async function handleApi(request, env, { fetch }) {
   if (request.method === "POST" && crossSite(request, url)) return new Response("Forbidden", { status: 403 });
   if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return json({ error: "unavailable" }, { status: 503 });
   const config = { url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch };
-  const { user, access, setCookies } = await currentUser(createSupabaseAuth(config), parseCookies(request.headers.get("cookie")));
+  const { user, access, setCookies, unavailable } = await currentUser(
+    createSupabaseAuth(config),
+    parseCookies(request.headers.get("cookie")),
+  );
+  // Supabase could not say who this is: an outage, not someone signed out.
+  if (unavailable) return withCookies(json({ error: "unavailable" }, { status: 503 }), setCookies);
   if (!user) return withCookies(json({ error: "signed_out" }, { status: 401 }), setCookies);
   const response = await route({ request, data: createSupabaseData(config), access });
   return withCookies(response, setCookies);

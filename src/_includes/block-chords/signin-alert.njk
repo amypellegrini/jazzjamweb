@@ -1,0 +1,10 @@
+{#- "Log in to save your progress" (#139): between an exercise and its Drills box, in a red box
+    laid out like a lesson note, under its own "Alert" title. Hidden as served, and shown by
+    /assets/js/drills/drills-box.mjs once it knows the student is signed out, so a signed-in
+    student never sees it. Signing in brings them back to this lesson (the Worker checks next).
+    A <div>, not an <aside>: narration reads article > aside, and this is no part of the lesson. -#}
+<div class="note note-alert signin-alert" role="note" aria-labelledby="signin-alert-title" hidden>
+  <div class="note-alert-title" id="signin-alert-title">Alert</div>
+  <p>To save your progress on the drills below you need to be logged in.</p>
+  <p><a href="/account/sign-in/?next={{ page.url | urlencode }}">Log in to save your progress<svg class="note-alert-chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+</div>

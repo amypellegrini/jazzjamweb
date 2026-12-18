@@ -146,10 +146,10 @@
       "part": 4
     },
     {
-      "url": "/courses/block-chords/two-five-one-chromatic-passing-tones/",
-      "slug": "two-five-one-chromatic-passing-tones",
-      "title": "Chromatic passing tones on a 2 5 1",
-      "exampleStart": 59,
+      "url": "/courses/block-chords/two-five-one-diminished-passing-tones/",
+      "slug": "two-five-one-diminished-passing-tones",
+      "title": "Diminished passing tones on a 2 5 1",
+      "exampleStart": 60,
       "exerciseStart": 18,
       "part": 4
     },
@@ -157,8 +157,16 @@
       "url": "/courses/block-chords/two-five-one-diatonic-passing-tones/",
       "slug": "two-five-one-diatonic-passing-tones",
       "title": "Diatonic passing tones on a 2 5 1",
-      "exampleStart": 60,
+      "exampleStart": 61,
       "exerciseStart": 19,
+      "part": 4
+    },
+    {
+      "url": "/courses/block-chords/two-five-one-chromatic-passing-tones/",
+      "slug": "two-five-one-chromatic-passing-tones",
+      "title": "Chromatic passing tones on a 2 5 1",
+      "exampleStart": 62,
+      "exerciseStart": 20,
       "part": 4
     }
   ],
@@ -336,16 +344,22 @@
       "lesson": "two-five-one-scales"
     },
     {
-      "id": "block-chords/exercise-progression-chromatic",
+      "id": "block-chords/exercise-progression-diminished",
       "number": 19,
-      "title": "Chromatic passing tones on a 2 5 1, ascending",
-      "lesson": "two-five-one-chromatic-passing-tones"
+      "title": "Diminished passing tones on a 2 5 1, ascending",
+      "lesson": "two-five-one-diminished-passing-tones"
     },
     {
       "id": "block-chords/exercise-progression-diatonic",
       "number": 20,
       "title": "Diatonic passing tones on a 2 5 1, ascending",
       "lesson": "two-five-one-diatonic-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-progression-chromatic",
+      "number": 21,
+      "title": "Chromatic passing tones on a 2 5 1, ascending",
+      "lesson": "two-five-one-chromatic-passing-tones"
     }
   ]
 }

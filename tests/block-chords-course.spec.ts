@@ -121,7 +121,7 @@ const lessons = [
     path: `${BASE}two-five-one-block-chords/`,
     h1: "Building the 2 5 1 block chords",
     part: 4,
-    // Like the opening lessons of Parts 2 and 3: the blocks, one example, then the exercise.
+    // The chord tones exercise shown first as an example (owner, 18-12-2026), then the exercise.
     firstExample: 58,
     examples: 1,
   },
@@ -130,20 +130,27 @@ const lessons = [
     h1: "The 2 5 1 scales",
     part: 4,
     firstExample: 59,
-    examples: 1,
+    examples: 2,
   },
   {
-    path: `${BASE}two-five-one-chromatic-passing-tones/`,
-    h1: "Chromatic passing tones on a 2 5 1",
+    path: `${BASE}two-five-one-diminished-passing-tones/`,
+    h1: "Diminished passing tones on a 2 5 1",
     part: 4,
-    firstExample: 60,
+    firstExample: 61,
     examples: 1,
   },
   {
     path: `${BASE}two-five-one-diatonic-passing-tones/`,
     h1: "Diatonic passing tones on a 2 5 1",
     part: 4,
-    firstExample: 61,
+    firstExample: 62,
+    examples: 1,
+  },
+  {
+    path: `${BASE}two-five-one-chromatic-passing-tones/`,
+    h1: "Chromatic passing tones on a 2 5 1",
+    part: 4,
+    firstExample: 63,
     examples: 1,
   },
 ];
@@ -823,17 +830,19 @@ test.describe("Block chords course Part 3", () => {
   });
 });
 
-// Part 4, "Harmonising a 2 5 1 progression": four lessons that put Part 2's Dm7, Part 3's G7 and
+// Part 4, "Harmonising a 2 5 1 progression": five lessons that put Part 2's Dm7, Part 3's G7 and
 // Part 1's C6 together, always ascending (owner, 18-12-2026): the chord tones in quarter notes, the
-// scales in the left hand with blocks on the chord tones, then chromatic and diatonic passing tones.
+// scales in the left hand with blocks on the chord tones, then diminished, diatonic and chromatic
+// passing tones, in the order Parts 1 to 3 teach them.
 test.describe("Block chords course Part 4", () => {
   const part3 = lessons.filter((l) => l.part === 3);
   const part4 = lessons.filter((l) => l.part === 4);
   const titles = [
     "Building the 2 5 1 block chords",
     "The 2 5 1 scales",
-    "Chromatic passing tones on a 2 5 1",
+    "Diminished passing tones on a 2 5 1",
     "Diatonic passing tones on a 2 5 1",
+    "Chromatic passing tones on a 2 5 1",
   ];
   // What a reader is told, read or shown: the lesson's text and the alt text of its scores.
   const lessonText = (page: import("@playwright/test").Page) =>
@@ -883,7 +892,7 @@ test.describe("Block chords course Part 4", () => {
     ["C"],
   ];
 
-  test("is four published lessons, reachable from the outline", async ({ page }) => {
+  test("is five published lessons, reachable from the outline", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE);
     const item = page.locator("nav.course-index .course-part").nth(3);
@@ -920,12 +929,14 @@ test.describe("Block chords course Part 4", () => {
 
   // Like the first lessons of Parts 2 and 3: the blocks, then the first exercise of each part,
   // ascending only, one after the other.
-  test("opens on the three chords of the 2 5 1, then the chord tones exercise", async ({ page }) => {
+  test("opens on the chord tones of the 2 5 1, then the chord tones exercise", async ({ page }) => {
     await page.goto(part4[0].path);
     const article = page.locator("article");
-    const opening = article.locator("> p").first();
-    for (const chord of ["Dm7", "G7", "C6"]) await expect(opening).toContainText(chord);
     await expect(article.locator("> figure")).toHaveCount(1);
+    await expect(article.locator("> figure audio")).toHaveAttribute(
+      "src",
+      `${SCORE}exercise-progression-chord-tones.mp3`,
+    );
     const exercise = article.locator("details.exercise");
     await expect(exercise.locator("summary")).toContainText(
       "Preparation for block chords in a 2 5 1",
@@ -970,8 +981,10 @@ test.describe("Block chords course Part 4", () => {
     expect(score.map((bar) => bar.map((o) => o.type))).toEqual([group, group, Array(8).fill("eighth"), ["whole"]]);
   });
 
-  // Lessons 19 and 20: lesson 18's line, a block on every note.
+  // Lessons 19 to 21: lesson 18's line, a block on every note.
   for (const name of [
+    "progression-diminished",
+    "exercise-progression-diminished",
     "progression-chromatic",
     "exercise-progression-chromatic",
     "progression-diatonic",
@@ -1091,41 +1104,20 @@ test.describe("Block chords course Part 4", () => {
     }
   });
 
-  test("spells every block voicing from the bottom, under its slash chord", async ({ page }) => {
-    let seen = 0;
-    for (const lesson of part4) {
-      await page.goto(lesson.path);
-      const text = await lessonText(page);
-      for (const [, symbol, notes] of text.matchAll(
-        /([A-G][♭♯]?(?:m7|°7|7♭9|7|6))(?:\/[A-G][♭♯]?)? \(((?:[A-G][♭♯]?–){4}[A-G][♭♯]?)\)/g,
-      )) {
-        const spelled = notes.split("–");
-        seen++;
-        expect(spelled[0], `${symbol} (${notes}) in ${lesson.path}`).toBe(spelled[4]);
-      }
-      for (const [whole, root, bass, notes] of text.matchAll(
-        /([A-G][♭♯]?)(?:m7|7|6)\/([A-G][♭♯]?) \(((?:[A-G][♭♯]?–){4}[A-G][♭♯]?)\)/g,
-      )) {
-        expect(notes.split("–")[0], `${whole} in ${lesson.path}`).toBe(bass);
-        expect(notes.split("–").slice(1, 4), `${whole} in ${lesson.path}`).toContain(root);
-      }
-    }
-    expect(seen).toBeGreaterThan(0);
-  });
-
-  // Owner ruling, 17-12-2026: colour in a score only what the text around it explains. Part 4
-  // paints no passing tone blue by habit: only the chromatic lesson's example colours its approach
-  // chords, the ones its text names, and no caption announces "passing tones in blue".
-  test("colours only the chords its text explains", async ({ page, request }) => {
-    const explained = new Set(["progression-chromatic"]);
+  // Owner ruling, 18-12-2026: Part 4's scores are plain black, no passing tone in blue and no
+  // caption announcing one, and they name only each bar's chord (Dm7, G7, C6), not every block.
+  test("is plain black and names only Dm7, G7 and C6", async ({ page, request }) => {
     for (const lesson of part4) {
       await page.goto(lesson.path);
       await expect(page.locator("article .passing")).toHaveCount(0);
+      await expect(page.locator("article figcaption")).not.toContainText([/blue/i]);
       for (const base of await scores(page)) {
         const xml = await (await request.get(`${base}.musicxml`)).text();
-        const colours = xml.match(/color="#[0-9A-Fa-f]{6}"/g) ?? [];
-        if (explained.has(base.split("/").pop()!)) expect(colours.length, base).toBeGreaterThan(0);
-        else expect(colours, base).toEqual([]);
+        expect(xml.match(/color="#[0-9A-Fa-f]{6}"/g) ?? [], base).toEqual([]);
+        const named = [...xml.matchAll(/<root-step>([A-G])<\/root-step>[\s\S]*?<kind[^>]*text="([^"]*)"/g)].map(
+          ([, r, k]) => r + k,
+        );
+        for (const n of named) expect(["Dm7", "G7", "C6"], `${base}: ${n}`).toContain(n);
       }
     }
   });

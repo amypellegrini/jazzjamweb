@@ -666,12 +666,19 @@ P_DIA = [(M, [('D','Dm7'),('E.Am7','Am7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A'
          (D7, [('G','G7'),('A.Dm7','Dm7/A'),('B','G7/B'),('C.Dm7','Dm7/C'),('D','G7/D'),('E.C6','C6/E'),('F','G7/F')], set(), True),
          (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('Ab.dim','G7b9/Ab'),('A','C6/A'),('B.maj9','Cmaj9/B')],
           set(), False)]
-E['progression-chromatic'] = ("Chromatic passing tones on a 2 5 1", p_line(P_CHR))
+# Owner ruling 18-12-2026: plain black, only each bar's Dm7, G7 and C6 named, as in the exercise.
+E['progression-chromatic'] = ("Chromatic passing tones on a 2 5 1", p_line(P_CHR, named=False))
 E['exercise-progression-chromatic'] = ("Exercise: chromatic, on a 2 5 1", p_line(P_CHR, named=False))
-E['progression-diatonic'] = ("Diatonic passing tones on a 2 5 1", p_line(P_DIA))
+E['progression-diatonic'] = ("Diatonic passing tones on a 2 5 1", p_line(P_DIA, named=False))
 E['exercise-progression-diatonic'] = ("Exercise: diatonic, on a 2 5 1", p_line(P_DIA, named=False))
+# Diminished (Parts 1-3's): over Dm7, A7b9 on E and G and Ddim7 on B; over G7, D7b9 on A and C and
+# Gdim7 on E; over C6, as in Part 1, G7b9 on every passing tone. Plain black, as all of Part 4's
+# passing-tone figures (owner ruling 18-12-2026): only each bar's Dm7, G7 and C6 named.
+P_DIM = [(M, M7_DIM, set(), True), (D7, DOM_DIM, set(), True), (V, DIM_UP, set(), False)]
+E['progression-diminished'] = ("Diminished passing tones on a 2 5 1", p_line(P_DIM, named=False))
+E['exercise-progression-diminished'] = ("Exercise: diminished, on a 2 5 1", p_line(P_DIM, named=False))
 # Layout: every four-bar Part 4 figure puts Dm7 and G7 on the first line, C6 and the top C on the second.
-P4_LINES = {'progression-line', 'progression-chromatic', 'progression-diatonic'}
+P4_LINES = {'progression-line', 'progression-diminished', 'progression-chromatic', 'progression-diatonic'}
 BREAKS = {k: {3} for k in P4_LINES | {k for k in E if k.startswith('exercise-progression-')}}
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.

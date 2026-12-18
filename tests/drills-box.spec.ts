@@ -192,7 +192,8 @@ test.describe("Drills box on the lesson page", () => {
       // Every control sits inside the box, and is big enough to hit with a thumb.
       const controls = await box(page).evaluate((el) => {
         const frame = el.getBoundingClientRect();
-        return [...el.querySelectorAll("button")].map((b) => {
+        // The answers to the self-assessment are not shown until a run asks for them.
+        return [...el.querySelectorAll("button")].filter((b) => b.getClientRects().length).map((b) => {
           const r = b.getBoundingClientRect();
           return {
             name: b.textContent!.trim(),

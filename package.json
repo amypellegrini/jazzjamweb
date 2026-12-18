@@ -16,7 +16,8 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@11ty/eleventy": "^3.1.6"
+    "@11ty/eleventy": "^3.1.6",
+    "@revenuecat/purchases-js": "1.83.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",

@@ -157,25 +157,45 @@ function clearSessionCookies() {
 // with the access token that proved it. An access token lasts an hour; after that
 // the refresh token gets a new pair, which is what keeps a student signed in
 // across browser restarts. Cookies to send back ride along in setCookies.
+//
+// user null has two causes, told apart by unavailable: false when there is no
+// session, or Supabase turned its tokens down; true when the request carried tokens
+// and Supabase could not be asked (no answer, a 5xx, or a 429 rate limit), so nobody
+// knows whether the student is signed in.
 const TOKEN_REJECTED = new Set([400, 401, 403]);
 export async function currentUser(supabase, cookies) {
   const access = cookies[COOKIES.access];
   const refresh = cookies[COOKIES.refresh];
+  // The answer that settled it: the refresh token's when there is one, since it
+  // outlives the access token and has the last word.
+  let failure = null;
   if (access) {
     const result = await supabase.getUser(access);
-    if (result.ok) return { user: result.data, access, setCookies: [] };
+    if (result.ok) return { user: result.data, access, setCookies: [], unavailable: false };
+    failure = result;
   }
   let rejected = Boolean(access) && !refresh;
   if (refresh) {
     const result = await supabase.refreshSession(refresh);
     if (result.ok) {
-      return { user: result.data.user, access: result.data.access_token, setCookies: sessionCookies(result.data) };
+      return {
+        user: result.data.user,
+        access: result.data.access_token,
+        setCookies: sessionCookies(result.data),
+        unavailable: false,
+      };
     }
     // Only Supabase turning the token down ends the session; an outage (no answer,
     // or a 5xx) or a rate limit (429) leaves the cookies for the next visit to try again.
     rejected = TOKEN_REJECTED.has(result.status);
+    failure = result;
   }
-  return { user: null, access: null, setCookies: rejected ? clearSessionCookies() : [] };
+  return {
+    user: null,
+    access: null,
+    setCookies: rejected ? clearSessionCookies() : [],
+    unavailable: failure !== null && !TOKEN_REJECTED.has(failure.status),
+  };
 }
 
 const routes = {
@@ -290,14 +310,17 @@ const routes = {
   },
 };
 
+// The Supabase client for this Worker's project, or null until it is configured.
+export function supabaseFor(env, fetch) {
+  return env.SUPABASE_URL && env.SUPABASE_ANON_KEY
+    ? createSupabaseAuth({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch })
+    : null;
+}
+
 export async function handleAuth(request, env, { fetch }) {
   const url = new URL(request.url);
   const route = routes[`${request.method} ${url.pathname}`];
   if (!route) return new Response("Not found", { status: 404 });
   if (request.method === "POST" && crossSite(request, url)) return new Response("Forbidden", { status: 403 });
-  const supabase =
-    env.SUPABASE_URL && env.SUPABASE_ANON_KEY
-      ? createSupabaseAuth({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch })
-      : null;
-  return route({ request, url, env, supabase, cookies: parseCookies(request.headers.get("cookie")) });
+  return route({ request, url, env, supabase: supabaseFor(env, fetch), cookies: parseCookies(request.headers.get("cookie")) });
 }

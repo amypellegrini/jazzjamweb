@@ -14,6 +14,18 @@ import { createTracker } from "./tracking.mjs";
 
 const flat = (key) => key.replace("b", "♭");
 
+// A run of at least this many completed repeats asks the student how it went (#118).
+const ASSESS_AFTER = 4;
+// What a key's status reads as, and the mark before its tempo on the key.
+const STATUS = {
+  done: { words: "done", mark: "✓ " },
+  progress: { words: "in progress", mark: "" },
+  attempted: { words: "attempted", mark: "↓ " },
+};
+// The practice-session API (worker/practice.mjs). It answers only a signed-in student; anyone
+// else gets 401 (or 404 where no Worker runs), and their answers stay on this page.
+const SESSIONS = "/api/practice-sessions";
+
 // The error the box shows, named for the usage report: a fixed word, never the message itself.
 const errorCode = (error) =>
   !(error instanceof DrillRenderError)
@@ -42,6 +54,8 @@ function initDrillsBox(box) {
     fill: $(".drills-progress-fill"),
     status: $(".drills-status-text"),
     error: $(".drills-error"),
+    assess: $(".drills-assess"),
+    assessTempo: $(".drills-assess-tempo"),
   };
 
   // With no endpoint configured, the stand-in answers the same contract from inside the page.
@@ -53,12 +67,16 @@ function initDrillsBox(box) {
   const tracker = createTracker({ endpoint: config.endpoint });
 
   const state = {
-    mode: "idle", // idle | loading | playing
+    mode: "idle", // idle | loading | playing | assess
     key: config.keys[0],
     tempo: config.tempo.start,
     repeats: config.repeats.start,
     muted: { piano: false, backing: false },
+    statuses: {}, // key -> { status, tempo }, the latest self-assessment of each key
   };
+  let lastPosition = null; // where the playing run last was, to count its completed repeats
+  let assessing = null; // the run being asked about: { key, tempo, repeats }
+  const answered = new Set(); // keys answered on this page, newer than anything stored
   let player = null;
   let render = null;
   let request = null;
@@ -82,7 +100,7 @@ function initDrillsBox(box) {
   // Reports how the current run ended: played to the end, stopped early, or given up while its
   // audio was on its way. `finished` says the music reached its end, or an error ended the wait.
   const reportEnd = (finished) => {
-    if (reported === run || state.mode === "idle") return;
+    if (reported === run || state.mode === "idle" || state.mode === "assess") return;
     reported = run;
     if (state.mode === "playing")
       report(finished ? "drill_finished" : "drill_stopped", {
@@ -118,8 +136,21 @@ function initDrillsBox(box) {
     const locked = state.mode !== "idle";
     box.dataset.state = state.mode;
     for (const button of el.keys) {
-      button.setAttribute("aria-pressed", String(button.dataset.key === state.key));
+      const key = button.dataset.key;
+      button.setAttribute("aria-pressed", String(key === state.key));
       button.disabled = locked;
+      const assessed = state.statuses[key];
+      const tempo = button.querySelector(".drills-key-tempo");
+      if (assessed) {
+        const { words, mark } = STATUS[assessed.status];
+        button.dataset.status = assessed.status;
+        button.setAttribute("aria-label", `${chordOf(key)}, ${words} at ${assessed.tempo} bpm`);
+        tempo.textContent = `${mark}${assessed.tempo}`;
+      } else {
+        delete button.dataset.status;
+        button.setAttribute("aria-label", `${chordOf(key)}, not started`);
+        tempo.textContent = "–";
+      }
     }
     el.tempo.textContent = state.tempo;
     // A step stops at the end of the range, so both ends are reached exactly.
@@ -136,7 +167,11 @@ function initDrillsBox(box) {
       button.setAttribute("aria-pressed", String(!state.muted[button.dataset.stem]));
     const { piano, backing } = state.muted;
     el.note.dataset.muted = piano && backing ? "both" : piano ? "piano" : backing ? "backing" : "";
-    el.play.textContent = locked ? "Stop" : "Play";
+    el.play.textContent = state.mode === "idle" || state.mode === "assess" ? "Play" : "Stop";
+    // Until the student answers, the run is not over: nothing else starts.
+    el.play.disabled = state.mode === "assess";
+    el.assess.hidden = state.mode !== "assess";
+    if (assessing) el.assessTempo.textContent = assessing.tempo;
   };
 
   const showKey = () => {
@@ -149,6 +184,7 @@ function initDrillsBox(box) {
 
   // Called every frame; touches the page only when the drill has moved on to another block.
   const showPosition = (position) => {
+    lastPosition = position;
     el.fill.style.width = `${Math.round(position.progress * 1000) / 10}%`;
     // The positions can arrive part-way through a run: that is a change to show, too.
     const block = `${position.repeat}:${position.index}:${positions.length}`;
@@ -181,12 +217,24 @@ function initDrillsBox(box) {
   // The end of a run. Stopped by hand, the sound stops with it; at the end of the music the
   // stems are left to ring out, as they were rendered.
   const stop = ({ ringOut = false, finished = ringOut } = {}) => {
+    // Repeats played through: every repeat of the render when the music reached its end, else
+    // those before the one the run was in. Only a run that was playing has any.
+    const completed =
+      state.mode !== "playing"
+        ? 0
+        : finished
+          ? render.blocks.at(-1).repeat + 1
+          : lastPosition?.phase === "playing"
+            ? lastPosition.repeat
+            : 0;
     reportEnd(finished);
     run++;
     cancelAnimationFrame(frame);
     clearTimeout(waiting);
     if (!ringOut) player?.stop();
-    state.mode = "idle";
+    lastPosition = null;
+    assessing = completed >= ASSESS_AFTER ? { key: state.key, tempo: state.tempo, repeats: completed } : null;
+    state.mode = assessing ? "assess" : "idle";
     shown = "";
     el.cursor.hidden = true;
     box.removeAttribute("data-block");
@@ -270,9 +318,41 @@ function initDrillsBox(box) {
     }
   };
 
+  // Stores an answer against the signed-in student's account. Signed out, it is not stored,
+  // and the key keeps its colour only on this page. A failure changes nothing on the page.
+  const store = async (run, assessment) => {
+    if (!(await account)) return;
+    try {
+      await fetch(SESSIONS, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          exerciseId: config.exerciseId,
+          key: run.key,
+          tempoBpm: run.tempo,
+          repeats: run.repeats,
+          assessment,
+        }),
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const answer = (assessment) => {
+    const run = assessing;
+    assessing = null;
+    state.statuses[run.key] = { status: assessment, tempo: run.tempo };
+    answered.add(run.key);
+    state.mode = "idle";
+    showControls();
+    store(run, assessment);
+  };
+
   box.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || button.disabled) return;
+    if (button.dataset.assessment) return state.mode === "assess" && answer(button.dataset.assessment);
     if (button === el.play) return state.mode === "idle" ? play() : stop();
     if (button.dataset.stem) {
       const stem = button.dataset.stem;
@@ -303,7 +383,7 @@ function initDrillsBox(box) {
     "play",
     (event) => {
       if (!(event.target instanceof HTMLMediaElement)) return;
-      if (state.mode !== "idle") stop();
+      if (state.mode === "loading" || state.mode === "playing") stop();
       else player?.stop(); // a finished run that is still ringing out
     },
     true,
@@ -329,6 +409,23 @@ function initDrillsBox(box) {
     render: () => render,
     request: () => request,
   };
+
+  // The statuses stored for this exercise, for a signed-in student; whether they are signed in.
+  // A key answered on the page before they arrive keeps its newer answer.
+  const account = (async () => {
+    try {
+      const response = await fetch(SESSIONS, { headers: { accept: "application/json" } });
+      if (!response.ok) return false;
+      const { standing } = await response.json();
+      for (const [key, standingOfKey] of Object.entries(standing?.[config.exerciseId] ?? {}))
+        if (standingOfKey.status && !answered.has(key))
+          state.statuses[key] = { status: standingOfKey.status, tempo: standingOfKey.statusTempoBpm };
+      showControls();
+      return true;
+    } catch {
+      return false;
+    }
+  })();
 
   loadPositions(state.key);
   showControls();

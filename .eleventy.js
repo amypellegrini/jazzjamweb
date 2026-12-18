@@ -14,6 +14,13 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/llms.txt");
 
+  // The RevenueCat Web SDK, served from this site rather than a CDN so the version is the one
+  // package-lock.json pins. It is only fetched when a signed-in student starts a purchase
+  // (src/assets/js/billing/purchases.mjs).
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/@revenuecat/purchases-js/dist/Purchases.es.js": "assets/vendor/revenuecat/purchases.es.js",
+  });
+
   // Puts a block (a lesson's Drills box) right after the lesson's n-th Exercise box, counting
   // from 1, and leaves the lesson alone when it has no such exercise. The lessons are written by
   // hand, the drills come from course data: this is where the two meet, without the lesson's

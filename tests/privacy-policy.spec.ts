@@ -312,6 +312,11 @@ test.describe("Privacy Policy", () => {
     await expect(body).not.toContainText(
       /in future, link your account to your course progress/i
     );
+    // The self-assessment after a drill (amypellegrini/jazzjamweb#118) is stored
+    // with the session, so the policy says so.
+    await expect(body).toContainText(
+      "and, when you answer it, how you rated your playing in the question asked after a drill of four or more repeats"
+    );
     const services = page.locator("li").filter({
       has: page.locator("strong"),
     });

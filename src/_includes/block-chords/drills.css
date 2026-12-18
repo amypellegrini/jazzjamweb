@@ -81,8 +81,65 @@
         min-height: 52px;
         padding: 6px 2px;
         text-align: center;
-        /* Not started: every key, until results are tracked. */
+        /* Not started, until the student assesses a run in the key. */
         border: 1px dashed #b5a8de;
+      }
+      /* A key's status is its latest self-assessment. They differ in lightness and in the mark
+         before the tempo as well as in hue, so none relies on colour alone. The same swatches
+         explain them in the legend and sit beside each answer. */
+      .drills [data-status="done"] {
+        --drills-status-fill: #4c2f96;
+        --drills-status-border: #4c2f96;
+        --drills-status-text: #fff;
+      }
+      .drills [data-status="progress"] {
+        --drills-status-fill: #dcd2f5;
+        --drills-status-border: #b9a5ee;
+        --drills-status-text: #231a3d;
+      }
+      .drills [data-status="attempted"] {
+        --drills-status-fill: #fbe9c8;
+        --drills-status-border: #d9a441;
+        --drills-status-text: #3d2a05;
+      }
+      .drills-keys button[data-status] {
+        border-style: solid;
+        border-color: var(--drills-status-border);
+        background: var(--drills-status-fill);
+        color: var(--drills-status-text);
+      }
+      .drills-keys button[data-status] .drills-key-tempo {
+        color: inherit;
+      }
+      .drills-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+        margin: 0.6rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.8rem;
+        color: var(--drills-muted);
+      }
+      .drills-legend li {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin: 0;
+      }
+      .drills-swatch {
+        flex-shrink: 0;
+        width: 0.85rem;
+        height: 0.85rem;
+        box-sizing: border-box;
+        border: 1px dashed #b5a8de;
+        border-radius: 3px;
+        background: #fff;
+      }
+      .drills-swatch[data-status] {
+        border-style: solid;
+        border-color: var(--drills-status-border);
+        background: var(--drills-status-fill);
       }
       .drills-key-name,
       .drills-key-tempo {
@@ -292,6 +349,28 @@
         margin-top: 0.75rem;
         font-size: 0.85rem;
         color: #a3262a;
+      }
+      .drills-assess {
+        margin-top: 0.85rem;
+        padding: 0.75rem;
+        border-radius: 6px;
+        background: #fff;
+      }
+      .drills p.drills-assess-question {
+        margin: 0 0 0.6rem;
+        font-weight: 600;
+      }
+      .drills-answers {
+        display: grid;
+        gap: 6px;
+      }
+      .drills-answers button {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        text-align: left;
       }
       .drills-standin {
         margin-top: 0.75rem;

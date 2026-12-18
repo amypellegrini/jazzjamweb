@@ -11,22 +11,27 @@ Where a Playwright guard in `tests/block-chords-course.spec.ts` enforces a rule,
 
 ### Highlight only what the text explains
 
-Figures are plain by default. Colour only the notes or chords the surrounding text explains; every
-other block stays black. Never colour every passing tone. When it is unclear what the text explains,
-colour nothing.
+Figures are plain by default. Colour what the surrounding text explains: the notes or chords its
+paragraph names, passing tones or not; every other block stays black. When the passing tones
+themselves are the subject of the text, as in Part 1 Lessons 2 and 3, colour them; the caption does
+not mention it. Never colour every passing tone just because it is one. When it is unclear what the
+text explains, colour nothing.
 
 - In `scripts/sheet-music/block-chords.py` every block is black unless the figure asks for colour:
   `lit` (by chord symbol or melody note), `hl`/`dom_hl`, or per-block `rh`/`lh` overrides. There is
   no passing-tone default.
 - An approach is lit with the chord it approaches, as in Lesson 6: C♯m7 and Dm7; D♭6/A♭ and C6/G.
-- A caption bolds the chords its figure lights, and only those, with `<strong class="explained">`.
+- A caption bolds, with `<strong class="explained">`, the coloured chords it already names, and
+  nothing else. It never adds words to say what is coloured.
 - `unit/sheet-music/figure-colours.test.mjs` lists every coloured block of every figure, and
   `unit/sheet-music/figure-notes.test.mjs` pins every figure's notes, so a colour change can never
   change the audio.
 
 Source: sign-off of amypellegrini/jazzjamweb#92, 17-12-2026 ("highlighting should be applied only in
 relation to the concept explained"); plain by default and every course figure re-coloured, sign-off
-18-12-2026.
+18-12-2026; refined at the desk check of 18-12-2026 ("the passing tones highlight cleanup was too
+harsh"), which restored the passing tones of Part 1 Lessons 2 and 3 and coloured the notes the
+paragraphs of Examples 10, 12, 29, 40, 48 and 57 mention.
 
 ### Spell voicings bottom-up
 

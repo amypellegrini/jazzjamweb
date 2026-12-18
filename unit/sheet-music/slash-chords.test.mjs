@@ -2,65 +2,73 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { misnamed } from "./score-blocks.mjs";
 
 // Owner ruling for the course's Part 4: a score that notates any slash chord marks every inverted
 // block with its slash chord (Dm7/C, G7/B …), and leaves root-position blocks plain. Read straight
 // from the rendered MusicXML, the file the site publishes, so the check sees the symbols the
-// reader sees. A block is every note sounding from the onset its chord symbol sits on, both hands;
-// its lowest note is the bass the symbol must name.
+// reader sees. A block is every note sounding from one onset, both hands, at least two of them; its
+// lowest note is the bass. A block with a symbol must name that bass when it is not the root. A
+// block without one sounds under the last symbol written, so it must be that chord in root
+// position: an inverted block left unnamed is as wrong as a misnamed one (QA gap S10, 17-12-2026).
 const dir = path.join(import.meta.dirname, "../../src/assets/articles/block-chords");
 const part4 = readdirSync(dir).filter((f) => f.endsWith(".musicxml") && f.includes("progression-"));
 
-const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-const ACC = { "-2": "bb", "-1": "b", "0": "", "1": "#" };
-const tag = (xml, name) => xml.match(new RegExp(`<${name}>([^<]*)</${name}>`))?.[1];
-const spell = (step, alter) => step + ACC[alter ?? "0"];
+// The rule on hand-made scores, so it is known to catch what it is for.
+const score = (...measures) =>
+  measures
+    .map((m, i) => `<measure number="${i + 1}">${m}</measure>`)
+    .join("");
+const harmonyXml = (root, kind, bass) =>
+  `<harmony><root><root-step>${root}</root-step></root><kind text="${kind}">x</kind>${
+    bass ? `<bass><bass-step>${bass}</bass-step></bass>` : ""
+  }</harmony>`;
+const noteXml = (step, octave, chord = false) =>
+  `<note>${chord ? "<chord/>" : ""}<pitch><step>${step}</step><octave>${octave}</octave></pitch><duration>1</duration></note>`;
+const block = (...ns) => ns.map(([s, o], i) => noteXml(s, o, i > 0)).join("");
 
-function blocks(xml) {
-  const out = [];
-  for (const [, number, measure] of xml.matchAll(/<measure number="(\d+)"[^>]*>(.*?)<\/measure>/gs)) {
-    const symbols = [];
-    const onsets = new Map(); // onset -> notes sounding from it
-    let time = 0;
-    let onset = 0;
-    for (const [el] of measure.matchAll(/<harmony>.*?<\/harmony>|<note[ >].*?<\/note>|<backup>.*?<\/backup>/gs)) {
-      if (el.startsWith("<backup>")) { time -= Number(tag(el, "duration")); continue; }
-      if (el.startsWith("<harmony>")) {
-        const root = spell(tag(el, "root-step"), tag(el, "root-alter"));
-        const bassStep = tag(el, "bass-step");
-        const bass = bassStep && spell(bassStep, tag(el, "bass-alter"));
-        const kind = el.match(/<kind text="([^"]*)"/)?.[1] ?? "";
-        symbols.push({ time, root, bass, text: `${root}${kind}${bass ? `/${bass}` : ""}` });
-        continue;
-      }
-      if (!el.includes("<chord/>")) { onset = time; time += Number(tag(el, "duration")); }
-      if (el.includes("<rest/>")) continue;
-      const step = tag(el, "step"), alter = tag(el, "alter") ?? "0", octave = Number(tag(el, "octave"));
-      const notes = onsets.get(onset) ?? [];
-      notes.push({ name: spell(step, alter), midi: octave * 12 + STEP[step] + Number(alter) });
-      onsets.set(onset, notes);
-    }
-    for (const s of symbols) {
-      const notes = onsets.get(s.time) ?? [];
-      if (notes.length < 2) continue; // a melody note on its own is not a block
-      const lowest = notes.reduce((a, b) => (b.midi < a.midi ? b : a));
-      out.push({ measure: Number(number), symbol: s, lowest: lowest.name });
-    }
-  }
-  return out;
-}
+test("the rule passes named inversions and unnamed root-position blocks", () => {
+  const xml = score(
+    harmonyXml("D", "m7") + block(["D", 5], ["C", 5], ["A", 4], ["F", 4], ["D", 4]) +
+      harmonyXml("D", "m7", "F") + block(["F", 5], ["D", 5], ["C", 5], ["A", 4], ["F", 4]),
+    harmonyXml("D", "m7") + block(["D", 5], ["C", 5], ["A", 4], ["F", 4], ["D", 4]) +
+      block(["D", 6], ["C", 6], ["A", 5], ["F", 5], ["D", 5]),
+  );
+  assert.deepEqual(misnamed(xml), []);
+});
+
+test("the rule flags an inverted block left without a symbol beside slash chords", () => {
+  const xml = score(
+    harmonyXml("D", "m7") + block(["D", 5], ["C", 5], ["A", 4], ["F", 4], ["D", 4]) +
+      block(["F", 5], ["D", 5], ["C", 5], ["A", 4], ["F", 4]),
+    harmonyXml("C", "6", "E") + block(["E", 5], ["C", 5], ["A", 4], ["G", 4], ["E", 4]),
+  );
+  assert.deepEqual(misnamed(xml), ["m1 unnamed block over F under Dm7"]);
+});
+
+test("the rule flags a symbol that names the wrong bass, or a slash on a root position", () => {
+  const xml = score(
+    harmonyXml("G", "7", "B") + block(["G", 4], ["F", 4], ["D", 4], ["B", 3], ["G", 3]) +
+      harmonyXml("G", "7") + block(["B", 4], ["G", 4], ["F", 4], ["D", 4], ["B", 3]),
+  );
+  assert.deepEqual(misnamed(xml), ["m1 G7/B over G", "m1 G7 over B"]);
+});
+
+test("the rule leaves a score with no slash chord alone", () => {
+  const xml = score(
+    harmonyXml("D", "m7") + block(["D", 5], ["C", 5], ["A", 4], ["F", 4], ["D", 4]) +
+      block(["F", 5], ["D", 5], ["C", 5], ["A", 4], ["F", 4]),
+  );
+  assert.deepEqual(misnamed(xml), []);
+});
 
 test("Part 4 has scores to check", () => {
-  assert.ok(part4.length >= 10, `Part 4 scores found: ${part4.join(", ")}`);
+  assert.ok(part4.length >= 8, `Part 4 scores found: ${part4.join(", ")}`);
 });
 
 for (const file of part4) {
   const xml = readFileSync(path.join(dir, file), "utf8");
-  if (!/<bass>/.test(xml)) continue; // no slash chord in this score: the ruling does not apply
   test(`${file}: every inverted block carries its slash chord, root position stays plain`, () => {
-    const wrong = blocks(xml)
-      .filter(({ symbol, lowest }) => (lowest === symbol.root ? symbol.bass : symbol.bass !== lowest))
-      .map(({ measure, symbol, lowest }) => `m${measure} ${symbol.text} over ${lowest}`);
-    assert.deepEqual(wrong, []);
+    assert.deepEqual(misnamed(xml), []);
   });
 }

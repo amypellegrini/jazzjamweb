@@ -11,15 +11,22 @@ Where a Playwright guard in `tests/block-chords-course.spec.ts` enforces a rule,
 
 ### Highlight only what the text explains
 
-Colour only the notes or chords the surrounding text explains. Every other block stays black.
-Never colour every passing tone by default.
+Figures are plain by default. Colour only the notes or chords the surrounding text explains; every
+other block stays black. Never colour every passing tone. When it is unclear what the text explains,
+colour nothing.
 
-- A new figure is built plain and lights only what its text is about: `lit`, or per-block
-  `rh`/`lh` overrides in `scripts/sheet-music/block-chords.py`.
-- Older figures still colour every passing tone through the legacy default (`default_color`, and
-  `m_blk`/`d_blk` without `plain`). That is not a pattern to copy.
+- In `scripts/sheet-music/block-chords.py` every block is black unless the figure asks for colour:
+  `lit` (by chord symbol or melody note), `hl`/`dom_hl`, or per-block `rh`/`lh` overrides. There is
+  no passing-tone default.
+- An approach is lit with the chord it approaches, as in Lesson 6: C♯m7 and Dm7; D♭6/A♭ and C6/G.
+- A caption bolds the chords its figure lights, and only those, with `<strong class="explained">`.
+- `unit/sheet-music/figure-colours.test.mjs` lists every coloured block of every figure, and
+  `unit/sheet-music/figure-notes.test.mjs` pins every figure's notes, so a colour change can never
+  change the audio.
 
-Source: sign-off of amypellegrini/jazzjamweb#92, 17-12-2026.
+Source: sign-off of amypellegrini/jazzjamweb#92, 17-12-2026 ("highlighting should be applied only in
+relation to the concept explained"); plain by default and every course figure re-coloured, sign-off
+18-12-2026.
 
 ### Spell voicings bottom-up
 
@@ -37,7 +44,7 @@ Source: ruling 30-11-2026, applied in Part 2 (amypellegrini/jazzjamweb#102, PR #
 No caption or alt text states what is highlighted or what colour it is: no "X and Y are
 highlighted", no "Passing tones in blue.", no "in blue" or "in green" in an alt. The sheet music
 shows the highlight. A caption may still name the chords a figure is about, and mark them with
-`<strong class="passing">`.
+`<strong class="explained">`.
 
 Source: sign-off of amypellegrini/jazzjamweb#92, 18-12-2026 ("Remove any mentions about what is
 highlighted"). Guard: "never says what is highlighted in a caption or alt text", on every course
@@ -46,12 +53,15 @@ page.
 ### Alt text is written to be read aloud
 
 Alt text is what a screen reader speaks, so write chord and note names out in words: "C6 over G",
-"D flat 6 over A flat", "C sharp minor seventh". Do not use ♭, ♯ or slash-chord symbols in alt text.
+"D flat 6 over A flat", "C sharp minor seventh". Do not use the ♭ or ♯ glyphs in alt text.
+
+A "marked Dm7/A" label is deliberate: it names the chord symbol printed on the score, so the slash
+stays there.
 
 Captions are read on the page, so they use the literal chord symbols: "C6/G", "D♭6/A♭", "C♯m7".
 
 Source: the course's existing alts, confirmed at the QA and sign-off of amypellegrini/jazzjamweb#92
-(17-12-2026 and 18-12-2026).
+(17-12-2026 and 18-12-2026); narrowed to the ♭/♯ glyphs at its 18-12-2026 sign-off.
 
 ## Wording
 
@@ -62,17 +72,20 @@ page, sidebar and opened exercises included.
 
 ### Say "ascending" and "descending"
 
-Name direction with "ascending" and "descending". Never "up and down", "going up", "coming down" or
-"on the way up".
+Name direction with "ascending" and "descending", always, with no exceptions: in body text, exercise
+titles, captions and alt text. Never "up and down", "up and back down", "going up", "coming down",
+"on the way up" or "back down". For interval motion, say "a half step higher", "a half step lower"
+or "ascending a half step to", not "up a half step" or "a half step down".
 
-Source: ruling 26-11-2026; guarded in Part 3 (PR #144: no "up"/"down" for direction in its text,
-captions, exercise titles or alt text).
+Source: ruling 26-11-2026, guarded in Part 3 (PR #144); made course-wide with no exceptions at the
+sign-off of amypellegrini/jazzjamweb#92, 18-12-2026 ("we have a rule that the terms "ascending" and
+"descending" are always used instead"). Guards: "names direction only as ascending or descending",
+on every course page and in the course data.
 
-Note: the Lesson 6 sentence "Coming down the scale, the G♯/A♭ chromatic passing tone approaches the
-upcoming C6/G as D♭6/A♭ (or Am7/G as B♭m7/A♭)." is the owner's own wording, dictated and approved at
-the sign-off of amypellegrini/jazzjamweb#92 (18-12-2026, AC1). It stays as approved until the owner
-rules on it. Part 1 still carries older "up and back down" wording in some exercise titles and
-captions, which predates this rule.
+The Lesson 6 sentence was dictated by the owner on 16-12-2026 and approved at the sign-off of
+amypellegrini/jazzjamweb#92 on 18-12-2026, which also changed its opening to "Descending the scale":
+"Descending the scale, the G♯/A♭ chromatic passing tone approaches the upcoming C6/G as D♭6/A♭ (or
+Am7/G as B♭m7/A♭)."
 
 ## Harmony
 

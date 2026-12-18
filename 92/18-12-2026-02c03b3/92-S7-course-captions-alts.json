@@ -1,0 +1,713 @@
+{
+ "pages": 17,
+ "hits": [
+  {
+   "page": "/courses/block-chords/building-block-chords/",
+   "k": "img-alt",
+   "t": "Red Garland at Keystone Korner, San Francisco, 1977 or 1978"
+  }
+ ],
+ "out": [
+  {
+   "page": "/courses/block-chords/",
+   "count": 0,
+   "items": []
+  },
+  {
+   "page": "/courses/block-chords/building-block-chords/",
+   "count": 10,
+   "items": [
+    [
+     "figcaption",
+     "Building the block on C: the melody, then three chord tones beneath it, then the melody doubled in the left hand."
+    ],
+    [
+     "figcaption",
+     "The same block from below: the root in the left hand, then three chord tones above it, then the melody doubled on top."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "img-alt",
+     "Portrait of George Shearing, 1959"
+    ],
+    [
+     "img-alt",
+     "Red Garland at Keystone Korner, San Francisco, 1977 or 1978"
+    ],
+    [
+     "img-alt",
+     "Portrait of Oscar Peterson, 1950"
+    ],
+    [
+     "img-alt",
+     "Sheet music for the C6 drill"
+    ],
+    [
+     "aria-label",
+     "Building a block chord on C in three steps: the melody note alone, then with three chord tones beneath it, then with the melody doubled an octave lower in the left hand"
+    ],
+    [
+     "aria-label",
+     "Building the same block chord on C from the bottom up: the root alone in the left hand, then with three chord tones stacked above it, then with the melody doubled an octave higher on top"
+    ],
+    [
+     "aria-label",
+     "The C6 block chord with the melody on C, E, G, A and the top C, then back down to C, one per beat"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/sixth-diminished-scale/",
+   "count": 6,
+   "items": [
+    [
+     "figcaption",
+     "The C sixth-diminished scale: C6 on the beat, passing tones in between."
+    ],
+    [
+     "figcaption",
+     "The scale in the left hand, C6 in the right hand on the chord tones only."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The C sixth-diminished scale in eighth notes: C, D, E, F, G, A flat, A, B, then C; D, F, A flat and B are the passing tones"
+    ],
+    [
+     "aria-label",
+     "The sixth-diminished scale ascending in eighth notes in the left hand, with the right hand adding C6 blocks on C, E, G and A and resting on the passing tones, ending on C6"
+    ],
+    [
+     "aria-label",
+     "The C bebop scale up and back down in eighth notes in the left hand, with C6 blocks in the right hand on C, E, G and A and rests on the passing tones"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/diminished-passing-tones/",
+   "count": 10,
+   "items": [
+    [
+     "figcaption",
+     "C6 (C–E–G–A) and G7♭9 (D–F–A♭–B), voiced from D so each note sits a step from a note of C6. Between them, every note of the scale."
+    ],
+    [
+     "figcaption",
+     "C6 and G7♭9 alternating up the scale."
+    ],
+    [
+     "figcaption",
+     "G7♭9 (D–F–A♭–B over G) resolving to C6: the B°7 notes over a G bass."
+    ],
+    [
+     "figcaption",
+     "The same four notes, named from each one in turn, ascending from D: D°7, F°7, A♭°7 and B°7."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "A C6 chord, C E G A, next to a rootless G7 flat 9 chord voiced from D: D F A flat B; then the scale in eighth notes, each note belonging to one of the two chords"
+    ],
+    [
+     "aria-label",
+     "C6 and rootless G7 flat 9 block chords alternating up the C scale"
+    ],
+    [
+     "aria-label",
+     "G7 flat 9, with D F A flat B in the right hand over a G bass, resolving to C6, C E G A over a C bass"
+    ],
+    [
+     "aria-label",
+     "The same four notes stacked from each of them in turn, ascending from D: D diminished seventh, F diminished seventh, A flat diminished seventh and B diminished seventh"
+    ],
+    [
+     "aria-label",
+     "The C bebop scale up and back down in eighth-note block chords, alternating C6 and G seven flat nine"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/diatonic-passing-tones/",
+   "count": 10,
+   "items": [
+    [
+     "figcaption",
+     "Cmaj9 (C–E–G–B–D), then without its root: E–G–B–D."
+    ],
+    [
+     "figcaption",
+     "C6 on the chord tones, rootless Cmaj9 on D and B."
+    ],
+    [
+     "figcaption",
+     "Rootless Cmaj9 (E–G–B–D) and G7 (F–G–B–D–F): both stacked thirds, sharing G, B and D."
+    ],
+    [
+     "figcaption",
+     "The full scale: C6, rootless Cmaj9, G7 on the fourth degree, and G7♭9 on A♭."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "Cmaj9, C E G B D, then the same chord without its root, E G B D"
+    ],
+    [
+     "aria-label",
+     "A C major melody from C to C harmonised with C6 on chord tones and rootless C major ninth on D and B"
+    ],
+    [
+     "aria-label",
+     "The rootless C major ninth, E G B D, next to G7, F G B D F"
+    ],
+    [
+     "aria-label",
+     "A C bebop scale from C to C harmonised with C6, rootless C major ninth, G7 and G seven flat nine block chords"
+    ],
+    [
+     "aria-label",
+     "The C bebop scale up and back down in eighth-note block chords, with C6, rootless C major ninth, G7 and G seven flat nine"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/chromatic-passing-tones/",
+   "count": 10,
+   "items": [
+    [
+     "figcaption",
+     "G♯m7 (B–D♯–F♯–G♯) up to Am7 (C–E–G–A); B6 (D♯–F♯–G♯–B) up to C6 (E–G–A–C)."
+    ],
+    [
+     "figcaption",
+     "G♯m7 approaching Am7, and B6 approaching C6, each from a half step below."
+    ],
+    [
+     "figcaption",
+     "B♭m7/A♭ (B♭–D♭–F–A♭) down to Am7/G (A–C–E–G); B♭m7/F (A♭–B♭–D♭–F) down to Am7/E (G–A–C–E)."
+    ],
+    [
+     "figcaption",
+     "Coming down: B♭m7/A♭ approaching Am7/G, and B♭m7/F approaching Am7/E, each from a half step above."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "G sharp minor seventh, B D sharp F sharp G sharp, moving up a half step to A minor seventh, C E G A; then B6, D sharp F sharp G sharp B, moving up to C6, E G A C"
+    ],
+    [
+     "aria-label",
+     "A C bebop scale where G sharp is harmonised as G sharp minor seventh approaching A minor seventh, and B as B6 approaching C6"
+    ],
+    [
+     "aria-label",
+     "B flat minor seventh over A flat, B flat D flat F A flat, moving down a half step to A minor seventh over G, A C E G; then B flat minor seventh over F, A flat B flat D flat F, moving down to A minor seventh over E, G A C E"
+    ],
+    [
+     "aria-label",
+     "The C bebop scale coming down, with A flat harmonised as B flat minor seventh over A flat approaching A minor seventh over G, and F as B flat minor seventh over F approaching A minor seventh over E, each from a half step above"
+    ],
+    [
+     "aria-label",
+     "The C bebop scale up and back down in eighth-note block chords, with chromatic approach chords from below going up and from above coming down"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/two-five-one-passing-tones/",
+   "count": 12,
+   "items": [
+    [
+     "figcaption",
+     "G7 on D (D–F–G–B–D) and on F (F–G–B–D–F); Dm7 on A (A–C–D–F–A); G7 on B (B–D–F–G–B)."
+    ],
+    [
+     "figcaption",
+     "A, B and C as Dm7, G7 and C6: a 2 5 1 into the top of the scale."
+    ],
+    [
+     "figcaption",
+     "C♯m7 (G♯–E–C♯–B) up a half step to Dm7 (A–F–D–C)."
+    ],
+    [
+     "figcaption",
+     "C6 on C, E and G; G7 on D, F and B; C♯m7 on G♯; Dm7 on A."
+    ],
+    [
+     "figcaption",
+     "Descending: C6 on C and E; C6/G on G; G7 on B, F and D; Dm7 on A; D♭6/A♭ on A♭."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "In ascending order: G7 blocks with D and F on top, D F G B D and F G B D F, the Dm7 block with A on top, A C D F A, and the G7 block with B on top, B D F G B"
+    ],
+    [
+     "aria-label",
+     "Dm7 with A on top, G7 with B on top, then C6 with C on top"
+    ],
+    [
+     "aria-label",
+     "C sharp minor seventh with G sharp on top, G sharp E C sharp B, moving up a half step to Dm7 with A on top, A F D C"
+    ],
+    [
+     "aria-label",
+     "A C bebop scale harmonised with C6 on the chord tones, G7 on D, F and B, C sharp minor seventh on G sharp, and Dm7 on A"
+    ],
+    [
+     "aria-label",
+     "The C bebop scale descending from the top C, with C6 on C and E, C6 over G on G, G7 on B, F and D, Dm7 on A, and D flat 6 over A flat on A flat"
+    ],
+    [
+     "aria-label",
+     "The C bebop scale up and back down in eighth-note block chords, with C6, G7, G seven flat nine and D minor seventh"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/minor-seventh-block-chords/",
+   "count": 4,
+   "items": [
+    [
+     "figcaption",
+     "The Dm7 block chord: D–F–A–C–D, with the D doubled an octave lower."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The D minor seventh block chord as a whole note, from the bottom: D, F, A, C and D, the melody D on top doubled an octave lower"
+    ],
+    [
+     "aria-label",
+     "The D minor seventh block chord in all positions"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/minor-seventh-group-of-7/",
+   "count": 8,
+   "items": [
+    [
+     "figcaption",
+     "The D Dorian mode: D, E, F, G, A, B and C."
+    ],
+    [
+     "figcaption",
+     "The D Dorian group of 7, ascending and descending: Dm7 on the beat, passing tones in between."
+    ],
+    [
+     "figcaption",
+     "The D Dorian group of 7 in the left hand, with Dm7 in the right hand on chord tones only."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The D Dorian mode as note heads, ascending from D above middle C: D, E, F, G, A, B and C"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 in eighth notes: D, E, F, G, A, B, C ascending, then C, B, A, G, F, E, D descending; E, G and B are the passing tones"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 ascending in eighth notes in the left hand, with the right hand adding D minor seventh blocks on D, F, A and C and resting on the passing tones"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 ascending and descending in eighth notes in the left hand, with D minor seventh blocks in the right hand on D, F, A and C and rests on the passing tones"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/minor-seventh-diminished-passing-tones/",
+   "count": 10,
+   "items": [
+    [
+     "figcaption",
+     "The D Dorian group of 7: the chord tones D, F, A and C and the passing tones E, G and B."
+    ],
+    [
+     "figcaption",
+     "A7♭9 (E–G–B♭–C♯ over A) resolving to Dm7: the bass moves from the dominant, A, to the tonic, D."
+    ],
+    [
+     "figcaption",
+     "D°7 moving to Dm7: D and F, shared by both chords, stay in place."
+    ],
+    [
+     "figcaption",
+     "Dm7 and the diminished chords alternating on the ascending group of 7."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 as note heads, D to C: the chord tones D, F, A and C and the passing tones E, G and B"
+    ],
+    [
+     "aria-label",
+     "A7 flat 9, E G B flat C sharp in the right hand over A in the bass, resolving to D minor seventh, F A C D over D: the bass moves from A to D, marked V and i"
+    ],
+    [
+     "aria-label",
+     "The D diminished seventh block, D F A flat B, next to the D minor seventh block it leads to, D F A C, with the shared notes D and F staying in place"
+    ],
+    [
+     "aria-label",
+     "D minor seventh and diminished block chords alternating on the ascending D Dorian group of 7: A7 flat 9 on E and G, D diminished seventh on B"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 ascending and descending in eighth-note block chords, alternating D minor seventh with A seven flat nine on E and G and D diminished seventh on B"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/minor-seventh-diatonic-passing-tones/",
+   "count": 12,
+   "items": [
+    [
+     "figcaption",
+     "The D Dorian mode, with Am7 (A–C–E–G) built on its fifth degree, A."
+    ],
+    [
+     "figcaption",
+     "The seventh chords of C major, one on each note of the scale, with Am7 on the sixth degree."
+    ],
+    [
+     "figcaption",
+     "Dm7 (D–F–A–C) and Am7 (A–C–E–G): A and C are shared by both chords."
+    ],
+    [
+     "figcaption",
+     "Am7 on E (E–G–A–C–E) and G (G–A–C–E–G)."
+    ],
+    [
+     "figcaption",
+     "The complete D Dorian group of 7 in block chords: Dm7, Am7 on E and G, and G7 on B."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The D Dorian mode as note heads, D to C, numbered 1 to 7, with A minor seventh, A C E G, stacked on A, and a bracket from D to A marking the fifth between them"
+    ],
+    [
+     "aria-label",
+     "The diatonic seventh chords of C major as note heads, numbered 1 to 7: C major seventh, D minor seventh, E minor seventh, F major seventh, G seventh, A minor seventh, and B minor seven flat five, with a bracket from C to A"
+    ],
+    [
+     "aria-label",
+     "D minor seventh, D F A C, then A minor seventh, A C E G, as half notes, with A and C shared by both chords"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 in eighth notes: D minor seventh blocks on D, F, A and C, marked Dm7, Dm7/F, Dm7/A and Dm7/C; A minor seventh blocks on E and G, marked Am7/E and Am7/G; B skipped in the right hand, the left hand playing it alone"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 in eighth-note block chords: D minor seventh on D, F, A and C, marked Dm7, Dm7/F, Dm7/A and Dm7/C; A minor seventh on E and G, marked Am7/E and Am7/G; and G seventh over B on B, marked G7/B"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 ascending and descending in eighth-note block chords, with D minor seventh, A minor seventh and G seventh"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/minor-seventh-chromatic-passing-tones/",
+   "count": 14,
+   "items": [
+    [
+     "figcaption",
+     "Ascending, E leads to F and B leads to C, each by a half step."
+    ],
+    [
+     "figcaption",
+     "C♯m7/E (E–G♯–B–C♯–E) up to Dm7/F (F–A–C–D–F)."
+    ],
+    [
+     "figcaption",
+     "C♯m7/B (B–C♯–E–G♯–B) up to Dm7/C (C–D–F–A–C)."
+    ],
+    [
+     "figcaption",
+     "C♯m7/E (E–G♯–B–C♯–E) up to Dm7/F (F–A–C–D–F); C♯m7/B (B–C♯–E–G♯–B) up to Dm7/C (C–D–F–A–C)."
+    ],
+    [
+     "figcaption",
+     "Am7/G (G–A–C–E–G) up to Dm7/A (A–C–D–F–A)."
+    ],
+    [
+     "figcaption",
+     "The ascending and descending D Dorian group of 7 with diatonic and chromatic passing tones."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The ascending D Dorian group of 7 in eighth notes, D to C, with brackets under E to F and under B to C; E, G and B are the passing tones"
+    ],
+    [
+     "aria-label",
+     "C sharp minor seventh over E, G sharp B C sharp E, moving up a half step to D minor seventh over F, A C D F"
+    ],
+    [
+     "aria-label",
+     "C sharp minor seventh over B, C sharp E G sharp B, moving up to D minor seventh over C, D F A C"
+    ],
+    [
+     "aria-label",
+     "C sharp minor seventh over E, G sharp B C sharp E, moving up a half step to D minor seventh over F, A C D F; then C sharp minor seventh over B, C sharp E G sharp B, moving up to D minor seventh over C, D F A C"
+    ],
+    [
+     "aria-label",
+     "A minor seventh over G, A C E G, moving up a whole step to D minor seventh over A, C D F A"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 ascending and descending in eighth-note block chords, every block named with its chord symbol: ascending, C sharp minor seventh over E approaching D minor seventh over F, A minor seventh over G, and C sharp minor seventh over B approaching D minor seventh over C; descending, G seventh on B and A minor seventh on G and E"
+    ],
+    [
+     "aria-label",
+     "The D Dorian group of 7 ascending and descending in eighth-note block chords, with chromatic approach chords from below ascending and diatonic voicings descending"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/dominant-seventh-block-chords/",
+   "count": 4,
+   "items": [
+    [
+     "figcaption",
+     "The G7 block chord: G–B–D–F–G, with the G doubled an octave lower."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The G seventh block chord as a whole note, from the bottom: G, B, D, F and G, the melody G on top doubled an octave lower"
+    ],
+    [
+     "aria-label",
+     "The G seventh block chord in all positions"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/dominant-seventh-group-of-7/",
+   "count": 8,
+   "items": [
+    [
+     "figcaption",
+     "The G Mixolydian mode: G, A, B, C, D, E and F."
+    ],
+    [
+     "figcaption",
+     "The G Mixolydian group of 7, ascending and descending: G7 on the beat, passing tones in between."
+    ],
+    [
+     "figcaption",
+     "The G Mixolydian group of 7 in the left hand, with G7 in the right hand on chord tones only."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian mode as note heads, ascending from the G above middle C: G, A, B, C, D, E and F"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 in eighth notes: G, A, B, C, D, E, F ascending, then F, E, D, C, B, A, G descending; A, C and E are the passing tones"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 ascending in eighth notes in the left hand, with the right hand adding G seventh blocks on G, B, D and F and resting on the passing tones"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 ascending and descending in eighth notes in the left hand, with G seventh blocks in the right hand on G, B, D and F and rests on the passing tones"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/dominant-seventh-diminished-passing-tones/",
+   "count": 10,
+   "items": [
+    [
+     "figcaption",
+     "The G Mixolydian group of 7: the chord tones G, B, D and F and the passing tones A, C and E."
+    ],
+    [
+     "figcaption",
+     "D7♭9 (F♯–A–C–E♭ over D) resolving to G7: the bass moves from D to G, as a dominant moves to its tonic."
+    ],
+    [
+     "figcaption",
+     "G°7 moving to G7: G, shared by both chords, stays in place."
+    ],
+    [
+     "figcaption",
+     "G7 and the diminished chords alternating on the ascending group of 7."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 as note heads, G to F: the chord tones G, B, D and F and the passing tones A, C and E"
+    ],
+    [
+     "aria-label",
+     "D7 flat 9, F sharp A C E flat in the right hand over D in the bass, resolving to G seventh, F G B D over G: the bass moves from D to G, marked V and I"
+    ],
+    [
+     "aria-label",
+     "The G diminished seventh block, G B flat D flat E, next to the G seventh block it leads to, G B D F, with the shared note G staying in place"
+    ],
+    [
+     "aria-label",
+     "G seventh and diminished block chords alternating on the ascending G Mixolydian group of 7: D7 flat 9 on A and C, G diminished seventh on E"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, alternating G seventh with D seven flat nine on A and C and G diminished seventh on E"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/dominant-seventh-diatonic-passing-tones/",
+   "count": 12,
+   "items": [
+    [
+     "figcaption",
+     "The G Mixolydian mode, with Dm7 (D–F–A–C) built on its fifth degree, D."
+    ],
+    [
+     "figcaption",
+     "The seventh chords of C major, one on each note of the scale, with Dm7 on the second degree."
+    ],
+    [
+     "figcaption",
+     "G7 (G–B–D–F) and Dm7 (D–F–A–C): D and F are shared by both chords."
+    ],
+    [
+     "figcaption",
+     "Dm7 on A (A–C–D–F–A) and C (C–D–F–A–C)."
+    ],
+    [
+     "figcaption",
+     "The complete G Mixolydian group of 7 in block chords: G7, Dm7 on A and C, and C6 on E."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian mode as note heads, G to F, numbered 1 to 7, with D minor seventh, D F A C, stacked on D, and a bracket from G to D marking the fifth between them"
+    ],
+    [
+     "aria-label",
+     "The diatonic seventh chords of C major as note heads, numbered 1 to 7: C major seventh, D minor seventh, E minor seventh, F major seventh, G seventh, A minor seventh and B minor seven flat five, with a bracket from C to D"
+    ],
+    [
+     "aria-label",
+     "G seventh, G B D F, then D minor seventh, D F A C, as half notes, with D and F shared by both chords"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 in eighth notes: G seventh blocks on G, B, D and F, marked G7, G7/B, G7/D and G7/F; D minor seventh blocks on A and C, marked Dm7/A and Dm7/C; E skipped in the right hand, the left hand playing it alone"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 in eighth-note block chords: G seventh on G, B, D and F, marked G7, G7/B, G7/D and G7/F; D minor seventh on A and C, marked Dm7/A and Dm7/C; and C sixth over E on E, marked C6/E"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, with G seventh, D minor seventh and C sixth"
+    ]
+   ]
+  },
+  {
+   "page": "/courses/block-chords/dominant-seventh-chromatic-passing-tones/",
+   "count": 10,
+   "items": [
+    [
+     "figcaption",
+     "Ascending, E leads to F by a half step; descending, C leads to B by a half step."
+    ],
+    [
+     "figcaption",
+     "F♯7/E (E–F♯–A♯–C♯–E) moving to G7/F (F–G–B–D–F)."
+    ],
+    [
+     "figcaption",
+     "A♭7/C (C–E♭–G♭–A♭–C) moving to G7/B (B–D–F–G–B)."
+    ],
+    [
+     "figcaption",
+     "The ascending and descending G Mixolydian group of 7 with diatonic and chromatic passing tones."
+    ],
+    [
+     "figcaption",
+     ""
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 in eighth notes, ascending from G to F and descending from F to G, with brackets under E to F ascending and under C to B descending; A, C and E are the passing tones"
+    ],
+    [
+     "aria-label",
+     "F sharp seventh over E, F sharp A sharp C sharp E, moving a half step higher to G seventh over F, G B D F"
+    ],
+    [
+     "aria-label",
+     "A flat seventh over C, E flat G flat A flat C, moving a half step lower to G seventh over B, D F G B"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, every block named with its chord symbol: ascending, D minor seventh over A and over C, and F sharp seventh over E approaching G seventh over F; descending, C sixth over E, A flat seventh over C approaching G seventh over B, and D minor seventh over A"
+    ],
+    [
+     "aria-label",
+     "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, with a chromatic approach chord from below ascending and from above descending"
+    ]
+   ]
+  }
+ ]
+}

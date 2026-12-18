@@ -1,0 +1,36 @@
+{
+ "coming": [],
+ "ex16": false,
+ "figs": [
+  {
+   "cap": "G7 on D (D–F–G–B–D) and on F (F–G–B–D–F); Dm7 on A (A–C–D–F–A); G7 on B (B–D–F–G–B).",
+   "aria": "In ascending order: G7 blocks with D and F on top, D F G B D and F G B D F, the Dm7 block with A on top, A C D F A, and the G7 block with B on top, B D F G B",
+   "audio": "http://localhost:8093/assets/articles/block-chords/detail-two-five-one-voicings.mp3"
+  },
+  {
+   "cap": "A, B and C as Dm7, G7 and C6: a 2 5 1 into the top of the scale.",
+   "aria": "Dm7 with A on top, G7 with B on top, then C6 with C on top",
+   "audio": "http://localhost:8093/assets/articles/block-chords/detail-two-five-one-cadence.mp3"
+  },
+  {
+   "cap": "C♯m7 (G♯–E–C♯–B) up a half step to Dm7 (A–F–D–C).",
+   "aria": "C sharp minor seventh with G sharp on top, G sharp E C sharp B, moving up a half step to Dm7 with A on top, A F D C",
+   "audio": "http://localhost:8093/assets/articles/block-chords/detail-two-five-one-chromatic.mp3"
+  },
+  {
+   "cap": "C6 on C, E and G; G7 on D, F and B; C♯m7 on G♯; Dm7 on A.",
+   "aria": "A C bebop scale harmonised with C6 on the chord tones, G7 on D, F and B, C sharp minor seventh on G sharp, and Dm7 on A",
+   "audio": "http://localhost:8093/assets/articles/block-chords/two-five-one.mp3"
+  },
+  {
+   "cap": "Descending: C6 on C and E; C6/G on G; G7 on B, F and D; Dm7 on A; D♭6/A♭ on A♭.",
+   "aria": "The C bebop scale descending from the top C, with C6 on C and E, C6 over G on G, G7 on B, F and D, Dm7 on A, and D flat 6 over A flat on A flat",
+   "audio": "http://localhost:8093/assets/articles/block-chords/two-five-one-descending.mp3"
+  },
+  {
+   "cap": "",
+   "aria": "The C bebop scale up and back down in eighth-note block chords, with C6, G7, G seven flat nine and D minor seventh",
+   "audio": "http://localhost:8093/assets/articles/block-chords/exercise-two-five-one.mp3"
+  }
+ ]
+}

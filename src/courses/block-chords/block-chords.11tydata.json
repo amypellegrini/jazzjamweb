@@ -205,7 +205,7 @@
     {
       "id": "block-chords/exercise-scale-chord-tones",
       "number": 2,
-      "title": "Scale in the left hand, up and down",
+      "title": "Scale in the left hand, ascending and descending",
       "lesson": "sixth-diminished-scale"
     },
     {
@@ -217,19 +217,19 @@
     {
       "id": "block-chords/exercise-diatonic",
       "number": 4,
-      "title": "Diatonic passing tones, up and down",
+      "title": "Diatonic passing tones, ascending and descending",
       "lesson": "diatonic-passing-tones"
     },
     {
       "id": "block-chords/exercise-chromatic",
       "number": 5,
-      "title": "Chromatic passing tones, up and down",
+      "title": "Chromatic passing tones, ascending and descending",
       "lesson": "chromatic-passing-tones"
     },
     {
       "id": "block-chords/exercise-two-five-one",
       "number": 6,
-      "title": "2 5 1 passing tones, up and down",
+      "title": "2 5 1 passing tones, ascending and descending",
       "lesson": "two-five-one-passing-tones"
     },
     {

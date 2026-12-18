@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 const BASE = "/courses/block-chords/";
 
@@ -805,6 +806,38 @@ test.describe("Block chords course wording", () => {
     });
   }
 
+  // Direction is always "ascending" or "descending": never "up and down", "coming down", "going
+  // up", "a half step up" and the like, in the text, exercise titles, captions or alt text
+  // (docs/course-style-guide.md; sign-off 18-12-2026 on amypellegrini/jazzjamweb#92, no exceptions).
+  // "Lines up with the beat" is not a direction, and the one use of "up" that stays.
+  for (const path of [BASE, ...lessons.map((l) => l.path)]) {
+    test(`names direction only as ascending or descending on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await page.locator("nav.course-index details").evaluateAll((all) =>
+        all.forEach((d) => ((d as HTMLDetailsElement).open = true)),
+      );
+      await page.locator("details.exercise").evaluateAll((all) =>
+        all.forEach((d) => ((d as HTMLDetailsElement).open = true)),
+      );
+      const text = await page.locator("body").innerText();
+      // A score's <img> is inlined as an SVG whose aria-label carries the alt text.
+      const alts = await page
+        .locator("article figure img[alt], article figure [aria-label]")
+        .evaluateAll((all) => all.map((el) => el.getAttribute("alt") ?? el.getAttribute("aria-label") ?? ""));
+      const offending = [text, ...alts]
+        .flatMap((t) => t.replace(/\s+/g, " ").replace(/\blines up with\b/g, "").match(/[^.;:]*\b(?:up|down|upwards?|downwards?)\b[^.;:]*/gi) ?? [])
+        .map((t) => t.trim());
+      expect(offending).toEqual([]);
+    });
+  }
+
+  // The course data's exercise and drill titles too, wherever they are shown.
+  test("names direction only as ascending or descending in the course data", () => {
+    const data = readFileSync("src/courses/block-chords/block-chords.11tydata.json", "utf8");
+    const strings = [...data.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(([, s]) => s);
+    expect(strings.filter((s) => /\b(?:up|down|upwards?|downwards?)\b/i.test(s))).toEqual([]);
+  });
+
   // The sheet music shows what is highlighted; no caption or alt text says so
   // (docs/course-style-guide.md, sign-off 18-12-2026 on amypellegrini/jazzjamweb#92).
   for (const path of [BASE, ...lessons.map((l) => l.path)]) {
@@ -912,15 +945,15 @@ test.describe("Block chords course lesson 1", () => {
   });
 });
 
-// Coming down, the A-flat passing tone is named for the C6/G it approaches, on the page itself
+// Descending, the A-flat passing tone is named for the C6/G it approaches, on the page itself
 // rather than by an example on another lesson's page (amypellegrini/jazzjamweb#92).
 test.describe("Block chords course lesson 6", () => {
   const path = `${BASE}two-five-one-passing-tones/`;
 
   test("names the falling A-flat chord without pointing to another lesson", async ({ page }) => {
     await page.goto(path);
-    await expect(page.locator("article > p", { hasText: "Coming down the scale" })).toHaveText(
-      "Coming down the scale, the G♯/A♭ chromatic passing tone approaches the upcoming C6/G as D♭6/A♭ (or Am7/G as B♭m7/A♭).",
+    await expect(page.locator("article > p", { hasText: "Descending the scale" })).toHaveText(
+      "Descending the scale, the G♯/A♭ chromatic passing tone approaches the upcoming C6/G as D♭6/A♭ (or Am7/G as B♭m7/A♭).",
       { useInnerText: true },
     );
     await expect(page.locator("article")).not.toContainText("Example 16");

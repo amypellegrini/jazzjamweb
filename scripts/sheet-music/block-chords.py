@@ -14,10 +14,13 @@ def acc(n):
     a = 'flat' if 'b' in n[1:] else 'sharp' if '#' in n else None
     return a
 TYPES={1:'eighth',2:'quarter',3:'quarter',4:'half',6:'half',8:'whole'}
-# Passing tones: any melody note outside the C6 chord tones. Their whole block (both hands)
-# is painted in PASSING_COLOR so the harmonised passing tones stand out in the notation.
+# Every block is drawn black unless an override colours it. A figure colours only the notes or
+# chords its lesson text explains (`lit`, or per-block `rh`/`lh` overrides), never every passing tone
+# (docs/course-style-guide.md, "Highlight only what the text explains"; amypellegrini/jazzjamweb#92).
+# EXPLAINED_COLOR is the blue of those chords, and of `<strong class="explained">` in captions.
+# Passing tones: any melody note outside the C6 chord tones.
 CHORD_TONES = {'C', 'E', 'G', 'A'}
-PASSING_COLOR = '#2563EB'
+EXPLAINED_COLOR = '#2563EB'
 def is_passing(rh): return bool(rh) and rh[0][:-1] not in CHORD_TONES
 def notes(chord,dur,staff,voice,color=None):
     if not chord:  # empty hand: a rest for the duration
@@ -46,7 +49,6 @@ def harmony(sym):
         b=f"<bass><bass-step>{bm[1]}</bass-step>{f'<bass-alter>{balt}</bass-alter>' if balt else ''}</bass>"
     return f"<harmony><root><root-step>{r}</root-step>{f'<root-alter>{alt}</root-alter>' if alt else ''}</root><kind text=\"{kind[1]}\">{kind[0]}</kind>{b}</harmony>"
 def o(c): return c[4] if len(c) > 4 else {}  # optional per-chord overrides
-def default_color(rh): return PASSING_COLOR if is_passing(rh) else None
 def label(opts, staff=2):
     """Optional coloured text under the score, e.g. a step in a build-up sequence."""
     if 'text' not in opts: return ''
@@ -73,9 +75,9 @@ def build(title, measures, lines=False, bass=False, fifths=0):
     body=[]
     for mi,meas in enumerate(measures,1):
         attrs = f"<attributes><divisions>2</divisions><key><fifths>{fifths}</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time>{staves}</attributes>" if mi==1 else ''
-        rh=''.join(label(o(c), 1 if single else 2)+harmony(c[1])+black_stem(o(c), number(o(c), notes(c[2],c[0],1,1,o(c).get('rh',default_color(c[2]))))) for c in meas)
+        rh=''.join(label(o(c), 1 if single else 2)+harmony(c[1])+black_stem(o(c), number(o(c), notes(c[2],c[0],1,1,o(c).get('rh')))) for c in meas)
         tot=sum(c[0] for c in meas)
-        lh=''.join(notes(c[3],c[0],2,5,o(c).get('lh',default_color(c[2]))) for c in meas)
+        lh=''.join(notes(c[3],c[0],2,5,o(c).get('lh')) for c in meas)
         brk='<print new-system="yes"/>' if lines and mi == 2 else ''  # exercises: the way up on its own line, then down + the final chord
         bar='<barline location="right"><bar-style>light-heavy</bar-style></barline>' if mi==len(measures) else ''
         hands = rh if single else f'{rh}<backup><duration>{tot}</duration></backup>{lh}'
@@ -90,6 +92,12 @@ tempo = f"<direction placement=\"above\"><direction-type><words/></direction-typ
 def oct_down(n): return n[:-1]+str(int(n[-1])-1)
 def blk(d,sym,rh): return (d,sym,rh,[oct_down(rh[0])])
 E={}
+BLACK, BLUE = {'rh': None, 'lh': None}, {'rh': EXPLAINED_COLOR, 'lh': EXPLAINED_COLOR}
+def lit(measures, chords=(), melodies=()):
+    """Colour only the blocks the text explains, both hands: those whose chord symbol is in
+    `chords`, or whose melody note (`G#5`) is in `melodies`; every other block black."""
+    return [[b[:4] + (BLUE if b[1] in chords or (b[2] and b[2][0] in melodies) else BLACK,) for b in meas]
+            for meas in measures]
 # Build-up steps, colour-coded: melody, then the chord tones beneath it, then the doubling.
 MELODY, CHORD, DOUBLE = '#C2255C', '#2F9E44', '#7048E8'
 E['basic-shape']=("The basic shape",[
@@ -115,41 +123,47 @@ E['c6-positions']=("C6 in every position",[
  [ex_blk('C6', C6_POS['C'])] + [ex_blk(None, C6_POS[n]) for n in 'EGA'],
  [ex_blk(None, C6_POS[n]) for n in ["C'", 'A', 'G', 'E']],
  [ex_blk(None, C6_POS['C'], 8)]])
-E['diminished']=("Diminished",[[
+# Lesson 3's text is about the passing tones themselves: "whenever the melody hits a passing tone,
+# voice it as G7b9", so every G7b9 is lit (desk check of amypellegrini/jazzjamweb#92, 18-12-2026).
+E['diminished']=("Diminished",lit([[
  blk(1,'C6',['C5','A4','G4','E4']), blk(1,'G7b9',['D5','B4','Ab4','F4']),
  blk(1,'C6',['E5','C5','A4','G4']), blk(1,'G7b9',['F5','D5','B4','Ab4']),
  blk(1,'C6',['G5','E5','C5','A4']), blk(1,'G7b9',['Ab5','F5','D5','B4']),
  blk(1,'C6',['A5','G5','E5','C5']), blk(1,'G7b9',['B5','Ab5','F5','D5'])],
- [blk(8,'C6',['C6','A5','G5','E5'])]])
-E['rootless-major-ninth']=("Rootless major ninth",[[
+ [blk(8,'C6',['C6','A5','G5','E5'])]], {'G7b9'}))
+# "On D the block is voiced D-E-G-B-D, and on B it is voiced B-D-E-G-B": the two Cmaj9 are lit.
+E['rootless-major-ninth']=("Rootless major ninth",lit([[
  blk(2,'C6',['C5','A4','G4','E4']), blk(2,'Cmaj9',['D5','B4','G4','E4']),
  blk(2,'C6',['E5','C5','A4','G4']), blk(2,None,['G5','E5','C5','A4'])],
  [blk(2,None,['A5','G5','E5','C5']), blk(2,'Cmaj9',['B5','G5','E5','D5']),
- blk(4,'C6',['C6','A5','G5','E5'])]])
-E['dominant-seventh']=("Dominant seventh",[[
+ blk(4,'C6',['C6','A5','G5','E5'])]], {'Cmaj9'}))
+# "Rootless Cmaj9 on D and B, and G7 on F. Keep the A-flat [...] harmonised as G7b9": those four.
+E['dominant-seventh']=("Dominant seventh",lit([[
  blk(1,'C6',['C5','A4','G4','E4']), blk(1,'Cmaj9',['D5','B4','G4','E4']),
  blk(1,'C6',['E5','C5','A4','G4']), blk(1,'G7',['F5','D5','B4','G4']),
  blk(1,'C6',['G5','E5','C5','A4']), blk(1,'G7b9',['Ab5','F5','D5','B4']),
  blk(1,'C6',['A5','G5','E5','C5']), blk(1,'Cmaj9',['B5','G5','E5','D5'])],
- [blk(8,'C6',['C6','A5','G5','E5'])]])
-E['chromatic']=("Chromatic",[[
+ [blk(8,'C6',['C6','A5','G5','E5'])]], melodies={'D5','F5','Ab5','B5'}))
+# The text explains each approach: "G#m7 into Am7 and B6 into C6", so only those four blocks are lit.
+E['chromatic']=("Chromatic",lit([[
  blk(1,'C6',['C5','A4','G4','E4']), blk(1,'Cmaj9',['D5','B4','G4','E4']),
  blk(1,'C6',['E5','C5','A4','G4']), blk(1,'G7',['F5','D5','B4','G4']),
  blk(1,'C6',['G5','E5','C5','A4']), blk(1,'G#m7',['G#5','F#5','D#5','B4']),
  blk(1,'Am7',['A5','G5','E5','C5']), blk(1,'B6',['B5','G#5','F#5','D#5'])],
- [blk(8,'C6',['C6','A5','G5','E5'])]])
+ [blk(8,'C6',['C6','A5','G5','E5'])]], melodies={'G#5','A5','B5','C6'}))
 
 # 2 5 1: chord tones C, E, G on C6 (the I); the 2nd, 4th and 7th degrees (D, F, B) on G7, the
 # dominant of the 5th degree; the 6th degree (A) on Dm7, the ii. Each inverted to put the melody on
-# top. Here A is a passing tone too, so its Dm7 block is marked like the others. The bebop
-# scale's extra note, spelled G-sharp, approaches Dm7 chromatically from a half step below: C#m7.
-def p_blk(d, sym, rh): return blk(d, sym, rh) + ({'rh': [PASSING_COLOR] * 4, 'lh': PASSING_COLOR},)
-E['two-five-one']=("2 5 1 passing tones",[[
+# top. The bebop scale's extra note, spelled G-sharp, approaches Dm7 chromatically from a half step
+# below: C#m7. The text before this figure introduces that C#m7, so only C#m7 and the Dm7 it
+# approaches are lit (amypellegrini/jazzjamweb#92).
+
+E['two-five-one']=("2 5 1 passing tones", lit([[
  blk(1,'C6',['C5','A4','G4','E4']), blk(1,'G7',['D5','B4','G4','F4']),
  blk(1,'C6',['E5','C5','A4','G4']), blk(1,'G7',['F5','D5','B4','G4']),
  blk(1,'C6',['G5','E5','C5','A4']), blk(1,'C#m7',['G#5','E5','C#5','B4']),
- p_blk(1,'Dm7',['A5','F5','D5','C5']), blk(1,'G7',['B5','G5','F5','D5'])],
- [blk(8,'C6',['C6','A5','G5','E5'])]])
+ blk(1,'Dm7',['A5','F5','D5','C5']), blk(1,'G7',['B5','G5','F5','D5'])],
+ [blk(8,'C6',['C6','A5','G5','E5'])]], {'C#m7', 'Dm7'}))
 
 # Block voicings by melody note (right hand top-first; the left hand doubles the top note).
 V = {
@@ -163,7 +177,7 @@ V = {
 }
 def run(steps, dur):
     """Blocks for a list of (voicing, chord symbol) steps, each `dur` eighths long."""
-    return [blk(dur, sym, V[v]) if not v.startswith('A.Dm7') else p_blk(dur, sym, V[v]) for v, sym in steps]
+    return [blk(dur, sym, V[v]) for v, sym in steps]
 def bars_of(blocks):
     out, cur, used = [], [], 0
     for b in blocks:
@@ -177,25 +191,31 @@ def bars_of(blocks):
 # voicing (C6 over E, read as Am7/E) a half step higher: Bbm7/F.
 CHROM_DOWN = [("C'",'C6'), ('B.maj9','Cmaj9'), ('A','C6'), ('Ab.Bbm7','Bbm7/Ab'),
               ('G','Am7/G'), ('F.Bbm7','Bbm7/F'), ('E','Am7/E'), ('D.maj9','Cmaj9')]
-E['chromatic-descending']=("Chromatic, descending", bars_of(run(CHROM_DOWN, 1)) + [[blk(8,'C6',V['C'])]])
+# The text explains the two approaches from above, so only Bbm7/Ab, Am7/G, Bbm7/F and Am7/E are lit.
+E['chromatic-descending']=("Chromatic, descending", lit(bars_of(run(CHROM_DOWN, 1)) + [[blk(8,'C6',V['C'])]],
+                                                        {'Bbm7/Ab', 'Am7/G', 'Bbm7/F', 'Am7/E'}))
 # 2 5 1, descending: every note keeps its ascending chord except A-flat, which now approaches G
-# from above with the descending chromatic chord (Bbm7/Ab, as in the chromatic section).
-TFO_DOWN = [("C'",'C6'), ('B.G7','G7'), ('A.Dm7','Dm7'), ('Ab.Bbm7','Bbm7/Ab'),
-            ('G','C6'), ('F.G7','G7'), ('E','C6'), ('D.G7','G7')]
-E['two-five-one-descending']=("2 5 1 passing tones, descending", bars_of(run(TFO_DOWN, 1)) + [[blk(8,'C6',V['C'])]])
+# from above with the descending chromatic voicing, named for the C6/G it approaches: Db6/Ab (the
+# same notes as the chromatic section's Bbm7/Ab). The text explains that approach, so only Db6/Ab
+# and C6/G are lit (amypellegrini/jazzjamweb#92).
+TFO_DOWN = [("C'",'C6'), ('B.G7','G7'), ('A.Dm7','Dm7'), ('Ab.Bbm7','Db6/Ab'),
+            ('G','C6/G'), ('F.G7','G7'), ('E','C6'), ('D.G7','G7')]
+E['two-five-one-descending']=("2 5 1 passing tones, descending",
+                              lit(bars_of(run(TFO_DOWN, 1)) + [[blk(8,'C6',V['C'])]], {'Db6/Ab', 'C6/G'}))
 
 # Detail figures: the chords the text spells out or compares, shown side by side, half or whole
 # notes. Spelled chords (no melody) sit in the right hand alone; blocks keep the left-hand doubling.
-BLACK, BLUE = {'rh': None, 'lh': None}, {'rh': PASSING_COLOR, 'lh': PASSING_COLOR}
 def chord(d, sym, notes_, opts=BLACK): return (d, sym, notes_, [], opts)
 # Barry Harris's sixth-diminished scale (the C major bebop scale), melody only: in eighth notes the
-# C6 chord tones fall on the beat and the passing tones (blue) on the offbeats.
-E['sixth-diminished-scale'] = ("The sixth-diminished scale", [
- [(1, 'C6' if n == 'C4' else None, [n], [], {'rh': PASSING_COLOR if is_passing([n]) else None})
-  for n in ['C4','D4','E4','F4','G4','Ab4','A4','B4']], [chord(8, None, ['C5'])]])  # from middle C
+# C6 chord tones fall on the beat and the passing tones on the offbeats. The text is about those
+# passing tones, "D, F, A-flat and B", so they are lit (desk check of #92, 18-12-2026).
+E['sixth-diminished-scale'] = ("The sixth-diminished scale", lit([
+ [(1, 'C6' if n == 'C4' else None, [n], [])
+  for n in ['C4','D4','E4','F4','G4','Ab4','A4','B4']], [chord(8, None, ['C5'])]],  # from middle C
+ melodies={'D4','F4','Ab4','B4'}))
 # Building up: the whole scale in the left hand, an octave below where the melody will be, and the
-# right hand adding the C6 block only on the chord tones (rests on the passing tones, in blue).
-def lh_only(n): return (1, None, [], [n], {'lh': PASSING_COLOR})
+# right hand adding the C6 block only on the chord tones (rests on the passing tones).
+def lh_only(n): return (1, None, [], [n], BLACK)
 E['scale-chord-tones'] = ("Scale in the left hand, C6 on the chord tones", [
  [(blk(1, 'C6' if n == 'C' else None, V[n]) + (BLACK,)) if n in V else lh_only(n + '4')
   for n in ['C','D','E','F','G','Ab','A','B']], [blk(8, None, V["C'"]) + (BLACK,)]])
@@ -210,20 +230,20 @@ E['detail-c6-bdim7'] = ("C6 and B°7", [
 # G7(b9) resolving to C6: the B°7 notes (D-F-Ab-B) over a G bass are G7(b9) without its root,
 # so the diminished chord resolves to C6 just as the dominant does. Grand staff, bass in F clef.
 E['detail-g7b9-c6'] = ("G7(b9) to C6", [
- [(4, 'G7b9', ['B4','Ab4','F4','D4'], ['G2'], {'rh': PASSING_COLOR, 'lh': None}),
+ [(4, 'G7b9', ['B4','Ab4','F4','D4'], ['G2'], BLACK),
   (4, 'C6', ['C5','A4','G4','E4'], ['C3'], BLACK)]])
 BASS_CLEF = {'detail-g7b9-c6'}  # grand staff with the left hand in F clef
 # Ascending from D4, each chord stacked from the next note up and spelled as its own chord, in
 # minor thirds from its root: D°7 D-F-Ab-Cb, F°7 F-Ab-Cb-Ebb, A♭°7 Ab-Cb-Ebb-Gbb, B°7 B-D-F-Ab.
 E['detail-dim-names'] = ("Four names for one diminished chord", [
- [chord(4, 'Ddim7', ['Cb5','Ab4','F4','D4'], BLUE), chord(4, 'Fdim7', ['Ebb5','Cb5','Ab4','F4'], BLUE)],
- [chord(4, 'Abdim7', ['Gbb5','Ebb5','Cb5','Ab4'], BLUE), chord(4, 'Bdim7', ['Ab5','F5','D5','B4'], BLUE)]])
-# Cmaj9 with its root (in red, for contrast), then without it: the rootless shape E-G-B-D.
+ [chord(4, 'Ddim7', ['Cb5','Ab4','F4','D4']), chord(4, 'Fdim7', ['Ebb5','Cb5','Ab4','F4'])],
+ [chord(4, 'Abdim7', ['Gbb5','Ebb5','Cb5','Ab4']), chord(4, 'Bdim7', ['Ab5','F5','D5','B4'])]])
+# Cmaj9 with its root (in red: the text drops it), then without it: the rootless shape E-G-B-D.
 ROOT_RED = '#E03131'
 E['detail-rootless'] = ("Rootless major ninth", [
- [chord(4, 'Cmaj9', ['D5','B4','G4','E4','C4'], {'rh': [None] * 4 + [ROOT_RED], 'lh': None}), chord(4, 'Cmaj9', ['D5','B4','G4','E4'], {**BLUE, 'text': ('Rootless', PASSING_COLOR)})]])
+ [chord(4, 'Cmaj9', ['D5','B4','G4','E4','C4'], {'rh': [None] * 4 + [ROOT_RED], 'lh': None}), chord(4, 'Cmaj9', ['D5','B4','G4','E4'], {**BLACK, 'text': ('Rootless', '#000000')})]])
 # The two passing shapes spelled out on one treble staff: rootless Cmaj9 (E-G-B-D) and G7 with F on top and below (F-G-B-D-F).
-E['detail-g7-maj9'] = ("Rootless Cmaj9 and G7", [[chord(4, 'Cmaj9', ['D5','B4','G4','E4'], BLUE), chord(4, 'G7', ['F5','D5','B4','G4','F4'], BLUE)]])
+E['detail-g7-maj9'] = ("Rootless Cmaj9 and G7", [[chord(4, 'Cmaj9', ['D5','B4','G4','E4']), chord(4, 'G7', ['F5','D5','B4','G4','F4'])]])
 # Ascending, so the approach to A is spelled with sharps: G#m7, not Abm7.
 E['detail-chromatic-up'] = ("Chromatic approaches from below", [
  [blk(4, 'G#m7', V['G#.m7']), blk(4, 'Am7', V['A'])], [blk(4, 'B6', V['B.6']), blk(4, 'C6', V["C'"])]])
@@ -231,24 +251,21 @@ E['detail-chromatic-down'] = ("Chromatic approaches from above", [
  [blk(4, 'Bbm7/Ab', V['Ab.Bbm7']), blk(4, 'Am7/G', V['G'])], [blk(4, 'Bbm7/F', V['F.Bbm7']), blk(4, 'Am7/E', V['E'])]])
 # In ascending order of the melody note: D, F, A, B.
 E['detail-two-five-one-voicings'] = ("G7 and Dm7 inversions", [
- [blk(4, 'G7', V['D.G7']), blk(4, 'G7', V['F.G7'])], [p_blk(4, 'Dm7', V['A.Dm7']), blk(4, 'G7', V['B.G7'])]])
+ [blk(4, 'G7', V['D.G7']), blk(4, 'G7', V['F.G7'])], [blk(4, 'Dm7', V['A.Dm7']), blk(4, 'G7', V['B.G7'])]])
 E['detail-two-five-one-cadence'] = ("A 2 5 1 at the top of the scale", [
- [p_blk(4, 'Dm7', V['A.Dm7']), blk(4, 'G7', V['B.G7'])], [blk(8, 'C6', V["C'"])]])
+ [blk(4, 'Dm7', V['A.Dm7']), blk(4, 'G7', V['B.G7'])], [blk(8, 'C6', V["C'"])]])
 # The chromatic approach to Dm7: its A-on-top voicing a half step lower, C#m7 with G# on top.
 E['detail-two-five-one-chromatic'] = ("C#m7 approaching Dm7", [
- [blk(4, 'C#m7', V['G#.C#m7']), p_blk(4, 'Dm7', V['A.Dm7'])]])
+ [blk(4, 'C#m7', V['G#.C#m7']), blk(4, 'Dm7', V['A.Dm7'])]])
 
-# Examples shown without the passing-tone highlight: blue becomes black, other colours stay.
+# A score without the blue: blue becomes black, other colours stay. The course figures no longer
+# need it (blocks are black unless lit); jazzjam-videos imports it for its own frames.
 def unhighlight(measures):
     def clear(col):
-        if isinstance(col, list): return [None if x == PASSING_COLOR else x for x in col]
-        return None if col == PASSING_COLOR else col
+        if isinstance(col, list): return [None if x == EXPLAINED_COLOR else x for x in col]
+        return None if col == EXPLAINED_COLOR else col
     return [[c[:4] + ({**o(c), 'rh': clear(o(c).get('rh')), 'lh': clear(o(c).get('lh'))},) for c in meas]
             for meas in measures]
-for _k in ['scale-chord-tones', 'detail-g7b9-c6', 'detail-dim-names', 'detail-g7-maj9',
-           'detail-chromatic-up', 'detail-chromatic-down', 'detail-two-five-one-voicings',
-           'detail-two-five-one-cadence', 'detail-two-five-one-chromatic']:
-    E[_k] = (E[_k][0], unhighlight(E[_k][1]))
 
 # Exercises: each technique up the C bebop scale and back down, one block per eighth note.
 def up_down(up, down):
@@ -283,7 +300,6 @@ E['exercise-two-five-one'] = ("Exercise: 2 5 1",    up_down(TFO_UP, desc(TFO_UP)
 # material is the "group of 7", the mode from the root up to the seventh, D E F G A B C. In
 # eighth notes the chord tones D, F, A, C fall on the beat and the passing tones E, G, B between
 # them, both on the way up and (from C) on the way back down; the last note fills its beat.
-# Colours are explicit here: the default passing-tone test above only knows C6.
 M7_TONES = {'D', 'F', 'A', 'C'}
 def m7_passing(n): return n[:-1] not in M7_TONES
 # Block voicings by melody note, top first; the left hand doubles the top note an octave lower.
@@ -301,14 +317,14 @@ M = {
  'E.C#m7': ['E5','C#5','B4','G#4'],   # F's voicing (A-C-D-F) down a half step
  'B.C#m7': ['B5','G#5','E5','C#5'],   # C's voicing (D-F-A-C) down a half step
 }
-def m_blk(d, sym, v, plain=False):
-    """A Part 2 block: blue when its melody note is a passing tone, unless `plain`."""
-    rh = M[v]
-    return blk(d, sym, rh) + (BLUE if m7_passing(rh[0]) and not plain else BLACK,)
-def m_run(steps, dur, plain=False): return [m_blk(dur, sym, v, plain) for v, sym in steps]
-def group_bar(steps, plain=False):
+def m_blk(d, sym, v, plain=True):
+    """A Part 2 block, black: a figure lights what its text explains with `hl` or `lit`. `plain` is
+    kept for existing callers (jazzjam-videos passes it) and changes nothing."""
+    return blk(d, sym, M[v]) + (BLACK,)
+def m_run(steps, dur, plain=True): return [m_blk(dur, sym, v) for v, sym in steps]
+def group_bar(steps, plain=True):
     """One group of 7 in a bar: six eighth notes, then the seventh note held for the last beat."""
-    return m_run(steps[:-1], 1, plain) + m_run(steps[-1:], 2, plain)
+    return m_run(steps[:-1], 1) + m_run(steps[-1:], 2)
 
 # The Dm7 block on its own, a whole note: melody D on top, D-F-A-C-D, the melody doubled an octave
 # lower (on one treble staff, like the C6 basic shape).
@@ -318,11 +334,11 @@ E['m7-positions'] = ("Dm7 in every position", [
  [ex_blk(None, M[n]) for n in ["D'", 'C', 'A', 'F']],
  [ex_blk(None, M['D'], 8)]])
 
-# The group of 7, melody only, from the D above middle C: up to the seventh, then back down from
-# it. Passing tones in blue.
+# The group of 7, melody only, from the D above middle C: ascending to the seventh, then descending
+# from it. Plain.
 M7_GROUP = ['D4','E4','F4','G4','A4','B4','C5']
 def melody_bar(ns, sym=None):
-    return [(2 if i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLUE if m7_passing(n) else BLACK)
+    return [(2 if i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLACK)
             for i, n in enumerate(ns)]
 # The D Dorian mode on its own, D4 to C5 (no octave D): note heads only (no stems, no time signature),
 # played at the pace of quarter notes. All seven notes in one bar, so no bar line breaks the scale.
@@ -335,7 +351,7 @@ def stemless(xml, beats):
 # of the basic shape) and the passing tones (blue). No labels: the caption names the colours.
 # Note heads only.
 E['m7-group-tones'] = ("Chord tones and passing tones", [[
-    (2, None, [n], [], {'rh': [PASSING_COLOR if m7_passing(n) else CHORD], 'lh': None}) for n in M7_GROUP]])
+    (2, None, [n], [], {'rh': [EXPLAINED_COLOR if m7_passing(n) else CHORD], 'lh': None}) for n in M7_GROUP]])
 E['m7-group-of-7'] = ("The D Dorian group of 7", [melody_bar(M7_GROUP, 'Dm7'), melody_bar(M7_GROUP[::-1])])
 # The ascending group with brackets under the two half steps from a passing tone up to a chord
 # tone: E to F, and B to C.
@@ -354,7 +370,8 @@ E['exercise-m7-group-chord-tones'] = ("Exercise: group of 7 in the left hand", [
  m_lh_bar(M7_GROUP, 'Dm7'), m_lh_bar(M7_GROUP[::-1])])
 
 M7_DIM = [('D','Dm7'),('E.dim','A7b9'),('F','Dm7'),('G.dim','A7b9'),('A','Dm7'),('B.dim','Ddim7'),('C','Dm7')]
-E['m7-diminished'] = ("Diminished, on Dm7", [group_bar(M7_DIM)])
+# "A7b9 on E and G and D dim7 on B": those three blocks are lit (desk check of #92, 18-12-2026).
+E['m7-diminished'] = ("Diminished, on Dm7", lit([group_bar(M7_DIM)], melodies={'E5','G5','B5'}))
 # The dominant-tonic resolution with its bass written out: the left hand plays the roots, single
 # notes A2 to D3, under the rootless A7(b9) and the Dm7 it resolves to.
 E['detail-m7-dominant-tonic'] = ("A7(b9) resolving to Dm7", [
@@ -376,14 +393,14 @@ def degree(i, opts): return {**opts, 'num': str(i + 1)}
 BRACKETS = {'m7-dorian-am7': [(0, 4)], 'm7-c-diatonic': [(0, 5)], 'm7-group-half-steps': [(1, 2), (5, 6)]}
 E['m7-dorian-am7'] = ("Am7 on the fifth degree of D Dorian", [[
     (2, 'Am7' if n == 'A4' else None, ['G5','E5','C5','A4'] if n == 'A4' else [n], [],
-     degree(i, {'rh': [PASSING_COLOR] * 4, 'lh': None} if n == 'A4' else BLACK))
+     degree(i, {'rh': [EXPLAINED_COLOR] * 4, 'lh': None} if n == 'A4' else BLACK))
     for i, n in enumerate(M7_GROUP)]])
 # The diatonic seventh chords of C major, note heads only, Am7 highlighted.
 C_DIATONIC = [('Cmaj7', ['B4','G4','E4','C4']), ('Dm7', ['C5','A4','F4','D4']), ('Em7', ['D5','B4','G4','E4']),
               ('Fmaj7', ['E5','C5','A4','F4']), ('G7', ['F5','D5','B4','G4']), ('Am7', ['G5','E5','C5','A4']),
               ('Bm7b5', ['A5','F5','D5','B4'])]
 E['m7-c-diatonic'] = ("The diatonic seventh chords of C major", [[
-    (2, sym, ns, [], degree(i, {'rh': [PASSING_COLOR] * 4, 'lh': None} if sym == 'Am7' else BLACK))
+    (2, sym, ns, [], degree(i, {'rh': [EXPLAINED_COLOR] * 4, 'lh': None} if sym == 'Am7' else BLACK))
     for i, (sym, ns) in enumerate(C_DIATONIC)]])
 # Dm7 next to Am7, half notes in one compact bar: A and C, the tones both chords share, highlighted.
 E['detail-m7-dm7-am7'] = ("Dm7 and Am7", [
@@ -396,7 +413,7 @@ def hl(steps, lit):
     out = []
     for i, (v, sym, n) in enumerate(steps):
         d = 2 if i == len(steps) - 1 else 1
-        color = PASSING_COLOR if n in lit else None
+        color = EXPLAINED_COLOR if n in lit else None
         if not v:  # skipped in the right hand: the left hand alone keeps the melody line
             out.append((d, sym, [], [n + '4'], {'lh': color}))
             continue
@@ -437,12 +454,15 @@ def m_up_down(up, down, named=False):
 E['exercise-m7-diminished'] = ("Exercise: diminished, on Dm7", m_up_down(M7_DIM, M7_DIM[::-1]))
 E['exercise-m7-diatonic']   = ("Exercise: diatonic, on Dm7",   m_up_down(M7_DIA, M7_DIA[::-1]))
 E['exercise-m7-chromatic']  = ("Exercise: chromatic, on Dm7",  m_up_down(M7_CHR_UP, M7_CHR_DOWN))
-# The whole lesson in one figure, ascending (chromatic approaches) and descending (diatonic), plain.
-# Every block named, slash chords marking the inversion, as in the detail examples.
+# The whole lesson in one figure, ascending (chromatic approaches) and descending (diatonic). Every
+# block named, slash chords marking the inversion, as in the detail examples. Lit: only what the
+# paragraph above it names, descending "G7 on B, and Am7 on G and E"; the way up stays plain
+# (desk check of #92, 18-12-2026, ruling "Paragraph only").
 M7_CHR_UP_NAMED = [('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.C#m7','C#m7/B'),('C','Dm7/C')]
 M7_CHR_DOWN_NAMED = [('C','Dm7/C'),('B.G7','G7/B'),('A','Dm7/A'),('G.Am7','Am7/G'),('F','Dm7/F'),('E.Am7','Am7/E'),('D','Dm7')]
 E['m7-chromatic-up-down'] = ("Chromatic, on Dm7, ascending and descending",
-                             m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True))
+                             (lambda up, down: lit([up]) + lit([down], melodies={'B5','G5','E5'}))(
+                                 *m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True)))
 
 # ---- Course Part 3: harmonising a dominant 7th chord ------------------------------------------
 # G7, the 5 chord of the 2 5 1 in C, in G Mixolydian, built like Part 2: no bebop scale, the
@@ -468,14 +488,14 @@ D7 = {
  # voicing (D-F-G-B) a half step higher, an Ab7.
  'E.F#7': ['E5','C#5','A#4','F#4'], 'C.Ab7': ['C5','Ab4','Gb4','Eb4'],
 }
-def d_blk(d, sym, v, plain=False):
-    """A Part 3 block: blue when its melody note is a passing tone, unless `plain`."""
-    rh = D7[v]
-    return blk(d, sym, rh) + (BLUE if dom_passing(rh[0]) and not plain else BLACK,)
-def d_run(steps, dur, plain=False): return [d_blk(dur, sym, v, plain) for v, sym in steps]
-def d_group_bar(steps, plain=False):
+def d_blk(d, sym, v, plain=True):
+    """A Part 3 block, black: a figure lights what its text explains with `dom_hl` or `lit`.
+    `plain` is kept for existing callers and changes nothing."""
+    return blk(d, sym, D7[v]) + (BLACK,)
+def d_run(steps, dur, plain=True): return [d_blk(dur, sym, v) for v, sym in steps]
+def d_group_bar(steps, plain=True):
     """One group of 7 in a bar: six eighth notes, then the seventh note held for the last beat."""
-    return d_run(steps[:-1], 1, plain) + d_run(steps[-1:], 2, plain)
+    return d_run(steps[:-1], 1) + d_run(steps[-1:], 2)
 
 # The G7 block on its own, a whole note: melody G on top, G-B-D-F-G, the melody doubled an octave
 # lower (on one treble staff, like the C6 basic shape and the Dm7 block).
@@ -486,17 +506,17 @@ E['dom7-positions'] = ("G7 in every position", [
  [ex_blk(None, D7['G'], 8)]])
 
 # The group of 7, melody only, from the G above middle C: ascending to the seventh, then
-# descending from it. Passing tones in blue.
+# descending from it. Plain.
 DOM_GROUP = ['G4','A4','B4','C5','D5','E5','F5']
 def dom_melody_bar(ns, sym=None):
-    return [(2 if i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLUE if dom_passing(n) else BLACK)
+    return [(2 if i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLACK)
             for i, n in enumerate(ns)]
 # The G Mixolydian mode on its own, G4 to F5: note heads only, all seven notes in one bar.
 E['dom7-mixolydian'] = ("The G Mixolydian mode", [[(2, None, [n], [], BLACK) for n in DOM_GROUP]])
 # The group of 7 sorted into its two kinds of note: the G7 chord tones (green) and the passing
 # tones (blue). Note heads only; the caption names the colours.
 E['dom7-group-tones'] = ("Chord tones and passing tones of G7", [[
-    (2, None, [n], [], {'rh': [PASSING_COLOR if dom_passing(n) else CHORD], 'lh': None}) for n in DOM_GROUP]])
+    (2, None, [n], [], {'rh': [EXPLAINED_COLOR if dom_passing(n) else CHORD], 'lh': None}) for n in DOM_GROUP]])
 STEMLESS.update({'dom7-mixolydian': 7, 'dom7-group-tones': 7})
 DOM_UP_DOWN = [dom_melody_bar(DOM_GROUP, 'G7'), dom_melody_bar(DOM_GROUP[::-1])]
 E['dom7-group-of-7'] = ("The G Mixolydian group of 7", DOM_UP_DOWN)
@@ -519,7 +539,8 @@ E['exercise-dom7-group-chord-tones'] = ("Exercise: G Mixolydian group of 7 in th
  dom_lh_bar(DOM_GROUP, 'G7'), dom_lh_bar(DOM_GROUP[::-1])])
 
 DOM_DIM = [('G','G7'),('A.dim','D7b9'),('B','G7'),('C.dim','D7b9'),('D','G7'),('E.dim','Gdim7'),('F','G7')]
-E['dom7-diminished'] = ("Diminished, on G7", [d_group_bar(DOM_DIM)])
+# "D7b9 on A and C and G dim7 on E": those three blocks are lit (desk check of #92, 18-12-2026).
+E['dom7-diminished'] = ("Diminished, on G7", lit([d_group_bar(DOM_DIM)], melodies={'A4','C5','E5'}))
 # The dominant resolving, its bass written out: the left hand plays the roots, single notes D3 to
 # G2, under the rootless D7(b9) and the G7 it resolves to.
 E['detail-dom7-dominant'] = ("D7(b9) resolving to G7", [
@@ -536,11 +557,11 @@ E['detail-dom7-gdim-g7'] = ("G dim7 and its G7 target", [
 # note numbered as a degree of the mode, and a bracket from G to D marks the fifth between them.
 E['dom7-mixolydian-dm7'] = ("Dm7 on the fifth degree of G Mixolydian", [[
     (2, 'Dm7' if n == 'D5' else None, ['C6','A5','F5','D5'] if n == 'D5' else [n], [],
-     degree(i, {'rh': [PASSING_COLOR] * 4, 'lh': None} if n == 'D5' else BLACK))
+     degree(i, {'rh': [EXPLAINED_COLOR] * 4, 'lh': None} if n == 'D5' else BLACK))
     for i, n in enumerate(DOM_GROUP)]])
 # The diatonic seventh chords of C major, note heads only, Dm7 highlighted on the second degree.
 E['dom7-c-diatonic'] = ("The diatonic seventh chords of C major, Dm7 on the second degree", [[
-    (2, sym, ns, [], degree(i, {'rh': [PASSING_COLOR] * 4, 'lh': None} if sym == 'Dm7' else BLACK))
+    (2, sym, ns, [], degree(i, {'rh': [EXPLAINED_COLOR] * 4, 'lh': None} if sym == 'Dm7' else BLACK))
     for i, (sym, ns) in enumerate(C_DIATONIC)]])
 BRACKETS.update({'dom7-mixolydian-dm7': [(0, 4)], 'dom7-c-diatonic': [(0, 1)]})
 STEMLESS.update({'dom7-mixolydian-dm7': 7, 'dom7-c-diatonic': 7})
@@ -554,7 +575,7 @@ def dom_hl(steps, lit):
     out = []
     for i, (v, sym, n) in enumerate(steps):
         d = 2 if i == len(steps) - 1 else 1
-        color = PASSING_COLOR if n[:-1] in lit else None
+        color = EXPLAINED_COLOR if n[:-1] in lit else None
         if not v:  # skipped in the right hand: the left hand alone keeps the melody line
             out.append((d, sym, [], [oct_down(n)], {'lh': color}))
             continue
@@ -589,10 +610,13 @@ def d_up_down(up, down, named=False):
 E['exercise-dom7-diminished'] = ("Exercise: diminished, on G7", d_up_down(DOM_DIM, DOM_DIM[::-1]))
 E['exercise-dom7-diatonic']   = ("Exercise: diatonic, on G7",   d_up_down(DOM_DIA, DOM_DIA[::-1]))
 E['exercise-dom7-chromatic']  = ("Exercise: chromatic, on G7",  d_up_down(DOM_CHR_UP, DOM_CHR_DOWN))
-# The whole lesson in one figure, ascending and descending, plain. Every block named, slash
-# chords marking the inversion, as in the detail examples.
+# The whole lesson in one figure, ascending and descending. Every block named, slash chords marking
+# the inversion, as in the detail examples. Lit: only what the paragraph above it names, "ascending,
+# Dm7 on A and C; descending, C6 on E and Dm7 on A"; F#7/E and Ab7/C stay plain (desk check of #92,
+# 18-12-2026, ruling "Paragraph only").
 E['dom7-chromatic-ascending-descending'] = ("Chromatic, on G7, ascending and descending",
-                               d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True))
+                               (lambda up, down: lit([up], melodies={'A4','C5'}) + lit([down], melodies={'E5','A4'}))(
+                                   *d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True)))
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
 import os, subprocess

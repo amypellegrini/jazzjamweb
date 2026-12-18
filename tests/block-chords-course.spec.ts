@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 const BASE = "/courses/block-chords/";
 
 // Part 1 is the block chords article cut into lessons, each ending on its exercise, behind a
 // landing page at BASE; Part 2 carries on from it with the minor 7th chord, and Part 3 with the
 // dominant 7th. firstExample pins the
-// course-wide example numbering, which the lessons continue (lesson 6's text refers back to
-// "Example 16" in lesson 5).
+// course-wide example numbering, which the lessons continue.
 const lessons = [
   {
     path: `${BASE}building-block-chords/`,
@@ -807,6 +807,89 @@ test.describe("Block chords course wording", () => {
       expect(text.match(/\btunes?\b/gi) ?? []).toEqual([]);
     });
   }
+
+  // Direction is always "ascending" or "descending": never "up and down", "coming down", "going
+  // up", "a half step up" and the like, in the text, exercise titles, captions or alt text
+  // (docs/course-style-guide.md; sign-off 18-12-2026 on amypellegrini/jazzjamweb#92, no exceptions).
+  // "Lines up with the beat" is not a direction, and the one use of "up" that stays.
+  for (const path of [BASE, ...lessons.map((l) => l.path)]) {
+    test(`names direction only as ascending or descending on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await page.locator("nav.course-index details").evaluateAll((all) =>
+        all.forEach((d) => ((d as HTMLDetailsElement).open = true)),
+      );
+      await page.locator("details.exercise").evaluateAll((all) =>
+        all.forEach((d) => ((d as HTMLDetailsElement).open = true)),
+      );
+      const text = await page.locator("body").innerText();
+      // A score's <img> is inlined as an SVG whose aria-label carries the alt text.
+      const alts = await page
+        .locator("article figure img[alt], article figure [aria-label]")
+        .evaluateAll((all) => all.map((el) => el.getAttribute("alt") ?? el.getAttribute("aria-label") ?? ""));
+      const offending = [text, ...alts]
+        .flatMap((t) => t.replace(/\s+/g, " ").replace(/\blines up with\b/g, "").match(/[^.;:]*\b(?:up|down|upwards?|downwards?)\b[^.;:]*/gi) ?? [])
+        .map((t) => t.trim());
+      expect(offending).toEqual([]);
+    });
+  }
+
+  // The course data's exercise and drill titles too, wherever they are shown.
+  test("names direction only as ascending or descending in the course data", () => {
+    const data = readFileSync("src/courses/block-chords/block-chords.11tydata.json", "utf8");
+    const strings = [...data.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(([, s]) => s);
+    expect(strings.filter((s) => /\b(?:up|down|upwards?|downwards?)\b/i.test(s))).toEqual([]);
+  });
+
+  // The sheet music shows what is highlighted; no caption or alt text says so
+  // (docs/course-style-guide.md, sign-off 18-12-2026 on amypellegrini/jazzjamweb#92).
+  for (const path of [BASE, ...lessons.map((l) => l.path)]) {
+    test(`never says what is highlighted in a caption or alt text on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const said = /highlight|in blue|in green/i;
+      const captions = await page.locator("article figcaption").allTextContents();
+      // A score's <img> is inlined as an SVG whose aria-label carries the alt text.
+      const alts = await page
+        .locator("article figure img[alt], article figure [aria-label]")
+        .evaluateAll((all) => all.map((el) => el.getAttribute("alt") ?? el.getAttribute("aria-label") ?? ""));
+      const offending = [...captions, ...alts].map((t) => t.replace(/\s+/g, " ").trim()).filter((t) => said.test(t));
+      expect(offending).toEqual([]);
+    });
+  }
+});
+
+// A caption bolds, in the blue of the sheet music, exactly the chords its figure lights: those the
+// lesson text explains (docs/course-style-guide.md; unit/sheet-music/figure-colours.test.mjs pins
+// the sheet music side). A plain figure's caption bolds nothing in that blue.
+test.describe("Block chords course explained chords", () => {
+  const explained: Record<string, string[]> = {
+    "diminished.mp3": ["G7♭9"],
+    "rootless-major-ninth.mp3": ["rootless Cmaj9"],
+    "dominant-seventh.mp3": ["rootless Cmaj9", "G7", "G7♭9"],
+    "chromatic.mp3": ["G♯m7", "Am7", "B6", "C6"],
+    "chromatic-descending.mp3": ["B♭m7/A♭", "Am7/G", "B♭m7/F", "Am7/E"],
+    "two-five-one.mp3": ["C♯m7", "Dm7"],
+    "two-five-one-descending.mp3": ["C6/G", "D♭6/A♭"],
+    "m7-dorian-am7.mp3": ["Am7 (A–C–E–G)"],
+    "m7-c-diatonic.mp3": ["Am7"],
+    "m7-group-am7.mp3": ["Am7"],
+    "m7-group-g7.mp3": ["G7"],
+    "dom7-mixolydian-dm7.mp3": ["Dm7 (D–F–A–C)"],
+    "dom7-c-diatonic.mp3": ["Dm7"],
+    "dom7-group-dm7.mp3": ["Dm7"],
+    "dom7-group-c6.mp3": ["C6"],
+  };
+  for (const path of lessons.map((l) => l.path)) {
+    test(`bolds only the explained chords in the captions on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const figures = await page.locator("article figure:has(audio)").evaluateAll((all) =>
+        all.map((fig) => ({
+          audio: (fig.querySelector("audio")?.getAttribute("src") ?? "").split("/").pop() ?? "",
+          bold: [...fig.querySelectorAll("figcaption .explained")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim()),
+        })),
+      );
+      for (const { audio, bold } of figures) expect(bold, audio).toEqual(explained[audio] ?? []);
+    });
+  }
 });
 
 test.describe("Block chords course lesson 1", () => {
@@ -865,6 +948,57 @@ test.describe("Block chords course lesson 1", () => {
     );
     expect(overflow).toBe(false);
   });
+});
+
+// Descending, the A-flat passing tone is named for the C6/G it approaches, on the page itself
+// rather than by an example on another lesson's page (amypellegrini/jazzjamweb#92).
+test.describe("Block chords course lesson 6", () => {
+  const path = `${BASE}two-five-one-passing-tones/`;
+
+  test("names the falling A-flat chord without pointing to another lesson", async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator("article > p", { hasText: "Descending the scale" })).toHaveText(
+      "Descending the scale, the G♯/A♭ chromatic passing tone approaches the upcoming C6/G as D♭6/A♭ (or Am7/G as B♭m7/A♭).",
+      { useInnerText: true },
+    );
+    await expect(page.locator("article")).not.toContainText("Example 16");
+  });
+
+  test("captions the falling example with C6/G and D♭6/A♭", async ({ page }) => {
+    await page.goto(path);
+    const fig = page.locator("article figure", {
+      has: page.locator('audio[src$="/two-five-one-descending.mp3"]'),
+    });
+    await expect(fig.locator("figcaption")).toContainText("C6/G on G");
+    await expect(fig.locator("figcaption")).toContainText("D♭6/A♭ on A♭");
+    await expect(fig.locator("figcaption")).not.toContainText("B♭m7");
+    // The page inlines the score's SVG in place of its <img>, the alt text becoming its label.
+    const alt = await fig.locator(".score svg").getAttribute("aria-label");
+    expect(alt).toContain("C6 over G on G");
+    expect(alt).toContain("D flat 6 over A flat on A flat");
+    expect(alt).not.toContain("B flat minor seventh");
+  });
+
+  // Highlighting marks only the chords the text explains, never every passing tone. The caption
+  // names those chords but never says they are highlighted; the sheet music shows it
+  // (amypellegrini/jazzjamweb#92, sign-offs 17-12-2026 and 18-12-2026).
+  for (const { audio, chords, ending } of [
+    { audio: "two-five-one.mp3", chords: ["C♯m7", "Dm7"], ending: "Dm7 on A." },
+    { audio: "two-five-one-descending.mp3", chords: ["C6/G", "D♭6/A♭"], ending: "D♭6/A♭ on A♭." },
+  ]) {
+    test(`captions ${audio.replace(".mp3", "")} with only its highlighted chords`, async ({ page }) => {
+      await page.goto(path);
+      const fig = page.locator("article figure", {
+        has: page.locator(`audio[src$="/${audio}"]`),
+      });
+      const caption = fig.locator("figcaption");
+      await expect(caption.locator(".explained")).toHaveText(chords);
+      expect((await caption.innerText()).trim().endsWith(ending)).toBe(true);
+      await expect(caption).not.toContainText(/highlighted|in blue/i);
+      await expect(caption).not.toContainText("Coming down");
+      expect(await fig.locator(".score svg").getAttribute("aria-label")).not.toMatch(/highlighted|in blue/i);
+    });
+  }
 });
 
 test.describe("Block chords course landing page", () => {
@@ -1217,6 +1351,19 @@ test.describe("Block chords course header", () => {
         const title = (await page.locator("h1").boundingBox())!;
         expect(Math.abs(logo.x - title.x), path).toBeLessThanOrEqual(1);
       }
+    });
+  }
+});
+
+test.describe("Retired block chords article", () => {
+  for (const path of ["/articles/block-chords/", "/articles/block-chords"]) {
+    test(`${path} redirects permanently to the course`, async ({ page, request }) => {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status()).toBe(301);
+      expect(response.headers()["location"]).toBe(BASE);
+
+      await page.goto(path);
+      await expect(page).toHaveURL(new RegExp(`${BASE}$`));
     });
   }
 });

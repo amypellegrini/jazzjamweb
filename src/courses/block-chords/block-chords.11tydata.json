@@ -138,18 +138,18 @@
       "part": 4
     },
     {
-      "url": "/courses/block-chords/two-five-one-groups-of-7/",
-      "slug": "two-five-one-groups-of-7",
-      "title": "Connecting the groups of 7",
+      "url": "/courses/block-chords/two-five-one-scales/",
+      "slug": "two-five-one-scales",
+      "title": "The 2 5 1 scales",
       "exampleStart": 58,
       "exerciseStart": 17,
       "part": 4
     },
     {
-      "url": "/courses/block-chords/two-five-one-diminished-passing-tones/",
-      "slug": "two-five-one-diminished-passing-tones",
-      "title": "Diminished passing tones on a 2 5 1",
-      "exampleStart": 60,
+      "url": "/courses/block-chords/two-five-one-chromatic-passing-tones/",
+      "slug": "two-five-one-chromatic-passing-tones",
+      "title": "Chromatic passing tones on a 2 5 1",
+      "exampleStart": 59,
       "exerciseStart": 18,
       "part": 4
     },
@@ -157,16 +157,8 @@
       "url": "/courses/block-chords/two-five-one-diatonic-passing-tones/",
       "slug": "two-five-one-diatonic-passing-tones",
       "title": "Diatonic passing tones on a 2 5 1",
-      "exampleStart": 61,
+      "exampleStart": 60,
       "exerciseStart": 19,
-      "part": 4
-    },
-    {
-      "url": "/courses/block-chords/two-five-one-chromatic-passing-tones/",
-      "slug": "two-five-one-chromatic-passing-tones",
-      "title": "Chromatic passing tones on a 2 5 1",
-      "exampleStart": 62,
-      "exerciseStart": 20,
       "part": 4
     }
   ],
@@ -332,34 +324,28 @@
       "lesson": "dominant-seventh-chromatic-passing-tones"
     },
     {
-      "id": "block-chords/exercise-progression-positions",
+      "id": "block-chords/exercise-progression-chord-tones",
       "number": 17,
       "title": "Preparation for block chords in a 2 5 1",
       "lesson": "two-five-one-block-chords"
     },
     {
-      "id": "block-chords/exercise-progression-chord-tones",
+      "id": "block-chords/exercise-progression-scales",
       "number": 18,
-      "title": "2 5 1 lines with blocks on chord tones",
-      "lesson": "two-five-one-groups-of-7"
+      "title": "2 5 1 scales in the left hand, blocks on chord tones",
+      "lesson": "two-five-one-scales"
     },
     {
-      "id": "block-chords/exercise-progression-diminished",
+      "id": "block-chords/exercise-progression-chromatic",
       "number": 19,
-      "title": "Diminished passing tones on a 2 5 1, ascending and descending",
-      "lesson": "two-five-one-diminished-passing-tones"
+      "title": "Chromatic passing tones on a 2 5 1, ascending",
+      "lesson": "two-five-one-chromatic-passing-tones"
     },
     {
       "id": "block-chords/exercise-progression-diatonic",
       "number": 20,
-      "title": "Diatonic passing tones on a 2 5 1, ascending and descending",
+      "title": "Diatonic passing tones on a 2 5 1, ascending",
       "lesson": "two-five-one-diatonic-passing-tones"
-    },
-    {
-      "id": "block-chords/exercise-progression-chromatic",
-      "number": 21,
-      "title": "Chromatic passing tones on a 2 5 1, ascending and descending",
-      "lesson": "two-five-one-chromatic-passing-tones"
     }
   ]
 }

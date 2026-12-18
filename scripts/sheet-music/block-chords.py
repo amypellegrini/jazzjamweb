@@ -123,23 +123,27 @@ E['c6-positions']=("C6 in every position",[
  [ex_blk('C6', C6_POS['C'])] + [ex_blk(None, C6_POS[n]) for n in 'EGA'],
  [ex_blk(None, C6_POS[n]) for n in ["C'", 'A', 'G', 'E']],
  [ex_blk(None, C6_POS['C'], 8)]])
-E['diminished']=("Diminished",[[
+# Lesson 3's text is about the passing tones themselves: "whenever the melody hits a passing tone,
+# voice it as G7b9", so every G7b9 is lit (desk check of amypellegrini/jazzjamweb#92, 18-12-2026).
+E['diminished']=("Diminished",lit([[
  blk(1,'C6',['C5','A4','G4','E4']), blk(1,'G7b9',['D5','B4','Ab4','F4']),
  blk(1,'C6',['E5','C5','A4','G4']), blk(1,'G7b9',['F5','D5','B4','Ab4']),
  blk(1,'C6',['G5','E5','C5','A4']), blk(1,'G7b9',['Ab5','F5','D5','B4']),
  blk(1,'C6',['A5','G5','E5','C5']), blk(1,'G7b9',['B5','Ab5','F5','D5'])],
- [blk(8,'C6',['C6','A5','G5','E5'])]])
-E['rootless-major-ninth']=("Rootless major ninth",[[
+ [blk(8,'C6',['C6','A5','G5','E5'])]], {'G7b9'}))
+# "On D the block is voiced D-E-G-B-D, and on B it is voiced B-D-E-G-B": the two Cmaj9 are lit.
+E['rootless-major-ninth']=("Rootless major ninth",lit([[
  blk(2,'C6',['C5','A4','G4','E4']), blk(2,'Cmaj9',['D5','B4','G4','E4']),
  blk(2,'C6',['E5','C5','A4','G4']), blk(2,None,['G5','E5','C5','A4'])],
  [blk(2,None,['A5','G5','E5','C5']), blk(2,'Cmaj9',['B5','G5','E5','D5']),
- blk(4,'C6',['C6','A5','G5','E5'])]])
-E['dominant-seventh']=("Dominant seventh",[[
+ blk(4,'C6',['C6','A5','G5','E5'])]], {'Cmaj9'}))
+# "Rootless Cmaj9 on D and B, and G7 on F. Keep the A-flat [...] harmonised as G7b9": those four.
+E['dominant-seventh']=("Dominant seventh",lit([[
  blk(1,'C6',['C5','A4','G4','E4']), blk(1,'Cmaj9',['D5','B4','G4','E4']),
  blk(1,'C6',['E5','C5','A4','G4']), blk(1,'G7',['F5','D5','B4','G4']),
  blk(1,'C6',['G5','E5','C5','A4']), blk(1,'G7b9',['Ab5','F5','D5','B4']),
  blk(1,'C6',['A5','G5','E5','C5']), blk(1,'Cmaj9',['B5','G5','E5','D5'])],
- [blk(8,'C6',['C6','A5','G5','E5'])]])
+ [blk(8,'C6',['C6','A5','G5','E5'])]], melodies={'D5','F5','Ab5','B5'}))
 # The text explains each approach: "G#m7 into Am7 and B6 into C6", so only those four blocks are lit.
 E['chromatic']=("Chromatic",lit([[
  blk(1,'C6',['C5','A4','G4','E4']), blk(1,'Cmaj9',['D5','B4','G4','E4']),
@@ -203,10 +207,12 @@ E['two-five-one-descending']=("2 5 1 passing tones, descending",
 # notes. Spelled chords (no melody) sit in the right hand alone; blocks keep the left-hand doubling.
 def chord(d, sym, notes_, opts=BLACK): return (d, sym, notes_, [], opts)
 # Barry Harris's sixth-diminished scale (the C major bebop scale), melody only: in eighth notes the
-# C6 chord tones fall on the beat and the passing tones on the offbeats. Plain.
-E['sixth-diminished-scale'] = ("The sixth-diminished scale", [
+# C6 chord tones fall on the beat and the passing tones on the offbeats. The text is about those
+# passing tones, "D, F, A-flat and B", so they are lit (desk check of #92, 18-12-2026).
+E['sixth-diminished-scale'] = ("The sixth-diminished scale", lit([
  [(1, 'C6' if n == 'C4' else None, [n], [])
-  for n in ['C4','D4','E4','F4','G4','Ab4','A4','B4']], [chord(8, None, ['C5'])]])  # from middle C
+  for n in ['C4','D4','E4','F4','G4','Ab4','A4','B4']], [chord(8, None, ['C5'])]],  # from middle C
+ melodies={'D4','F4','Ab4','B4'}))
 # Building up: the whole scale in the left hand, an octave below where the melody will be, and the
 # right hand adding the C6 block only on the chord tones (rests on the passing tones).
 def lh_only(n): return (1, None, [], [n], BLACK)
@@ -364,7 +370,8 @@ E['exercise-m7-group-chord-tones'] = ("Exercise: group of 7 in the left hand", [
  m_lh_bar(M7_GROUP, 'Dm7'), m_lh_bar(M7_GROUP[::-1])])
 
 M7_DIM = [('D','Dm7'),('E.dim','A7b9'),('F','Dm7'),('G.dim','A7b9'),('A','Dm7'),('B.dim','Ddim7'),('C','Dm7')]
-E['m7-diminished'] = ("Diminished, on Dm7", [group_bar(M7_DIM)])
+# "A7b9 on E and G and D dim7 on B": those three blocks are lit (desk check of #92, 18-12-2026).
+E['m7-diminished'] = ("Diminished, on Dm7", lit([group_bar(M7_DIM)], melodies={'E5','G5','B5'}))
 # The dominant-tonic resolution with its bass written out: the left hand plays the roots, single
 # notes A2 to D3, under the rootless A7(b9) and the Dm7 it resolves to.
 E['detail-m7-dominant-tonic'] = ("A7(b9) resolving to Dm7", [
@@ -447,12 +454,14 @@ def m_up_down(up, down, named=False):
 E['exercise-m7-diminished'] = ("Exercise: diminished, on Dm7", m_up_down(M7_DIM, M7_DIM[::-1]))
 E['exercise-m7-diatonic']   = ("Exercise: diatonic, on Dm7",   m_up_down(M7_DIA, M7_DIA[::-1]))
 E['exercise-m7-chromatic']  = ("Exercise: chromatic, on Dm7",  m_up_down(M7_CHR_UP, M7_CHR_DOWN))
-# The whole lesson in one figure, ascending (chromatic approaches) and descending (diatonic), plain.
-# Every block named, slash chords marking the inversion, as in the detail examples.
+# The whole lesson in one figure, ascending (chromatic approaches) and descending (diatonic). Every
+# block named, slash chords marking the inversion, as in the detail examples. Lit: the passing tones
+# E, G and B both ways, whose voicings the lesson explains ("G7 on B, and Am7 on G and E" descending;
+# C#m7/E, Am7/G and C#m7/B ascending; desk check of #92, 18-12-2026).
 M7_CHR_UP_NAMED = [('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.C#m7','C#m7/B'),('C','Dm7/C')]
 M7_CHR_DOWN_NAMED = [('C','Dm7/C'),('B.G7','G7/B'),('A','Dm7/A'),('G.Am7','Am7/G'),('F','Dm7/F'),('E.Am7','Am7/E'),('D','Dm7')]
 E['m7-chromatic-up-down'] = ("Chromatic, on Dm7, ascending and descending",
-                             m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True))
+                             lit(m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True), melodies={'E5','G5','B5'}))
 
 # ---- Course Part 3: harmonising a dominant 7th chord ------------------------------------------
 # G7, the 5 chord of the 2 5 1 in C, in G Mixolydian, built like Part 2: no bebop scale, the
@@ -529,7 +538,8 @@ E['exercise-dom7-group-chord-tones'] = ("Exercise: G Mixolydian group of 7 in th
  dom_lh_bar(DOM_GROUP, 'G7'), dom_lh_bar(DOM_GROUP[::-1])])
 
 DOM_DIM = [('G','G7'),('A.dim','D7b9'),('B','G7'),('C.dim','D7b9'),('D','G7'),('E.dim','Gdim7'),('F','G7')]
-E['dom7-diminished'] = ("Diminished, on G7", [d_group_bar(DOM_DIM)])
+# "D7b9 on A and C and G dim7 on E": those three blocks are lit (desk check of #92, 18-12-2026).
+E['dom7-diminished'] = ("Diminished, on G7", lit([d_group_bar(DOM_DIM)], melodies={'A4','C5','E5'}))
 # The dominant resolving, its bass written out: the left hand plays the roots, single notes D3 to
 # G2, under the rootless D7(b9) and the G7 it resolves to.
 E['detail-dom7-dominant'] = ("D7(b9) resolving to G7", [
@@ -599,10 +609,12 @@ def d_up_down(up, down, named=False):
 E['exercise-dom7-diminished'] = ("Exercise: diminished, on G7", d_up_down(DOM_DIM, DOM_DIM[::-1]))
 E['exercise-dom7-diatonic']   = ("Exercise: diatonic, on G7",   d_up_down(DOM_DIA, DOM_DIA[::-1]))
 E['exercise-dom7-chromatic']  = ("Exercise: chromatic, on G7",  d_up_down(DOM_CHR_UP, DOM_CHR_DOWN))
-# The whole lesson in one figure, ascending and descending, plain. Every block named, slash
-# chords marking the inversion, as in the detail examples.
+# The whole lesson in one figure, ascending and descending. Every block named, slash chords marking
+# the inversion, as in the detail examples. Lit: the passing tones A, C and E both ways, whose
+# voicings the lesson explains ("ascending, Dm7 on A and C; descending, C6 on E and Dm7 on A", with
+# F#7/E and Ab7/C before it; desk check of #92, 18-12-2026).
 E['dom7-chromatic-ascending-descending'] = ("Chromatic, on G7, ascending and descending",
-                               d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True))
+                               lit(d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True), melodies={'A4','C5','E5'}))
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
 import os, subprocess

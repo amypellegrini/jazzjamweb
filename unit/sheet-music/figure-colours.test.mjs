@@ -1,23 +1,34 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { allExamples, needsPython } from "./probe.mjs";
 
 // Every example is drawn plain unless its lesson text explains particular notes or chords; only
 // those are coloured (docs/course-style-guide.md, "Highlight only what the text explains";
-// amypellegrini/jazzjamweb#92, sign-offs 17-12-2026 and 18-12-2026). Each coloured block is listed
+// amypellegrini/jazzjamweb#92, sign-offs 17-12-2026 and 18-12-2026, desk check 18-12-2026). Each coloured block is listed
 // here as [melody note, chord symbol], in order, with the lesson text that explains it; every
 // example not listed must be entirely black. The PR body of #163 carries the same table.
 const coloured = {
   // Lesson 1: the build-up steps, each in the colour its caption and label give it.
   "basic-shape": [["C5", "C6"], ["C5", null], ["C5", null]],
   "basic-shape-from-below": [["C4", "C6"], ["A4", null], ["C5", null]],
+  // Lesson 2 (desk check 18-12-2026): "the four passing tones (D, F, A♭ and B) fall on the upbeat".
+  "sixth-diminished-scale": [["D4", null], ["F4", null], ["Ab4", null], ["B4", null]],
   // Lesson 3: C6 and G7♭9, and each scale note in the colour of the chord it belongs to.
   "detail-c6-bdim7": [
     ["A4", "C6"], ["B4", "G7b9"],
     ["C4", null], ["D4", null], ["E4", null], ["F4", null], ["G4", null], ["Ab4", null], ["A4", null], ["B4", null],
   ],
+  // Lesson 3 (desk check 18-12-2026): "whenever the melody hits a passing tone, voice it as G7♭9".
+  diminished: [["D5", "G7b9"], ["F5", "G7b9"], ["Ab5", "G7b9"], ["B5", "G7b9"]],
   // Lesson 4: "Drop the root from Cmaj9": the root C, in red.
   "detail-rootless": [["D5", "Cmaj9"]],
+  // Lesson 4 (desk check 18-12-2026): "on D the block is voiced D–E–G–B–D, and on B it is voiced B–D–E–G–B".
+  "rootless-major-ninth": [["D5", "Cmaj9"], ["B5", "Cmaj9"]],
+  // Lesson 4 (desk check 18-12-2026): "rootless Cmaj9 on D and B, and G7 on F. Keep the A♭ […] harmonised as G7♭9".
+  "dominant-seventh": [["D5", "Cmaj9"], ["F5", "G7"], ["Ab5", "G7b9"], ["B5", "Cmaj9"]],
   // Lesson 5: "G♯m7 into Am7 and B6 into C6"; descending, B♭m7/A♭ into Am7/G and B♭m7/F into Am7/E.
   chromatic: [["G#5", "G#m7"], ["A5", "Am7"], ["B5", "B6"], ["C6", "C6"]],
   "chromatic-descending": [["Ab5", "Bbm7/Ab"], ["G5", "Am7/G"], ["F5", "Bbm7/F"], ["E5", "Am7/E"]],
@@ -26,6 +37,12 @@ const coloured = {
   "two-five-one-descending": [["Ab5", "Db6/Ab"], ["G5", "C6/G"]],
   // Part 2: chord tones against passing tones; the notes D°7 and Dm7 share; Am7 on the fifth
   // degree and in C major; the notes Dm7 and Am7 share; Am7 on E and G; G7 on B.
+  // Desk check 18-12-2026: "A7♭9 on E and G and D°7 on B"; descending, "G7 on B, and Am7 on G and E",
+  // with the ascending approaches the lesson explains before it (C♯m7/E, Am7/G, C♯m7/B).
+  "m7-diminished": [["E5", "A7b9"], ["G5", "A7b9"], ["B5", "Ddim7"]],
+  "m7-chromatic-up-down": [
+    ["E5", "C#m7/E"], ["G5", "Am7/G"], ["B5", "C#m7/B"], ["B5", "G7/B"], ["G5", "Am7/G"], ["E5", "Am7/E"],
+  ],
   "m7-group-tones": [["D4", null], ["E4", null], ["F4", null], ["G4", null], ["A4", null], ["B4", null], ["C5", null]],
   "detail-m7-ddim-dm7": [["B4", "Ddim7"], ["C5", "Dm7"]],
   "m7-dorian-am7": [["G5", "Am7"]],
@@ -34,6 +51,12 @@ const coloured = {
   "m7-group-am7": [["E5", "Am7/E"], ["G5", "Am7/G"]],
   "m7-group-g7": [["B5", "G7/B"]],
   // Part 3: the same, on G7.
+  // Desk check 18-12-2026: "D7♭9 on A and C and G°7 on E"; "ascending, Dm7 on A and C; descending,
+  // C6 on E and Dm7 on A", with the approaches the lesson explains before it (F♯7/E, A♭7/C).
+  "dom7-diminished": [["A4", "D7b9"], ["C5", "D7b9"], ["E5", "Gdim7"]],
+  "dom7-chromatic-ascending-descending": [
+    ["A4", "Dm7/A"], ["C5", "Dm7/C"], ["E5", "F#7/E"], ["E5", "C6/E"], ["C5", "Ab7/C"], ["A4", "Dm7/A"],
+  ],
   "dom7-group-tones": [["G4", null], ["A4", null], ["B4", null], ["C5", null], ["D5", null], ["E5", null], ["F5", null]],
   "detail-dom7-gdim-g7": [["E5", "Gdim7"], ["F5", "G7"]],
   "dom7-mixolydian-dm7": [["C6", "Dm7"]],
@@ -57,11 +80,31 @@ test("colours only the blocks the lesson text explains; every other example is p
 // The approach chords are lit as whole blocks, both hands, like the Lesson 6 figures.
 test("lights an explained chord in both hands", needsPython, () => {
   const examples = allExamples();
-  for (const key of ["chromatic", "chromatic-descending", "two-five-one", "two-five-one-descending"]) {
+  for (const key of [
+    "chromatic", "chromatic-descending", "two-five-one", "two-five-one-descending",
+    "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
+    "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
+  ]) {
     for (const [melody, symbol, rh, lh] of examples[key].blocks) {
       if (coloured[key].some(([m, s]) => m === melody && s === symbol)) {
         assert.ok(rh.every(Boolean) && lh, `${key}: ${symbol} on ${melody}`);
       }
     }
+  }
+});
+
+// The desk check of 18-12-2026 re-coloured only the eight figures above it names; every other
+// figure must build exactly the MusicXML, colours included, it was rendered with at 8dee1ff.
+const atDeskCheck = JSON.parse(readFileSync(path.join(import.meta.dirname, "fixtures/figure-xml.json"), "utf8"));
+const recoloured = [
+  "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
+  "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
+];
+test("leaves every figure the desk check did not name exactly as it was", needsPython, () => {
+  const examples = allExamples();
+  const others = Object.keys(examples).filter((k) => !recoloured.includes(k)).sort();
+  assert.deepEqual(others, Object.keys(atDeskCheck).sort(), "every other figure is pinned");
+  for (const key of others) {
+    assert.equal(createHash("sha256").update(examples[key].xml).digest("hex"), atDeskCheck[key], key);
   }
 });

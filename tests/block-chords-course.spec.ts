@@ -860,6 +860,9 @@ test.describe("Block chords course wording", () => {
 // the sheet music side). A plain figure's caption bolds nothing in that blue.
 test.describe("Block chords course explained chords", () => {
   const explained: Record<string, string[]> = {
+    "diminished.mp3": ["G7♭9"],
+    "rootless-major-ninth.mp3": ["rootless Cmaj9"],
+    "dominant-seventh.mp3": ["rootless Cmaj9", "G7", "G7♭9"],
     "chromatic.mp3": ["G♯m7", "Am7", "B6", "C6"],
     "chromatic-descending.mp3": ["B♭m7/A♭", "Am7/G", "B♭m7/F", "Am7/E"],
     "two-five-one.mp3": ["C♯m7", "Dm7"],

@@ -805,6 +805,21 @@ test.describe("Block chords course wording", () => {
     });
   }
 
+  // The sheet music shows what is highlighted; no caption or alt text says so
+  // (docs/course-style-guide.md, sign-off 18-12-2026 on amypellegrini/jazzjamweb#92).
+  for (const path of [BASE, ...lessons.map((l) => l.path)]) {
+    test(`never says what is highlighted in a caption or alt text on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const said = /highlight|in blue|in green/i;
+      const captions = await page.locator("article figcaption").allTextContents();
+      // A score's <img> is inlined as an SVG whose aria-label carries the alt text.
+      const alts = await page
+        .locator("article figure img[alt], article figure [aria-label]")
+        .evaluateAll((all) => all.map((el) => el.getAttribute("alt") ?? el.getAttribute("aria-label") ?? ""));
+      const offending = [...captions, ...alts].map((t) => t.replace(/\s+/g, " ").trim()).filter((t) => said.test(t));
+      expect(offending).toEqual([]);
+    });
+  }
 });
 
 test.describe("Block chords course lesson 1", () => {

@@ -1,15 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { createHash } from "node:crypto";
 import { example, highlighted, needsPython, soundingNotes } from "./probe.mjs";
 
 // Lesson 6's rising 2 5 1, Example 20 on the lesson page (amypellegrini/jazzjamweb#92): the text
 // before it introduces C#m7 on the G-sharp passing tone, approaching Dm7. Only those two chords
 // are highlighted; the colour change leaves the notes, and so the audio, as committed.
 const key = "two-five-one";
-const committed = path.join(import.meta.dirname, `../../src/assets/articles/block-chords/${key}.musicxml`);
-const committedNotes = soundingNotes(readFileSync(committed, "utf8"));
+// The notes as the block chords article first committed them (3f644ed, before #92): a sha256 of
+// its MusicXML without chord symbols or colours, the same as its line in fixtures/figure-notes.json.
+const originalNotes = "a331c752f36c63980ab9f1996e35e4938dda6790dbd5cfb26b6ac839bb76cca3";
 
 test("highlights only the C#m7 and Dm7 blocks", needsPython, () => {
   const { blocks } = example(key);
@@ -19,6 +19,6 @@ test("highlights only the C#m7 and Dm7 blocks", needsPython, () => {
   }
 });
 
-test("keeps every note of the committed example, so its audio is unchanged", needsPython, () => {
-  assert.equal(soundingNotes(example(key).xml), committedNotes);
+test("keeps every note of the original example, so its audio is unchanged", needsPython, () => {
+  assert.equal(createHash("sha256").update(soundingNotes(example(key).xml)).digest("hex"), originalNotes);
 });

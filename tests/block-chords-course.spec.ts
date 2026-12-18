@@ -922,7 +922,7 @@ test.describe("Block chords course lesson 6", () => {
         has: page.locator(`audio[src$="/${audio}"]`),
       });
       const caption = fig.locator("figcaption");
-      await expect(caption.locator(".passing")).toHaveText(chords);
+      await expect(caption.locator(".explained")).toHaveText(chords);
       expect((await caption.innerText()).trim().endsWith(ending)).toBe(true);
       await expect(caption).not.toContainText(/highlighted|in blue/i);
       await expect(caption).not.toContainText("Coming down");

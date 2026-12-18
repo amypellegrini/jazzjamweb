@@ -598,117 +598,81 @@ E['dom7-chromatic-ascending-descending'] = ("Chromatic, on G7, ascending and des
                                d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True))
 
 # ---- Course Part 4: harmonising a 2 5 1 progression -------------------------------------------
-# Dm7, G7 and C6 together, each chord harmonised as its own part taught it: Dm7 on the D Dorian
-# group of 7 with Part 2's voicings (the M table), G7 on the G Mixolydian group of 7 with Part 3's
-# (the D7 table), and C6, the 1, as a C6 block from Part 1 (the V table). No voicing is new here.
-# The melody is one line through the progression, a bar a chord:
-#   line A: the Dm7 group descending from C to D, the G7 group ascending from G to F, then F
-#           resolving a half step to E, the third of C6 (C6/E);
-#   line B: the Dm7 group ascending from D to C, the G7 group descending from F to G, then G
-#           resolving a fourth higher to C (C6).
-# Each step is (melody, voicing key, symbol). Plain black throughout (owner ruling, 17-12-2026):
-# a block is coloured only where the lesson's text explains it, which is `lit`.
-def p_step(d, step, lit=()):
-    n, v, sym = step
-    table = V if v in V and n == 'C6' else M if n == 'Dm7' else D7
-    rh = table[v]
-    color = PASSING_COLOR if v in lit else None
-    return (d, sym, rh, [oct_down(rh[0])], {'rh': [color] * len(rh), 'lh': color})
-def p_bar(chord_, steps, lit=()):
-    """One bar of a 2 5 1 line: a group of 7 (six eighths, the seventh note held for a beat), or
-    the C6 block it resolves to as a whole note."""
-    if len(steps) == 1: return [p_step(8, (chord_, *steps[0]), lit)]
-    return [p_step(2 if i == len(steps) - 1 else 1, (chord_, *st), lit) for i, st in enumerate(steps)]
-def p_line(dm7, g7, c6, lit=(), named=True):
-    """A 2 5 1 line, three bars. Unless `named`, only each bar's first block carries its symbol."""
-    bars = [p_bar('Dm7', dm7, lit), p_bar('G7', g7, lit), p_bar('C6', c6, lit)]
-    if named: return bars
-    return [[c if j == 0 else (c[0], None, *c[2:]) for j, c in enumerate(bar)] for bar in bars]
-# C6, the 1: E on top after line A (E-G-A-C-E), C on top after line B (C-E-G-A-C), as in Part 1.
-C6_AFTER_A, C6_AFTER_B = [('E', 'C6/E')], [('C', 'C6')]
+# Dm7, G7 and C6 together, always ascending, each chord as its own part taught it and in the same
+# register: Dm7 with Part 2's voicings (the M table, melody D5 to C6), G7 with Part 3's (the D7
+# table, melody G4 to F5) and C6, the 1, with Part 1's (the V table, melody C5 to the top C6).
+# Each chord's run starts from its root, and no voicing is new here.
+# One bar a chord, then the top C held: the Dm7 bar, the G7 bar, the C6 bar and C' as a whole note.
+def p_final(named): return [(8, 'C6' if named else None, V["C'"], [oct_down(V["C'"][0])], PLAIN)]
+def p_quarters(table, keys, sym):
+    """A bar of chord tones in quarter notes, a block on each, the bar's chord named on the first."""
+    return [(2, sym if i == 0 else None, table[k], [oct_down(table[k][0])], PLAIN) for i, k in enumerate(keys)]
 
-# The three chords connected, the melody moving to the nearest tone of the next chord: Dm7/C, the
-# seventh of Dm7 on top, falls a half step to B, the third of G7 (G7/B, B-D-F-G-B, Part 2's G7
-# over B), and rises again to C, the root of C6 (C-E-G-A-C, Part 1's top C6).
+# The three blocks in root position, as each part built them: Dm7 (D-F-A-C-D) and G7 (G-B-D-F-G)
+# as half notes, then C6 (C-E-G-A-C) as a whole note.
 E['detail-progression-blocks'] = ("Dm7, G7 and C6 in block chords", [
- [p_step(4, ('Dm7', 'C', 'Dm7/C')), (4, 'G7/B', M['B.G7'], [oct_down(M['B.G7'][0])], BLACK)],
- [p_step(8, ('C6', "C'", 'C6'))]])
-# Exercise: from each Dm7 position, the nearest G7 and C6 blocks: D-D-E, F-F-E, A-G-G and C-B-C on
-# top. Dm7 and G7 a half note each, C6 a whole note; every block named, the chord changing.
-def p_round(dm7, g7, c6):
-    (dv, ds), (gv, gs), (cv, cs) = dm7, g7, c6
-    g = D7[gv] if gv in D7 else M[gv]
-    return [[p_step(4, ('Dm7', dv, ds)), (4, gs, g, [oct_down(g[0])], PLAIN)],
-            [(8, cs, V[cv], [oct_down(V[cv][0])], PLAIN)]]
-E['exercise-progression-positions'] = ("Exercise: the 2 5 1 from every Dm7 position",
-    p_round(('D', 'Dm7'), ('D', 'G7/D'), ('E', 'C6/E')) + p_round(('F', 'Dm7/F'), ('F', 'G7/F'), ('E', 'C6/E')) +
-    p_round(('A', 'Dm7/A'), ("G'", 'G7'), ('G', 'C6/G')) + p_round(('C', 'Dm7/C'), ('B.G7', 'G7/B'), ("C'", 'C6')))
+ [(4, 'Dm7', M['D'], [oct_down(M['D'][0])], PLAIN), (4, 'G7', D7['G'], [oct_down(D7['G'][0])], PLAIN)],
+ [(8, 'C6', V['C'], [oct_down(V['C'][0])], PLAIN)]])
+# Exercise: the first exercise of each part, ascending only, one after the other: the chord tones in
+# quarter notes, a block on every note. Dm7 on D, F, A, C; G7 on G, B, D, F; C6 on C, E, G, A; then
+# the top C. Each bar's chord named on its first block only, a root position, so no slash chord.
+E['exercise-progression-chord-tones'] = ("Exercise: the 2 5 1 on the chord tones", [
+ p_quarters(M, 'DFAC', 'Dm7'), p_quarters(D7, 'GBDF', 'G7'), p_quarters(V, 'CEGA', 'C6'), p_final(False)])
 
-# The line, melody only: line A, a chord symbol at the start of each bar.
-P_LINE_A = [['C6','B5','A5','G5','F5','E5','D5'], ['G4','A4','B4','C5','D5','E5','F5'], ['E5']]
-P_LINE_B = [['D5','E5','F5','G5','A5','B5','C6'], ['F5','E5','D5','C5','B4','A4','G4'], ['C5']]
-def p_melody(line):
+# The line, melody only (the top of every block): the D Dorian group of 7 from D, the G Mixolydian
+# group of 7 from G, each in six eighths and a quarter, then the sixth-diminished scale from C in
+# eighths and the top C. Plain black: the lesson's text explains no colour.
+def p_melody_bar(ns, sym, held=True):
+    return [(2 if held and i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLACK) for i, n in enumerate(ns)]
+E['progression-line'] = ("The 2 5 1 line", [
+ p_melody_bar(['D5','E5','F5','G5','A5','B5','C6'], 'Dm7'), p_melody_bar(DOM_GROUP, 'G7'),
+ p_melody_bar(['C5','D5','E5','F5','G5','Ab5','A5','B5'], 'C6', held=False), [(8, None, ['C6'], [], BLACK)]])
+# Exercise: the line in the left hand, an octave below the melody, the right hand adding each bar's
+# block on the chord tones in eighths and resting on the passing tones: Part 2's group of 7 bar
+# (Exercise 8), Part 3's (Exercise 13) and Part 1's scale in the left hand (Exercise 2).
+E['exercise-progression-scales'] = ("Exercise: the 2 5 1 scales in the left hand", [
+ m_lh_bar(M7_GROUP, 'Dm7'), dom_lh_bar(DOM_GROUP, 'G7'),
+ [lh_step(n, i == 0) for i, n in enumerate(['C','D','E','F','G','Ab','A','B'])], p_final(False)])
+
+# Lessons 19 and 20: lesson 18's line with a block on every note, the passing tones harmonised the
+# way each part harmonised them ascending. Each bar is (voicing table, [(voicing key, symbol)], lit
+# keys, held), the Dm7 and G7 bars ending on a quarter, the C6 bar all eighths. The examples name
+# every block, so every inverted block carries its slash chord (owner ruling: a block whose bottom
+# note is not its root, beside other slash chords, is a slash chord), the C6 bar included (C6/E,
+# Cmaj9/D, G7/F ...); the exercises name only each bar's first block, a root position.
+def p_line(bars, named=True):
     out = []
-    for sym, ns in zip(['Dm7', 'G7', 'C6'], line):
-        out.append([(8 if len(ns) == 1 else 2 if i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLACK)
-                    for i, n in enumerate(ns)])
-    return out
-E['progression-line'] = ("A 2 5 1 line", p_melody(P_LINE_A))
-# The line in the left hand, an octave below the melody, with the blocks on the chord tones of
-# each bar's chord only: Dm7 on D, F, A, C; G7 on G, B, D, F; C6 on its own bar.
-P_TONES = {'Dm7': M7_TONES, 'G7': DOM_TONES}
-def p_chord_tones(line):
-    out = []
-    for sym, ns in zip(['Dm7', 'G7', 'C6'], line):
+    for table, steps, lit, held in bars:
         bar = []
-        for i, n in enumerate(ns):
-            d = 8 if len(ns) == 1 else 2 if i == len(ns) - 1 else 1
-            # Inverted blocks name their bass, the melody note doubled below: Dm7/C, G7/F.
-            name = (sym if n[:-1] == sym[0] else f'{sym}/{n[:-1]}') if i == 0 else None
-            if sym == 'C6': bar.append((d, 'C6/E' if n == 'E5' else 'C6', V[n[:-1]], [oct_down(n)], PLAIN)); continue
-            if n[:-1] not in P_TONES[sym]: bar.append((d, name, [], [oct_down(n)], PLAIN)); continue
-            table, key = (M, 'C' if n == 'C6' else n[:-1]) if sym == 'Dm7' else (D7, n[:-1])
-            bar.append((d, name, table[key], [oct_down(n)], PLAIN))
+        for i, (v, sym) in enumerate(steps):
+            rh = table[v]
+            c = PASSING_COLOR if named and v in lit else None
+            bar.append((2 if held and i == len(steps) - 1 else 1, sym if named or i == 0 else None,
+                        rh, [oct_down(rh[0])], {'rh': [c] * len(rh), 'lh': c}))
         out.append(bar)
-    return out
-E['progression-chord-tones'] = ("A 2 5 1 line in the left hand, blocks on the chord tones", p_chord_tones(P_LINE_A))
-E['exercise-progression-chord-tones'] = ("Exercise: 2 5 1 lines, blocks on the chord tones",
-                                         p_chord_tones(P_LINE_A) + p_chord_tones(P_LINE_B))
-
-# Each technique on line A, every block named, then the exercise on lines A and B, each bar's
-# first block named. Dm7's passing tones take Part 2's chords, G7's take Part 3's.
-# Every inverted block names its bass (owner ruling: these scores carry C6/E, so every inverted
-# block is a slash chord), the passing chords included: A7b9/G, Ddim7/B, D7b9/A, Gdim7/E.
-P_DIM_A = ([('C','Dm7/C'),('B.dim','Ddim7/B'),('A','Dm7/A'),('G.dim','A7b9/G'),('F','Dm7/F'),('E.dim','A7b9/E'),('D','Dm7')],
-           [('G','G7'),('A.dim','D7b9/A'),('B','G7/B'),('C.dim','D7b9/C'),('D','G7/D'),('E.dim','Gdim7/E'),('F','G7/F')], C6_AFTER_A)
-P_DIM_B = ([('D','Dm7'),('E.dim','A7b9/E'),('F','Dm7/F'),('G.dim','A7b9/G'),('A','Dm7/A'),('B.dim','Ddim7/B'),('C','Dm7/C')],
-           [('F','G7/F'),('E.dim','Gdim7/E'),('D','G7/D'),('C.dim','D7b9/C'),('B','G7/B'),('A.dim','D7b9/A'),('G','G7')], C6_AFTER_B)
-P_DIA_A = ([('C','Dm7/C'),('B.G7','G7/B'),('A','Dm7/A'),('G.Am7','Am7/G'),('F','Dm7/F'),('E.Am7','Am7/E'),('D','Dm7')],
-           [('G','G7'),('A.Dm7','Dm7/A'),('B','G7/B'),('C.Dm7','Dm7/C'),('D','G7/D'),('E.C6','C6/E'),('F','G7/F')], C6_AFTER_A)
-P_DIA_B = ([('D','Dm7'),('E.Am7','Am7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.G7','G7/B'),('C','Dm7/C')],
-           [('F','G7/F'),('E.C6','C6/E'),('D','G7/D'),('C.Dm7','Dm7/C'),('B','G7/B'),('A.Dm7','Dm7/A'),('G','G7')], C6_AFTER_B)
-# Chromatic: a half-step approach only where the line has one, by direction. Line A: the Dm7 group
-# descending has none (B-A, G-F, E-D are whole steps), so Dm7 keeps its diatonic voicings; the G7
-# group ascending has E to F, F#7/E. Line B: the Dm7 group ascending has E to F and B to C, C#m7/E
-# and C#m7/B; the G7 group descending has C to B, Ab7/C.
-P_CHR_A = (P_DIA_A[0], [('G','G7'),('A.Dm7','Dm7/A'),('B','G7/B'),('C.Dm7','Dm7/C'),('D','G7/D'),('E.F#7','F#7/E'),('F','G7/F')], C6_AFTER_A)
-P_CHR_B = ([('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.C#m7','C#m7/B'),('C','Dm7/C')],
-           [('F','G7/F'),('E.C6','C6/E'),('D','G7/D'),('C.Ab7','Ab7/C'),('B','G7/B'),('A.Dm7','Dm7/A'),('G','G7')], C6_AFTER_B)
-E['progression-diminished'] = ("Diminished passing tones on a 2 5 1", p_line(*P_DIM_A))
-E['progression-diatonic'] = ("Diatonic passing tones on a 2 5 1", p_line(*P_DIA_A))
-# The chromatic approach chords are the subject of their lesson's text, so they alone are coloured.
-E['progression-chromatic-a'] = ("Chromatic passing tones on a 2 5 1, line A", p_line(*P_CHR_A, lit={'E.F#7'}))
-E['progression-chromatic-b'] = ("Chromatic passing tones on a 2 5 1, line B",
-                                p_line(*P_CHR_B, lit={'E.C#m7', 'B.C#m7', 'C.Ab7'}))
-E['exercise-progression-diminished'] = ("Exercise: diminished, on a 2 5 1", p_line(*P_DIM_A, named=False) + p_line(*P_DIM_B, named=False))
-E['exercise-progression-diatonic'] = ("Exercise: diatonic, on a 2 5 1", p_line(*P_DIA_A, named=False) + p_line(*P_DIA_B, named=False))
-E['exercise-progression-chromatic'] = ("Exercise: chromatic, on a 2 5 1", p_line(*P_CHR_A, named=False) + p_line(*P_CHR_B, named=False))
-# Line layout: the Dm7 bar on a line of its own, then G7 and C6 together, as the Part 1 exercises.
-# A six-bar exercise does that for each of its two lines; the positions exercise is two rounds a line.
-P4_LINES = {'progression-line', 'progression-chord-tones', 'progression-diminished', 'progression-diatonic',
-               'progression-chromatic-a', 'progression-chromatic-b'}
-BREAKS = {k: {2, 4, 5} for k in E if k.startswith('exercise-progression-') and k != 'exercise-progression-positions'}
-BREAKS['exercise-progression-positions'] = {5}
+    return out + [p_final(named)]
+# Chromatic (Parts 1-3's ascending approaches): over Dm7, E and B approach F and C as C#m7/E and
+# C#m7/B, G keeps Am7; over G7, E approaches F as F#7/E, A and C keep Dm7; over C6, as in Part 1,
+# G# (the scale's A-flat, spelled as it approaches A) takes G#m7 approaching Am7, B takes B6
+# approaching the top C6, D and F keep the rootless Cmaj9 and G7. The approach chords, the ones
+# the lesson's text is about, are coloured in the example.
+P_CHR = [(M, M7_CHR_UP_NAMED, {'E.C#m7', 'B.C#m7'}, True),
+         (D7, DOM_CHR_UP, {'E.F#7'}, True),
+         (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('G#.m7','G#m7'),('A','Am7'),('B.6','B6')],
+          {'G#.m7', 'B.6'}, False)]
+# Diatonic (Parts 1-3's): over Dm7, Am7 on E and G and G7 on B; over G7, Dm7 on A and C and C6 on E;
+# over C6, as in Part 1, the rootless Cmaj9 on D and B, G7 on F and G7(b9) on A-flat. Plain black.
+P_DIA = [(M, [('D','Dm7'),('E.Am7','Am7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.G7','G7/B'),('C','Dm7/C')], set(), True),
+         (D7, [('G','G7'),('A.Dm7','Dm7/A'),('B','G7/B'),('C.Dm7','Dm7/C'),('D','G7/D'),('E.C6','C6/E'),('F','G7/F')], set(), True),
+         (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('Ab.dim','G7b9/Ab'),('A','C6/A'),('B.maj9','Cmaj9/B')],
+          set(), False)]
+E['progression-chromatic'] = ("Chromatic passing tones on a 2 5 1", p_line(P_CHR))
+E['exercise-progression-chromatic'] = ("Exercise: chromatic, on a 2 5 1", p_line(P_CHR, named=False))
+E['progression-diatonic'] = ("Diatonic passing tones on a 2 5 1", p_line(P_DIA))
+E['exercise-progression-diatonic'] = ("Exercise: diatonic, on a 2 5 1", p_line(P_DIA, named=False))
+# Layout: every four-bar Part 4 figure puts Dm7 and G7 on the first line, C6 and the top C on the second.
+P4_LINES = {'progression-line', 'progression-chromatic', 'progression-diatonic'}
+BREAKS = {k: {3} for k in P4_LINES | {k for k in E if k.startswith('exercise-progression-')}}
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
 import os, subprocess

@@ -37,12 +37,10 @@ const coloured = {
   "two-five-one-descending": [["Ab5", "Db6/Ab"], ["G5", "C6/G"]],
   // Part 2: chord tones against passing tones; the notes D°7 and Dm7 share; Am7 on the fifth
   // degree and in C major; the notes Dm7 and Am7 share; Am7 on E and G; G7 on B.
-  // Desk check 18-12-2026: "A7♭9 on E and G and D°7 on B"; descending, "G7 on B, and Am7 on G and E",
-  // with the ascending approaches the lesson explains before it (C♯m7/E, Am7/G, C♯m7/B).
+  // Desk check 18-12-2026: "A7♭9 on E and G and D°7 on B"; the paragraph above Example 40 only:
+  // descending, "G7 on B, and Am7 on G and E" (owner's ruling, "Paragraph only").
   "m7-diminished": [["E5", "A7b9"], ["G5", "A7b9"], ["B5", "Ddim7"]],
-  "m7-chromatic-up-down": [
-    ["E5", "C#m7/E"], ["G5", "Am7/G"], ["B5", "C#m7/B"], ["B5", "G7/B"], ["G5", "Am7/G"], ["E5", "Am7/E"],
-  ],
+  "m7-chromatic-up-down": [["B5", "G7/B"], ["G5", "Am7/G"], ["E5", "Am7/E"]],
   "m7-group-tones": [["D4", null], ["E4", null], ["F4", null], ["G4", null], ["A4", null], ["B4", null], ["C5", null]],
   "detail-m7-ddim-dm7": [["B4", "Ddim7"], ["C5", "Dm7"]],
   "m7-dorian-am7": [["G5", "Am7"]],
@@ -51,12 +49,10 @@ const coloured = {
   "m7-group-am7": [["E5", "Am7/E"], ["G5", "Am7/G"]],
   "m7-group-g7": [["B5", "G7/B"]],
   // Part 3: the same, on G7.
-  // Desk check 18-12-2026: "D7♭9 on A and C and G°7 on E"; "ascending, Dm7 on A and C; descending,
-  // C6 on E and Dm7 on A", with the approaches the lesson explains before it (F♯7/E, A♭7/C).
+  // Desk check 18-12-2026: "D7♭9 on A and C and G°7 on E"; the paragraph above Example 57 only:
+  // "ascending, Dm7 on A and C; descending, C6 on E and Dm7 on A" (owner's ruling, "Paragraph only").
   "dom7-diminished": [["A4", "D7b9"], ["C5", "D7b9"], ["E5", "Gdim7"]],
-  "dom7-chromatic-ascending-descending": [
-    ["A4", "Dm7/A"], ["C5", "Dm7/C"], ["E5", "F#7/E"], ["E5", "C6/E"], ["C5", "Ab7/C"], ["A4", "Dm7/A"],
-  ],
+  "dom7-chromatic-ascending-descending": [["A4", "Dm7/A"], ["C5", "Dm7/C"], ["E5", "C6/E"], ["A4", "Dm7/A"]],
   "dom7-group-tones": [["G4", null], ["A4", null], ["B4", null], ["C5", null], ["D5", null], ["E5", null], ["F5", null]],
   "detail-dom7-gdim-g7": [["E5", "Gdim7"], ["F5", "G7"]],
   "dom7-mixolydian-dm7": [["C6", "Dm7"]],
@@ -85,8 +81,10 @@ test("lights an explained chord in both hands", needsPython, () => {
     "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
     "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
   ]) {
+    // Every block lit at all (the first test pins which ones) is lit whole: a block can recur
+    // plain, as Am7/G does on the way up in m7-chromatic-up-down.
     for (const [melody, symbol, rh, lh] of examples[key].blocks) {
-      if (coloured[key].some(([m, s]) => m === melody && s === symbol)) {
+      if ([rh, lh].flat().some(Boolean)) {
         assert.ok(rh.every(Boolean) && lh, `${key}: ${symbol} on ${melody}`);
       }
     }

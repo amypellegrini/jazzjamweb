@@ -455,13 +455,14 @@ E['exercise-m7-diminished'] = ("Exercise: diminished, on Dm7", m_up_down(M7_DIM,
 E['exercise-m7-diatonic']   = ("Exercise: diatonic, on Dm7",   m_up_down(M7_DIA, M7_DIA[::-1]))
 E['exercise-m7-chromatic']  = ("Exercise: chromatic, on Dm7",  m_up_down(M7_CHR_UP, M7_CHR_DOWN))
 # The whole lesson in one figure, ascending (chromatic approaches) and descending (diatonic). Every
-# block named, slash chords marking the inversion, as in the detail examples. Lit: the passing tones
-# E, G and B both ways, whose voicings the lesson explains ("G7 on B, and Am7 on G and E" descending;
-# C#m7/E, Am7/G and C#m7/B ascending; desk check of #92, 18-12-2026).
+# block named, slash chords marking the inversion, as in the detail examples. Lit: only what the
+# paragraph above it names, descending "G7 on B, and Am7 on G and E"; the way up stays plain
+# (desk check of #92, 18-12-2026, ruling "Paragraph only").
 M7_CHR_UP_NAMED = [('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.C#m7','C#m7/B'),('C','Dm7/C')]
 M7_CHR_DOWN_NAMED = [('C','Dm7/C'),('B.G7','G7/B'),('A','Dm7/A'),('G.Am7','Am7/G'),('F','Dm7/F'),('E.Am7','Am7/E'),('D','Dm7')]
 E['m7-chromatic-up-down'] = ("Chromatic, on Dm7, ascending and descending",
-                             lit(m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True), melodies={'E5','G5','B5'}))
+                             (lambda up, down: lit([up]) + lit([down], melodies={'B5','G5','E5'}))(
+                                 *m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True)))
 
 # ---- Course Part 3: harmonising a dominant 7th chord ------------------------------------------
 # G7, the 5 chord of the 2 5 1 in C, in G Mixolydian, built like Part 2: no bebop scale, the
@@ -610,11 +611,12 @@ E['exercise-dom7-diminished'] = ("Exercise: diminished, on G7", d_up_down(DOM_DI
 E['exercise-dom7-diatonic']   = ("Exercise: diatonic, on G7",   d_up_down(DOM_DIA, DOM_DIA[::-1]))
 E['exercise-dom7-chromatic']  = ("Exercise: chromatic, on G7",  d_up_down(DOM_CHR_UP, DOM_CHR_DOWN))
 # The whole lesson in one figure, ascending and descending. Every block named, slash chords marking
-# the inversion, as in the detail examples. Lit: the passing tones A, C and E both ways, whose
-# voicings the lesson explains ("ascending, Dm7 on A and C; descending, C6 on E and Dm7 on A", with
-# F#7/E and Ab7/C before it; desk check of #92, 18-12-2026).
+# the inversion, as in the detail examples. Lit: only what the paragraph above it names, "ascending,
+# Dm7 on A and C; descending, C6 on E and Dm7 on A"; F#7/E and Ab7/C stay plain (desk check of #92,
+# 18-12-2026, ruling "Paragraph only").
 E['dom7-chromatic-ascending-descending'] = ("Chromatic, on G7, ascending and descending",
-                               lit(d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True), melodies={'A4','C5','E5'}))
+                               (lambda up, down: lit([up], melodies={'A4','C5'}) + lit([down], melodies={'E5','A4'}))(
+                                   *d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True)))
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
 import os, subprocess

@@ -804,6 +804,7 @@ test.describe("Block chords course wording", () => {
       expect(text.match(/\btunes?\b/gi) ?? []).toEqual([]);
     });
   }
+
 });
 
 test.describe("Block chords course lesson 1", () => {
@@ -893,21 +894,12 @@ test.describe("Block chords course lesson 6", () => {
     expect(alt).not.toContain("B flat minor seventh");
   });
 
-  // Highlighting marks only the chords the text explains, never every passing tone, and the
-  // caption says which chords those are (amypellegrini/jazzjamweb#92).
-  for (const { audio, chords, note, spoken } of [
-    {
-      audio: "two-five-one.mp3",
-      chords: ["C♯m7", "Dm7"],
-      note: "C♯m7 and the Dm7 it approaches are highlighted.",
-      spoken: "C sharp minor seventh and Dm7 are highlighted in blue",
-    },
-    {
-      audio: "two-five-one-descending.mp3",
-      chords: ["C6/G", "D♭6/A♭"],
-      note: "D♭6/A♭ and the C6/G it approaches are highlighted.",
-      spoken: "D flat 6 over A flat and C6 over G are highlighted in blue",
-    },
+  // Highlighting marks only the chords the text explains, never every passing tone. The caption
+  // names those chords but never says they are highlighted; the sheet music shows it
+  // (amypellegrini/jazzjamweb#92, sign-offs 17-12-2026 and 18-12-2026).
+  for (const { audio, chords, ending } of [
+    { audio: "two-five-one.mp3", chords: ["C♯m7", "Dm7"], ending: "Dm7 on A." },
+    { audio: "two-five-one-descending.mp3", chords: ["C6/G", "D♭6/A♭"], ending: "D♭6/A♭ on A♭." },
   ]) {
     test(`captions ${audio.replace(".mp3", "")} with only its highlighted chords`, async ({ page }) => {
       await page.goto(path);
@@ -916,10 +908,10 @@ test.describe("Block chords course lesson 6", () => {
       });
       const caption = fig.locator("figcaption");
       await expect(caption.locator(".passing")).toHaveText(chords);
-      await expect(caption).toContainText(note);
-      await expect(caption).not.toContainText("Passing tones in blue");
+      expect((await caption.innerText()).trim().endsWith(ending)).toBe(true);
+      await expect(caption).not.toContainText(/highlighted|in blue/i);
       await expect(caption).not.toContainText("Coming down");
-      expect(await fig.locator(".score svg").getAttribute("aria-label")).toContain(spoken);
+      expect(await fig.locator(".score svg").getAttribute("aria-label")).not.toMatch(/highlighted|in blue/i);
     });
   }
 });

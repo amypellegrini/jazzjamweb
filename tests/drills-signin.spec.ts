@@ -79,6 +79,44 @@ test.describe("Log in to save your progress", () => {
     });
   });
 
+  test("explains why to log in, then offers a blue link with a chevron in the UI font", async ({ page }) => {
+    await open(page);
+    // Owner's wording, verbatim (desk check feedback, 18-12-2026).
+    await expect(alert(page).locator("p").first()).toHaveText(
+      "To save your progress on the drills below you need to be logged in.",
+    );
+    const explanationFirst = await alert(page).evaluate((el) => {
+      const explanation = [...el.querySelectorAll("p")].find((p) => !p.querySelector("a"))!;
+      const link = el.querySelector("a")!;
+      return !!(explanation.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    expect(explanationFirst).toBe(true);
+
+    // The chevron is decoration: the link is still named by its words alone.
+    await expect(cta(page)).toHaveCount(1);
+    const chevron = cta(page).locator("svg.note-alert-chevron");
+    await expect(chevron).toHaveCount(1);
+    await expect(chevron).toHaveAttribute("aria-hidden", "true");
+    await expect(chevron).toBeVisible();
+
+    const look = await cta(page).evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { color: style.color, font: style.fontFamily };
+    });
+    // The lesson page's link blue, not the alert's red title.
+    expect(look.color).toBe("rgb(37, 99, 235)");
+    expect(look.font).toMatch(/system-ui/);
+    expect(look.font).not.toMatch(/Accidentals|Georgia/);
+
+    await cta(page).hover();
+    expect(await cta(page).evaluate((el) => getComputedStyle(el).textDecorationLine)).toBe("underline");
+    await page.mouse.move(0, 0);
+    await cta(page).focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    expect(await cta(page).evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none");
+  });
+
   test("leaves the lesson notes as they were, and keeps the box out of the narration", async ({ page }) => {
     // A lesson with notes and no Drills box.
     await page.goto("/courses/block-chords/diminished-passing-tones/");

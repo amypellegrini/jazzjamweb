@@ -145,13 +145,34 @@
         text-transform: uppercase;
         color: #a31616;
       }
-      /* A link, but as easy to hit with a thumb as the Drills box's buttons. */
+      /* A link that reads as one: the page's link blue in the UI face, with a chevron, as easy
+         to hit with a thumb as the Drills box's buttons. */
       .note-alert a {
         display: inline-flex;
         align-items: center;
+        gap: 0.3rem;
         min-height: 44px;
-        font-weight: 600;
-        color: #a31616;
+        font:
+          600 0.975rem system-ui,
+          -apple-system,
+          sans-serif;
+        color: #2563eb;
+        text-decoration: none;
+      }
+      .note-alert a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+      .note-alert a:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .note-alert-chevron {
+        flex-shrink: 0;
+      }
+      .note-alert a:hover .note-alert-chevron {
+        transform: translateX(2px);
       }
 
       /* Exercises: collapsible practice tasks, set apart from the explanation in a warm tint. */

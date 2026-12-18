@@ -31,9 +31,11 @@ test.describe("Drills box on the lesson page", () => {
   test("follows the Exercise box, in the purple palette", async ({ page }) => {
     await page.goto(LESSON);
     await expect(box(page)).toHaveCount(1);
-    const previous = await box(page).evaluate(
-      (el) => el.previousElementSibling!.className,
-    );
+    // With only the sign-in alert between them (tests/drills-signin.spec.ts).
+    const previous = await box(page).evaluate((el) => {
+      const before = el.previousElementSibling!;
+      return before.matches(".signin-alert") ? before.previousElementSibling!.className : before.className;
+    });
     expect(previous).toBe("exercise");
     await expect(box(page).locator(".drills-label")).toHaveText("Drills");
     await expect(box(page).getByRole("heading")).toHaveText(exercise.drill.title);

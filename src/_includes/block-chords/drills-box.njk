@@ -23,9 +23,6 @@
     <h2 class="drills-title" id="drills-title-{{ exercise.number }}">{{ exercise.drill.title }}</h2>
   </div>
   <p class="drills-intro">{{ exercise.drill.intro }}</p>
-  {#- Shown by the script once it knows the student is signed out: their answers are kept only on
-      this page until they sign in, and signing in brings them back here (the Worker checks next). -#}
-  <p class="drills-signin" hidden><a href="/account/sign-in/?next={{ page.url | urlencode }}">Log in to save your progress</a></p>
   <div class="drills-group-label" id="drills-keys-{{ exercise.number }}">Key</div>
   <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ exercise.number }}">
     {%- for key in drills.keys %}

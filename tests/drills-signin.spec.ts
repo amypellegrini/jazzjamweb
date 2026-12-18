@@ -1,8 +1,9 @@
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
 
-// "Log in to save your progress" on the Drills box (amypellegrini/jazzjamweb#139). A signed-out
-// student is invited to sign in, and comes back to the lesson they left; the drills still play
-// without it. The signed-in tests run against the auth harness (tests/support/auth-harness.mjs):
+// "Log in to save your progress" before the Drills box (amypellegrini/jazzjamweb#139). A signed-out
+// student is invited to sign in, in a red "Alert" box laid out like a lesson note, between Exercise 1
+// and its Drills (owner's desk check, 18-12-2026), and comes back to the lesson they left; the drills
+// still play without it. The signed-in tests run against the auth harness (tests/support/auth-harness.mjs):
 // the real Worker in front of a fake Supabase. The site plays the stand-in render.
 const LESSON = "/courses/block-chords/building-block-chords/";
 const AUTH_ORIGIN = `http://localhost:${process.env.PLAYWRIGHT_AUTH_PORT ?? 8788}`;
@@ -11,7 +12,8 @@ const CTA = "Log in to save your progress";
 const ALMOST = "Almost, I had a few mistakes (I need more reps)";
 
 const box = (page: Page) => page.locator("article section.drills");
-const cta = (page: Page) => box(page).getByRole("link", { name: CTA, exact: true });
+const alert = (page: Page) => page.locator("article .signin-alert");
+const cta = (page: Page) => alert(page).getByRole("link", { name: CTA, exact: true });
 const button = (page: Page, name: string) => box(page).getByRole("button", { name, exact: true });
 const key = (page: Page, name: string) => box(page).locator(`.drills-keys button[data-key="${name}"]`);
 
@@ -43,15 +45,74 @@ test.describe("Log in to save your progress", () => {
     await expect(cta(page)).toHaveAttribute("href", `/account/sign-in/?next=${encodeURIComponent(LESSON)}`);
   });
 
-  for (const width of [320, 390]) {
+  test("puts the invitation in its own box, after Exercise 1 and before the Drills", async ({ page }) => {
+    await open(page);
+    await expect(alert(page)).toHaveCount(1);
+    await expect(box(page).getByRole("link", { name: CTA })).toHaveCount(0);
+    const around = await alert(page).evaluate((el) => ({
+      before: el.previousElementSibling?.matches("details.exercise") ?? false,
+      label: el.previousElementSibling?.querySelector(".exercise-label")?.textContent,
+      after: el.nextElementSibling?.matches("section.drills") ?? false,
+    }));
+    expect(around).toEqual({ before: true, label: "Exercise 1", after: true });
+  });
+
+  test("lays the box out like a lesson note, titled Alert, in red", async ({ page }) => {
+    await open(page);
+    await expect(alert(page)).toHaveClass(/\bnote\b/);
+    await expect(alert(page).locator(".note-alert-title")).toHaveText("Alert");
+    await expect(alert(page).locator(".note-alert-title")).toBeVisible();
+    const look = await alert(page).evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        border: style.borderLeftColor,
+        background: style.backgroundColor,
+        title: getComputedStyle(el.querySelector(".note-alert-title")!).color,
+        label: getComputedStyle(el, "::before").content,
+      };
+    });
+    expect(look).toEqual({
+      border: "rgb(200, 30, 30)",
+      background: "rgb(253, 240, 240)",
+      title: "rgb(163, 22, 22)",
+      label: "none", // its own title, not the notes' "Note"
+    });
+  });
+
+  test("leaves the lesson notes as they were, and keeps the box out of the narration", async ({ page }) => {
+    // A lesson with notes and no Drills box.
+    await page.goto("/courses/block-chords/diminished-passing-tones/");
+    const note = page.locator("article aside.note").first();
+    await expect(note).toBeVisible();
+    expect(await note.evaluate((el) => getComputedStyle(el, "::before").content)).toBe('"Note"');
+    expect(await note.evaluate((el) => getComputedStyle(el).borderLeftColor)).toBe("rgb(74, 144, 196)");
+
+    await open(page);
+    // Narration (scripts/narration/narrate.py and the read-along) reads article > h1/h2/h3/p/aside.
+    const narrated = await page.evaluate(() =>
+      [...document.querySelectorAll("article > :is(h1, h2, h3, p, aside)")].some((el) =>
+        el.matches(".signin-alert"),
+      ),
+    );
+    expect(narrated).toBe(false);
+  });
+
+  test("is hidden in the page as served, so a signed-in student never sees it flash", async ({ request }) => {
+    const html = await (await request.get(LESSON)).text();
+    expect(html).toMatch(/<div class="note note-alert signin-alert"[^>]*\shidden[\s>]/);
+  });
+
+  for (const width of [320, 375, 390]) {
     test(`shows the invitation on a ${width}px phone, without sideways scrolling`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       await open(page);
       await expect(cta(page)).toBeVisible();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       expect(overflow).toBe(false);
-      const frame = (await box(page).boundingBox())!;
+      const frame = (await alert(page).boundingBox())!;
       const link = (await cta(page).boundingBox())!;
+      expect(frame.x).toBeGreaterThanOrEqual(0);
+      expect(frame.x + frame.width).toBeLessThanOrEqual(width);
       expect(link.x).toBeGreaterThanOrEqual(frame.x);
       expect(link.x + link.width).toBeLessThanOrEqual(frame.x + frame.width);
       // Big enough to hit with a thumb.

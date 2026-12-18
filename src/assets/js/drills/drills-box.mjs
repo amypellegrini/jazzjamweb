@@ -56,7 +56,6 @@ function initDrillsBox(box) {
     error: $(".drills-error"),
     assess: $(".drills-assess"),
     assessTempo: $(".drills-assess-tempo"),
-    signin: $(".drills-signin"),
   };
 
   // With no endpoint configured, the stand-in answers the same contract from inside the page.
@@ -415,8 +414,8 @@ function initDrillsBox(box) {
   // A key answered on the page before they arrive keeps its newer answer.
   const account = (async () => {
     const signedIn = await loadStanding();
-    // Signed out, the box invites them to sign in so their answers are kept (#139).
-    el.signin.hidden = signedIn;
+    // Signed out, the alert before the box invites them to sign in so their answers are kept (#139).
+    for (const alert of document.querySelectorAll(".signin-alert")) alert.hidden = signedIn;
     return signedIn;
   })();
   async function loadStanding() {

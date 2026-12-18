@@ -214,14 +214,16 @@ test.describe("Block chords course", () => {
         await page.goto(lesson.path);
         const article = page.locator("article");
         await expect(article.locator("details.exercise")).toHaveCount(1);
-        // Nothing follows the exercise but its own Drills box, where it has one
-        // (tests/drills-box.spec.ts).
+        // Nothing follows the exercise but its own Drills box, where it has one, after the sign-in
+        // alert (tests/drills-box.spec.ts, tests/drills-signin.spec.ts).
         const ending = await article.evaluate((el) =>
-          [...el.children].filter((child) => !child.matches("section.drills")).at(-1)!.className,
+          [...el.children].filter((child) => !child.matches("section.drills, .signin-alert")).at(-1)!.className,
         );
         expect(ending).toMatch(/exercise/);
         expect(
-          await article.evaluate((el) => el.lastElementChild!.matches(".exercise, .exercise + section.drills")),
+          await article.evaluate((el) =>
+            el.lastElementChild!.matches(".exercise, .exercise + .signin-alert + section.drills"),
+          ),
         ).toBe(true);
         await expect(article.locator(".exercise-label")).toHaveText(
           `Exercise ${n}`,

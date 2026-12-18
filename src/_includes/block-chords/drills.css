@@ -48,17 +48,6 @@
         /* The lesson's own reading face, as in the exercise's instructions. */
         font-family: "Accidentals", Georgia, "Times New Roman", serif;
       }
-      .drills p.drills-signin {
-        margin: -0.25rem 0 1rem;
-      }
-      /* A link, but as easy to hit with a thumb as the box's buttons. */
-      .drills-signin a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        font-weight: 600;
-        color: var(--drills-primary);
-      }
       .drills-group-label {
         margin-bottom: 0.3rem;
         font-size: 0.8rem;

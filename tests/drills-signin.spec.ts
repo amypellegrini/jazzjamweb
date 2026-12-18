@@ -3,8 +3,8 @@ import { test, expect, type Page, type BrowserContext } from "@playwright/test";
 // "Log in to save your progress" before the Drills box (amypellegrini/jazzjamweb#139). A signed-out
 // student is invited to sign in, in a red "Alert" box laid out like a lesson note, between Exercise 1
 // and its Drills (owner's desk check, 18-12-2026), and comes back to the lesson they left; the drills
-// still play without it. The signed-in tests run against the auth harness (tests/support/auth-harness.mjs):
-// the real Worker in front of a fake Supabase. The site plays the stand-in render.
+// still play without it. Every test runs against the auth harness (tests/support/auth-harness.mjs): the real
+// Worker in front of a fake Supabase. The site plays the stand-in render.
 const LESSON = "/courses/block-chords/building-block-chords/";
 const AUTH_ORIGIN = `http://localhost:${process.env.PLAYWRIGHT_AUTH_PORT ?? 8788}`;
 const FAKE = `${AUTH_ORIGIN}/__fake-supabase`;
@@ -38,6 +38,8 @@ async function seedSession(context: BrowserContext, email: string) {
 
 test.describe("Log in to save your progress", () => {
   test.describe.configure({ timeout: 60_000 });
+  // The invitation shows only on the Worker's signed_out answer, so every test runs behind it.
+  test.use({ baseURL: AUTH_ORIGIN });
 
   test("invites a signed-out student to sign in, and back to this lesson afterwards", async ({ page }) => {
     await open(page);
@@ -159,7 +161,6 @@ test.describe("Log in to save your progress", () => {
   }
 
   test.describe("with the Worker", () => {
-    test.use({ baseURL: AUTH_ORIGIN });
 
     test("a signed-out student still plays the drills, with the invitation in view", async ({ page }) => {
       await open(page);
@@ -168,6 +169,36 @@ test.describe("Log in to save your progress", () => {
       await expect(box(page)).toHaveAttribute("data-state", "playing", { timeout: 15_000 });
       await button(page, "Stop").click();
       await expect(box(page)).toHaveAttribute("data-state", "idle");
+    });
+
+    // Only the Worker's signed_out answer says the student is signed out (worker/practice.mjs).
+    // An outage, any other answer, or no answer at all says nothing about who they are.
+    for (const [what, answer] of [
+      ["storage is unavailable (503)", { status: 503, json: { error: "unavailable" } }],
+      ["the API is not there (404)", { status: 404, body: "Not found" }],
+      ["the answer is not JSON", { status: 401, body: "<html>oops</html>" }],
+    ] as const) {
+      test(`keeps the invitation hidden when ${what}`, async ({ page }) => {
+        await page.route("**/api/practice-sessions", (route) => route.fulfill(answer));
+        await open(page);
+        await page.waitForLoadState("networkidle");
+        await expect(alert(page)).toBeHidden();
+      });
+    }
+
+    test("keeps the invitation hidden when the request fails on the network", async ({ page }) => {
+      await page.route("**/api/practice-sessions", (route) => route.abort("failed"));
+      await open(page);
+      await page.waitForLoadState("networkidle");
+      await expect(alert(page)).toBeHidden();
+    });
+
+    test("shows the invitation on the Worker's signed_out answer", async ({ page }) => {
+      const answer = await page.request.get(`${AUTH_ORIGIN}/api/practice-sessions`);
+      expect(answer.status()).toBe(401);
+      expect(await answer.json()).toEqual({ error: "signed_out" });
+      await open(page);
+      await expect(cta(page)).toBeVisible();
     });
 
     test("a signed-in student is not invited", async ({ page, context }) => {

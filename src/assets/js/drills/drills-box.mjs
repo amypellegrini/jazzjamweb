@@ -23,7 +23,8 @@ const STATUS = {
   attempted: { words: "attempted", mark: "↓ " },
 };
 // The practice-session API (worker/practice.mjs). It answers only a signed-in student; anyone
-// else gets 401 (or 404 where no Worker runs), and their answers stay on this page.
+// else gets 401 signed_out (503 in an outage, 404 where no Worker runs), and their answers stay
+// on this page.
 const SESSIONS = "/api/practice-sessions";
 
 // The error the box shows, named for the usage report: a fixed word, never the message itself.
@@ -413,23 +414,26 @@ function initDrillsBox(box) {
   // The statuses stored for this exercise, for a signed-in student; whether they are signed in.
   // A key answered on the page before they arrive keeps its newer answer.
   const account = (async () => {
-    const signedIn = await loadStanding();
-    // Signed out, the alert before the box invites them to sign in so their answers are kept (#139).
-    for (const alert of document.querySelectorAll(".signin-alert")) alert.hidden = signedIn;
-    return signedIn;
+    const who = await loadStanding();
+    // Only the Worker's signed_out answer has the alert before the box invite them to sign in
+    // (#139). An outage or a failed request says nothing about who they are, so it stays hidden.
+    if (who === "signed-out") for (const alert of document.querySelectorAll(".signin-alert")) alert.hidden = false;
+    return who === "signed-in";
   })();
+  // "signed-in", "signed-out" (the Worker said so), or "unknown" (anything else).
   async function loadStanding() {
     try {
       const response = await fetch(SESSIONS, { headers: { accept: "application/json" } });
-      if (!response.ok) return false;
+      if (response.status === 401) return (await response.json())?.error === "signed_out" ? "signed-out" : "unknown";
+      if (!response.ok) return "unknown";
       const { standing } = await response.json();
       for (const [key, standingOfKey] of Object.entries(standing?.[config.exerciseId] ?? {}))
         if (standingOfKey.status && !answered.has(key))
           state.statuses[key] = { status: standingOfKey.status, tempo: standingOfKey.statusTempoBpm };
       showControls();
-      return true;
+      return "signed-in";
     } catch {
-      return false;
+      return "unknown";
     }
   }
 

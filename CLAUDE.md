@@ -54,12 +54,8 @@ outputs back (it runs on push when the sources or the workflow change; a person 
 from the Actions tab — cloud session tokens can't dispatch workflows). Pull before further edits, since the workflow
 adds a commit. Changing the text of a paragraph re-records only that paragraph's narration.
 
-## Highlighting in sheet music
+## Course and article content
 
-In course and article sheet music, colour only the notes or chords the surrounding text explains;
-every other block stays black. Never colour all passing tones by default, and don't add a
-"Passing tones in blue." caption by habit: a caption that mentions a highlight names the chords or
-notes it marks. Older figures still colour every passing tone through the legacy default in
-`scripts/sheet-music/block-chords.py` (`default_color`, and `m_blk`/`d_blk` without `plain`), and
-their captions say so; that is not a pattern to copy. A new figure is built plain and highlights
-only what its text is about (`lit`, or per-block `rh`/`lh` overrides).
+Course and article content (text, captions, alt text and the sheet music's highlighting) must
+follow [the course content style guide](docs/course-style-guide.md). It collects the owner's
+rulings, each with its source; add a new ruling there, not here.

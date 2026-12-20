@@ -1,0 +1,11 @@
+/articles/block-chords                   301 Location=http://localhost:8081/courses/block-chords/
+/articles/block-chords/                  301 Location=http://localhost:8081/courses/block-chords/
+/articles/block-chords/?ref=x            301 Location=http://localhost:8081/courses/block-chords/?ref=x
+/articles/block-chords?ref=x&a=1         301 Location=http://localhost:8081/courses/block-chords/?ref=x&a=1
+/articles/does-not-exist/                404 Location=
+/articles/block-chords/extra             404 Location=
+/articles/block-chords/index.html        404 Location=
+/articles/                               404 Location=
+/courses/block-chords/                   200 Location=
+POST /articles/block-chords/  301 Location=http://localhost:8081/courses/block-chords/
+follow: 200 http://localhost:8081/courses/block-chords/

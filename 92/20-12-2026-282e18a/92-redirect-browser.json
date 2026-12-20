@@ -1,0 +1,14 @@
+{
+  "finalUrl": "http://localhost:8081/courses/block-chords/?ref=qa",
+  "h1": "Piano Block Chords",
+  "chain": [
+    {
+      "url": "http://localhost:8081/articles/block-chords/?ref=qa",
+      "status": 301
+    },
+    {
+      "url": "http://localhost:8081/courses/block-chords/?ref=qa",
+      "status": 200
+    }
+  ]
+}

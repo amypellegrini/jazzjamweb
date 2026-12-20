@@ -1,0 +1,307 @@
+PAGES 17 block-chords, building-block-chords, sixth-diminished-scale, diminished-passing-tones, diatonic-passing-tones, chromatic-passing-tones, two-five-one-passing-tones, minor-seventh-block-chords, minor-seventh-group-of-7, minor-seventh-diminished-passing-tones, minor-seventh-diatonic-passing-tones, minor-seventh-chromatic-passing-tones, dominant-seventh-block-chords, dominant-seventh-group-of-7, dominant-seventh-diminished-passing-tones, dominant-seventh-diatonic-passing-tones, dominant-seventh-chromatic-passing-tones
+
+== L6 sentence present: true
+L6 'Example 16': false  'Coming down': false
+{"t":"Example 17","src":"detail-two-five-one-voicings.mp3","prev":"In C major, the 2 5 1 chords are Dm7, G7 and C6. The chord tones C, E and G stay on C6, the 1 chord. The passing tones D, F and B are harmonised as G7, the 5 ch","aria":"In ascending order: G7 blocks with D and F on top, D F G B D and F G B D F, the Dm7 block with A on top, A C D F A, and the G7 block with B on top, B D F G B","alt":null,"cap":"G7 on D (D–F–G–B–D) and on F (F–G–B–D–F); Dm7 on A (A–C–D–F–A); G7 on B (B–D–F–G–B).","strong":[],"ch":"0/20","cols":{},"audio":"detail-two-five-one-voicings.mp3","inl":true}
+{"t":"Example 18","src":"detail-two-five-one-cadence.mp3","prev":"Voicing the sixth degree as Dm7 has a particular effect on the ascending scale: the last three notes, A, B and C, are harmonised as Dm7, G7 and C6, a complete 2","aria":"Dm7 with A on top, G7 with B on top, then C6 with C on top","alt":null,"cap":"A, B and C as Dm7, G7 and C6: a 2 5 1 into the top of the scale.","strong":[],"ch":"0/15","cols":{},"audio":"detail-two-five-one-cadence.mp3","inl":true}
+{"t":"Example 19","src":"detail-two-five-one-chromatic.mp3","prev":"If we use the chromatic passing tones technique to approach Dm7 we can introduce a new chord for the G♯/A♭ passing tone: C♯m7.","aria":"C sharp minor seventh with G sharp on top, G sharp E C sharp B, ascending a half step to Dm7 with A on top, A F D C","alt":null,"cap":"C♯m7 (G♯–E–C♯–B) ascending a half step to Dm7 (A–F–D–C).","strong":[],"ch":"0/10","cols":{},"audio":"detail-two-five-one-chromatic.mp3","inl":true}
+{"t":"Example 20","src":"two-five-one.mp3","prev":"If we use the chromatic passing tones technique to approach Dm7 we can introduce a new chord for the G♯/A♭ passing tone: C♯m7.","aria":"A C bebop scale harmonised with C6 on the chord tones, G7 on D, F and B, C sharp minor seventh on G sharp, and Dm7 on A","alt":null,"cap":"C6 on C, E and G; G7 on D, F and B; C♯m7 on G♯; Dm7 on A.","strong":[{"text":"C♯m7","cls":"explained","color":"rgb(37, 99, 235)"},{"text":"Dm7","cls":"explained","color":"rgb(37, 99, 235)"}],"ch":"10/45","cols":{"#2563eb":14},"audio":"two-five-one.mp3","inl":true}
+{"t":"Example 21","src":"two-five-one-descending.mp3","prev":"Descending the scale, the G♯/A♭ chromatic passing tone approaches the upcoming C6/G as D♭6/A♭ (or Am7/G as B♭m7/A♭).","aria":"The C bebop scale descending from the top C, with C6 on C and E, C6 over G on G, G7 on B, F and D, Dm7 on A, and D flat 6 over A flat on A flat","alt":null,"cap":"Descending: C6 on C and E; C6/G on G; G7 on B, F and D; Dm7 on A; D♭6/A♭ on A♭.","strong":[{"text":"C6/G","cls":"explained","color":"rgb(37, 99, 235)"},{"text":"D♭6/A♭","cls":"explained","color":"rgb(37, 99, 235)"}],"ch":"10/45","cols":{"#2563eb":14},"audio":"two-five-one-descending.mp3","inl":true}
+{"t":null,"src":"exercise-two-five-one.mp3","prev":"The goal is to hear every passing tone resolve back to C6, as a small 2 5 1, in both directions.","aria":"The C bebop scale ascending and descending in eighth-note block chords, with C6, G7, G seven flat nine and D minor seventh","alt":null,"cap":"Ascending and descending, in eighth notes.","strong":[],"ch":"0/85","cols":{},"audio":"exercise-two-five-one.mp3","inl":true}
+L6 exercise labels [
+  'COURSE CONTENTS',
+  'PART 1 HARMONISATION TECHNIQUES',
+  'PART 2 HARMONISING A MINOR 7TH CHORD',
+  'PART 3 HARMONISING A DOMINANT 7TH CHORD',
+  'PART 4 HARMONISING A 2 5 1 PROGRESSION COMING SOON',
+  'PART 5 HARMONISING A MINOR 2 5 1 PROGRESSION COMING SOON',
+  'PART 6 ARRANGING A JAZZ STANDARD COMING SOON',
+  'EXERCISE 6 2 5 1 passing tones, ascending and descending'
+]
+
+== per page
+block-chords | start null | figs 0 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained []
+building-block-chords | start 0 | figs 3 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  STRONG-CLASS building-block-chords Example 1 {"text":"the melody","cls":"","color":"rgb(194, 37, 92)"}
+  STRONG-CLASS building-block-chords Example 1 {"text":"three chord tones beneath it","cls":"","color":"rgb(47, 158, 68)"}
+  STRONG-CLASS building-block-chords Example 1 {"text":"the melody doubled in the left hand","cls":"","color":"rgb(112, 72, 232)"}
+  STRONG-CLASS building-block-chords Example 2 {"text":"the root in the left hand","cls":"","color":"rgb(112, 72, 232)"}
+  STRONG-CLASS building-block-chords Example 2 {"text":"three chord tones above it","cls":"","color":"rgb(47, 158, 68)"}
+  STRONG-CLASS building-block-chords Example 2 {"text":"the melody doubled on top","cls":"","color":"rgb(194, 37, 92)"}
+  OTHERALT-HIT building-block-chords Red Garland at Keystone Korner, San Francisco, 1977 or 1978
+sixth-diminished-scale | start 2 | figs 3 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  BODY-DIR sixth-diminished-scale ["up"] :: To build and practise every technique, we'll use Barry Harris's sixth-diminished scale, also known as the major bebop scale. In C, it's the C major scale with an extra semitone between G and A (G♯ or A♭): C, D, E, F, G, 
+diminished-passing-tones | start 4 | figs 5 | .passing 0 | .explained 1 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  STRONG-CLASS diminished-passing-tones Example 5 {"text":"C6 (C–E–G–A)","cls":"","color":"rgb(47, 158, 68)"}
+  STRONG-CLASS diminished-passing-tones Example 5 {"text":"G7♭9 (D–F–A♭–B)","cls":"","color":"rgb(37, 99, 235)"}
+  STRONG-CLASS diminished-passing-tones Example 7 {"text":"G7♭9 (D–F–A♭–B over G)","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS diminished-passing-tones Example 7 {"text":"C6","cls":"","color":"rgb(102, 102, 102)"}
+diatonic-passing-tones | start 8 | figs 5 | .passing 0 | .explained 4 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  STRONG-CLASS diatonic-passing-tones Example 9 {"text":"C","cls":"","color":"rgb(224, 49, 49)"}
+chromatic-passing-tones | start 12 | figs 5 | .passing 0 | .explained 8 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  BODY-DIR chromatic-passing-tones ["falls"] :: Descending the scale, the approaches change direction. B no longer leads to a note a half step away, so it falls back to the rootless Cmaj9 voicing, B–D–E–G–B. A♭ now approaches G from above, so it takes G's voicing a ha
+  BODY-DIR chromatic-passing-tones ["falls"] :: Play the C bebop scale ascending and descending in eighth notes, one block per note. Ascending, G♯ and B approach A and C from a half step below, as G♯m7 and B6; descending, A♭ and F approach G and E from a half step abo
+two-five-one-passing-tones | start 16 | figs 6 | .passing 0 | .explained 4 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  BODY-DIR two-five-one-passing-tones ["coming "] :: Descending the scale, the G♯/A♭ chromatic passing tone approaches the upcoming C6/G as D♭6/A♭ (or Am7/G as B♭m7/A♭).
+minor-seventh-block-chords | start 21 | figs 2 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+minor-seventh-group-of-7 | start 22 | figs 4 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+minor-seventh-diminished-passing-tones | start 25 | figs 5 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  STRONG-CLASS minor-seventh-diminished-passing-tones Example 26 {"text":"the chord tones D, F, A and C","cls":"","color":"rgb(47, 158, 68)"}
+  STRONG-CLASS minor-seventh-diminished-passing-tones Example 26 {"text":"the passing tones E, G and B","cls":"","color":"rgb(37, 99, 235)"}
+  STRONG-CLASS minor-seventh-diminished-passing-tones Example 27 {"text":"A7♭9 (E–G–B♭–C♯ over A)","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS minor-seventh-diminished-passing-tones Example 27 {"text":"Dm7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS minor-seventh-diminished-passing-tones Example 28 {"text":"D°7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS minor-seventh-diminished-passing-tones Example 28 {"text":"Dm7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS minor-seventh-diminished-passing-tones Example 28 {"text":"D and F","cls":"","color":"rgb(194, 37, 92)"}
+minor-seventh-diatonic-passing-tones | start 29 | figs 6 | .passing 0 | .explained 4 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  STRONG-CLASS minor-seventh-diatonic-passing-tones Example 32 {"text":"Dm7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS minor-seventh-diatonic-passing-tones Example 32 {"text":"Am7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS minor-seventh-diatonic-passing-tones Example 32 {"text":"A and C","cls":"","color":"rgb(194, 37, 92)"}
+minor-seventh-chromatic-passing-tones | start 34 | figs 7 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+dominant-seventh-block-chords | start 40 | figs 2 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+dominant-seventh-group-of-7 | start 41 | figs 4 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+dominant-seventh-diminished-passing-tones | start 44 | figs 5 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  STRONG-CLASS dominant-seventh-diminished-passing-tones Example 45 {"text":"the chord tones G, B, D and F","cls":"","color":"rgb(47, 158, 68)"}
+  STRONG-CLASS dominant-seventh-diminished-passing-tones Example 45 {"text":"the passing tones A, C and E","cls":"","color":"rgb(37, 99, 235)"}
+  STRONG-CLASS dominant-seventh-diminished-passing-tones Example 46 {"text":"D7♭9 (F♯–A–C–E♭ over D)","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS dominant-seventh-diminished-passing-tones Example 46 {"text":"G7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS dominant-seventh-diminished-passing-tones Example 47 {"text":"G°7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS dominant-seventh-diminished-passing-tones Example 47 {"text":"G7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS dominant-seventh-diminished-passing-tones Example 47 {"text":"G","cls":"","color":"rgb(194, 37, 92)"}
+dominant-seventh-diatonic-passing-tones | start 48 | figs 6 | .passing 0 | .explained 4 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+  STRONG-CLASS dominant-seventh-diatonic-passing-tones Example 51 {"text":"G7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS dominant-seventh-diatonic-passing-tones Example 51 {"text":"Dm7","cls":"","color":"rgb(102, 102, 102)"}
+  STRONG-CLASS dominant-seventh-diatonic-passing-tones Example 51 {"text":"D and F","cls":"","color":"rgb(194, 37, 92)"}
+dominant-seventh-chromatic-passing-tones | start 53 | figs 5 | .passing 0 | .explained 0 | cssPassing 0 | cssExplained ["      .explained {\n        color: #2563eb;\n        font-weight: 600;\n      }"]
+
+figures 73 inlined 73 strings 150
+strong classes/colours [
+  ' rgb(194, 37, 92)',
+  ' rgb(47, 158, 68)',
+  ' rgb(112, 72, 232)',
+  ' rgb(37, 99, 235)',
+  'explained rgb(37, 99, 235)',
+  ' rgb(102, 102, 102)',
+  ' rgb(224, 49, 49)'
+]
+
+== named examples
+{
+ "n": 3,
+ "page": "sixth-diminished-scale",
+ "src": "sixth-diminished-scale.mp3",
+ "ch": "4/9",
+ "cols": {
+  "#2563eb": 8
+ },
+ "prev": "To build and practise every technique, we'll use Barry Harris's sixth-diminished scale, also known as the major bebop scale. In C, it's the C major scale with an extra semitone between G and A (G♯ or A♭): C, D, E, F, G, A♭ (or G♯), A, B. With eight notes instead of seven, the scale lines up with the beat: played in eighth notes, the four notes of C6 (C, E, G and A) land on the beat, and the four passing tones (D, F, A♭ and B) fall on the upbeat.",
+ "cap": "The C sixth-diminished scale: C6 on the beat, passing tones in between.",
+ "alt": "The C sixth-diminished scale in eighth notes: C, D, E, F, G, A flat, A, B, then C; D, F, A flat and B are the passing tones",
+ "strong": []
+}
+{
+ "n": 6,
+ "page": "diminished-passing-tones",
+ "src": "diminished.mp3",
+ "ch": "20/45",
+ "cols": {
+  "#2563eb": 28
+ },
+ "prev": "So whenever the melody hits a passing tone, voice it as G7♭9 with the melody on top; when it returns to a chord tone, go back to C6.",
+ "cap": "C6 and G7♭9 alternating on the ascending scale.",
+ "alt": "C6 and rootless G7 flat 9 block chords alternating on the ascending C scale",
+ "strong": [
+  "G7♭9"
+ ]
+}
+{
+ "n": 10,
+ "page": "diatonic-passing-tones",
+ "src": "rootless-major-ninth.mp3",
+ "ch": "10/35",
+ "cols": {
+  "#2563eb": 14
+ },
+ "prev": "That shape contains both D and B, so use it for those two passing tones: on D the block is voiced D–E–G–B–D, and on B it is voiced B–D–E–G–B, with the melody doubled in the left hand as usual. Because the rootless voicing shares E and G with C6, the passing chords barely move away from home.",
+ "cap": "C6 on the chord tones, rootless Cmaj9 on D and B.",
+ "alt": "A C major melody from C to C harmonised with C6 on chord tones and rootless C major ninth on D and B",
+ "strong": [
+  "rootless Cmaj9"
+ ]
+}
+{
+ "n": 12,
+ "page": "diatonic-passing-tones",
+ "src": "dominant-seventh.mp3",
+ "ch": "20/45",
+ "cols": {
+  "#2563eb": 28
+ },
+ "prev": "With that last piece in place, every note of the C major scale has a block chord: C6 on the chord tones, rootless Cmaj9 on D and B, and G7 on F. Keep the A♭ from the diminished technique as a passing tone between G and A: harmonised as G7♭9, it holds the shape of the scale in place, just like a bebop scale, so the chord tones keep landing on the beat.",
+ "cap": "The full scale: C6, rootless Cmaj9, G7 on the fourth degree, and G7♭9 on A♭.",
+ "alt": "A C bebop scale from C to C harmonised with C6, rootless C major ninth, G7 and G seven flat nine block chords",
+ "strong": [
+  "rootless Cmaj9",
+  "G7",
+  "G7♭9"
+ ]
+}
+{
+ "n": 20,
+ "page": "two-five-one-passing-tones",
+ "src": "two-five-one.mp3",
+ "ch": "10/45",
+ "cols": {
+  "#2563eb": 14
+ },
+ "prev": "If we use the chromatic passing tones technique to approach Dm7 we can introduce a new chord for the G♯/A♭ passing tone: C♯m7.",
+ "cap": "C6 on C, E and G; G7 on D, F and B; C♯m7 on G♯; Dm7 on A.",
+ "alt": "A C bebop scale harmonised with C6 on the chord tones, G7 on D, F and B, C sharp minor seventh on G sharp, and Dm7 on A",
+ "strong": [
+  "C♯m7",
+  "Dm7"
+ ]
+}
+{
+ "n": 21,
+ "page": "two-five-one-passing-tones",
+ "src": "two-five-one-descending.mp3",
+ "ch": "10/45",
+ "cols": {
+  "#2563eb": 14
+ },
+ "prev": "Descending the scale, the G♯/A♭ chromatic passing tone approaches the upcoming C6/G as D♭6/A♭ (or Am7/G as B♭m7/A♭).",
+ "cap": "Descending: C6 on C and E; C6/G on G; G7 on B, F and D; Dm7 on A; D♭6/A♭ on A♭.",
+ "alt": "The C bebop scale descending from the top C, with C6 on C and E, C6 over G on G, G7 on B, F and D, Dm7 on A, and D flat 6 over A flat on A flat",
+ "strong": [
+  "C6/G",
+  "D♭6/A♭"
+ ]
+}
+{
+ "n": 29,
+ "page": "minor-seventh-diminished-passing-tones",
+ "src": "m7-diminished.mp3",
+ "ch": "15/35",
+ "cols": {
+  "#2563eb": 21
+ },
+ "prev": "So whenever the melody hits a passing tone, voice it as a diminished chord with the melody on top, A7♭9 on E and G and D°7 on B; when it returns to a chord tone, go back to Dm7.",
+ "cap": "Dm7 and the diminished chords alternating on the ascending group of 7.",
+ "alt": "D minor seventh and diminished block chords alternating on the ascending D Dorian group of 7: A7 flat 9 on E and G, D diminished seventh on B",
+ "strong": []
+}
+{
+ "n": 40,
+ "page": "minor-seventh-chromatic-passing-tones",
+ "src": "m7-chromatic-up-down.mp3",
+ "ch": "15/70",
+ "cols": {
+  "#2563eb": 21
+ },
+ "prev": "Descending, there are no passing tones approaching chord tones by half step, so they fall back to the diatonic voicings: G7 on B, and Am7 on G and E.",
+ "cap": "The ascending and descending D Dorian group of 7 with diatonic and chromatic passing tones.",
+ "alt": "The D Dorian group of 7 ascending and descending in eighth-note block chords, every block named with its chord symbol: ascending, C sharp minor seventh over E approaching D minor seventh over F, A minor seventh over G, and C sharp minor seventh over B approaching D minor seventh over C; descending, G seventh on B and A minor seventh on G and E",
+ "strong": []
+}
+{
+ "n": 48,
+ "page": "dominant-seventh-diminished-passing-tones",
+ "src": "dom7-diminished.mp3",
+ "ch": "15/35",
+ "cols": {
+  "#2563eb": 21
+ },
+ "prev": "So whenever the melody hits a passing tone, voice it as a diminished chord with the melody on top, D7♭9 on A and C and G°7 on E.",
+ "cap": "G7 and the diminished chords alternating on the ascending group of 7.",
+ "alt": "G seventh and diminished block chords alternating on the ascending G Mixolydian group of 7: D7 flat 9 on A and C, G diminished seventh on E",
+ "strong": []
+}
+{
+ "n": 57,
+ "page": "dominant-seventh-chromatic-passing-tones",
+ "src": "dom7-chromatic-ascending-descending.mp3",
+ "ch": "20/70",
+ "cols": {
+  "#2563eb": 28
+ },
+ "prev": "Every other passing tone is a whole step away from the chord tone it leads to, so it keeps its diatonic voicing: ascending, Dm7 on A and C; descending, C6 on E and Dm7 on A.",
+ "cap": "The ascending and descending G Mixolydian group of 7 with diatonic and chromatic passing tones.",
+ "alt": "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, every block named with its chord symbol: ascending, D minor seventh over A and over C, and F sharp seventh over E approaching G seventh over F; descending, C sixth over E, A flat seventh over C approaching G seventh over B, and D minor seventh over A",
+ "strong": []
+}
+
+== coloured summary all examples
+Example 1   basic-shape.mp3                                  10/10    {"#c2255c":4,"#2f9e44":7,"#7048e8":2}
+Example 2   basic-shape-from-below.mp3                       10/10    {"#2f9e44":7,"#7048e8":4,"#c2255c":2}
+exercise    c6-positions.mp3                                 0/45     {}
+Example 3   sixth-diminished-scale.mp3                       4/9      {"#2563eb":8}
+Example 4   scale-chord-tones.mp3                            0/29     {}
+exercise    exercise-scale-chord-tones.mp3                   0/53     {}
+Example 5   detail-c6-bdim7.mp3                              16/16    {"#2f9e44":12,"#2563eb":12}
+Example 6   diminished.mp3                                   20/45    {"#2563eb":28}
+Example 7   detail-g7b9-c6.mp3                               0/10     {}
+Example 8   detail-dim-names.mp3                             0/16     {}
+exercise    exercise-diminished.mp3                          0/85     {}
+Example 9   detail-rootless.mp3                              1/9      {"#e03131":1}
+Example 10  rootless-major-ninth.mp3                         10/35    {"#2563eb":14}
+Example 11  detail-g7-maj9.mp3                               0/9      {}
+Example 12  dominant-seventh.mp3                             20/45    {"#2563eb":28}
+exercise    exercise-diatonic.mp3                            0/85     {}
+Example 13  detail-chromatic-up.mp3                          0/20     {}
+Example 14  chromatic.mp3                                    20/45    {"#2563eb":26}
+Example 15  detail-chromatic-down.mp3                        0/20     {}
+Example 16  chromatic-descending.mp3                         20/45    {"#2563eb":28}
+exercise    exercise-chromatic.mp3                           0/85     {}
+Example 17  detail-two-five-one-voicings.mp3                 0/20     {}
+Example 18  detail-two-five-one-cadence.mp3                  0/15     {}
+Example 19  detail-two-five-one-chromatic.mp3                0/10     {}
+Example 20  two-five-one.mp3                                 10/45    {"#2563eb":14}
+Example 21  two-five-one-descending.mp3                      10/45    {"#2563eb":14}
+exercise    exercise-two-five-one.mp3                        0/85     {}
+Example 22  detail-m7-block.mp3                              0/5      {}
+exercise    m7-positions.mp3                                 0/45     {}
+Example 23  m7-dorian.mp3                                    0/7      {}
+Example 24  m7-group-of-7.mp3                                0/14     {}
+Example 25  m7-group-chord-tones.mp3                         0/23     {}
+exercise    exercise-m7-group-chord-tones.mp3                0/46     {}
+Example 26  m7-group-tones.mp3                               7/7      {"#2f9e44":4,"#2563eb":3}
+Example 27  detail-m7-dominant-tonic.mp3                     0/10     {"#2f9e44":2}
+Example 28  detail-m7-ddim-dm7.mp3                           4/8      {"#c2255c":4}
+Example 29  m7-diminished.mp3                                15/35    {"#2563eb":21}
+exercise    exercise-m7-diminished.mp3                       0/70     {}
+Example 30  m7-dorian-am7.mp3                                4/10     {"#2563eb":4}
+Example 31  m7-c-diatonic.mp3                                4/28     {"#2563eb":4}
+Example 32  detail-m7-dm7-am7.mp3                            4/8      {"#c2255c":4}
+Example 33  m7-group-am7.mp3                                 10/31    {"#2563eb":14}
+Example 34  m7-group-g7.mp3                                  5/35     {"#2563eb":7}
+exercise    exercise-m7-diatonic.mp3                         0/70     {}
+Example 35  m7-group-half-steps.mp3                          0/7      {}
+Example 36  detail-m7-chromatic-e.mp3                        0/10     {}
+Example 37  detail-m7-chromatic-b.mp3                        0/10     {}
+Example 38  detail-m7-chromatic-up.mp3                       0/20     {}
+Example 39  detail-m7-am7-g.mp3                              0/10     {}
+Example 40  m7-chromatic-up-down.mp3                         15/70    {"#2563eb":21}
+exercise    exercise-m7-chromatic.mp3                        0/70     {}
+Example 41  detail-dom7-block.mp3                            0/5      {}
+exercise    dom7-positions.mp3                               0/45     {}
+Example 42  dom7-mixolydian.mp3                              0/7      {}
+Example 43  dom7-group-of-7.mp3                              0/14     {}
+Example 44  dom7-group-chord-tones.mp3                       0/23     {}
+exercise    exercise-dom7-group-chord-tones.mp3              0/46     {}
+Example 45  dom7-group-tones.mp3                             7/7      {"#2f9e44":4,"#2563eb":3}
+Example 46  detail-dom7-dominant.mp3                         0/10     {"#2f9e44":2}
+Example 47  detail-dom7-gdim-g7.mp3                          2/8      {"#c2255c":2}
+Example 48  dom7-diminished.mp3                              15/35    {"#2563eb":21}
+exercise    exercise-dom7-diminished.mp3                     0/70     {}
+Example 49  dom7-mixolydian-dm7.mp3                          4/10     {"#2563eb":4}
+Example 50  dom7-c-diatonic.mp3                              4/28     {"#2563eb":4}
+Example 51  detail-dom7-g7-dm7.mp3                           4/8      {"#c2255c":4}
+Example 52  dom7-group-dm7.mp3                               10/31    {"#2563eb":14}
+Example 53  dom7-group-c6.mp3                                5/35     {"#2563eb":7}
+exercise    exercise-dom7-diatonic.mp3                       0/70     {}
+Example 54  dom7-group-half-steps.mp3                        0/14     {}
+Example 55  detail-dom7-chromatic-e.mp3                      0/10     {}
+Example 56  detail-dom7-chromatic-c.mp3                      0/10     {}
+Example 57  dom7-chromatic-ascending-descending.mp3          20/70    {"#2563eb":28}
+exercise    exercise-dom7-chromatic.mp3                      0/70     {}

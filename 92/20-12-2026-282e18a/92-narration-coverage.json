@@ -1,0 +1,114 @@
+[
+  {
+    "u": "/courses/block-chords/building-block-chords/",
+    "blocks": 4,
+    "narrated": 4,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/sixth-diminished-scale/",
+    "blocks": 3,
+    "narrated": 3,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/diminished-passing-tones/",
+    "blocks": 6,
+    "narrated": 6,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/diatonic-passing-tones/",
+    "blocks": 11,
+    "narrated": 11,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/chromatic-passing-tones/",
+    "blocks": 4,
+    "narrated": 4,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/two-five-one-passing-tones/",
+    "blocks": 6,
+    "narrated": 6,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/minor-seventh-block-chords/",
+    "blocks": 3,
+    "narrated": 3,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/minor-seventh-group-of-7/",
+    "blocks": 5,
+    "narrated": 5,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/minor-seventh-diminished-passing-tones/",
+    "blocks": 7,
+    "narrated": 7,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/minor-seventh-diatonic-passing-tones/",
+    "blocks": 10,
+    "narrated": 10,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/minor-seventh-chromatic-passing-tones/",
+    "blocks": 8,
+    "narrated": 8,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/dominant-seventh-block-chords/",
+    "blocks": 2,
+    "narrated": 2,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/dominant-seventh-group-of-7/",
+    "blocks": 4,
+    "narrated": 4,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/dominant-seventh-diminished-passing-tones/",
+    "blocks": 6,
+    "narrated": 6,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/dominant-seventh-diatonic-passing-tones/",
+    "blocks": 10,
+    "narrated": 10,
+    "silent": [],
+    "listen": true
+  },
+  {
+    "u": "/courses/block-chords/dominant-seventh-chromatic-passing-tones/",
+    "blocks": 6,
+    "narrated": 6,
+    "silent": [],
+    "listen": true
+  }
+]

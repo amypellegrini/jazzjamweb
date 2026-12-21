@@ -20,9 +20,9 @@ text explains, colour nothing.
 - In `scripts/sheet-music/block-chords.py` every block is black unless the figure asks for colour:
   `lit` (by chord symbol or melody note), `hl`/`dom_hl`, or per-block `rh`/`lh` overrides. There is
   no passing-tone default.
-- An approach is lit with the chord it approaches, as in Lesson 6: C♯m7 and Dm7; D♭6/A♭ and C6/G.
-  Lesson 16's two full-scale figures (Examples 56 and 58) light the chromatic passing tone alone,
-  F♯7/E and A♭7/C: the detail figure before each one shows the approach with its target.
+- An approach is lit with the chord it approaches, always: C♯m7 and Dm7, D♭6/A♭ and C6/G in
+  Lesson 6; F♯7/E and G7/F, A♭7/C and G7/B in Lesson 16 (see "Chord symbols on a full-scale
+  figure").
 - A caption bolds, with `<strong class="explained">`, the coloured chords it already names, and
   nothing else. It never adds words to say what is coloured.
 - `unit/sheet-music/figure-colours.test.mjs` lists every coloured block of every figure, and
@@ -36,31 +36,47 @@ harsh"), which restored the passing tones of Part 1 Lessons 2 and 3 and coloured
 paragraphs of Examples 10, 12, 29, 40, 48 and 57 mention (Example 57, Lesson 16's closing figure,
 is Example 59 since the sign-off of 21-12-2026 added two figures before it).
 
-### Name only the highlighted chords on a full scale
+### Chord symbols on a full-scale figure
 
-A figure that shows the full scale (the C scale, or a group of 7, ascending, descending or both, in
-block chords) carries chord symbols only on the blocks it colours. Every plain block goes unnamed,
-the opening chord included. The colour says which chords the text explains, and the symbols name
-exactly those.
+Print the chord that governs the bar once, on its first beat (G7 for a G Mixolydian run). After
+that, print a symbol only on the highlighted blocks. When a highlighted block approaches another
+chord (a chromatic or diatonic approach), highlight and name the target too, so the approach is
+always heard and read as a pair (F♯7/E → G7/F; A♭7/C → G7/B).
 
+- A full-scale figure shows the C scale, or a group of 7, ascending, descending or both, in time:
+  in block chords, as a melody alone, or in the left hand with the chord on the chord tones.
+- The governing chord is the one the lesson harmonises the scale on: C6 for the C scale of Part 1,
+  Dm7 for the D Dorian group of 7, G7 for the G Mixolydian group of 7. It is printed plain (G7, not
+  G7/F), whichever inversion opens the bar, and on every bar: a figure of two bars prints it twice.
+  When the block on the first beat is itself highlighted, its own symbol takes that slot.
+- An approach is a block that takes its target's voicing: a chromatic approach is the target's
+  voicing a half step away (C♯m7 → Dm7); a diatonic approach is a diatonic block the text sets
+  against the chord it moves to (Am7/G → Dm7/A, Lesson 11). A passing tone harmonised with a chord
+  of its own (a diminished chord, rootless Cmaj9, Am7 on E and G, Dm7 on A and C, C6 on E)
+  alternates with the chord tones and approaches nothing, so highlighting it does not highlight the
+  block after it.
 - In `scripts/sheet-music/block-chords.py` a full-scale figure is built with `scale_lit`, or wrapped
-  in `named_where_lit`, which drops the symbol of every block left black.
+  in `full_scale` or `governed`, which print the governing chord and drop the symbol of every other
+  block left black.
 - The rule does not reach:
   - detail figures, which set the chords a paragraph spells out side by side, each one named;
-  - exercises, which are plain and name only their opening chord;
-  - a figure whose one symbol, on its opening block, names the chord the whole scale is played on:
-    the melody-only scales (Examples 3, 24, 35, 43 and 54) and the scale in the left hand with the
-    chord on the chord tones (Examples 4, 25 and 44);
+  - exercises, and the figures of one chord (the build-up of a block, a block in each of its
+    positions), which name only their opening chord;
   - the two charts of the diatonic seventh chords of C major (Examples 31 and 50): seven different
-    chords, whose names are what the figure shows.
+    chords, none governing the bar, whose names are what the figure shows;
+  - a mode or a group of 7 set out as note heads (Examples 23, 26, 30, 42, 45 and 49): no stems
+    and no time signature, so no bar and no first beat. They name only what they highlight.
 - Alt text describes the symbols the score prints: a "marked Dm7/A" label stays only for a block
-  that is still named.
+  that is named, and an alt with such labels also says the bar is "marked Dm7 on the first beat".
 
-Source: sign-off of amypellegrini/jazzjamweb#92, 21-12-2026 ("For all examples showing the full
-scale, only add the chord symbols for notes being highlighted"), course-wide by the owner's choice
-at that sign-off. Guards: `unit/sheet-music/full-scale-symbols.test.mjs`, which holds every figure
-to the rule unless it is listed there with its reason, and "describes only the chord symbols still
-printed", on every course page.
+Source: sign-off of amypellegrini/jazzjamweb#92, 21-12-2026, on Examples 56 and 58 ("The overarching
+harmony chord symbol should be present (G7 displayed once at the beginning of the bar)"; "Both the
+approach and the target harmony should be notated and highlighted"), the rule's wording confirmed
+by the owner and applied course-wide. It replaces the rule of the same day's earlier sign-off, "Name
+only the highlighted chords on a full scale" ("For all examples showing the full scale, only add the
+chord symbols for notes being highlighted"). Guards: `unit/sheet-music/full-scale-symbols.test.mjs`,
+which holds every figure to the rule unless it is listed there with its reason, and "describes only
+the chord symbols still printed", on every course page.
 
 ### Spell voicings bottom-up
 

@@ -47,5 +47,8 @@
         "description": "Open in MuseScore, Dorico, Finale"
       }
     ]
+  },
+  "web": {
+    "coursePrice": "PRICE TBD"
   }
 }

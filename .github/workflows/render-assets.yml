@@ -1,13 +1,18 @@
 name: Render Assets
 
-# Renders the generated article assets in the cloud, so content can be edited from any device:
-#   - sheet music: scripts/sheet-music/*.py -> MusicXML, SVG, MP3 and cursor timings (MuseScore 4),
-#     and the course's drilled exercises in every key (named in src/courses/**/*.11tydata.json),
-#     then scripts/keyboards/keyboard.js -> a keyboard chart + the keys of each chord (piano-chord-charts)
-#   - narration:  the article's text -> per-block MP3 + word timings (Kokoro TTS), and the same
-#     for each lesson of the block chords course, from its built page
-# and commits the results back to the branch. Runs on pushes to non-main branches that touch
-# the sources, or by hand from the Actions tab (or `gh workflow run render-assets.yml -r <branch>`).
+# Renders the generated assets of the block chords course in the cloud, lesson by lesson, so
+# content can be edited from any device:
+#   - sheet music: scripts/sheet-music/block-chords.py -> MusicXML, SVG, MP3 and cursor timings
+#     (MuseScore 4) of the examples a lesson shows, and its drilled exercises in every key (named
+#     in src/courses/**/*.11tydata.json), then scripts/keyboards/keyboard.js -> a keyboard chart +
+#     the keys of each chord (piano-chord-charts)
+#   - narration: each lesson's built page -> per-block MP3 + word timings (Kokoro TTS)
+# and commits the results back to the branch. scripts/render-assets/plan.mjs decides what: a push
+# renders only the lessons it edited, and only their examples and drills whose source changed,
+# so every other lesson's files stay as they are. The retired block chords article is neither
+# rendered nor narrated, and neither is an example only it shows.
+# Runs on pushes to non-main branches that touch the sources, or by hand from the Actions tab
+# (or `gh workflow run render-assets.yml -r <branch> -f lessons=<slug>`).
 # Commits made with GITHUB_TOKEN don't trigger workflows, so the commit-back can't loop.
 
 on:
@@ -17,13 +22,17 @@ on:
       - "scripts/sheet-music/**"
       - "scripts/keyboards/**"
       - "scripts/narration/**"
-      - "src/articles/**/index.html"
+      - "scripts/render-assets/**"
       - "src/courses/**"
       - ".github/workflows/render-assets.yml"
   workflow_dispatch:
     inputs:
+      lessons:
+        description: "Lessons to render: their slugs, comma separated, or all"
+        type: string
+        default: all
       sheet_music:
-        description: "Render sheet music"
+        description: "Render sheet music (every example and drill of those lessons)"
         type: boolean
         default: true
       narration:
@@ -44,8 +53,6 @@ concurrency:
 
 env:
   MUSESCORE_VERSION: v4.7.6 # match the version the committed renders were made with
-  ARTICLE: src/articles/block-chords/index.html
-  NARRATION_OUT: src/assets/articles/block-chords/narration
 
 jobs:
   render:
@@ -62,26 +69,25 @@ jobs:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+          IN_LESSONS: ${{ inputs.lessons }}
           IN_SHEET: ${{ inputs.sheet_music }}
           IN_NARR: ${{ inputs.narration }}
         run: |
           set -euo pipefail
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            echo "sheet=$IN_SHEET" >> "$GITHUB_OUTPUT"
-            echo "narration=$IN_NARR" >> "$GITHUB_OUTPUT"
+            flags=()
+            [ "$IN_SHEET" = "true" ] || flags+=(--no-sheet)
+            [ "$IN_NARR" = "true" ] || flags+=(--no-narration)
+            node scripts/render-assets/plan.mjs --lessons "$IN_LESSONS" "${flags[@]}"
             exit 0
           fi
           if [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
             BEFORE=$(git merge-base origin/main "$AFTER" 2>/dev/null || git rev-list --max-parents=0 "$AFTER" | tail -1)
           fi
-          changed=$(git diff --name-only "$BEFORE" "$AFTER")
-          echo "$changed"
-          # A change to this workflow re-runs both, to prove the pipeline still works.
-          # The course data names the exercises drilled in every key, so it is a sheet music source too.
-          echo "sheet=$(grep -qE '^(scripts/sheet-music/|scripts/keyboards/|src/courses/.*\.11tydata\.json$|\.github/workflows/render-assets\.yml$)' <<<"$changed" && echo true || echo false)" >> "$GITHUB_OUTPUT"
-          echo "narration=$(grep -qE '^(scripts/narration/|src/articles/.*/index\.html$|src/courses/|\.github/workflows/render-assets\.yml$)' <<<"$changed" && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          node scripts/render-assets/plan.mjs --base "$BEFORE" --head "$AFTER"
 
       - name: Install system packages
+        if: steps.what.outputs.examples != '' || steps.what.outputs.drills != '' || steps.what.outputs.narration != ''
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng libegl1 libopengl0 libxkbcommon0 \
@@ -89,7 +95,7 @@ jobs:
 
       # ---- sheet music -------------------------------------------------------------------
       - name: Install MuseScore ${{ env.MUSESCORE_VERSION }}
-        if: steps.what.outputs.sheet == 'true'
+        if: steps.what.outputs.examples != '' || steps.what.outputs.drills != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -106,19 +112,31 @@ jobs:
           # The AppImage forces Qt's X11 backend, so it runs under a virtual display.
           "$RUNNER_TEMP/mscore/mscore" --version
 
+      # Never run block-chords.py without arguments here: with none it renders every example,
+      # the retired article's included.
       - name: Render sheet music
-        if: steps.what.outputs.sheet == 'true'
-        run: python3 scripts/sheet-music/block-chords.py
+        if: steps.what.outputs.examples != '' || steps.what.outputs.drills != ''
+        env:
+          EXAMPLES: ${{ steps.what.outputs.examples }}
+          DRILLS: ${{ steps.what.outputs.drills }}
+        run: |
+          set -euo pipefail
+          targets=($EXAMPLES)
+          for score in $DRILLS; do targets+=("drill:$score"); done
+          python3 scripts/sheet-music/block-chords.py "${targets[@]}"
 
       - name: Render keyboard charts
-        if: steps.what.outputs.sheet == 'true'
+        if: steps.what.outputs.keyboards != ''
+        env:
+          KEYBOARDS: ${{ steps.what.outputs.keyboards }}
         run: |
+          set -euo pipefail
           npm ci --no-audit --no-fund
-          node scripts/keyboards/keyboard.js block-chords
+          node scripts/keyboards/keyboard.js block-chords $KEYBOARDS
 
       # ---- narration ---------------------------------------------------------------------
       - name: Set up Python for Kokoro
-        if: steps.what.outputs.narration == 'true'
+        if: steps.what.outputs.narration != ''
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -126,34 +144,27 @@ jobs:
           cache-dependency-path: scripts/narration/requirements.txt
 
       - name: Cache Kokoro model
-        if: steps.what.outputs.narration == 'true'
+        if: steps.what.outputs.narration != ''
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: kokoro-82m-v1
 
-      - name: Record narration
-        if: steps.what.outputs.narration == 'true'
+      - name: Record course narration
+        if: steps.what.outputs.narration != ''
         env:
           FORCE: ${{ inputs.force_narration && '1' || '' }}
+          LESSONS: ${{ steps.what.outputs.narration }}
         run: |
           set -euo pipefail
           pip install -q -r scripts/narration/requirements.txt
-          python scripts/narration/narrate.py "$ARTICLE" "$NARRATION_OUT"
-
-      - name: Record course narration
-        if: steps.what.outputs.narration == 'true'
-        env:
-          FORCE: ${{ inputs.force_narration && '1' || '' }}
-        run: |
-          set -euo pipefail
           # Each lesson narrates its built page (the layout supplies the <article>); unchanged
           # blocks keep their recording, so only new or edited text is recorded.
           npm ci --no-audit --no-fund
           npx eleventy
-          for page in _site/courses/block-chords/*/index.html; do
-            slug=$(basename "$(dirname "$page")")
-            python scripts/narration/narrate.py "$page" "src/assets/courses/block-chords/narration/$slug"
+          for slug in $LESSONS; do
+            python scripts/narration/narrate.py "_site/courses/block-chords/$slug/index.html" \
+              "src/assets/courses/block-chords/narration/$slug"
           done
 
       # ---- results -----------------------------------------------------------------------
@@ -165,6 +176,7 @@ jobs:
       - name: Commit rendered assets
         env:
           HUSKY: "0" # the pre-commit test run is for people; CI already tests every PR
+          LESSONS: ${{ steps.what.outputs.lessons }}
         run: |
           set -euo pipefail
           git add -A src/assets
@@ -174,5 +186,6 @@ jobs:
           fi
           git diff --cached --stat
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "chore(assets): render sheet music and narration" -m "Rendered by the Render Assets workflow, run ${{ github.run_id }}."
+            commit -m "chore(assets): render sheet music and narration" \
+            -m "Lessons: ${LESSONS:-none}." -m "Rendered by the Render Assets workflow, run ${{ github.run_id }}."
           git push origin "HEAD:${GITHUB_REF_NAME}"

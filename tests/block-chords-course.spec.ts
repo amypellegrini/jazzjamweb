@@ -115,7 +115,7 @@ const lessons = [
     h1: "Chromatic passing tones for the dominant",
     part: 3,
     firstExample: 54,
-    examples: 4,
+    examples: 6,
   },
 ];
 const lastOfPart1 = lessons.findLastIndex((l) => l.part === 1);
@@ -875,6 +875,8 @@ test.describe("Block chords course explained chords", () => {
     "dom7-c-diatonic.mp3": ["Dm7"],
     "dom7-group-dm7.mp3": ["Dm7"],
     "dom7-group-c6.mp3": ["C6"],
+    "dom7-chromatic-ascending.mp3": ["F♯7/E"],
+    "dom7-chromatic-descending.mp3": ["A♭7/C"],
   };
   for (const path of lessons.map((l) => l.path)) {
     test(`bolds only the explained chords in the captions on ${path}`, async ({ page }) => {
@@ -946,6 +948,52 @@ test.describe("Block chords course lesson 1", () => {
     );
     expect(overflow).toBe(false);
   });
+});
+
+// The lesson on the dominant's chromatic passing tones shows each approach in the whole scale right
+// after the detail that spells it out, so the closing figure is no longer the only full scale on the
+// page (amypellegrini/jazzjamweb#92, sign-off 21-12-2026).
+test.describe("Block chords course lesson 16", () => {
+  const path = `${BASE}dominant-seventh-chromatic-passing-tones/`;
+  const scoreOf = (page: import("@playwright/test").Page, audio: string) =>
+    page.locator("article > figure", { has: page.locator(`audio[src$="/${audio}.mp3"]`) });
+
+  test("follows each chromatic detail with the whole scale in that direction", async ({ page }) => {
+    await page.goto(path);
+    const examples = await page.locator("article > figure").evaluateAll((all) =>
+      all.map((fig) => [
+        fig.querySelector(".example-title")?.textContent,
+        (fig.querySelector("audio")?.getAttribute("src") ?? "").split("/").pop()?.replace(".mp3", ""),
+      ]),
+    );
+    expect(examples).toEqual([
+      ["Example 54", "dom7-group-half-steps"],
+      ["Example 55", "detail-dom7-chromatic-e"],
+      ["Example 56", "dom7-chromatic-ascending"],
+      ["Example 57", "detail-dom7-chromatic-c"],
+      ["Example 58", "dom7-chromatic-descending"],
+      ["Example 59", "dom7-chromatic-ascending-descending"],
+    ]);
+  });
+
+  for (const { audio, direction, chord, on, spoken } of [
+    { audio: "dom7-chromatic-ascending", direction: "ascending", chord: "F♯7/E", on: "E", spoken: "F sharp seventh over E" },
+    { audio: "dom7-chromatic-descending", direction: "descending", chord: "A♭7/C", on: "C", spoken: "A flat seventh over C" },
+  ]) {
+    test(`captions the ${direction} scale with ${chord}, its alt text written out`, async ({ page }) => {
+      await page.goto(path);
+      const fig = scoreOf(page, audio);
+      const caption = fig.locator("figcaption");
+      await expect(caption).toContainText(`The ${direction} G Mixolydian group of 7`);
+      await expect(caption.locator(".explained")).toHaveText([chord]);
+      expect((await caption.innerText()).trim().endsWith(`${chord} on ${on}.`)).toBe(true);
+      // The page inlines the score's SVG in place of its <img>, the alt text becoming its label.
+      const alt = await fig.locator(".score svg").getAttribute("aria-label");
+      expect(alt).toContain(direction);
+      expect(alt).toContain(spoken);
+      expect(alt).not.toMatch(/[♭♯]/);
+    });
+  }
 });
 
 // A full-scale figure carries chord symbols only on the blocks it colours

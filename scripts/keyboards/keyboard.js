@@ -3,7 +3,7 @@
 // per example, plus the keys each chord plays, so the page can light them in time with the
 // audio (the chord timings are the example's <k>.cursor.json, one entry per chord).
 //
-//   node scripts/keyboards/keyboard.js block-chords
+//   node scripts/keyboards/keyboard.js block-chords [<k> ...]   every example, or just these
 //
 // Reads  src/assets/articles/<slug>/<k>.musicxml + <k>.cursor.json   (from scripts/sheet-music)
 // Writes src/assets/articles/<slug>/<k>.keyboard.svg                  (piano-chord-charts CLI)
@@ -74,11 +74,11 @@ function rectIndex(midi, layout) {
   return i < 0 ? -1 : whites.length + i;
 }
 
-function render(slug) {
-  const dir = path.join(__dirname, "..", "..", "src", "assets", "articles", slug);
+function render(slug, keys = [], dir = path.join(__dirname, "..", "..", "src", "assets", "articles", slug)) {
   const cli = path.join(__dirname, "..", "..", "node_modules", ".bin", "piano-chord-charts");
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".musicxml"))) {
     const k = file.replace(/\.musicxml$/, "");
+    if (keys.length && !keys.includes(k)) continue;
     const slots = parseSlots(fs.readFileSync(path.join(dir, file), "utf8"));
     const cursor = JSON.parse(fs.readFileSync(path.join(dir, `${k}.cursor.json`), "utf8"));
     if (slots.length !== cursor.length)
@@ -97,6 +97,6 @@ function render(slug) {
   }
 }
 
-if (require.main === module) render(process.argv[2] || "block-chords");
+if (require.main === module) render(process.argv[2] || "block-chords", process.argv.slice(3));
 
 module.exports = { parseSlots, layoutFor, rectIndex, keyName, render };

@@ -1,0 +1,99 @@
+---
+layout: markdown.njk
+title: Pricing
+permalink: /pricing/
+---
+{# The pricing page (amypellegrini/jazzjamweb#174). The price is the web course price from the
+   generated shared data: it is set in the workbench's content/shared.json and arrives here
+   through `npm run sync`. Never type a price into this template; this is also the only page
+   that may show one (tests/pricing.spec.ts).
+
+   The call to action is a plain link to the course. Nothing here starts a purchase: the buy
+   button is amypellegrini/jazzjamweb#98. #}
+<style>
+  .pricing-plan {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: var(--secondary-background);
+  }
+  .markdown-content .pricing-plan h2 {
+    margin-top: 0;
+  }
+  .markdown-content .pricing-price {
+    margin: 1.5rem 0;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+  }
+  .markdown-content .pricing-cta {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    background: var(--primary-color);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .markdown-content .pricing-note {
+    margin: 1.2rem 0 0;
+    font-size: 0.95rem;
+  }
+</style>
+
+<h1>Pricing</h1>
+
+<p>
+  Jazz Jam Studio sells one course on jazzjam.app. This page shows what it is and what it
+  costs.
+</p>
+
+<section class="pricing-plan" aria-labelledby="pricing-block-chords">
+  <h2 id="pricing-block-chords">Piano Block Chords</h2>
+  <p>
+    An online piano course on block chords, also called locked hands: harmonising a melody so
+    that every note gets its own chord. You study it in your browser on jazzjam.app.
+  </p>
+  <ul>
+    <li>Step-by-step lessons with notated examples you can play back</li>
+    <li>Exercises with drills in all twelve keys</li>
+    <li>A record of your practice, kept with your jazzjam.app account</li>
+  </ul>
+  <p class="pricing-price" data-course-price>{{ shared.web.coursePrice }}</p>
+  <a class="pricing-cta" href="/courses/block-chords/" data-pricing-cta>See the course</a>
+  <p class="pricing-note">
+    Online checkout is not open yet, so you cannot buy the course today. When it opens,
+    payment will be taken by Paddle, our reseller and merchant of record, and any sales tax
+    or VAT that applies where you live will be shown at checkout before you pay.
+  </p>
+</section>
+
+<h2>Refunds</h2>
+
+<p>
+  You can ask for a full refund within 14 days of buying the course. See the
+  <a href="/refund-policy/">Refund Policy</a>.
+</p>
+
+<h2>The small print</h2>
+
+<p>
+  Purchases on jazzjam.app are covered by our
+  <a href="/terms-of-service/">Terms of Service</a> and our
+  <a href="/privacy-policy/">Privacy Policy</a>.
+</p>
+
+<h2>The Jazz Jam Studio app</h2>
+
+<p>
+  The Jazz Jam Studio mobile app and its Pro Unlock are sold separately, through the app
+  store. The app store shows that price, and it is not part of the course.
+</p>
+
+<h2>Questions</h2>
+
+<p>
+  Email us at <a href="mailto:support@jazzjam.app">support@jazzjam.app</a>.
+</p>

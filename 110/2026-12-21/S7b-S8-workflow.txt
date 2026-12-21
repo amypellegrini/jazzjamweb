@@ -1,0 +1,23 @@
+## S7b push trigger check: on.push.paths (GitHub glob semantics via picomatch)
+paths: scripts/sheet-music/** | scripts/keyboards/** | scripts/narration/** | scripts/render-assets/** | src/courses/** | .github/workflows/render-assets.yml
+no run    src/articles/block-chords/index.html
+no run    src/articles/block-chords/narration/x.mp3
+no run    src/assets/articles/block-chords/m7-dorian.svg
+TRIGGERS  src/courses/block-chords/minor-seventh-group-of-7.html
+TRIGGERS  scripts/sheet-music/block-chords.py
+
+## S8 workflow static checks (tested SHA)
+narrate.py calls:
+166:            python scripts/narration/narrate.py "_site/courses/block-chords/$slug/index.html" \
+any 'articles' path in a run/narrate step:
+  none
+block-chords.py invocations:
+126:          python3 scripts/sheet-music/block-chords.py "${targets[@]}"
+
+## for comparison, origin/main workflow:
+20:      - "src/articles/**/index.html"
+47:  ARTICLE: src/articles/block-chords/index.html
+82:          echo "narration=$(grep -qE '^(scripts/narration/|src/articles/.*/index\.html$|src/courses/|\.github/workflows/render-assets\.yml$)' <<<"$changed" && echo true || echo false)" >> "$GITHUB_OUTPUT"
+111:        run: python3 scripts/sheet-music/block-chords.py
+142:          python scripts/narration/narrate.py "$ARTICLE" "$NARRATION_OUT"
+156:            python scripts/narration/narrate.py "$page" "src/assets/courses/block-chords/narration/$slug"

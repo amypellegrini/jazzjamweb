@@ -1,0 +1,10 @@
+## S2 change one note of m7-dorian (shown by one lesson)
+changed files (BASE..edit):
+  scripts/sheet-music/block-chords.py
+block-chords.py stale: {"examples": ["m7-dorian"], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=minor-seventh-group-of-7
+examples=m7-dorian
+keyboards=m7-dorian
+drills=
+narration=

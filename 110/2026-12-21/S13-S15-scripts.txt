@@ -1,0 +1,32 @@
+## S13 narration script change
+changed files (BASE..edit):
+  scripts/narration/narrate.py
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=building-block-chords sixth-diminished-scale diminished-passing-tones diatonic-passing-tones chromatic-passing-tones two ...
+examples=
+keyboards=
+drills=
+narration=building-block-chords sixth-diminished-scale diminished-passing-tones diatonic-passing-tones chromatic-passing-tones two ...
+
+## S14 keyboard script change
+changed files (BASE..edit):
+  scripts/keyboards/keyboard.js
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=building-block-chords sixth-diminished-scale diminished-passing-tones diatonic-passing-tones chromatic-passing-tones two ...
+examples=
+keyboards=basic-shape basic-shape-from-below c6-positions sixth-diminished-scale scale-chord-tones exercise-scale-chord-tones deta ...
+drills=
+narration=
+
+## S15 style sheet (.mss) change
+changed files (BASE..edit):
+  scripts/sheet-music/detail.mss
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=building-block-chords sixth-diminished-scale diminished-passing-tones diatonic-passing-tones chromatic-passing-tones two ...
+examples=basic-shape basic-shape-from-below c6-positions sixth-diminished-scale scale-chord-tones exercise-scale-chord-tones deta ...
+keyboards=basic-shape basic-shape-from-below c6-positions sixth-diminished-scale scale-chord-tones exercise-scale-chord-tones deta ...
+drills=c6-positions
+narration=

@@ -1,0 +1,45 @@
+keyboard m7-dorian
+keyboard c6-positions
+keyboard m7-dorian
+✔ naming examples draws only their keyboards (57.751708ms)
+✔ naming no example draws every keyboard (105.11125ms)
+✔ a lesson's examples are the figures its page shows (0.802375ms)
+✔ a keyboard chart or cursor file names its example once (0.107334ms)
+✔ editing one lesson narrates that lesson only (0.330708ms)
+✔ editing one lesson renders only that lesson's out-of-date examples (0.159792ms)
+✔ editing a lesson's text alone renders no sheet music (0.102ms)
+✔ an edited lesson's out-of-date drill is rendered with it (0.070209ms)
+✔ a sheet music change renders the out-of-date examples of every lesson, not their narration (0.069333ms)
+✔ an example only the retired article shows is never rendered (0.10025ms)
+✔ the retired article's page drives nothing (0.096417ms)
+✔ an example two lessons share is rendered once (0.786125ms)
+✔ the course landing page is not a lesson (0.085125ms)
+✔ changing one lesson's course data re-renders that lesson only (0.189125ms)
+✔ renaming a lesson's title re-narrates only that lesson (0.071541ms)
+✔ changing the drill keys renders every lesson's out-of-date drills (0.067708ms)
+✔ a style sheet change re-renders every lesson's examples (0.039667ms)
+✔ a keyboard script change redraws every lesson's keyboards and nothing else (0.05025ms)
+✔ a narration script change narrates every lesson (0.164042ms)
+✔ a change to the workflow alone renders nothing that is up to date (0.150875ms)
+✔ a run by hand renders the lessons it names in full (0.088375ms)
+✔ a run by hand for every lesson renders every lesson and nothing of the article (0.0595ms)
+✔ a run by hand can leave out the sheet music or the narration (0.0475ms)
+✔ a run by hand naming no such lesson fails (0.168292ms)
+✔ the article's page does not trigger a render (0.421542ms)
+✔ no step narrates the article (0.1135ms)
+✔ the sheet music script only runs with the planner's targets (0.306625ms)
+✔ with nothing rendered, every example and drill is out of date (52.9315ms)
+✔ an example rendered from today's source is up to date (50.054833ms)
+✔ an example whose source changed since its render is out of date (49.28975ms)
+✔ an example missing a rendered file is out of date (52.409291ms)
+✔ a drill is up to date when every key is rendered from today's source (50.415875ms)
+✔ a drill missing a key is out of date (50.178709ms)
+✔ drill:<score> selects that drill alone, `drills` every drill, example keys none (42.67275ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 457.493709

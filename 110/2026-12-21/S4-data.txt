@@ -1,0 +1,46 @@
+## S4a course data: retitle the one exercise of minor-seventh-group-of-7
+changed files (BASE..edit):
+  src/courses/block-chords/block-chords.11tydata.json
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=minor-seventh-group-of-7
+examples=
+keyboards=
+drills=
+narration=minor-seventh-group-of-7
+
+## S4b course data: shared drills.tempo change (no MusicXML effect)
+changed files (BASE..edit):
+  src/courses/block-chords/block-chords.11tydata.json
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+
+## S4c course data: shared drills.keys change (drops G)
+changed files (BASE..edit):
+  src/courses/block-chords/block-chords.11tydata.json
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+## S4d (negative) course data: drills.keys gains 'F#' (a spelling the generator has no key signature for)
+Result: block-chords.py stale raises KeyError: 'F#' (KEY_FIFTHS), plan.mjs exits non-zero with no outputs, so the workflow step fails under set -euo pipefail before anything renders. Loud, safe failure.
+
+## S4e shared drills.keys change (G moved first) with c6-positions/G.svg missing
+changed files (BASE..edit):
+  src/assets/courses/block-chords/drills/c6-positions/G.svg
+  src/courses/block-chords/block-chords.11tydata.json
+block-chords.py stale: {"examples": [], "drills": ["c6-positions"]}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=building-block-chords
+examples=
+keyboards=
+drills=c6-positions
+narration=

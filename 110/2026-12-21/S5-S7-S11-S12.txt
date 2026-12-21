@@ -1,0 +1,44 @@
+## S5 two lessons edited in one push
+changed files (BASE..edit):
+  src/courses/block-chords/dominant-seventh-group-of-7.html
+  src/courses/block-chords/minor-seventh-group-of-7.html
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=minor-seventh-group-of-7 dominant-seventh-group-of-7
+examples=
+keyboards=
+drills=
+narration=minor-seventh-group-of-7 dominant-seventh-group-of-7
+
+## S7 article-only edit (src/articles/block-chords/index.html)
+changed files (BASE..edit):
+  src/articles/block-chords/index.html
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+
+## S11 workflow-only edit (accepted: renders nothing up to date)
+changed files (BASE..edit):
+  .github/workflows/render-assets.yml
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+
+## S12 generator edit that changes no MusicXML
+changed files (BASE..edit):
+  scripts/sheet-music/block-chords.py
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=
+examples=
+keyboards=
+drills=
+narration=

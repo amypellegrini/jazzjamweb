@@ -1,0 +1,10 @@
+## S2 render result
+ .../articles/block-chords/m7-dorian.keyboard.svg   |   5 +--
+ .../articles/block-chords/m7-dorian.keys.json      |   2 +-
+ src/assets/articles/block-chords/m7-dorian.mp3     | Bin 122043 -> 122043 bytes
+ .../articles/block-chords/m7-dorian.musicxml       |   2 +-
+ src/assets/articles/block-chords/m7-dorian.svg     |  36 ++++++++++-----------
+ 5 files changed, 23 insertions(+), 22 deletions(-)
+other asset files before:      631, after:      631
+every other asset file byte-identical (sha1 lists equal)
+stale after render: {"examples": [], "drills": []}

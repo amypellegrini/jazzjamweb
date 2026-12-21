@@ -1,0 +1,4 @@
+manual all: lessons 16 examples 73 drills c6-positions narration 16
+committed examples under assets/articles/block-chords: 73
+committed examples NOT selected by manual all (article-only): 
+article-only ones referenced by the article page: 

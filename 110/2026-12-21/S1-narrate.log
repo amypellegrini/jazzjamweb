@@ -1,0 +1,11 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Users/amypellegrini/Documents/GitHub/JazzJam/.scratch/pqa-169-110/venv/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/Users/amypellegrini/Documents/GitHub/JazzJam/.scratch/pqa-169-110/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+ 0  kept  The minor 7th group of 7
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ 1  10.2s  In a 2 5 1 progression, the minor seventh chord is paired to
+ 2  kept  To practise this scale we'll use a simple melodic pattern ca
+ 3  kept  Why not a bebop scale? Bebop scales work well in a context o
+ 4  kept  We can arrange the scale progressively, starting with the ch

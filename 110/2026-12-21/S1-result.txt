@@ -1,0 +1,8 @@
+## S1 render result
+git add -A src/assets; git diff --cached --stat (what the bot would commit):
+ .../narration/minor-seventh-group-of-7/1.mp3        | Bin 75117 -> 82221 bytes
+ .../minor-seventh-group-of-7/narration.json         |   2 +-
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+other asset files before:      631, after:      631
+every other asset file byte-identical (sha1 lists equal)

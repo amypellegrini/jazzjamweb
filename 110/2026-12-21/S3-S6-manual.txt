@@ -1,0 +1,28 @@
+## S3 manual run lessons=minor-seventh-group-of-7 (sheet_music=true, narration=true)
+lessons=minor-seventh-group-of-7
+examples=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+keyboards=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+drills=
+narration=minor-seventh-group-of-7
+
+## S3b manual, narration=false
+lessons=minor-seventh-group-of-7
+examples=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+keyboards=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+drills=
+narration=
+
+## S3c manual, two lessons comma separated
+lessons=building-block-chords minor-seventh-group-of-7
+examples=basic-shape basic-shape-from-below c6-positions m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+keyboards=basic-shape basic-shape-from-below c6-positions m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+drills=c6-positions
+narration=building-block-chords minor-seventh-group-of-7
+
+## S6 manual run, unknown slug
+    for (const s of slugs) if (!all.includes(s)) throw new Error(`no lesson "${s}" in ${DATA}`);
+exit=
+## S6 manual run, unknown slug
+exit=1
+Error: no lesson "no-such-lesson" in src/courses/block-chords/block-chords.11tydata.json
+stdout outputs written: 0 name=value lines (none expected besides the error)

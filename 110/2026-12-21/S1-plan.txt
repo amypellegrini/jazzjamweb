@@ -1,0 +1,10 @@
+## S1 text-only edit to one lesson
+changed files (BASE..edit):
+  src/courses/block-chords/minor-seventh-group-of-7.html
+block-chords.py stale: {"examples": [], "drills": []}
+--- node scripts/render-assets/plan.mjs --base BASE --head <edit> ---
+lessons=minor-seventh-group-of-7
+examples=
+keyboards=
+drills=
+narration=minor-seventh-group-of-7

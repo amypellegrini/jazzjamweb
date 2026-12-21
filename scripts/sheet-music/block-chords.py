@@ -65,15 +65,19 @@ def number(opts, xml):
     if 'num' not in opts: return xml
     return xml.replace('</note>', f'<lyric number="1"><syllabic>single</syllabic><text>{opts["num"]}</text></lyric></note>', 1)
 def one_staff(measures): return all(not c[3] for meas in measures for c in meas)
-def build(title, measures, lines=False, bass=False, fifths=0, breaks=None):
+CLEF = {'G': '<sign>G</sign><line>2</line>', 'F': '<sign>F</sign><line>4</line>'}
+def build(title, measures, lines=False, bass=False, fifths=0, breaks=None, clefs=None):
     # measures: list of list of (dur, symbol, rh_notes(top first), lh_notes[, overrides])
     # overrides: {'rh': colour or per-note colours, 'lh': colour, 'text': (words, colour)}
+    # clefs: {measure number: 'F' or 'G'}, a clef change on the left-hand staff from that measure.
     # Right hand only (no left-hand note anywhere): one treble staff instead of the grand staff.
     single = one_staff(measures)
     staves = '<clef><sign>G</sign><line>2</line></clef>' if single else '<staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef>' + ('<clef number="2"><sign>F</sign><line>4</line></clef>' if bass else '<clef number="2"><sign>G</sign><line>2</line></clef>')
     body=[]
     for mi,meas in enumerate(measures,1):
         attrs = f"<attributes><divisions>2</divisions><key><fifths>{fifths}</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time>{staves}</attributes>" if mi==1 else ''
+        if clefs and mi in clefs and not single and mi != 1:
+            attrs += f'<attributes><clef number="2">{CLEF[clefs[mi]]}</clef></attributes>'
         rh=''.join(label(o(c), 1 if single else 2)+harmony(c[1])+black_stem(o(c), number(o(c), notes(c[2],c[0],1,1,o(c).get('rh',default_color(c[2]))))) for c in meas)
         tot=sum(c[0] for c in meas)
         lh=''.join(notes(c[3],c[0],2,5,o(c).get('lh',default_color(c[2]))) for c in meas)
@@ -619,14 +623,16 @@ E['detail-progression-blocks'] = ("Dm7, G7 and C6 in block chords", [
 E['exercise-progression-chord-tones'] = ("Exercise: the 2 5 1 on the chord tones", [
  p_quarters(M, 'DFAC', 'Dm7'), p_quarters(D7, 'GBDF', 'G7'), p_quarters(V, 'CEGA', 'C6'), p_final(False)])
 
-# The line, melody only (the top of every block): the D Dorian group of 7 from D, the G Mixolydian
-# group of 7 from G, each in six eighths and a quarter, then the sixth-diminished scale from C in
-# eighths and the top C. Plain black: the lesson's text explains no colour.
+# The line, melody only: the D Dorian group of 7 from D4, the G Mixolydian group of 7 from G4,
+# each in six eighths and a quarter, then the sixth-diminished scale from C4 in eighths and the C
+# above it. Each scale starts on the octave that puts it on the staff without ledger lines (owner's
+# readability rule, sign-off 21-12-2026), so the Dm7 and C6 runs sit an octave below the top of
+# their blocks. Plain black: the lesson's text explains no colour.
 def p_melody_bar(ns, sym, held=True):
     return [(2 if held and i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLACK) for i, n in enumerate(ns)]
 E['progression-line'] = ("The 2 5 1 line", [
- p_melody_bar(['D5','E5','F5','G5','A5','B5','C6'], 'Dm7'), p_melody_bar(DOM_GROUP, 'G7'),
- p_melody_bar(['C5','D5','E5','F5','G5','Ab5','A5','B5'], 'C6', held=False), [(8, None, ['C6'], [], BLACK)]])
+ p_melody_bar(M7_GROUP, 'Dm7'), p_melody_bar(DOM_GROUP, 'G7'),
+ p_melody_bar(['C4','D4','E4','F4','G4','Ab4','A4','B4'], 'C6', held=False), [(8, None, ['C5'], [], BLACK)]])
 # Exercise: the line in the left hand, an octave below the melody, the right hand adding each bar's
 # block on the chord tones in eighths and resting on the passing tones: Part 2's group of 7 bar
 # (Exercise 8), Part 3's (Exercise 13) and Part 1's scale in the left hand (Exercise 2).
@@ -680,6 +686,10 @@ E['exercise-progression-diminished'] = ("Exercise: diminished, on a 2 5 1", p_li
 # Layout: every four-bar Part 4 figure puts Dm7 and G7 on the first line, C6 and the top C on the second.
 P4_LINES = {'progression-line', 'progression-diminished', 'progression-chromatic', 'progression-diatonic'}
 BREAKS = {k: {3} for k in P4_LINES | {k for k in E if k.startswith('exercise-progression-')}}
+# Readability (owner's rule, sign-off 21-12-2026): the left hand's G7 bar runs G3 to F4, half of it
+# on ledger lines under the treble staff, so the left-hand staff changes to the bass clef for that
+# bar and back to the treble clef for C6. Every Part 4 grand staff whose left hand plays the G7 bar.
+CLEF_CHANGES = {k: {2: 'F', 3: 'G'} for k in (P4_LINES - {'progression-line'}) | {k for k in E if k.startswith('exercise-progression-')}}
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
 import os, subprocess
@@ -770,7 +780,7 @@ def render_examples(only):
         if only and k not in only: continue
         src = os.path.join(OUT, f"{k}.musicxml")
         multi = k.startswith('exercise-')
-        xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, breaks=BREAKS.get(k))
+        xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, breaks=BREAKS.get(k), clefs=CLEF_CHANGES.get(k))
         open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
         # The exercises and other examples on several lines keep their lines close together
         # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
@@ -845,7 +855,7 @@ def render_drills(only):
             style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
             for key in course["drills"]["keys"]:
                 measures = transposed(m, key)
-                xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key])
+                xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key], clefs=CLEF_CHANGES.get(k))
                 src = os.path.join(out, f"{key}.musicxml")
                 open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
                 subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],

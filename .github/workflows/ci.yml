@@ -40,3 +40,19 @@ jobs:
           name: playwright-report
           path: test-results/
           retention-days: 7
+
+  # Applies every migration in supabase/migrations/, in order, to a throwaway local
+  # Supabase database (the real Supabase Postgres image, with its auth schema and roles),
+  # so a migration that fails to apply fails the PR before it reaches the deploy (#169).
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: "3.7.0"
+
+      - name: Apply every migration to a throwaway Supabase database
+        run: supabase db start

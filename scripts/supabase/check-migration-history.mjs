@@ -36,11 +36,11 @@ function main() {
   if (missing.length > 0) {
     console.error(
       [
-        `Production's migration history does not list ${missing.join(", ")}, which was applied by hand.`,
-        "Pushing now would apply it a second time, so no migration is pushed and the Worker is not deployed.",
-        "Record it first (docs/supabase-setup.md, \"Migrations reach production with the deploy\"):",
+        `Production's migration history does not list ${missing.join(", ")} (applied by hand in the SQL Editor).`,
+        "Pushing now would apply them a second time, so no migration is pushed and the Worker is not deployed.",
+        "Record them first (docs/supabase-setup.md, \"Migrations reach production with the deploy\"):",
         "",
-        `  supabase migration repair --status applied ${missing.join(" ")} --remote`,
+        `  supabase migration repair --status applied ${missing.join(" ")} --remote=<project-ref>`,
       ].join("\n"),
     );
     process.exit(1);

@@ -14,7 +14,67 @@ test.describe("Terms of Service", () => {
   });
 
   test("includes a last updated date", async ({ page }) => {
-    await expect(page.locator("body")).toContainText("Last Updated");
+    await expect(page.locator("body")).toContainText(
+      "Last Updated: December 21, 2026"
+    );
+  });
+
+  // Purchases on jazzjam.app go through Paddle (amypellegrini/jazzjamweb#174): Paddle is the
+  // reseller and merchant of record, and its buyer terms apply to the purchase.
+  test("says website purchases are sold by Paddle as merchant of record", async ({
+    page,
+  }) => {
+    const main = page.locator("main");
+    await expect(
+      page.getByRole("heading", { name: "Purchases on the Website" })
+    ).toBeVisible();
+    await expect(main).toContainText(
+      "Our order process is conducted by our online reseller Paddle.com"
+    );
+    await expect(main).toContainText("merchant of record");
+  });
+
+  test("says Paddle's buyer terms apply to a website purchase", async ({
+    page,
+  }) => {
+    await expect(
+      page.locator("main").getByRole("link", { name: "Paddle's Buyer Terms" })
+    ).toHaveAttribute("href", "https://www.paddle.com/legal/buyer-terms");
+  });
+
+  test("says payment is taken by Paddle and we never receive card details", async ({
+    page,
+  }) => {
+    await expect(page.locator("main")).toContainText(
+      "we never receive or store your card details"
+    );
+  });
+
+  test("points website purchases to the pricing page and the refund policy", async ({
+    page,
+  }) => {
+    const main = page.locator("main");
+    await expect(
+      main.getByRole("link", { name: "Pricing" })
+    ).toHaveAttribute("href", "/pricing/");
+    await expect(
+      main.getByRole("link", { name: "Refund Policy" }).first()
+    ).toHaveAttribute("href", "/refund-policy/");
+    await expect(main).toContainText("within 14 days of the date of purchase");
+  });
+
+  test("grants a personal licence to the paid course content", async ({
+    page,
+  }) => {
+    await expect(page.locator("main")).toContainText(
+      "personal, non-transferable, non-exclusive licence to access that content"
+    );
+  });
+
+  test("covers use of the website as well as the app", async ({ page }) => {
+    await expect(page.locator("main")).toContainText(
+      "creating an account or making a purchase on the Website"
+    );
   });
 
   test("grants a personal, non-transferable licence to use the app", async ({

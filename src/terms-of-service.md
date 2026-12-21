@@ -5,11 +5,15 @@ title: Terms of Service
 
 # Terms of Service for Jazz Jam Studio
 
-Last Updated: June 14, 2026
+Last Updated: December 21, 2026
 
 ## Introduction
 
-These Terms of Service ("Terms") govern your use of the Jazz Jam Studio mobile application ("App") and website ("Website"), operated by Jazz Jam Studio ("we", "us", or "our"). By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not agree, do not use the App.
+{# TODO(amypellegrini/jazzjamweb#174): name the legal entity that operates Jazz Jam Studio (the
+   owner's registered legal or trading name, and a business address if one is to be published)
+   once the business registration is done. Paddle's website review may ask for it. Nothing is
+   stated here that is not yet a fact. #}
+These Terms of Service ("Terms") govern your use of the Jazz Jam Studio mobile application ("App") and the jazzjam.app website ("Website"), operated by Jazz Jam Studio ("we", "us", or "our"). By downloading, installing, or using the App, or by creating an account or making a purchase on the Website, you agree to be bound by these Terms. If you do not agree, do not use the App and do not create an account or make a purchase on the Website.
 
 ## Licence to Use the App
 
@@ -31,22 +35,37 @@ The App offers an optional one-time in-app purchase, "Pro Unlock", which permane
 - Purchases are processed by the platform's app store (Google Play or, where available, the Apple App Store), not by us directly. Your purchase is also subject to the applicable app store's terms.
 - Once unlocked, Pro features remain available on the purchasing account, subject to the app store's terms and your continued ability to access that account.
 
+## Purchases on the Website
+
+The Website sells access to paid course content, such as the Piano Block Chords course. This section applies to those purchases. It does not apply to purchases made inside the App.
+
+- **Who sells it.** Our order process is conducted by our online reseller Paddle.com. Paddle.com ("Paddle") is the merchant of record for every order placed on the Website: you buy from Paddle, Paddle takes your payment, and Paddle handles returns. [Paddle's Buyer Terms](https://www.paddle.com/legal/buyer-terms) apply to your purchase alongside these Terms.
+- **Payment.** Payment is taken by Paddle at checkout. Paddle processes your payment details; we never receive or store your card details. Paddle works out any sales tax or VAT that applies where you live and shows it at checkout before you pay. Your receipt comes from Paddle, and the charge on your statement may show Paddle's name.
+- **Price.** The price of what the Website sells is shown on the [Pricing](/pricing/) page. The price, and whether it is a one-time payment or a recurring one, is shown again at checkout before you pay.
+- **Your account.** A purchase on the Website is tied to the jazzjam.app account you are signed in to when you buy, so you need an account to buy. You are responsible for keeping your sign-in details to yourself.
+- **What you get.** When you buy paid course content, we grant you a personal, non-transferable, non-exclusive licence to access that content on the Website through your account, for your own non-commercial study. You may not share your account, or copy, redistribute, or resell the lessons, notated examples, or recordings. All intellectual property rights in the course content remain with us and our licensors.
+- **Refunds.** You can ask for a full refund within 14 days of the date of purchase. Our [Refund Policy](/refund-policy/) explains how. Paddle processes the refund.
+
+A purchase on the Website does not include the App's Pro Unlock, and Pro Unlock does not include paid content on the Website. They are separate purchases.
+
 ## Refunds and Restoring Purchases
+
+This section applies to in-app purchases. Refunds for purchases made on the Website are covered by our [Refund Policy](/refund-policy/).
 
 - **Refunds** for in-app purchases are handled by the app store through which you made the purchase. Google Play and Apple App Store refund policies are the governing authority for any refund request; please refer to and follow their respective processes.
 - **Restoring purchases**: if you reinstall the App or switch to a new device using the same app store account, you can restore your Pro Unlock at no additional cost using the "Restore Purchases" option in the App.
 
 ## Disclaimer of Warranties
 
-The App is provided "as is" and "as available" without warranties of any kind, whether express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the App will be uninterrupted, error-free, or free of harmful components, or that defects will be corrected.
+The App and the Website, including paid course content, are provided "as is" and "as available" without warranties of any kind, whether express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the App or the Website will be uninterrupted, error-free, or free of harmful components, or that defects will be corrected.
 
 Nothing in these Terms limits or excludes any rights you may have as a consumer under applicable mandatory law that cannot lawfully be excluded.
 
 ## Limitation of Liability
 
-To the maximum extent permitted by applicable law, we will not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or revenue, arising out of or related to your use of (or inability to use) the App, even if we have been advised of the possibility of such damages.
+To the maximum extent permitted by applicable law, we will not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or revenue, arising out of or related to your use of (or inability to use) the App or the Website, even if we have been advised of the possibility of such damages.
 
-To the maximum extent permitted by applicable law, our total liability for any claims arising out of or related to these Terms or the App will not exceed the amount you paid us, if any, for the App in the twelve months preceding the claim.
+To the maximum extent permitted by applicable law, our total liability for any claims arising out of or related to these Terms, the App, or the Website will not exceed the amount you paid, if any, for the App or for purchases on the Website in the twelve months preceding the claim.
 
 ## Governing Law
 
@@ -54,7 +73,7 @@ These Terms are governed by and construed in accordance with the laws of Spain, 
 
 ## Changes to These Terms
 
-We may update these Terms from time to time. We will notify you of any material changes by posting the updated Terms on this page and updating the "Last Updated" date above. Your continued use of the App after changes take effect constitutes acceptance of the revised Terms.
+We may update these Terms from time to time. We will notify you of any material changes by posting the updated Terms on this page and updating the "Last Updated" date above. Your continued use of the App or the Website after changes take effect constitutes acceptance of the revised Terms.
 
 ## Contact Us
 

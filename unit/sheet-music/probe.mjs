@@ -4,7 +4,8 @@ import path from "node:path";
 
 // Builds one block-chords example (or, with `allExamples`, every one) in Python, without MuseScore, and returns its blocks and
 // MusicXML. Each block: [melody, symbol, right-hand colours, left-hand colour], the colours
-// resolved the way `build` resolves them (an override, else the default).
+// resolved the way `build` resolves them (an override, else the default). `bars` holds the number
+// of blocks in each bar, and `voicings` each block's right-hand notes, top first.
 const script = path.join(import.meta.dirname, "../../scripts/sheet-music/block-chords.py");
 const probe = `
 import importlib.util, json, os, sys
@@ -22,6 +23,8 @@ def one(k):
     t, measures = m.E[k]
     return {
         "blocks": [[c[2][0] if c[2] else None, c[1], *colours(c)] for meas in measures for c in meas],
+        "bars": [len(meas) for meas in measures],
+        "voicings": [c[2] for meas in measures for c in meas],
         "xml": xml(k, t, measures),
     }
 k = os.environ["PROBE_EXAMPLE"]

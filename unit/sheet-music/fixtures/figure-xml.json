@@ -28,8 +28,6 @@
   "detail-two-five-one-voicings": "1c6437122f313dac70ec0481b311bc560708cbdb297829ff2dfa2b3d393e4662",
   "dom7-c-diatonic": "e6b3ecaff09fc5cfdf91e5940496e991afd2d97e073aef3add3a274b6d757f3a",
   "dom7-group-chord-tones": "aef8fe0f70b87d33e545ef7013f2ac4ecf45f2f109b7626be04cfe27c1691666",
-  "dom7-group-half-steps": "d5d03b06a1c66a07283c0dbba586f1e121c3bcba7bcc37bf86218d433729b315",
-  "dom7-group-of-7": "d5d03b06a1c66a07283c0dbba586f1e121c3bcba7bcc37bf86218d433729b315",
   "dom7-group-tones": "734d89bfb9764ec2aec313bd8cc38a9f8517d9e4880c7d71bd221f97ae5e866c",
   "dom7-mixolydian": "dc7c783cb465d88995044f1a5829824423da57d94112bbaff534a794486ac487",
   "dom7-mixolydian-dm7": "c76694c836e477be0f86021fed5e70521936c9595001c5dd40bdff5d116bd802",
@@ -52,8 +50,6 @@
   "m7-dorian-am7": "3bbe108feb427a177a725b78427ab96b5c43743ce20bb43c5980ffc3d87ce432",
   "m7-group-chord-tones": "e56b7fad3c414448f2e729329d1ddbe26db4f300c7aabf82ea0f20172ea3fffb",
   "m7-group-half-steps": "f649d52c1f7969f603cb2dc9edb33dcf6b4e77a02ce0c6c53ca8d9c5b5080212",
-  "m7-group-of-7": "08074daeb71339c4259b0945448eecb0b4693dda1ef653e6d06a52238e086f68",
   "m7-group-tones": "0bca4096f8d5fe28fd8d2329afd0b6413cfbce9eb14a329799d8513c49dd406e",
-  "m7-positions": "e1f4c6fb74db11796eaaa482bd474500e58fc77798a2d170865ae0deae9f36da",
-  "scale-chord-tones": "ae8a82930447b9e76b61ca3c33d13b4863a6b49ba73635704896e0acde280df5"
+  "m7-positions": "e1f4c6fb74db11796eaaa482bd474500e58fc77798a2d170865ae0deae9f36da"
 }

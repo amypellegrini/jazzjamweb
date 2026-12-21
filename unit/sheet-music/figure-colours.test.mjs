@@ -54,9 +54,10 @@ const coloured = {
   "dom7-diminished": [["A4", "D7b9"], ["C5", "D7b9"], ["E5", "Gdim7"]],
   "dom7-chromatic-ascending-descending": [["A4", "Dm7/A"], ["C5", "Dm7/C"], ["E5", "C6/E"], ["A4", "Dm7/A"]],
   // Sign-off 21-12-2026: "the whole scale ascending, with the chromatic passing tones highlighted",
-  // and the same descending: F♯7 on E ascending, A♭7 on C descending.
-  "dom7-chromatic-ascending": [["E5", "F#7/E"]],
-  "dom7-chromatic-descending": [["C5", "Ab7/C"]],
+  // and the same descending: F♯7 on E ascending, A♭7 on C descending; each with the G7 it
+  // approaches ("Both the approach and the target harmony should be notated and highlighted").
+  "dom7-chromatic-ascending": [["E5", "F#7/E"], ["F5", "G7/F"]],
+  "dom7-chromatic-descending": [["C5", "Ab7/C"], ["B4", "G7/B"]],
   "dom7-group-tones": [["G4", null], ["A4", null], ["B4", null], ["C5", null], ["D5", null], ["E5", null], ["F5", null]],
   "detail-dom7-gdim-g7": [["E5", "Gdim7"], ["F5", "G7"]],
   "dom7-mixolydian-dm7": [["C6", "Dm7"]],
@@ -103,15 +104,18 @@ const recoloured = [
   "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
   "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
 ];
-// The sign-off of 21-12-2026 took the chord symbols off the plain blocks of every full-scale figure
+// The sign-off of 21-12-2026 moved the chord symbols of every full-scale figure: the governing
+// chord on the first beat of each bar, then only the coloured blocks
 // (unit/sheet-music/full-scale-symbols.test.mjs). Those figures are pinned without their symbols,
-// as they were built at 282e18a, before the rule: their notes and their colours did not move.
+// as they were built before the rule (at 282e18a, or at a9dd3fb for the melody-only and left-hand
+// scales): their notes and their colours did not move.
 const beforeTheSymbolRule = JSON.parse(
   readFileSync(path.join(import.meta.dirname, "fixtures/figure-xml-unnamed.json"), "utf8"),
 );
 const unnamed = Object.keys(beforeTheSymbolRule);
 // Added at that sign-off, so neither fixture holds them: their notes are pinned to the halves of the
-// closing figure (unit/sheet-music/dom7-chromatic-full-scale.test.mjs).
+// closing figure, and their colours to the approach and its target
+// (unit/sheet-music/dom7-chromatic-full-scale.test.mjs).
 const added = ["dom7-chromatic-ascending", "dom7-chromatic-descending"];
 test("leaves every figure the desk check did not name exactly as it was", needsPython, () => {
   const examples = allExamples();

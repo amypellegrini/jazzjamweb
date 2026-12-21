@@ -1,0 +1,12 @@
+on: {"push":{"branches":["main"]}}
+job test needs: []
+job deploy needs: "test"
+job migrate needs: "test"
+job deploy-cloudflare needs: ["test","migrate"]
+migrate defaults.run.shell: bash concurrency: {"group":"supabase-migrate","cancel-in-progress":false}
+ step 0 actions/checkout@v4 | 
+ step 1 Setup Node.js | 
+ step 2 Setup Supabase CLI | 
+ step 3 Check the production credentials are set | missing="" [ -n "$SUPABASE_ACCESS_TOKEN" ] || missing="$missing secret SUPABASE_ACCESS_TOKEN," [ -n "$SUPABASE_DB_PASSWORD" ] || missing="$missing secret SUPABA
+ step 4 Check production's migration history lists the hand-applied migrations | supabase migration list --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --output-format json | node scripts/supabase/check-migration-history
+ step 5 Apply pending migrations to production | supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes

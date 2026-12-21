@@ -1,0 +1,5 @@
+Warning: --local isn't needed (local is the default) and will be removed in v4
+Target: local stack (127.0.0.1:54322)
+{"migrations":[{"local":"20261216120000","remote":"20261216120000","time":"2026-12-16 12:00:00"},{"local":"20261216140000","remote":"20261216140000","time":"2026-12-16 14:00:00"}],"message":"Migrations listed","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+ℹ Safe-chain: Some package versions were suppressed due to minimum age requirement.
+  To disable this check, use: --safe-chain-skip-minimum-package-age

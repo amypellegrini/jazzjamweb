@@ -1,0 +1,7 @@
+docs/supabase-setup.md:184:the deploy applied migrations itself (the one-off repair below records them). **Without
+docs/supabase-setup.md:225:#### Rule: migrations stay backwards-compatible with the previous Worker
+docs/supabase-setup.md:231:- **Additive only**: add tables, nullable columns (or columns with a default), indexes,
+docs/supabase-setup.md:262:supabase migration repair --status applied 20261216120000 20261216140000 --remote=<project-ref>
+docs/supabase-setup.md:266:The CLI asks for the database password (or pass `--password`). `repair` writes only to the
+CLAUDE.md:14:Migrations must stay backwards-compatible with the Worker already live (additive only: no
+README.md:29:one fails; migrations must stay additive (see

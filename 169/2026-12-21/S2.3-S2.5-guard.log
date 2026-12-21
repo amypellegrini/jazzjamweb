@@ -1,0 +1,53 @@
+### S2.3a neither recorded
+$ <both remote empty> | node scripts/supabase/check-migration-history.mjs
+Production's migration history does not list 20261216120000, 20261216140000 (applied by hand in the SQL Editor).
+Pushing now would apply them a second time, so no migration is pushed and the Worker is not deployed.
+Record them first (docs/supabase-setup.md, "Migrations reach production with the deploy"):
+
+  supabase migration repair --status applied 20261216120000 20261216140000 --remote=<project-ref>
+exit=1
+
+### S2.3b only 120000 recorded
+$ <140000 remote empty> | node scripts/supabase/check-migration-history.mjs
+Production's migration history does not list 20261216140000 (applied by hand in the SQL Editor).
+Pushing now would apply them a second time, so no migration is pushed and the Worker is not deployed.
+Record them first (docs/supabase-setup.md, "Migrations reach production with the deploy"):
+
+  supabase migration repair --status applied 20261216140000 --remote=<project-ref>
+exit=1
+
+### S2.3c only 140000 recorded
+$ <120000 remote empty> | node scripts/supabase/check-migration-history.mjs
+Production's migration history does not list 20261216120000 (applied by hand in the SQL Editor).
+Pushing now would apply them a second time, so no migration is pushed and the Worker is not deployed.
+Record them first (docs/supabase-setup.md, "Migrations reach production with the deploy"):
+
+  supabase migration repair --status applied 20261216120000 --remote=<project-ref>
+exit=1
+
+### S2.4a empty stdin
+$ <empty> | node scripts/supabase/check-migration-history.mjs
+Could not read the remote migration history (Unexpected end of JSON input); refusing to push migrations.
+exit=1
+
+### S2.4b non-JSON
+$ <text> | node scripts/supabase/check-migration-history.mjs
+Could not read the remote migration history (Unexpected token 'C', "Cannot con"... is not valid JSON); refusing to push migrations.
+exit=1
+
+### S2.4c JSON without migrations
+$ <{}> | node scripts/supabase/check-migration-history.mjs
+Could not read the remote migration history (the listing has no `migrations` array); refusing to push migrations.
+exit=1
+
+### S2.4d migrations not an array
+$ <migrations:null> | node scripts/supabase/check-migration-history.mjs
+Could not read the remote migration history (the listing has no `migrations` array); refusing to push migrations.
+exit=1
+
+### S2.5 pipefail: CLI prints a valid passing listing then exits 1
+Production's migration history lists the hand-applied 20261216120000 and 20261216140000.
+exit=1
+### S2.5 control: same without pipefail (job default sh would hide it)
+Production's migration history lists the hand-applied 20261216120000 and 20261216140000.
+exit=0

@@ -1,0 +1,22 @@
+✔ the history guard runs before the push (0.158625ms)
+✔ the migrate job reads its credentials by name and never runs two at once (0.0725ms)
+✔ pull requests apply every migration to a throwaway Supabase database (0.110625ms)
+✔ the PR check and the deploy use the same pinned Supabase CLI (0.075125ms)
+ℹ tests 380
+ℹ suites 0
+ℹ pass 380
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31747.715167
+✔ sends the project key as apikey, and a bearer token only for the user's own calls (27.697667ms)
+✔ maps Supabase's error codes, old and new, onto the codes the pages explain (3.795167ms)
+ℹ tests 93
+ℹ suites 0
+ℹ pass 93
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 403.470292

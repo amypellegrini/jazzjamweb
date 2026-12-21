@@ -1,0 +1,15 @@
+$ supabase db push --local --yes
+Warning: --local isn't needed (local is the default) and will be removed in v4
+Target: local stack (127.0.0.1:54322)
+Applying migration 20261221100000_qa_additive.sql...
+{"upToDate":false,"dryRun":false,"migrations":["20261221100000_qa_additive.sql"],"seeds":[],"roles":[],"message":"Finished supabase db push.","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+exit=0
+
+$ supabase migration list --output-format json
+{"migrations":[{"local":"20261216120000","remote":"20261216120000","time":"2026-12-16 12:00:00"},{"local":"20261216140000","remote":"20261216140000","time":"2026-12-16 14:00:00"},{"local":"20261221100000","remote":"20261221100000","time":"2026-12-21 10:00:00"}],"message":"Migrations listed","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+
+$ supabase db push --local --yes   (repeat run)
+Warning: --local isn't needed (local is the default) and will be removed in v4
+Target: local stack (127.0.0.1:54322)
+{"upToDate":true,"dryRun":false,"migrations":[],"seeds":[],"roles":[],"message":"Local database is up to date.","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+exit=0

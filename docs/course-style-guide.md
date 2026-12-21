@@ -9,6 +9,36 @@ Where a Playwright guard in `tests/block-chords-course.spec.ts` enforces a rule,
 
 ## Sheet music
 
+### The two editorial rules
+
+The owner's rules for what a figure highlights, verbatim:
+
+> - Highlight the notes/chord/tones being discussed/mentioned in the explanation
+> - Highlight approaching and target notes when describing chromatic approaches
+
+Every other highlighting rule in this guide applies these two. Where one reads differently, these
+win.
+
+Source: the owner's rulings of 21-12-2026 on amypellegrini/jazzjamweb#92, after the code review at
+`baf713f` ("We infer from this that the editorial rules are: […]"), given with these decisions on
+the figures:
+
+- "Example 33: looks good to me, no change needed": Am7/G is highlighted and named there, and the
+  Dm7/A after it is not.
+- "Example 38 should be re-worked to include the whole scale, with the chromatic ascending approach
+  and target notes highlighted", because "it is very annoying for the reader to have all the
+  ascending approaches explained without a single instance of the scale ascending to demonstrate
+  how they fit in context".
+- "Example 39 and the preceding paragraph […] should be converted to a Note component, as it is
+  clarification, not new content (no need to show the full scale here)."
+- "Everything else looks good": the diminished chords of Examples 6, 29 and 48 and the diatonic
+  passing chords of Examples 40, 52, 53 and 59 stay highlighted on their own, with no target.
+
+Agent-drafted, not the owner's wording: a lesson that explains a chromatic approach shows it once
+in the whole scale, approach and target highlighted (Examples 38, 56 and 58), and a clarification
+that adds no new content goes in a Note (`<aside class="note">`), with its detail figure if it has
+one.
+
 ### Highlight only what the text explains
 
 Figures are plain by default. Colour what the surrounding text explains: the notes or chords its
@@ -20,9 +50,9 @@ text explains, colour nothing.
 - In `scripts/sheet-music/block-chords.py` every block is black unless the figure asks for colour:
   `lit` (by chord symbol or melody note), `hl`/`dom_hl`, or per-block `rh`/`lh` overrides. There is
   no passing-tone default.
-- An approach is lit with the chord it approaches, always: C♯m7 and Dm7, D♭6/A♭ and C6/G in
-  Lesson 6; F♯7/E and G7/F, A♭7/C and G7/B in Lesson 16 (see "Chord symbols on a full-scale
-  figure").
+- A chromatic approach is lit with the chord it approaches (the second editorial rule): C♯m7 and
+  Dm7, D♭6/A♭ and C6/G in Lesson 6; C♯m7/E and Dm7/F, C♯m7/B and Dm7/C in Lesson 11; F♯7/E and
+  G7/F, A♭7/C and G7/B in Lesson 16.
 - A caption bolds, with `<strong class="explained">`, the coloured chords it already names, and
   nothing else. It never adds words to say what is coloured.
 - `unit/sheet-music/figure-colours.test.mjs` lists every coloured block of every figure, and
@@ -43,18 +73,25 @@ that, print a symbol only on the highlighted blocks. When a highlighted block ap
 chord (a chromatic or diatonic approach), highlight and name the target too, so the approach is
 always heard and read as a pair (F♯7/E → G7/F; A♭7/C → G7/B).
 
+Owner clarification, 21-12-2026, after the code review at `baf713f`: the pairing sentence applies to
+chromatic approaches only. "Highlight approaching and target notes when describing chromatic
+approaches"; and of Example 33, where Am7/G is highlighted and the Dm7/A after it is plain,
+"looks good to me, no change needed". The words "or diatonic" in the rule above no longer apply: a
+diminished chord or a diatonic passing chord is highlighted when the text discusses it, without
+the block after it.
+
+The bullets below are agent-drafted: they are how the rule was applied, not the owner's wording.
+The owner saw the resulting figures on 21-12-2026 ("Everything else looks good") but has not
+confirmed the wording.
+
 - A full-scale figure shows the C scale, or a group of 7, ascending, descending or both, in time:
   in block chords, as a melody alone, or in the left hand with the chord on the chord tones.
 - The governing chord is the one the lesson harmonises the scale on: C6 for the C scale of Part 1,
   Dm7 for the D Dorian group of 7, G7 for the G Mixolydian group of 7. It is printed plain (G7, not
   G7/F), whichever inversion opens the bar, and on every bar: a figure of two bars prints it twice.
   When the block on the first beat is itself highlighted, its own symbol takes that slot.
-- An approach is a block that takes its target's voicing: a chromatic approach is the target's
-  voicing a half step away (C♯m7 → Dm7); a diatonic approach is a diatonic block the text sets
-  against the chord it moves to (Am7/G → Dm7/A, Lesson 11). A passing tone harmonised with a chord
-  of its own (a diminished chord, rootless Cmaj9, Am7 on E and G, Dm7 on A and C, C6 on E)
-  alternates with the chord tones and approaches nothing, so highlighting it does not highlight the
-  block after it.
+- A chromatic approach is found by its notes: a block whose every note sits the same half step
+  from the next block's (C♯m7/E → Dm7/F). That is what the guard pairs.
 - In `scripts/sheet-music/block-chords.py` a full-scale figure is built with `scale_lit`, or wrapped
   in `full_scale` or `governed`, which print the governing chord and drop the symbol of every other
   block left black.
@@ -72,7 +109,8 @@ always heard and read as a pair (F♯7/E → G7/F; A♭7/C → G7/B).
 Source: sign-off of amypellegrini/jazzjamweb#92, 21-12-2026, on Examples 56 and 58 ("The overarching
 harmony chord symbol should be present (G7 displayed once at the beginning of the bar)"; "Both the
 approach and the target harmony should be notated and highlighted"), the rule's wording confirmed
-by the owner and applied course-wide. It replaces the rule of the same day's earlier sign-off, "Name
+by the owner and applied course-wide; scoped to chromatic approaches by the owner's rulings of
+21-12-2026 after the code review at `baf713f`, quoted above. It replaces the rule of the same day's earlier sign-off, "Name
 only the highlighted chords on a full scale" ("For all examples showing the full scale, only add the
 chord symbols for notes being highlighted"). Guards: `unit/sheet-music/full-scale-symbols.test.mjs`,
 which holds every figure to the rule unless it is listed there with its reason, and "describes only

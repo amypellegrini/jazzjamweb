@@ -1,0 +1,17 @@
+{
+  "chromatic": "cbe4eb607f93fa6f0239ee1643195562faa71efdb5bb0a3c91f94677cfc0eec5",
+  "chromatic-descending": "8558d9eba099aedec5c94439b991ed86227869952e1ec8dfa1543d4dda06974e",
+  "diminished": "6a64403c4b525d29e3894a8b61f97105e1d8a20788b8a33add3280cd8532c29e",
+  "dom7-chromatic-ascending-descending": "d870dffcae0a0f25726464f8cd6299a7ecb793a5e7fe60bf665af1c8d446f455",
+  "dom7-diminished": "bb50ec9dfcd921be477da9a827f8b0a674b8094d8a206b0eb05afa75e2e458ea",
+  "dom7-group-c6": "2adaf551f57b681d672b24a42a2545ce830a175c26c2234e50c693a78795c12f",
+  "dom7-group-dm7": "0516ae1554f9a0fb956eca9f7fad5f2a112524c5e25768a0c7d03015b9d15400",
+  "dominant-seventh": "de21ce5ead864ef1967671004d953f0d51be49aed283eaa1e49e5b52dc46c4f1",
+  "m7-chromatic-up-down": "c76f8448d7789c3f440eb2075e98a091f05bb2548a1747ad2257b07d9d3f4489",
+  "m7-diminished": "23733963cc3bef11c3880c395744f1f266c4ec7049d96763e16784147f37849c",
+  "m7-group-am7": "815e077beee4fe3e1a17bc472846946bc273254228366aa240adeb32ec3c0afb",
+  "m7-group-g7": "d45487b4afcc5177f38445e663500f340f760d2b836cf6fefaed604a4e05da60",
+  "rootless-major-ninth": "1b1d49bbb14a6fce31da78df236f0933c5fef2c69d561087a855edd1d854d7c5",
+  "two-five-one": "31b8e040d09c6c4e1e9da5cfe42e6df7139c26947f7e4cd7b04bf6124224fa99",
+  "two-five-one-descending": "c31e63f98e388b24ecd02ff556d1cb75f0040899625dbce5e3dd41cac75772d0"
+}

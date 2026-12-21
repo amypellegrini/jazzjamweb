@@ -98,11 +98,26 @@ const recoloured = [
   "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
   "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
 ];
+// The sign-off of 21-12-2026 took the chord symbols off the plain blocks of every full-scale figure
+// (unit/sheet-music/full-scale-symbols.test.mjs). Those figures are pinned without their symbols,
+// as they were built at 282e18a, before the rule: their notes and their colours did not move.
+const beforeTheSymbolRule = JSON.parse(
+  readFileSync(path.join(import.meta.dirname, "fixtures/figure-xml-unnamed.json"), "utf8"),
+);
+const unnamed = Object.keys(beforeTheSymbolRule);
 test("leaves every figure the desk check did not name exactly as it was", needsPython, () => {
   const examples = allExamples();
-  const others = Object.keys(examples).filter((k) => !recoloured.includes(k)).sort();
+  const others = Object.keys(examples).filter((k) => !recoloured.includes(k) && !unnamed.includes(k)).sort();
   assert.deepEqual(others, Object.keys(atDeskCheck).sort(), "every other figure is pinned");
   for (const key of others) {
     assert.equal(createHash("sha256").update(examples[key].xml).digest("hex"), atDeskCheck[key], key);
+  }
+});
+
+test("changes nothing but the chord symbols of the full-scale figures", needsPython, () => {
+  const examples = allExamples();
+  for (const key of unnamed) {
+    const withoutSymbols = examples[key].xml.replace(/<harmony>.*?<\/harmony>/gs, "");
+    assert.equal(createHash("sha256").update(withoutSymbols).digest("hex"), beforeTheSymbolRule[key], key);
   }
 });

@@ -152,6 +152,9 @@ jobs:
           npm ci --no-audit --no-fund
           npx eleventy
           for page in _site/courses/block-chords/*/index.html; do
+            # Only lessons are narrated. A page of the course that is not a lesson (the buy
+            # page) has no <article>, and would otherwise get an empty recording committed.
+            grep -q '<article' "$page" || continue
             slug=$(basename "$(dirname "$page")")
             python scripts/narration/narrate.py "$page" "src/assets/courses/block-chords/narration/$slug"
           done

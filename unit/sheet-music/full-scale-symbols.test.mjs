@@ -9,6 +9,11 @@ import { allExamples, needsPython } from "./probe.mjs";
 // highlight and name the target too, so the approach is always heard and read as a pair
 // (F♯7/E → G7/F; A♭7/C → G7/B)."
 //
+// The owner's rulings of 21-12-2026, after the review at baf713f, scope the pairing to chromatic
+// approaches: "Highlight approaching and target notes when describing chromatic approaches", and
+// of Example 33, which colours Am7/G and leaves the Dm7/A after it plain, "looks good to me, no
+// change needed". So a pair is required only where a coloured block is a chromatic approach.
+//
 // The rule is the default: every example is a full-scale figure, listed here with the chord that
 // governs it, unless it is listed below with the reason it is not one. A new figure therefore
 // fails until someone decides which it is.
@@ -126,12 +131,11 @@ test("names every block a full-scale figure in block chords colours", needsPytho
   }
 });
 
-// An approach is a block that takes the voicing of the chord it moves to: chromatic when every
-// note sits the same half step from the next block's (the target's voicing shifted a half step,
-// as the chromatic lessons build it), diatonic when the lesson text sets a diatonic block against
-// the chord it moves to (Lesson 11: "Am7/G ascending to Dm7/A"). A passing tone harmonised with a
-// chord of its own (a diminished chord, rootless Cmaj9, G7 on F, Am7 on E and G, Dm7 on A and C,
-// C6 on E) alternates with the chord tones and approaches nothing.
+// A chromatic approach is a block that takes the voicing of the chord it moves to, a half step
+// away: every note sits the same half step from the next block's (the target's voicing shifted a
+// half step, as the chromatic lessons build it). Nothing else has to be paired: not a diminished
+// chord, nor a diatonic passing chord such as Am7 on E and G (owner rulings 21-12-2026, quoted
+// above).
 const SEMITONE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const midi = (note) => {
   const [, step, accidentals, octave] = note.match(/^([A-G])(b*|#*)(\d)$/);
@@ -142,19 +146,12 @@ const halfStepShift = (from, to) => {
   const steps = new Set(from.map((note, i) => midi(to[i]) - midi(note)));
   return steps.size === 1 && Math.abs([...steps][0]) === 1;
 };
-// The diatonic approaches, by block index: Example 40's ascending Am7/G to Dm7/A. A full-scale
-// figure drops the symbols of its plain blocks, so these cannot be found by name.
-const diatonicApproaches = { "m7-chromatic-up-down": [[3, 4]] };
-// Every approach a figure holds, coloured or not, as [approach, target] block indexes, in order.
-const approaches = (key, { voicings }) =>
-  voicings
-    .slice(0, -1)
-    .flatMap((_, i) => (halfStepShift(voicings[i], voicings[i + 1]) ? [[i, i + 1]] : []))
-    .concat(diatonicApproaches[key] ?? [])
-    .sort(([a], [b]) => a - b);
+// Every chromatic approach a figure holds, coloured or not, as [approach, target] block indexes.
+const approaches = ({ voicings }) =>
+  voicings.slice(0, -1).flatMap((_, i) => (halfStepShift(voicings[i], voicings[i + 1]) ? [[i, i + 1]] : []));
 
-// The pairs each figure colours, [approach, target] by chord symbol: every approach a full-scale
-// figure colours, with the chord it approaches.
+// The pairs each figure colours, [approach, target] by chord symbol: every chromatic approach a
+// full-scale figure colours, with the chord it approaches.
 const pairs = {
   chromatic: [["G#m7", "Am7"], ["B6", "C6"]],
   "chromatic-descending": [["Bbm7/Ab", "Am7/G"], ["Bbm7/F", "Am7/E"]],
@@ -164,11 +161,11 @@ const pairs = {
   "dom7-chromatic-descending": [["Ab7/C", "G7/B"]],
 };
 
-test("colours and names the target of every approach a full-scale figure colours", needsPython, () => {
+test("colours and names the target of every chromatic approach a full-scale figure colours", needsPython, () => {
   const examples = allExamples();
   for (const key of Object.keys(governing)) {
     const { blocks } = examples[key];
-    const coloured = approaches(key, examples[key]).filter(([a]) => isLit(blocks[a]));
+    const coloured = approaches(examples[key]).filter(([a]) => isLit(blocks[a]));
     for (const [a, t] of coloured) {
       assert.ok(isLit(blocks[t]) && blocks[t][1], `${key}: ${blocks[a][1]} is coloured, so its target is coloured and named`);
     }
@@ -176,13 +173,23 @@ test("colours and names the target of every approach a full-scale figure colours
   }
 });
 
-test("finds the approaches a figure leaves plain, so the pairing rule is not vacuous", needsPython, () => {
+test("finds the chromatic approaches a figure leaves plain, so the pairing rule is not vacuous", needsPython, () => {
   const examples = allExamples();
-  const found = (key) => approaches(key, examples[key]);
-  // Example 40's ascent: C#m7/E to Dm7/F, Am7/G to Dm7/A, C#m7/B to Dm7/C; nothing descending.
-  assert.deepEqual(found("m7-chromatic-up-down"), [[1, 2], [3, 4], [5, 6]]);
+  const found = (key) => approaches(examples[key]);
+  // Example 40's ascent: C#m7/E to Dm7/F and C#m7/B to Dm7/C; nothing descending.
+  assert.deepEqual(found("m7-chromatic-up-down"), [[1, 2], [5, 6]]);
   // Example 59: F#7/E to G7/F ascending, Ab7/C to G7/B descending.
   assert.deepEqual(found("dom7-chromatic-ascending-descending"), [[5, 6], [10, 11]]);
+});
+
+// Example 33 (owner ruling 21-12-2026: "looks good to me, no change needed"): Am7 on E and G is
+// what its paragraph explains, so both are coloured and named; the Dm7/A that follows Am7/G is not
+// the target of a chromatic approach and stays plain and unnamed.
+test("does not pair a diatonic passing chord with the chord after it", needsPython, () => {
+  const { blocks } = allExamples()["m7-group-am7"];
+  const at = (melody) => blocks.find(([note]) => note === melody);
+  assert.ok(isLit(at("G5")) && at("G5")[1] === "Am7/G");
+  assert.ok(!isLit(at("A5")) && at("A5")[1] === null);
 });
 
 test("names only the opening chord of the one-chord figures and the exercises", needsPython, () => {

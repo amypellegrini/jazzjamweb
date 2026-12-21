@@ -74,6 +74,14 @@ the page or appended to an arbitrary group. `tests/pro-benefit-groups.spec.ts` c
 each of those failures; `tests/index.spec.ts` asserts the rendered grouping against the
 same rule rather than against a literal benefit list.
 
+### The web course price
+
+`src/pricing.njk` renders `{{ shared.web.coursePrice }}` as the price of the Piano Block
+Chords course. The value is a display string (currency, amount and billing period as the
+owner wrote them) and is shown as it is. To change it, edit `web.coursePrice` in the
+workbench's `content/shared.json` and follow the same steps as for the Pro Unlock content
+below; no template or test here needs editing.
+
 ## How to change the Pro Unlock content
 
 1. In the workbench checkout (this repo's parent directory when checked out as a
@@ -92,9 +100,16 @@ copy here — make the change via the workbench so the app stays in sync.
 
 ## Guardrails
 
-- **Never add pricing** to the shared data or the Pro Unlock section.
+- **Never add pricing** to the Pro Unlock section or to any app-shared content.
   `tests/index.spec.ts` fails on any `$` or "founder" wording there — prices come from
   RevenueCat inside the app at runtime.
+- **The one price on the site is the web course price**, `web.coursePrice` in the shared
+  data. It is web-only (the workbench never sends it to the app), it is set in the
+  workbench's `content/shared.json`, and it renders on the pricing page only
+  (`src/pricing.njk`, amypellegrini/jazzjamweb#174). `tests/pricing.spec.ts` fails if the
+  template carries the price as a literal instead of `{{ shared.web.coursePrice }}`, or if
+  the price turns up on the landing page, the course, the article or a policy page. Add no
+  other price anywhere.
 - `tests/index.spec.ts` asserts the rendered copy (format names, subtitle, CTA text), so
   content changes made in the workbench will surface here as test expectations to update
   in the same PR as the regenerated data file.

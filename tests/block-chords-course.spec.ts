@@ -875,8 +875,8 @@ test.describe("Block chords course explained chords", () => {
     "dom7-c-diatonic.mp3": ["Dm7"],
     "dom7-group-dm7.mp3": ["Dm7"],
     "dom7-group-c6.mp3": ["C6"],
-    "dom7-chromatic-ascending.mp3": ["F♯7/E"],
-    "dom7-chromatic-descending.mp3": ["A♭7/C"],
+    "dom7-chromatic-ascending.mp3": ["F♯7/E", "G7/F"],
+    "dom7-chromatic-descending.mp3": ["A♭7/C", "G7/B"],
   };
   for (const path of lessons.map((l) => l.path)) {
     test(`bolds only the explained chords in the captions on ${path}`, async ({ page }) => {
@@ -976,29 +976,36 @@ test.describe("Block chords course lesson 16", () => {
     ]);
   });
 
-  for (const { audio, direction, chord, on, spoken } of [
-    { audio: "dom7-chromatic-ascending", direction: "ascending", chord: "F♯7/E", on: "E", spoken: "F sharp seventh over E" },
-    { audio: "dom7-chromatic-descending", direction: "descending", chord: "A♭7/C", on: "C", spoken: "A flat seventh over C" },
+  // Each names the approach with the G7 it approaches, as a pair, and the G7 that governs the bar
+  // (sign-off 21-12-2026: "Both the approach and the target harmony should be notated and
+  // highlighted"; "G7 displayed once at the beginning of the bar").
+  for (const { audio, direction, pair, on, spoken } of [
+    { audio: "dom7-chromatic-ascending", direction: "ascending", pair: ["F♯7/E", "G7/F"], on: ["E", "F"], spoken: "on E, F sharp 7 over E approaches G7 over F on F" },
+    { audio: "dom7-chromatic-descending", direction: "descending", pair: ["A♭7/C", "G7/B"], on: ["C", "B"], spoken: "on C, A flat 7 over C approaches G7 over B on B" },
   ]) {
-    test(`captions the ${direction} scale with ${chord}, its alt text written out`, async ({ page }) => {
+    test(`captions the ${direction} scale with ${pair.join(" and ")}, its alt text written out`, async ({ page }) => {
       await page.goto(path);
       const fig = scoreOf(page, audio);
       const caption = fig.locator("figcaption");
       await expect(caption).toContainText(`The ${direction} G Mixolydian group of 7`);
-      await expect(caption.locator(".explained")).toHaveText([chord]);
-      expect((await caption.innerText()).trim().endsWith(`${chord} on ${on}.`)).toBe(true);
+      await expect(caption.locator(".explained")).toHaveText(pair);
+      expect(
+        (await caption.innerText()).trim().endsWith(`with ${pair[0]} on ${on[0]} approaching ${pair[1]} on ${on[1]}.`),
+      ).toBe(true);
       // The page inlines the score's SVG in place of its <img>, the alt text becoming its label.
       const alt = await fig.locator(".score svg").getAttribute("aria-label");
       expect(alt).toContain(direction);
+      expect(alt).toContain("marked G7 on the first beat");
       expect(alt).toContain(spoken);
       expect(alt).not.toMatch(/[♭♯]/);
     });
   }
 });
 
-// A full-scale figure carries chord symbols only on the blocks it colours
-// (docs/course-style-guide.md; unit/sheet-music/full-scale-symbols.test.mjs guards the sheet music),
-// so no alt text may still describe symbols the score no longer prints.
+// A full-scale figure prints the chord that governs each bar on its first beat, then symbols only on
+// the blocks it colours (docs/course-style-guide.md; unit/sheet-music/full-scale-symbols.test.mjs
+// guards the sheet music), so no alt text may describe symbols the score does not print.
+//
 // Every chord symbol in a piece of alt text: any root or slash bass, its accidental as a glyph, in
 // ASCII or written out ("F sharp 7/E", as alt text is read aloud), and every chord type the course
 // prints.
@@ -1024,14 +1031,17 @@ test.describe("Block chords course full-scale figures", () => {
     expect(markedSymbols("D minor seventh blocks on D, F, A and C, marked Dm7 on the first beat: G seventh on B")).toEqual(["Dm7"]);
   });
 
-  // Each figure's alt names, after "marked", exactly the symbols its score still prints.
+  // Each figure's alt names, after "marked", the symbols its score prints: the governing chord on
+  // the first beat, then the coloured blocks.
   const marked: Record<string, string[]> = {
-    "m7-group-am7": ["Am7/E", "Am7/G"],
-    "m7-group-g7": ["G7/B"],
-    "m7-chromatic-up-down": ["G7/B", "Am7/G", "Am7/E"],
-    "dom7-group-dm7": ["Dm7/A", "Dm7/C"],
-    "dom7-group-c6": ["C6/E"],
-    "dom7-chromatic-ascending-descending": ["Dm7/A", "Dm7/C", "C6/E", "Dm7/A"],
+    "m7-group-am7": ["Dm7", "Am7/E", "Am7/G"],
+    "m7-group-g7": ["Dm7", "G7/B"],
+    "m7-chromatic-up-down": ["Dm7", "G7/B", "Am7/G", "Am7/E"],
+    "dom7-group-dm7": ["G7", "Dm7/A", "Dm7/C"],
+    "dom7-group-c6": ["G7", "C6/E"],
+    "dom7-chromatic-ascending": ["G7"],
+    "dom7-chromatic-descending": ["G7"],
+    "dom7-chromatic-ascending-descending": ["G7", "Dm7/A", "Dm7/C", "C6/E", "Dm7/A"],
   };
   for (const lesson of lessons) {
     test(`describes only the chord symbols still printed on ${lesson.path}`, async ({ page }) => {

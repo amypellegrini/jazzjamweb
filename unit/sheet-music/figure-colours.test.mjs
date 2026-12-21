@@ -49,10 +49,14 @@ const coloured = {
   "m7-group-am7": [["E5", "Am7/E"], ["G5", "Am7/G"]],
   "m7-group-g7": [["B5", "G7/B"]],
   // Part 3: the same, on G7.
-  // Desk check 18-12-2026: "D7♭9 on A and C and G°7 on E"; the paragraph above Example 57 only:
+  // Desk check 18-12-2026: "D7♭9 on A and C and G°7 on E"; the paragraph above the closing figure only:
   // "ascending, Dm7 on A and C; descending, C6 on E and Dm7 on A" (owner's ruling, "Paragraph only").
   "dom7-diminished": [["A4", "D7b9"], ["C5", "D7b9"], ["E5", "Gdim7"]],
   "dom7-chromatic-ascending-descending": [["A4", "Dm7/A"], ["C5", "Dm7/C"], ["E5", "C6/E"], ["A4", "Dm7/A"]],
+  // Sign-off 21-12-2026: "the whole scale ascending, with the chromatic passing tones highlighted",
+  // and the same descending: F♯7 on E ascending, A♭7 on C descending.
+  "dom7-chromatic-ascending": [["E5", "F#7/E"]],
+  "dom7-chromatic-descending": [["C5", "Ab7/C"]],
   "dom7-group-tones": [["G4", null], ["A4", null], ["B4", null], ["C5", null], ["D5", null], ["E5", null], ["F5", null]],
   "detail-dom7-gdim-g7": [["E5", "Gdim7"], ["F5", "G7"]],
   "dom7-mixolydian-dm7": [["C6", "Dm7"]],
@@ -80,6 +84,7 @@ test("lights an explained chord in both hands", needsPython, () => {
     "chromatic", "chromatic-descending", "two-five-one", "two-five-one-descending",
     "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
     "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
+    "dom7-chromatic-ascending", "dom7-chromatic-descending",
   ]) {
     // Every block lit at all (the first test pins which ones) is lit whole: a block can recur
     // plain, as Am7/G does on the way up in m7-chromatic-up-down.
@@ -105,9 +110,12 @@ const beforeTheSymbolRule = JSON.parse(
   readFileSync(path.join(import.meta.dirname, "fixtures/figure-xml-unnamed.json"), "utf8"),
 );
 const unnamed = Object.keys(beforeTheSymbolRule);
+// Added at that sign-off, so neither fixture holds them: their notes are pinned to the halves of the
+// closing figure (unit/sheet-music/dom7-chromatic-full-scale.test.mjs).
+const added = ["dom7-chromatic-ascending", "dom7-chromatic-descending"];
 test("leaves every figure the desk check did not name exactly as it was", needsPython, () => {
   const examples = allExamples();
-  const others = Object.keys(examples).filter((k) => !recoloured.includes(k) && !unnamed.includes(k)).sort();
+  const others = Object.keys(examples).filter((k) => ![...recoloured, ...unnamed, ...added].includes(k)).sort();
   assert.deepEqual(others, Object.keys(atDeskCheck).sort(), "every other figure is pinned");
   for (const key of others) {
     assert.equal(createHash("sha256").update(examples[key].xml).digest("hex"), atDeskCheck[key], key);

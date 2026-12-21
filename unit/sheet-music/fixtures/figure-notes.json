@@ -71,5 +71,7 @@
   "exercise-dom7-diminished": "0c2de28e9e013a1a957626f7e6c448afc81a3c7fd679a5e179b6f86505405b6d",
   "exercise-dom7-diatonic": "fbcdb31b99476c825aff3f23200eceee184518429d793e8309eb100bad9d07bb",
   "exercise-dom7-chromatic": "8adf2d3eeaee453470b0c4fc7b56765ca6d2d65fcd65c1e53cda04f786fb543e",
-  "dom7-chromatic-ascending-descending": "8adf2d3eeaee453470b0c4fc7b56765ca6d2d65fcd65c1e53cda04f786fb543e"
+  "dom7-chromatic-ascending-descending": "8adf2d3eeaee453470b0c4fc7b56765ca6d2d65fcd65c1e53cda04f786fb543e",
+  "dom7-chromatic-ascending": "2c67ba5778c2712c0d4ed16c0024fb7e868c6f29a7d6bedef041c41d5bf9ab36",
+  "dom7-chromatic-descending": "2fb98cd0b2ad4e2949f4245230efc63c234f0d3a46a333b8fc47639ec4a51c55"
 }

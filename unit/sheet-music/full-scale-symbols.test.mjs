@@ -75,7 +75,8 @@ const fullScale = [
   "diminished", "rootless-major-ninth", "dominant-seventh", "chromatic", "chromatic-descending",
   "two-five-one", "two-five-one-descending",
   "m7-diminished", "m7-group-am7", "m7-group-g7", "m7-chromatic-up-down",
-  "dom7-diminished", "dom7-group-dm7", "dom7-group-c6", "dom7-chromatic-ascending-descending",
+  "dom7-diminished", "dom7-group-dm7", "dom7-group-c6",
+  "dom7-chromatic-ascending", "dom7-chromatic-descending", "dom7-chromatic-ascending-descending",
 ];
 test("names every block a full-scale figure colours", needsPython, () => {
   const examples = allExamples();

@@ -622,6 +622,12 @@ def d_up_down(up, down, named=False):
 E['exercise-dom7-diminished'] = ("Exercise: diminished, on G7", d_up_down(DOM_DIM, DOM_DIM[::-1]))
 E['exercise-dom7-diatonic']   = ("Exercise: diatonic, on G7",   d_up_down(DOM_DIA, DOM_DIA[::-1]))
 E['exercise-dom7-chromatic']  = ("Exercise: chromatic, on G7",  d_up_down(DOM_CHR_UP, DOM_CHR_DOWN))
+# The chromatic approach in the whole scale, a bar each direction: the two halves of the closing
+# figure below, same voicings, with the chromatic passing tone lit instead of the diatonic ones:
+# F#7/E ascending, Ab7/C descending (sign-off of #92, 21-12-2026: "the whole scale ascending, with
+# the chromatic passing tones highlighted", and the same descending).
+E['dom7-chromatic-ascending'] = ("Chromatic, on G7, ascending", scale_lit([d_group_bar(DOM_CHR_UP)], {'F#7/E'}))
+E['dom7-chromatic-descending'] = ("Chromatic, on G7, descending", scale_lit([d_group_bar(DOM_CHR_DOWN)], {'Ab7/C'}))
 # The whole lesson in one figure, ascending and descending. Lit: only what the paragraph above it
 # names, "ascending, Dm7 on A and C; descending, C6 on E and Dm7 on A"; F#7/E and Ab7/C stay plain
 # (desk check of #92, 18-12-2026, ruling "Paragraph only"). Only the lit blocks are named, slash

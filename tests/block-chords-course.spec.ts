@@ -948,6 +948,42 @@ test.describe("Block chords course lesson 1", () => {
   });
 });
 
+// A full-scale figure carries chord symbols only on the blocks it colours
+// (docs/course-style-guide.md; unit/sheet-music/full-scale-symbols.test.mjs guards the sheet music),
+// so no alt text may still describe symbols the score no longer prints.
+test.describe("Block chords course full-scale figures", () => {
+  // Each figure's alt names, after "marked", exactly the symbols its score still prints.
+  const marked: Record<string, string[]> = {
+    "m7-group-am7": ["Am7/E", "Am7/G"],
+    "m7-group-g7": ["G7/B"],
+    "m7-chromatic-up-down": ["G7/B", "Am7/G", "Am7/E"],
+    "dom7-group-dm7": ["Dm7/A", "Dm7/C"],
+    "dom7-group-c6": ["C6/E"],
+    "dom7-chromatic-ascending-descending": ["Dm7/A", "Dm7/C", "C6/E", "Dm7/A"],
+  };
+  for (const lesson of lessons) {
+    test(`describes only the chord symbols still printed on ${lesson.path}`, async ({ page }) => {
+      await page.goto(lesson.path);
+      const figures = await page.locator("article figure:has(audio)").evaluateAll((all) =>
+        all.map((fig) => ({
+          audio: (fig.querySelector("audio")?.getAttribute("src") ?? "").split("/").pop()?.replace(".mp3", "") ?? "",
+          alt:
+            fig.querySelector("img")?.getAttribute("alt") ??
+            fig.querySelector(".score svg")?.getAttribute("aria-label") ??
+            "",
+        })),
+      );
+      for (const { audio, alt } of figures) {
+        expect(alt, audio).not.toMatch(/every block named/i);
+        const symbols = [...alt.matchAll(/marked ([^;:]*)/g)].flatMap(([, list]) =>
+          list.match(/[A-G](?:m7|7|6)(?:\/[A-G])?/g) ?? [],
+        );
+        if (audio in marked || symbols.length) expect(symbols, audio).toEqual(marked[audio] ?? []);
+      }
+    });
+  }
+});
+
 // Descending, the A-flat passing tone is named for the C6/G it approaches, on the page itself
 // rather than by an example on another lesson's page (amypellegrini/jazzjamweb#92).
 test.describe("Block chords course lesson 6", () => {

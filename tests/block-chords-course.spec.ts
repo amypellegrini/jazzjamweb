@@ -1060,8 +1060,8 @@ test.describe("Block chords course lesson 16", () => {
   // (sign-off 21-12-2026: "Both the approach and the target harmony should be notated and
   // highlighted"; "G7 displayed once at the beginning of the bar").
   for (const { audio, direction, pair, on, spoken } of [
-    { audio: "dom7-chromatic-ascending", direction: "ascending", pair: ["F♯7/E", "G7/F"], on: ["E", "F"], spoken: "on E, F sharp 7 over E approaches G7 over F on F" },
-    { audio: "dom7-chromatic-descending", direction: "descending", pair: ["A♭7/C", "G7/B"], on: ["C", "B"], spoken: "on C, A flat 7 over C approaches G7 over B on B" },
+    { audio: "dom7-chromatic-ascending", direction: "ascending", pair: ["F♯7/E", "G7/F"], on: ["E", "F"], spoken: "on E, F sharp 7 over E approaching G7 over F on F" },
+    { audio: "dom7-chromatic-descending", direction: "descending", pair: ["A♭7/C", "G7/B"], on: ["C", "B"], spoken: "on C, A flat 7 over C approaching G7 over B on B" },
   ]) {
     test(`captions the ${direction} scale with ${pair.join(" and ")}, its alt text written out`, async ({ page }) => {
       await page.goto(path);

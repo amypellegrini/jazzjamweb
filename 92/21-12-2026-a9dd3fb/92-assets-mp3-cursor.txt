@@ -1,0 +1,24 @@
+== AC4 two-five-one-descending.mp3 sha256
+HEAD file:   3bc0ca7b0e82f9485c724cd80414db10738d4cc68fbf8e1edf04f3c2b3962b31
+origin/main: 3bc0ca7b0e82f9485c724cd80414db10738d4cc68fbf8e1edf04f3c2b3962b31
+282e18a:     3bc0ca7b0e82f9485c724cd80414db10738d4cc68fbf8e1edf04f3c2b3962b31
+dev server:  3bc0ca7b0e82f9485c724cd80414db10738d4cc68fbf8e1edf04f3c2b3962b31
+built _site: 3bc0ca7b0e82f9485c724cd80414db10738d4cc68fbf8e1edf04f3c2b3962b31
+live:        3bc0ca7b0e82f9485c724cd80414db10738d4cc68fbf8e1edf04f3c2b3962b31
+== new mp3s
+dom7-chromatic-ascending 41f1ed72b69071ed http=404 text/html; charset=utf-8 10890
+dom7-chromatic-descending ca5321848665c732 http=404 text/html; charset=utf-8 10891
+dom7-chromatic-ascending served: 200 audio/mpeg 90696
+dom7-chromatic-descending served: 200 audio/mpeg 90696
+== example MP3s changed vs 282e18a / origin/main (excluding narration and the 2 new files)
+A	src/assets/articles/block-chords/dom7-chromatic-ascending.mp3
+A	src/assets/articles/block-chords/dom7-chromatic-descending.mp3
+-- vs main:
+A	src/assets/articles/block-chords/dom7-chromatic-ascending.mp3
+A	src/assets/articles/block-chords/dom7-chromatic-descending.mp3
+== narration changes 282e18a..HEAD
+== cursor timings (t,end,x) unchanged
+m7-chromatic-up-down True
+dom7-chromatic-ascending-descending True
+== exempt/other figures: any asset change 282e18a..HEAD outside the 15 + 2 new
+chromatic chromatic-descending diminished dom7-chromatic-ascending dom7-chromatic-ascending-descending dom7-chromatic-descending dom7-diminished dom7-group-c6 dom7-group-dm7 dominant-seventh m7-chromatic-up-down m7-diminished m7-group-am7 m7-group-g7 rootless-major-ninth two-five-one two-five-one-descending 

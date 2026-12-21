@@ -1,0 +1,34 @@
+{
+ "21": {
+  "src": "http://localhost:8082/assets/articles/block-chords/two-five-one-descending.mp3",
+  "readyState": 4,
+  "duration": 8.28075,
+  "currentTime": 1.565609,
+  "error": null,
+  "playErr": null
+ },
+ "56": {
+  "src": "http://localhost:8082/assets/articles/block-chords/dom7-chromatic-ascending.mp3",
+  "readyState": 4,
+  "duration": 5.6685,
+  "currentTime": 1.68455,
+  "error": null,
+  "playErr": null
+ },
+ "58": {
+  "src": "http://localhost:8082/assets/articles/block-chords/dom7-chromatic-descending.mp3",
+  "readyState": 4,
+  "duration": 5.6685,
+  "currentTime": 1.809769,
+  "error": null,
+  "playErr": null
+ },
+ "59": {
+  "src": "http://localhost:8082/assets/articles/block-chords/dom7-chromatic-ascending-descending.mp3",
+  "readyState": 4,
+  "duration": 8.28075,
+  "currentTime": 1.806713,
+  "error": null,
+  "playErr": null
+ }
+}

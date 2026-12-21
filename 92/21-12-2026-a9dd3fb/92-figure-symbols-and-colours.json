@@ -1,0 +1,1734 @@
+{
+ "basic-shape-from-below": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 3,
+  "named_unlit": [],
+  "lit_unnamed": 2,
+  "lit_syms": [
+   "C6",
+   null,
+   null
+  ],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "basic-shape": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 3,
+  "named_unlit": [],
+  "lit_unnamed": 2,
+  "lit_syms": [
+   "C6",
+   null,
+   null
+  ],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "c6-positions": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "chromatic-descending": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "B♭m7/A♭",
+   "Am7/G",
+   "B♭m7/F",
+   "Am7/E"
+  ],
+  "lit_blocks": 4,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "B♭m7/A♭",
+   "Am7/G",
+   "B♭m7/F",
+   "Am7/E"
+  ],
+  "prev_named": [
+   "C6",
+   "Cmaj9",
+   "C6",
+   "B♭m7/A♭",
+   "Am7/G",
+   "B♭m7/F",
+   "Am7/E",
+   "Cmaj9",
+   "C6"
+  ]
+ },
+ "chromatic": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G♯m7",
+   "Am7",
+   "B6",
+   "C6"
+  ],
+  "lit_blocks": 4,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "G♯m7",
+   "Am7",
+   "B6",
+   "C6"
+  ],
+  "prev_named": [
+   "C6",
+   "Cmaj9",
+   "C6",
+   "G7",
+   "C6",
+   "G♯m7",
+   "Am7",
+   "B6",
+   "C6"
+  ]
+ },
+ "detail-c6-bdim7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6",
+   "G7(b9)"
+  ],
+  "lit_blocks": 10,
+  "named_unlit": [],
+  "lit_unnamed": 8,
+  "lit_syms": [
+   "C6",
+   "G7(b9)",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "prev_named": [
+   "C6",
+   "G7(b9)"
+  ]
+ },
+ "detail-chromatic-down": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "B♭m7/A♭",
+   "Am7/G",
+   "B♭m7/F",
+   "Am7/E"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "B♭m7/A♭",
+   "Am7/G",
+   "B♭m7/F",
+   "Am7/E"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "B♭m7/A♭",
+   "Am7/G",
+   "B♭m7/F",
+   "Am7/E"
+  ]
+ },
+ "detail-chromatic-up": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G♯m7",
+   "Am7",
+   "B6",
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G♯m7",
+   "Am7",
+   "B6",
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G♯m7",
+   "Am7",
+   "B6",
+   "C6"
+  ]
+ },
+ "detail-dim-names": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Do7",
+   "Fo7",
+   "A♭o7",
+   "Bo7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Do7",
+   "Fo7",
+   "A♭o7",
+   "Bo7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Do7",
+   "Fo7",
+   "A♭o7",
+   "Bo7"
+  ]
+ },
+ "detail-dom7-block": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "detail-dom7-chromatic-c": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "A♭7/C",
+   "G7/B"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "A♭7/C",
+   "G7/B"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "A♭7/C",
+   "G7/B"
+  ]
+ },
+ "detail-dom7-chromatic-e": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "F♯7/E",
+   "G7/F"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "F♯7/E",
+   "G7/F"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "F♯7/E",
+   "G7/F"
+  ]
+ },
+ "detail-dom7-dominant": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "D7(b9)",
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "D7(b9)",
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "D7(b9)",
+   "G7"
+  ]
+ },
+ "detail-dom7-g7-dm7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7",
+   "Dm7"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "G7",
+   "Dm7"
+  ],
+  "prev_named": [
+   "G7",
+   "Dm7"
+  ]
+ },
+ "detail-dom7-gdim-g7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Go7",
+   "G7"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Go7",
+   "G7"
+  ],
+  "prev_named": [
+   "Go7",
+   "G7"
+  ]
+ },
+ "detail-g7-maj9": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Cmaj9",
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Cmaj9",
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Cmaj9",
+   "G7"
+  ]
+ },
+ "detail-g7b9-c6": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7(b9)",
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7(b9)",
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7(b9)",
+   "C6"
+  ]
+ },
+ "detail-m7-am7-g": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Am7/G",
+   "Dm7/A"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Am7/G",
+   "Dm7/A"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Am7/G",
+   "Dm7/A"
+  ]
+ },
+ "detail-m7-block": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "detail-m7-chromatic-b": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C♯m7/B",
+   "Dm7/C"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C♯m7/B",
+   "Dm7/C"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C♯m7/B",
+   "Dm7/C"
+  ]
+ },
+ "detail-m7-chromatic-e": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C♯m7/E",
+   "Dm7/F"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C♯m7/E",
+   "Dm7/F"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C♯m7/E",
+   "Dm7/F"
+  ]
+ },
+ "detail-m7-chromatic-up": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C♯m7/E",
+   "Dm7/F",
+   "C♯m7/B",
+   "Dm7/C"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C♯m7/E",
+   "Dm7/F",
+   "C♯m7/B",
+   "Dm7/C"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C♯m7/E",
+   "Dm7/F",
+   "C♯m7/B",
+   "Dm7/C"
+  ]
+ },
+ "detail-m7-ddim-dm7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Do7",
+   "Dm7"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Do7",
+   "Dm7"
+  ],
+  "prev_named": [
+   "Do7",
+   "Dm7"
+  ]
+ },
+ "detail-m7-dm7-am7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7",
+   "Am7"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Dm7",
+   "Am7"
+  ],
+  "prev_named": [
+   "Dm7",
+   "Am7"
+  ]
+ },
+ "detail-m7-dominant-tonic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "A7(b9)",
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "A7(b9)",
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "A7(b9)",
+   "Dm7"
+  ]
+ },
+ "detail-rootless": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Cmaj9",
+   "Cmaj9"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [
+   "Cmaj9"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Cmaj9"
+  ],
+  "prev_named": [
+   "Cmaj9",
+   "Cmaj9"
+  ]
+ },
+ "detail-two-five-one-cadence": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7",
+   "G7",
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7",
+   "G7",
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7",
+   "G7",
+   "C6"
+  ]
+ },
+ "detail-two-five-one-chromatic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C♯m7",
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C♯m7",
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C♯m7",
+   "Dm7"
+  ]
+ },
+ "detail-two-five-one-voicings": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7",
+   "G7",
+   "Dm7",
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7",
+   "G7",
+   "Dm7",
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7",
+   "G7",
+   "Dm7",
+   "G7"
+  ]
+ },
+ "diminished": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7(b9)",
+   "G7(b9)",
+   "G7(b9)",
+   "G7(b9)"
+  ],
+  "lit_blocks": 4,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "G7(b9)",
+   "G7(b9)",
+   "G7(b9)",
+   "G7(b9)"
+  ],
+  "prev_named": [
+   "C6",
+   "G7(b9)",
+   "C6",
+   "G7(b9)",
+   "C6",
+   "G7(b9)",
+   "C6",
+   "G7(b9)",
+   "C6"
+  ]
+ },
+ "dom7-c-diatonic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Cmaj7",
+   "Dm7",
+   "Em7",
+   "Fmaj7",
+   "G7",
+   "Am7",
+   "Bm7b5"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [
+   "Cmaj7",
+   "Em7",
+   "Fmaj7",
+   "G7",
+   "Am7",
+   "Bm7b5"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Dm7"
+  ],
+  "prev_named": [
+   "Cmaj7",
+   "Dm7",
+   "Em7",
+   "Fmaj7",
+   "G7",
+   "Am7",
+   "Bm7b5"
+  ]
+ },
+ "dom7-chromatic-ascending-descending": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7/A",
+   "Dm7/C",
+   "C6/E",
+   "Dm7/A"
+  ],
+  "lit_blocks": 4,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Dm7/A",
+   "Dm7/C",
+   "C6/E",
+   "Dm7/A"
+  ],
+  "prev_named": [
+   "G7",
+   "Dm7/A",
+   "G7/B",
+   "Dm7/C",
+   "G7/D",
+   "F♯7/E",
+   "G7/F",
+   "G7/F",
+   "C6/E",
+   "G7/D",
+   "A♭7/C",
+   "G7/B",
+   "Dm7/A",
+   "G7"
+  ]
+ },
+ "dom7-chromatic-ascending": {
+  "changed_vs_282": true,
+  "new": true,
+  "notes_eq_282_noharm": null,
+  "eq_282_noharm_exact": null,
+  "notes_eq_main_noharm_nocol": null,
+  "named": [
+   "F♯7/E"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "F♯7/E"
+  ],
+  "prev_named": null
+ },
+ "dom7-chromatic-descending": {
+  "changed_vs_282": true,
+  "new": true,
+  "notes_eq_282_noharm": null,
+  "eq_282_noharm_exact": null,
+  "notes_eq_main_noharm_nocol": null,
+  "named": [
+   "A♭7/C"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "A♭7/C"
+  ],
+  "prev_named": null
+ },
+ "dom7-diminished": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "D7(b9)",
+   "D7(b9)",
+   "Go7"
+  ],
+  "lit_blocks": 3,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "D7(b9)",
+   "D7(b9)",
+   "Go7"
+  ],
+  "prev_named": [
+   "G7",
+   "D7(b9)",
+   "G7",
+   "D7(b9)",
+   "G7",
+   "Go7",
+   "G7"
+  ]
+ },
+ "dom7-group-c6": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6/E"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "C6/E"
+  ],
+  "prev_named": [
+   "G7",
+   "Dm7/A",
+   "G7/B",
+   "Dm7/C",
+   "G7/D",
+   "C6/E",
+   "G7/F"
+  ]
+ },
+ "dom7-group-chord-tones": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "dom7-group-dm7": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7/A",
+   "Dm7/C"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Dm7/A",
+   "Dm7/C"
+  ],
+  "prev_named": [
+   "G7",
+   "Dm7/A",
+   "G7/B",
+   "Dm7/C",
+   "G7/D",
+   "G7/F"
+  ]
+ },
+ "dom7-group-half-steps": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "dom7-group-of-7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "dom7-group-tones": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [],
+  "lit_blocks": 7,
+  "named_unlit": [],
+  "lit_unnamed": 7,
+  "lit_syms": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "prev_named": []
+ },
+ "dom7-mixolydian-dm7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Dm7"
+  ],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "dom7-mixolydian": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [],
+  "lit_blocks": 0,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": []
+ },
+ "dom7-positions": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "dominant-seventh": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Cmaj9",
+   "G7",
+   "G7(b9)",
+   "Cmaj9"
+  ],
+  "lit_blocks": 4,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Cmaj9",
+   "G7",
+   "G7(b9)",
+   "Cmaj9"
+  ],
+  "prev_named": [
+   "C6",
+   "Cmaj9",
+   "C6",
+   "G7",
+   "C6",
+   "G7(b9)",
+   "C6",
+   "Cmaj9",
+   "C6"
+  ]
+ },
+ "exercise-chromatic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "exercise-diatonic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "exercise-diminished": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "exercise-dom7-chromatic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "exercise-dom7-diatonic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "exercise-dom7-diminished": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "exercise-dom7-group-chord-tones": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "G7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "G7"
+  ]
+ },
+ "exercise-m7-chromatic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "exercise-m7-diatonic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "exercise-m7-diminished": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "exercise-m7-group-chord-tones": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "exercise-scale-chord-tones": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "exercise-two-five-one": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "m7-c-diatonic": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Cmaj7",
+   "Dm7",
+   "Em7",
+   "Fmaj7",
+   "G7",
+   "Am7",
+   "Bm7b5"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [
+   "Cmaj7",
+   "Dm7",
+   "Em7",
+   "Fmaj7",
+   "G7",
+   "Bm7b5"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Am7"
+  ],
+  "prev_named": [
+   "Cmaj7",
+   "Dm7",
+   "Em7",
+   "Fmaj7",
+   "G7",
+   "Am7",
+   "Bm7b5"
+  ]
+ },
+ "m7-chromatic-up-down": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7/B",
+   "Am7/G",
+   "Am7/E"
+  ],
+  "lit_blocks": 3,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "G7/B",
+   "Am7/G",
+   "Am7/E"
+  ],
+  "prev_named": [
+   "Dm7",
+   "C♯m7/E",
+   "Dm7/F",
+   "Am7/G",
+   "Dm7/A",
+   "C♯m7/B",
+   "Dm7/C",
+   "Dm7/C",
+   "G7/B",
+   "Dm7/A",
+   "Am7/G",
+   "Dm7/F",
+   "Am7/E",
+   "Dm7"
+  ]
+ },
+ "m7-diminished": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "A7(b9)",
+   "A7(b9)",
+   "Do7"
+  ],
+  "lit_blocks": 3,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "A7(b9)",
+   "A7(b9)",
+   "Do7"
+  ],
+  "prev_named": [
+   "Dm7",
+   "A7(b9)",
+   "Dm7",
+   "A7(b9)",
+   "Dm7",
+   "Do7",
+   "Dm7"
+  ]
+ },
+ "m7-dorian-am7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Am7"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Am7"
+  ],
+  "prev_named": [
+   "Am7"
+  ]
+ },
+ "m7-dorian": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [],
+  "lit_blocks": 0,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": []
+ },
+ "m7-group-am7": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Am7/E",
+   "Am7/G"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Am7/E",
+   "Am7/G"
+  ],
+  "prev_named": [
+   "Dm7",
+   "Am7/E",
+   "Dm7/F",
+   "Am7/G",
+   "Dm7/A",
+   "Dm7/C"
+  ]
+ },
+ "m7-group-chord-tones": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "m7-group-g7": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "G7/B"
+  ],
+  "lit_blocks": 1,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "G7/B"
+  ],
+  "prev_named": [
+   "Dm7",
+   "Am7/E",
+   "Dm7/F",
+   "Am7/G",
+   "Dm7/A",
+   "G7/B",
+   "Dm7/C"
+  ]
+ },
+ "m7-group-half-steps": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "m7-group-of-7": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "m7-group-tones": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [],
+  "lit_blocks": 7,
+  "named_unlit": [],
+  "lit_unnamed": 7,
+  "lit_syms": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "prev_named": []
+ },
+ "m7-positions": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Dm7"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "Dm7"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "Dm7"
+  ]
+ },
+ "rootless-major-ninth": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "Cmaj9",
+   "Cmaj9"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "Cmaj9",
+   "Cmaj9"
+  ],
+  "prev_named": [
+   "C6",
+   "Cmaj9",
+   "C6",
+   "Cmaj9",
+   "C6"
+  ]
+ },
+ "scale-chord-tones": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 0,
+  "named_unlit": [
+   "C6"
+  ],
+  "lit_unnamed": 0,
+  "lit_syms": [],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "sixth-diminished-scale": {
+  "changed_vs_282": false,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C6"
+  ],
+  "lit_blocks": 4,
+  "named_unlit": [
+   "C6"
+  ],
+  "lit_unnamed": 4,
+  "lit_syms": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "prev_named": [
+   "C6"
+  ]
+ },
+ "two-five-one-descending": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "D♭6/A♭",
+   "C6/G"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "D♭6/A♭",
+   "C6/G"
+  ],
+  "prev_named": [
+   "C6",
+   "G7",
+   "Dm7",
+   "D♭6/A♭",
+   "C6/G",
+   "G7",
+   "C6",
+   "G7",
+   "C6"
+  ]
+ },
+ "two-five-one": {
+  "changed_vs_282": true,
+  "new": false,
+  "notes_eq_282_noharm": true,
+  "eq_282_noharm_exact": true,
+  "notes_eq_main_noharm_nocol": true,
+  "named": [
+   "C♯m7",
+   "Dm7"
+  ],
+  "lit_blocks": 2,
+  "named_unlit": [],
+  "lit_unnamed": 0,
+  "lit_syms": [
+   "C♯m7",
+   "Dm7"
+  ],
+  "prev_named": [
+   "C6",
+   "G7",
+   "C6",
+   "G7",
+   "C6",
+   "C♯m7",
+   "Dm7",
+   "G7",
+   "C6"
+  ]
+ }
+}

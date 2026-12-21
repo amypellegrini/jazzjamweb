@@ -1,0 +1,69 @@
+Examples rendered: 59 range 1 59 contiguous: True
+54 dominant-seventh-chromatic-passing-tones dom7-group-half-steps | Ascending, E leads to F by a half step; descending, C leads to B by a half step.
+55 dominant-seventh-chromatic-passing-tones detail-dom7-chromatic-e | F♯7/E (E–F♯–A♯–C♯–E) moving to G7/F (F–G–B–D–F).
+56 dominant-seventh-chromatic-passing-tones dom7-chromatic-ascending | The ascending G Mixolydian group of 7, with F♯7/E on E.
+57 dominant-seventh-chromatic-passing-tones detail-dom7-chromatic-c | A♭7/C (C–E♭–G♭–A♭–C) moving to G7/B (B–D–F–G–B).
+58 dominant-seventh-chromatic-passing-tones dom7-chromatic-descending | The descending G Mixolydian group of 7, with A♭7/C on C.
+59 dominant-seventh-chromatic-passing-tones dom7-chromatic-ascending-descending | The ascending and descending G Mixolydian group of 7 with diatonic and chromatic passing tones.
+
+Ex 6 diminished
+Ex 10 rootless-major-ninth
+Ex 12 dominant-seventh
+Ex 14 chromatic
+Ex 16 chromatic-descending
+Ex 20 two-five-one
+Ex 21 two-five-one-descending
+Ex 29 m7-diminished
+Ex 33 m7-group-am7
+Ex 34 m7-group-g7
+Ex 40 m7-chromatic-up-down
+Ex 48 dom7-diminished
+Ex 52 dom7-group-dm7
+Ex 53 dom7-group-c6
+Ex 56 dom7-chromatic-ascending
+Ex 58 dom7-chromatic-descending
+Ex 59 dom7-chromatic-ascending-descending
+
+-- direction-wording hits:
+-- bare up/down/fall words:
+sixth-diminished-scale | up | ith eight notes instead of seven, the scale lines up with the beat: played in eighth notes, the four n
+sixth-diminished-scale | fall | beat, and the four passing tones (D, F, A♭ and B) fall on the upbeat.
+chromatic-passing-tones | falls | no longer leads to a note a half step away, so it falls back to the rootless Cmaj9 voicing, B–D–E–G–B. A♭
+chromatic-passing-tones | falls | m a half step above, as B♭m7/A♭ and B♭m7/F, and B falls back to the rootless Cmaj9.
+minor-seventh-group-of-7 | fall | he beat, and the three passing tones (E, G and B) fall on the upbeat. The same holds descending from the
+minor-seventh-chromatic-passing-tones | fall | nes approaching chord tones by half step, so they fall back to the diatonic voicings: G7 on B, and Am7 o
+dominant-seventh-group-of-7 | fall | he beat, and the three passing tones (A, C and E) fall on the upbeat. The same holds descending from the
+-- highlight wording in captions/alts:
+caption/alt strings checked: 150
+-- accidentals in alts:
+-- explained strong styles: {('', 'rgb(102, 102, 102)', '700'), ('', 'rgb(194, 37, 92)', '700'), ('', 'rgb(224, 49, 49)', '700'), ('', 'rgb(37, 99, 235)', '700'), ('', 'rgb(112, 72, 232)', '700'), ('explained', 'rgb(37, 99, 235)', '600'), ('', 'rgb(47, 158, 68)', '700')}
+AC1 exact paragraph present: True
+Example 16 / Coming down in L6: False False
+-- in-text 'Example N' references (outside figure titles):
+Ex21 caption: Descending: C6 on C and E; C6/G on G; G7 on B, F and D; Dm7 on A; D♭6/A♭ on A♭.
+Ex21 alt: The C bebop scale descending from the top C, with C6 on C and E, C6 over G on G, G7 on B, F and D, Dm7 on A, and D flat 6 over A flat on A flat
+Example 54 | alt: The G Mixolydian group of 7 in eighth notes, ascending from G to F and descending from F to G, with brackets under E to F ascending and under C to B descending; A, C and E are the passing tones
+Example 55 | alt: F sharp seventh over E, F sharp A sharp C sharp E, moving a half step higher to G seventh over F, G B D F
+Example 56 | alt: The G Mixolydian group of 7 ascending from G to F in eighth-note block chords, with F sharp seventh over E on E, approaching G seventh over F
+Example 57 | alt: A flat seventh over C, E flat G flat A flat C, moving a half step lower to G seventh over B, D F G B
+Example 58 | alt: The G Mixolydian group of 7 descending from F to G in eighth-note block chords, with A flat seventh over C on C, approaching G seventh over B
+Example 59 | alt: The G Mixolydian group of 7 ascending and descending in eighth-note block chords: ascending, D minor seventh over A and over C, marked Dm7/A and Dm7/C, and F sharp seventh over E approaching G seventh over F; descending, C sixth over E, marked C6/E, A flat seventh over C approaching G seventh over B, and D minor seventh over A, marked Dm7/A
+None | alt: The G Mixolydian group of 7 ascending and descending in eighth-note block chords, with a chromatic approach chord from below ascending and from above descending
+-- 'marked' symbols in alts vs symbols printed (MusicXML):
+Example 6 diminished marked: [] printed: ['G7(b9)'] ok
+Example 10 rootless-major-ninth marked: [] printed: ['Cmaj9'] ok
+Example 12 dominant-seventh marked: [] printed: ['Cmaj9', 'G7', 'G7(b9)'] ok
+Example 14 chromatic marked: [] printed: ['Am7', 'B6', 'C6', 'G♯m7'] ok
+Example 16 chromatic-descending marked: [] printed: ['Am7/E', 'Am7/G', 'B♭m7/A♭', 'B♭m7/F'] ok
+Example 20 two-five-one marked: [] printed: ['C♯m7', 'Dm7'] ok
+Example 21 two-five-one-descending marked: [] printed: ['C6/G', 'D♭6/A♭'] ok
+Example 29 m7-diminished marked: [] printed: ['A7(b9)', 'Do7'] ok
+Example 33 m7-group-am7 marked: ['Am7/E', 'Am7/G'] printed: ['Am7/E', 'Am7/G'] ok
+Example 34 m7-group-g7 marked: ['G7/B'] printed: ['G7/B'] ok
+Example 40 m7-chromatic-up-down marked: ['G7/B', 'A', 'G', 'E', 'Am7/G', 'Am7/E'] printed: ['Am7/E', 'Am7/G', 'G7/B'] MISMATCH
+Example 48 dom7-diminished marked: [] printed: ['D7(b9)', 'Go7'] ok
+Example 52 dom7-group-dm7 marked: ['Dm7/A', 'Dm7/C'] printed: ['Dm7/A', 'Dm7/C'] ok
+Example 53 dom7-group-c6 marked: ['C6/E'] printed: ['C6/E'] ok
+Example 56 dom7-chromatic-ascending marked: [] printed: ['F♯7/E'] ok
+Example 58 dom7-chromatic-descending marked: [] printed: ['A♭7/C'] ok
+Example 59 dom7-chromatic-ascending-descending marked: ['Dm7/A', 'Dm7/C', 'F', 'E', 'G', 'F', 'C6/E', 'A', 'C', 'G', 'B', 'D', 'A', 'Dm7/A'] printed: ['C6/E', 'Dm7/A', 'Dm7/C'] MISMATCH

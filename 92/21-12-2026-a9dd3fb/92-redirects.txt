@@ -1,0 +1,10 @@
+/articles/block-chords -> 301 http://localhost:8082/courses/block-chords/
+/articles/block-chords/ -> 301 http://localhost:8082/courses/block-chords/
+/articles/block-chords/?ref=x -> 301 http://localhost:8082/courses/block-chords/?ref=x
+/articles/block-chords?ref=x&a=1 -> 301 http://localhost:8082/courses/block-chords/?ref=x&a=1
+/articles/does-not-exist/ -> 404 
+/articles/block-chords/extra -> 404 
+/articles/block-chords/index.html -> 404 
+follow /articles/block-chords/ -> 200 http://localhost:8082/courses/block-chords/
+ls: _site/articles: No such file or directory
+links: done

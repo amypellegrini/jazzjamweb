@@ -460,9 +460,6 @@ M7_CHR_UP = [('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Am7','Am7'),('A',
 # Descending, no passing tone sits a half step above its target (B-A, G-F and E-D are whole
 # steps), so the technique does not apply: every passing tone falls back to its diatonic voicing.
 M7_CHR_DOWN = list(reversed(M7_DIA))
-E['detail-m7-chromatic-up'] = ("Chromatic approaches from below, on Dm7", [
- [m_blk(4, 'C#m7/E', 'E.C#m7', True), m_blk(4, 'Dm7/F', 'F', True)],
- [m_blk(4, 'C#m7/B', 'B.C#m7', True), m_blk(4, 'Dm7/C', 'C', True)]])
 # Each approach on its own, then G: a whole step below A, it keeps Am7 (Am7/G up to Dm7/A).
 E['detail-m7-chromatic-e'] = ("C#m7/E up to Dm7/F", [[m_blk(4, 'C#m7/E', 'E.C#m7', True), m_blk(4, 'Dm7/F', 'F', True)]])
 E['detail-m7-chromatic-b'] = ("C#m7/B up to Dm7/C", [[m_blk(4, 'C#m7/B', 'B.C#m7', True), m_blk(4, 'Dm7/C', 'C', True)]])
@@ -477,13 +474,22 @@ def m_up_down(up, down, named=False):
 E['exercise-m7-diminished'] = ("Exercise: diminished, on Dm7", m_up_down(M7_DIM, M7_DIM[::-1]))
 E['exercise-m7-diatonic']   = ("Exercise: diatonic, on Dm7",   m_up_down(M7_DIA, M7_DIA[::-1]))
 E['exercise-m7-chromatic']  = ("Exercise: chromatic, on Dm7",  m_up_down(M7_CHR_UP, M7_CHR_DOWN))
+# The chromatic lesson's scale with every block named, slash chords marking the inversion.
+M7_CHR_UP_NAMED = [('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.C#m7','C#m7/B'),('C','Dm7/C')]
+M7_CHR_DOWN_NAMED = [('C','Dm7/C'),('B.G7','G7/B'),('A','Dm7/A'),('G.Am7','Am7/G'),('F','Dm7/F'),('E.Am7','Am7/E'),('D','Dm7')]
+# The chromatic approaches in the whole scale, ascending: the first half of the closing figure
+# below, same voicings, with each chromatic approach lit together with the Dm7 it approaches:
+# C#m7/E and Dm7/F, C#m7/B and Dm7/C. Am7/G keeps its diatonic voicing (G is a whole step below
+# A), so it and the Dm7/A after it stay plain (owner rulings on #92, 21-12-2026: "Example 38 should
+# be re-worked to include the whole scale, with the chromatic ascending approach and target notes
+# highlighted"; "Highlight approaching and target notes when describing chromatic approaches").
+E['m7-chromatic-ascending'] = ("Chromatic, on Dm7, ascending",
+                               scale_lit([group_bar(M7_CHR_UP_NAMED)], 'Dm7', {'C#m7/E', 'Dm7/F', 'C#m7/B', 'Dm7/C'}))
 # The whole lesson in one figure, ascending (chromatic approaches) and descending (diatonic). Lit:
 # only what the paragraph above it names, descending "G7 on B, and Am7 on G and E"; the ascent stays
 # plain (desk check of #92, 18-12-2026, ruling "Paragraph only"). Dm7 governs both bars, on the first
 # beat of each; after it only the lit blocks are named, slash chords marking the inversion, as in
 # the detail examples (sign-off 21-12-2026).
-M7_CHR_UP_NAMED = [('D','Dm7'),('E.C#m7','C#m7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.C#m7','C#m7/B'),('C','Dm7/C')]
-M7_CHR_DOWN_NAMED = [('C','Dm7/C'),('B.G7','G7/B'),('A','Dm7/A'),('G.Am7','Am7/G'),('F','Dm7/F'),('E.Am7','Am7/E'),('D','Dm7')]
 E['m7-chromatic-up-down'] = ("Chromatic, on Dm7, ascending and descending",
                              (lambda up, down: scale_lit([up], 'Dm7') + scale_lit([down], 'Dm7', melodies={'B5','G5','E5'}))(
                                  *m_up_down(M7_CHR_UP_NAMED, M7_CHR_DOWN_NAMED, named=True)))

@@ -37,6 +37,7 @@ const governing = {
   "m7-diminished": "Dm7",
   "m7-group-am7": "Dm7",
   "m7-group-g7": "Dm7",
+  "m7-chromatic-ascending": "Dm7",
   "m7-chromatic-up-down": "Dm7",
   // Part 3: the G Mixolydian group of 7, G7 on its chord tones.
   "dom7-group-of-7": "G7",
@@ -53,7 +54,7 @@ const governing = {
 const inBlockChords = [
   "diminished", "rootless-major-ninth", "dominant-seventh", "chromatic", "chromatic-descending",
   "two-five-one", "two-five-one-descending",
-  "m7-diminished", "m7-group-am7", "m7-group-g7", "m7-chromatic-up-down",
+  "m7-diminished", "m7-group-am7", "m7-group-g7", "m7-chromatic-ascending", "m7-chromatic-up-down",
   "dom7-diminished", "dom7-group-dm7", "dom7-group-c6",
   "dom7-chromatic-ascending", "dom7-chromatic-descending", "dom7-chromatic-ascending-descending",
 ];
@@ -157,6 +158,7 @@ const pairs = {
   "chromatic-descending": [["Bbm7/Ab", "Am7/G"], ["Bbm7/F", "Am7/E"]],
   "two-five-one": [["C#m7", "Dm7"]],
   "two-five-one-descending": [["Db6/Ab", "C6/G"]],
+  "m7-chromatic-ascending": [["C#m7/E", "Dm7/F"], ["C#m7/B", "Dm7/C"]],
   "dom7-chromatic-ascending": [["F#7/E", "G7/F"]],
   "dom7-chromatic-descending": [["Ab7/C", "G7/B"]],
 };

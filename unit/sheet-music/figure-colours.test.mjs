@@ -41,6 +41,10 @@ const coloured = {
   // descending, "G7 on B, and Am7 on G and E" (owner's ruling, "Paragraph only").
   "m7-diminished": [["E5", "A7b9"], ["G5", "A7b9"], ["B5", "Ddim7"]],
   "m7-chromatic-up-down": [["B5", "G7/B"], ["G5", "Am7/G"], ["E5", "Am7/E"]],
+  // Owner rulings 21-12-2026: "Example 38 should be re-worked to include the whole scale, with the
+  // chromatic ascending approach and target notes highlighted": C♯m7 on E and on B, each with the
+  // Dm7 it approaches.
+  "m7-chromatic-ascending": [["E5", "C#m7/E"], ["F5", "Dm7/F"], ["B5", "C#m7/B"], ["C6", "Dm7/C"]],
   "m7-group-tones": [["D4", null], ["E4", null], ["F4", null], ["G4", null], ["A4", null], ["B4", null], ["C5", null]],
   "detail-m7-ddim-dm7": [["B4", "Ddim7"], ["C5", "Dm7"]],
   "m7-dorian-am7": [["G5", "Am7"]],
@@ -85,7 +89,7 @@ test("lights an explained chord in both hands", needsPython, () => {
     "chromatic", "chromatic-descending", "two-five-one", "two-five-one-descending",
     "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
     "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
-    "dom7-chromatic-ascending", "dom7-chromatic-descending",
+    "dom7-chromatic-ascending", "dom7-chromatic-descending", "m7-chromatic-ascending",
   ]) {
     // Every block lit at all (the first test pins which ones) is lit whole: a block can recur
     // plain, as Am7/G does on the way up in m7-chromatic-up-down.
@@ -115,8 +119,10 @@ const beforeTheSymbolRule = JSON.parse(
 const unnamed = Object.keys(beforeTheSymbolRule);
 // Added at that sign-off, so neither fixture holds them: their notes are pinned to the halves of the
 // closing figure, and their colours to the approach and its target
-// (unit/sheet-music/dom7-chromatic-full-scale.test.mjs).
-const added = ["dom7-chromatic-ascending", "dom7-chromatic-descending"];
+// (unit/sheet-music/dom7-chromatic-full-scale.test.mjs). The same for Lesson 11's full scale, which
+// the owner's rulings of the same day put in place of the detail `detail-m7-chromatic-up`
+// (unit/sheet-music/m7-chromatic-full-scale.test.mjs).
+const added = ["dom7-chromatic-ascending", "dom7-chromatic-descending", "m7-chromatic-ascending"];
 test("leaves every figure the desk check did not name exactly as it was", needsPython, () => {
   const examples = allExamples();
   const others = Object.keys(examples).filter((k) => ![...recoloured, ...unnamed, ...added].includes(k)).sort();

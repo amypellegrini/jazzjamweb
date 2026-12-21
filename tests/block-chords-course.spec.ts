@@ -871,6 +871,7 @@ test.describe("Block chords course explained chords", () => {
     "m7-c-diatonic.mp3": ["Am7"],
     "m7-group-am7.mp3": ["Am7"],
     "m7-group-g7.mp3": ["G7"],
+    "m7-chromatic-ascending.mp3": ["C♯m7/E", "Dm7/F", "C♯m7/B", "Dm7/C"],
     "dom7-mixolydian-dm7.mp3": ["Dm7 (D–F–A–C)"],
     "dom7-c-diatonic.mp3": ["Dm7"],
     "dom7-group-dm7.mp3": ["Dm7"],
@@ -947,6 +948,52 @@ test.describe("Block chords course lesson 1", () => {
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(overflow).toBe(false);
+  });
+});
+
+// The lesson on the minor 7th's chromatic passing tones shows its ascending approaches in the whole
+// scale (amypellegrini/jazzjamweb#92, owner rulings 21-12-2026: "Example 38 should be re-worked to
+// include the whole scale, with the chromatic ascending approach and target notes highlighted").
+test.describe("Block chords course lesson 11", () => {
+  const path = `${BASE}minor-seventh-chromatic-passing-tones/`;
+
+  test("numbers its six examples in page order, the whole ascending scale as Example 38", async ({ page }) => {
+    await page.goto(path);
+    const examples = await page.locator("article figure:has(audio)").evaluateAll((all) =>
+      all
+        .filter((fig) => !fig.closest(".exercise"))
+        .map((fig) => [
+          fig.querySelector(".example-title")?.textContent,
+          (fig.querySelector("audio")?.getAttribute("src") ?? "").split("/").pop()?.replace(".mp3", ""),
+          fig.classList.contains("detail"),
+        ]),
+    );
+    expect(examples).toEqual([
+      ["Example 35", "m7-group-half-steps", false],
+      ["Example 36", "detail-m7-chromatic-e", true],
+      ["Example 37", "detail-m7-chromatic-b", true],
+      ["Example 38", "m7-chromatic-ascending", false],
+      ["Example 39", "detail-m7-am7-g", true],
+      ["Example 40", "m7-chromatic-up-down", false],
+    ]);
+  });
+
+  test("captions the ascending scale with each chromatic approach and its target, its alt text written out", async ({ page }) => {
+    await page.goto(path);
+    const fig = page.locator("article > figure", { has: page.locator('audio[src$="/m7-chromatic-ascending.mp3"]') });
+    const caption = fig.locator("figcaption");
+    await expect(caption).toContainText("The ascending D Dorian group of 7");
+    await expect(caption.locator(".explained")).toHaveText(["C♯m7/E", "Dm7/F", "C♯m7/B", "Dm7/C"]);
+    expect((await caption.innerText()).trim()).toBe(
+      "The ascending D Dorian group of 7, with C♯m7/E on E approaching Dm7/F on F, and C♯m7/B on B approaching Dm7/C on C.",
+    );
+    // The page inlines the score's SVG in place of its <img>, the alt text becoming its label.
+    const alt = await fig.locator(".score svg").getAttribute("aria-label");
+    expect(alt).toContain("ascending");
+    expect(alt).toContain("marked Dm7 on the first beat");
+    expect(alt).toContain("on E, C sharp minor seventh over E approaching D minor seventh over F on F");
+    expect(alt).toContain("on B, C sharp minor seventh over B approaching D minor seventh over C on C");
+    expect(alt).not.toMatch(/[♭♯]/);
   });
 });
 
@@ -1036,6 +1083,7 @@ test.describe("Block chords course full-scale figures", () => {
   const marked: Record<string, string[]> = {
     "m7-group-am7": ["Dm7", "Am7/E", "Am7/G"],
     "m7-group-g7": ["Dm7", "G7/B"],
+    "m7-chromatic-ascending": ["Dm7"],
     "m7-chromatic-up-down": ["Dm7", "G7/B", "Am7/G", "Am7/E"],
     "dom7-group-dm7": ["G7", "Dm7/A", "Dm7/C"],
     "dom7-group-c6": ["G7", "C6/E"],

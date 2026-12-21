@@ -999,7 +999,31 @@ test.describe("Block chords course lesson 16", () => {
 // A full-scale figure carries chord symbols only on the blocks it colours
 // (docs/course-style-guide.md; unit/sheet-music/full-scale-symbols.test.mjs guards the sheet music),
 // so no alt text may still describe symbols the score no longer prints.
+// Every chord symbol in a piece of alt text: any root or slash bass, its accidental as a glyph, in
+// ASCII or written out ("F sharp 7/E", as alt text is read aloud), and every chord type the course
+// prints.
+const ACCIDENTAL = "(?:[♭♯b#]| flat| sharp)";
+const CHORD_SYMBOL = new RegExp(
+  `[A-G](?:[♭♯b#]| flat ?| sharp ?)?(?:maj9|maj7|m7(?:♭5|b5)?|°7|dim7|7(?:♭9|b9| flat 9)?|6)(?:/[A-G]${ACCIDENTAL}?)?`,
+  "g",
+);
+const markedSymbols = (alt: string) =>
+  [...alt.matchAll(/marked ([^;:]*)/g)].flatMap(([, list]) => list.match(CHORD_SYMBOL) ?? []);
+
 test.describe("Block chords course full-scale figures", () => {
+  test("reads every chord symbol a marked label can hold", () => {
+    expect(markedSymbols("marked F♯7/E, A♭7/C, G7♭9, D7♭9 and G°7")).toEqual(["F♯7/E", "A♭7/C", "G7♭9", "D7♭9", "G°7"]);
+    expect(markedSymbols("marked F sharp 7/E and A flat 7/C; then marked D flat 6/A flat")).toEqual([
+      "F sharp 7/E",
+      "A flat 7/C",
+      "D flat 6/A flat",
+    ]);
+    expect(markedSymbols("marked Dm7/A and C6/E, Cmaj9, Fmaj7, Bm7♭5, G7 flat 9, C#m7 and Bbm7/Ab")).toEqual([
+      "Dm7/A", "C6/E", "Cmaj9", "Fmaj7", "Bm7♭5", "G7 flat 9", "C#m7", "Bbm7/Ab",
+    ]);
+    expect(markedSymbols("D minor seventh blocks on D, F, A and C, marked Dm7 on the first beat: G seventh on B")).toEqual(["Dm7"]);
+  });
+
   // Each figure's alt names, after "marked", exactly the symbols its score still prints.
   const marked: Record<string, string[]> = {
     "m7-group-am7": ["Am7/E", "Am7/G"],
@@ -1023,9 +1047,7 @@ test.describe("Block chords course full-scale figures", () => {
       );
       for (const { audio, alt } of figures) {
         expect(alt, audio).not.toMatch(/every block named/i);
-        const symbols = [...alt.matchAll(/marked ([^;:]*)/g)].flatMap(([, list]) =>
-          list.match(/[A-G](?:m7|7|6)(?:\/[A-G])?/g) ?? [],
-        );
+        const symbols = markedSymbols(alt);
         if (audio in marked || symbols.length) expect(symbols, audio).toEqual(marked[audio] ?? []);
       }
     });

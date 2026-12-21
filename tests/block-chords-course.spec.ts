@@ -978,6 +978,39 @@ test.describe("Block chords course lesson 11", () => {
     ]);
   });
 
+  // "Example 39 and the preceding paragraph […] should be converted to a Note component, as it is
+  // clarification, not new content (no need to show the full scale here)."
+  test("sets the Am7 on G aside in a note that holds its own detail example", async ({ page }) => {
+    await page.goto(path);
+    const text = "G is a whole step below A, so it keeps the Am7 voicing from the diatonic technique.";
+    const note = page.locator("article > aside.note");
+    await expect(note).toHaveCount(1);
+    await expect(note.locator(":scope > p")).toHaveText(text);
+    await expect(page.locator("article > p", { hasText: text })).toHaveCount(0);
+    const fig = note.locator(":scope > figure.detail");
+    await expect(fig).toHaveCount(1);
+    await expect(fig.locator(".example-title")).toHaveText("Example 39");
+    await expect(fig.locator("audio")).toHaveAttribute("src", /\/detail-m7-am7-g\.mp3$/);
+    // The note comes after the whole ascending scale and before the paragraph on descending.
+    const order = await page.locator("article > :is(p, aside, figure)").evaluateAll((all) =>
+      all.map((el) => (el.matches("aside") ? "note" : (el.querySelector("audio")?.getAttribute("src") ?? "").split("/").pop() ?? "p")),
+    );
+    expect(order.slice(order.indexOf("m7-chromatic-ascending.mp3"), order.indexOf("m7-chromatic-up-down.mp3") + 1)).toEqual([
+      "m7-chromatic-ascending.mp3", "note", "", "m7-chromatic-up-down.mp3",
+    ]);
+  });
+
+  // The note's paragraph keeps its words, so it keeps its recording.
+  test("still reads the note along", async ({ page, request }) => {
+    await page.goto(path);
+    const manifest: { hash: string }[] = await (
+      await request.get("/assets/courses/block-chords/narration/minor-seventh-chromatic-passing-tones/narration.json")
+    ).json();
+    const blocks = page.locator("article > :is(h1, h2, h3, p, aside)");
+    await expect(blocks).toHaveCount(manifest.length);
+    await expect(page.locator("article > aside.note > p .w").first()).toBeAttached();
+  });
+
   test("captions the ascending scale with each chromatic approach and its target, its alt text written out", async ({ page }) => {
     await page.goto(path);
     const fig = page.locator("article > figure", { has: page.locator('audio[src$="/m7-chromatic-ascending.mp3"]') });

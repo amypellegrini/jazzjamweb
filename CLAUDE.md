@@ -5,8 +5,9 @@
 `src/_data/shared.json` is GENERATED from the private jazzjam-workbench repo — never
 edit it by hand. See [SHARED_CONTENT_SPEC.md](SHARED_CONTENT_SPEC.md) before touching
 the Pro Unlock section or other app-shared content. Never type a price into the site.
-The one price it shows is the web course price, `shared.web.coursePrice`, rendered only
-on the pricing page (`src/pricing.njk`); Playwright guardrails enforce both halves.
+The only prices it shows are the web course plans, `shared.web.plans`, rendered only on
+the course's buy page (`src/courses/block-chords/buy.njk`, `/courses/block-chords/buy/`);
+Playwright guardrails enforce both halves.
 
 ## Workflow entry points
 

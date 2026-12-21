@@ -74,13 +74,15 @@ the page or appended to an arbitrary group. `tests/pro-benefit-groups.spec.ts` c
 each of those failures; `tests/index.spec.ts` asserts the rendered grouping against the
 same rule rather than against a literal benefit list.
 
-### The web course price
+### The web course plans
 
-`src/pricing.njk` renders `{{ shared.web.coursePrice }}` as the price of the Piano Block
-Chords course. The value is a display string (currency, amount and billing period as the
-owner wrote them) and is shown as it is. To change it, edit `web.coursePrice` in the
-workbench's `content/shared.json` and follow the same steps as for the Pro Unlock content
-below; no template or test here needs editing.
+`src/courses/block-chords/buy.njk` (`/courses/block-chords/buy/`) loops over
+`shared.web.plans` and renders one card per plan, in the order given. Each plan carries
+`id`, `name`, `price`, `period` and `includes`; all four texts are display strings (the
+price with its currency, the period and what the plan includes as the owner wrote them)
+and are shown as they are. To change a price, reword a plan, or add or remove one, edit
+`web.plans` in the workbench's `content/shared.json` and follow the same steps as for the
+Pro Unlock content below; no template or test here needs editing.
 
 ## How to change the Pro Unlock content
 
@@ -103,13 +105,14 @@ copy here — make the change via the workbench so the app stays in sync.
 - **Never add pricing** to the Pro Unlock section or to any app-shared content.
   `tests/index.spec.ts` fails on any `$` or "founder" wording there — prices come from
   RevenueCat inside the app at runtime.
-- **The one price on the site is the web course price**, `web.coursePrice` in the shared
-  data. It is web-only (the workbench never sends it to the app), it is set in the
-  workbench's `content/shared.json`, and it renders on the pricing page only
-  (`src/pricing.njk`, amypellegrini/jazzjamweb#174). `tests/pricing.spec.ts` fails if the
-  template carries the price as a literal instead of `{{ shared.web.coursePrice }}`, or if
-  the price turns up on the landing page, the course, the article or a policy page. Add no
-  other price anywhere.
+- **The only prices on the site are the web course plans**, `web.plans` in the shared
+  data. They are web-only (the workbench never sends them to the app), they are set in the
+  workbench's `content/shared.json`, and they render on the course's buy page only
+  (`src/courses/block-chords/buy.njk`, amypellegrini/jazzjamweb#174).
+  `tests/block-chords-buy.spec.ts` fails if the template carries a plan's name, price,
+  period or includes text as a literal instead of looping over `shared.web.plans`, if it
+  holds any typed amount of money, or if a plan's price turns up on the landing page, the
+  course, the article or a policy page. Add no other price anywhere.
 - `tests/index.spec.ts` asserts the rendered copy (format names, subtitle, CTA text), so
   content changes made in the workbench will surface here as test expectations to update
   in the same PR as the regenerated data file.

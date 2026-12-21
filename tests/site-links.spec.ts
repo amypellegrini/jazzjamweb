@@ -1,10 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-// A Paddle reviewer has to be able to find the pricing page, the terms, the privacy policy
-// and the refund policy from the site itself (amypellegrini/jazzjamweb#174), so every page's
-// footer links to all four, and each link leads to a page that is really there.
+// A Paddle reviewer has to be able to find the prices, the terms, the privacy policy and the
+// refund policy from the site itself (amypellegrini/jazzjamweb#174), so every page's footer
+// links to all four, and each link leads to a page that is really there. "Pricing" is the
+// course's buy page: the prices live where buying starts.
 const REQUIRED = [
-  { name: "Pricing", href: "/pricing/", heading: "Pricing" },
+  {
+    name: "Pricing",
+    href: "/courses/block-chords/buy/",
+    heading: "Get the Piano Block Chords course",
+  },
   {
     name: "Terms of Service",
     href: "/terms-of-service/",
@@ -27,7 +32,7 @@ const PAGES = [
   "/articles/block-chords/",
   "/courses/block-chords/",
   "/courses/block-chords/building-block-chords/",
-  "/pricing/",
+  "/courses/block-chords/buy/",
   "/terms-of-service/",
   "/privacy-policy/",
   "/refund-policy/",

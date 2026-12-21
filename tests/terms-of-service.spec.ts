@@ -50,13 +50,13 @@ test.describe("Terms of Service", () => {
     );
   });
 
-  test("points website purchases to the pricing page and the refund policy", async ({
+  test("points website purchases to the course's buy page and the refund policy", async ({
     page,
   }) => {
     const main = page.locator("main");
     await expect(
-      main.getByRole("link", { name: "Pricing" })
-    ).toHaveAttribute("href", "/pricing/");
+      main.getByRole("link", { name: "buy page" })
+    ).toHaveAttribute("href", "/courses/block-chords/buy/");
     await expect(
       main.getByRole("link", { name: "Refund Policy" }).first()
     ).toHaveAttribute("href", "/refund-policy/");

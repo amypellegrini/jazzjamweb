@@ -1,0 +1,216 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// The buy page of the Piano Block Chords course (amypellegrini/jazzjamweb#174): where buying
+// the course starts. It is the one page on the site that shows a price, and every price on it
+// comes from the plans in the generated shared data (`web.plans`, set in the workbench's
+// content/shared.json), never from a literal typed into the template. The expectations below
+// read the same file the build reads, so a new price or plan from the workbench needs no
+// edit here.
+const BUY = "/courses/block-chords/buy/";
+
+type Plan = {
+  id: string;
+  name: string;
+  price: string;
+  period: string;
+  includes: string;
+};
+
+const shared = JSON.parse(
+  readFileSync(join(__dirname, "..", "src", "_data", "shared.json"), "utf8")
+);
+const plans: Plan[] = shared.web.plans;
+const templateSource = readFileSync(
+  join(__dirname, "..", "src", "courses", "block-chords", "buy.njk"),
+  "utf8"
+);
+
+test.describe("Buying the Block Chords course", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(BUY);
+  });
+
+  test("displays the page heading", async ({ page }) => {
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Get the Piano Block Chords course",
+      })
+    ).toBeVisible();
+  });
+
+  test("says what the course does for the student and what is in it", async ({
+    page,
+  }) => {
+    const main = page.locator("main");
+    await expect(main.locator("[data-buy-tagline]")).toHaveText(
+      "Make a melody sound like a full horn section at the piano."
+    );
+    await expect(main).toContainText("notated examples you can play back");
+    await expect(main).toContainText("drills in all twelve keys");
+  });
+
+  // The outline is the course's own: the parts in the course data, with the ones still to
+  // be written marked as such, so the page promises nothing the course does not have.
+  test("lists the course's parts and marks the ones still to come", async ({
+    page,
+  }) => {
+    const parts = page.locator("[data-buy-parts] > li");
+    await expect(parts).toHaveCount(6);
+    await expect(parts.nth(0)).toContainText("Harmonisation techniques");
+    await expect(parts.nth(0)).not.toContainText("Coming soon");
+    await expect(parts.nth(5)).toContainText("Arranging a jazz standard");
+    await expect(parts.nth(5)).toContainText("Coming soon");
+  });
+
+  test("shows every plan from the shared data, in order", async ({ page }) => {
+    expect(plans.length).toBeGreaterThan(0);
+    const cards = page.locator("[data-plan]");
+    await expect(cards).toHaveCount(plans.length);
+    for (const [i, plan] of plans.entries()) {
+      for (const field of [plan.name, plan.price, plan.period, plan.includes]) {
+        expect(field.trim()).not.toBe("");
+      }
+      const card = cards.nth(i);
+      await expect(card).toHaveAttribute("data-plan", plan.id);
+      await expect(
+        card.getByRole("heading", { level: 3, name: plan.name, exact: true })
+      ).toBeVisible();
+      await expect(card.locator("[data-plan-price]")).toHaveText(plan.price);
+      await expect(card.locator("[data-plan-period]")).toHaveText(plan.period);
+      await expect(card.locator("[data-plan-includes]")).toHaveText(
+        plan.includes
+      );
+    }
+  });
+
+  test("renders the plans from shared data rather than literals in the template", () => {
+    expect(templateSource).toContain("for plan in shared.web.plans");
+    for (const field of ["name", "price", "period", "includes"]) {
+      expect(templateSource).toContain(`{{ plan.${field} }}`);
+    }
+    for (const plan of plans) {
+      for (const literal of [plan.name, plan.price, plan.period, plan.includes]) {
+        expect(templateSource).not.toContain(literal);
+      }
+    }
+    // No amount of money typed into the template at all, whatever the plans say today.
+    expect(templateSource).not.toMatch(/[$€£]\s?\d/);
+  });
+
+  // A working purchase is amypellegrini/jazzjamweb#98. Until then each plan's call to action
+  // is a placeholder that says so, to sighted readers and to screen readers alike, and
+  // nothing on the page can start a checkout.
+  test("each plan's call to action reads COMING SOON and starts no purchase", async ({
+    page,
+  }) => {
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+
+    for (const plan of plans) {
+      const cta = page
+        .locator(`[data-plan="${plan.id}"]`)
+        .getByRole("button", { name: `${plan.name}: Coming soon`, exact: true });
+      await expect(cta).toBeVisible();
+      await expect(cta).toHaveCSS("text-transform", "uppercase");
+      await expect(cta).toHaveAttribute("type", "button");
+      await expect(cta).toHaveAttribute("aria-disabled", "true");
+      await expect(cta).toHaveAccessibleDescription(
+        /Online checkout is not open yet/
+      );
+
+      // Reachable by keyboard, so a screen reader user hears why it does nothing.
+      await cta.focus();
+      await expect(cta).toBeFocused();
+      await page.keyboard.press("Enter");
+      await cta.click({ force: true });
+    }
+
+    await expect(page).toHaveURL(new RegExp(`${BUY}$`));
+    await expect(page.locator("main form")).toHaveCount(0);
+    expect(requests).not.toContain("/billing/config");
+    expect(requests).not.toContain("/assets/vendor/revenuecat/purchases.es.js");
+    expect(requests).not.toContain("/assets/js/billing/purchases.mjs");
+  });
+
+  test("says checkout is not open yet and that Paddle will take payment", async ({
+    page,
+  }) => {
+    const main = page.locator("main");
+    await expect(main).toContainText("Online checkout is not open yet");
+    await expect(main).toContainText("Paddle");
+    await expect(main).toContainText("merchant of record");
+  });
+
+  // The course is open to start for free; buying is not the only way in.
+  test("keeps the way into the free course", async ({ page }) => {
+    const free = page
+      .locator("main")
+      .getByRole("link", { name: "Start the course for free" });
+    await expect(free.first()).toBeVisible();
+    await expect(free.first()).toHaveAttribute("href", "/courses/block-chords/");
+    await free.first().click();
+    await expect(page).toHaveURL(/\/courses\/block-chords\/$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Piano Block Chords" })
+    ).toBeVisible();
+  });
+
+  test("links to the terms, the refund policy and the privacy policy", async ({
+    page,
+  }) => {
+    const main = page.locator("main");
+    await expect(
+      main.getByRole("link", { name: "Terms of Service" })
+    ).toHaveAttribute("href", "/terms-of-service/");
+    await expect(
+      main.getByRole("link", { name: "Refund Policy" })
+    ).toHaveAttribute("href", "/refund-policy/");
+    await expect(
+      main.getByRole("link", { name: "Privacy Policy" })
+    ).toHaveAttribute("href", "/privacy-policy/");
+  });
+
+  test("has no horizontal scroll at a 375x812 mobile viewport", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(BUY);
+    const hasHorizontalScroll = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(hasHorizontalScroll).toBe(false);
+  });
+});
+
+// The buy page replaced an earlier /pricing/ page that never reached jazzjam.app, so there
+// is nothing to redirect: the old address is simply gone.
+test("the old /pricing/ address is gone", async ({ request }) => {
+  const response = await request.get("/pricing/");
+  expect(response.status()).toBe(404);
+});
+
+// Prices belong on the buy page only: the landing page, the course, the article and the
+// legal pages stay free of them.
+test.describe("Plan prices stay on the buy page", () => {
+  for (const path of [
+    "/",
+    "/courses/block-chords/",
+    "/courses/block-chords/building-block-chords/",
+    "/articles/block-chords/",
+    "/terms-of-service/",
+    "/privacy-policy/",
+    "/refund-policy/",
+    "/license/",
+  ]) {
+    test(`${path} does not show a plan price`, async ({ page }) => {
+      const response = await page.goto(path);
+      expect(response!.status()).toBe(200);
+      for (const plan of plans) {
+        await expect(page.locator("body")).not.toContainText(plan.price);
+      }
+    });
+  }
+});

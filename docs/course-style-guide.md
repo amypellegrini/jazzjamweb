@@ -21,6 +21,8 @@ text explains, colour nothing.
   `lit` (by chord symbol or melody note), `hl`/`dom_hl`, or per-block `rh`/`lh` overrides. There is
   no passing-tone default.
 - An approach is lit with the chord it approaches, as in Lesson 6: C♯m7 and Dm7; D♭6/A♭ and C6/G.
+  Lesson 16's two full-scale figures (Examples 56 and 58) light the chromatic passing tone alone,
+  F♯7/E and A♭7/C: the detail figure before each one shows the approach with its target.
 - A caption bolds, with `<strong class="explained">`, the coloured chords it already names, and
   nothing else. It never adds words to say what is coloured.
 - `unit/sheet-music/figure-colours.test.mjs` lists every coloured block of every figure, and
@@ -31,7 +33,34 @@ Source: sign-off of amypellegrini/jazzjamweb#92, 17-12-2026 ("highlighting shoul
 relation to the concept explained"); plain by default and every course figure re-coloured, sign-off
 18-12-2026; refined at the desk check of 18-12-2026 ("the passing tones highlight cleanup was too
 harsh"), which restored the passing tones of Part 1 Lessons 2 and 3 and coloured the notes the
-paragraphs of Examples 10, 12, 29, 40, 48 and 57 mention.
+paragraphs of Examples 10, 12, 29, 40, 48 and 57 mention (Example 57, Lesson 16's closing figure,
+is Example 59 since the sign-off of 21-12-2026 added two figures before it).
+
+### Name only the highlighted chords on a full scale
+
+A figure that shows the full scale (the C scale, or a group of 7, ascending, descending or both, in
+block chords) carries chord symbols only on the blocks it colours. Every plain block goes unnamed,
+the opening chord included. The colour says which chords the text explains, and the symbols name
+exactly those.
+
+- In `scripts/sheet-music/block-chords.py` a full-scale figure is built with `scale_lit`, or wrapped
+  in `named_where_lit`, which drops the symbol of every block left black.
+- The rule does not reach:
+  - detail figures, which set the chords a paragraph spells out side by side, each one named;
+  - exercises, which are plain and name only their opening chord;
+  - a figure whose one symbol, on its opening block, names the chord the whole scale is played on:
+    the melody-only scales (Examples 3, 24, 35, 43 and 54) and the scale in the left hand with the
+    chord on the chord tones (Examples 4, 25 and 44);
+  - the two charts of the diatonic seventh chords of C major (Examples 31 and 50): seven different
+    chords, whose names are what the figure shows.
+- Alt text describes the symbols the score prints: a "marked Dm7/A" label stays only for a block
+  that is still named.
+
+Source: sign-off of amypellegrini/jazzjamweb#92, 21-12-2026 ("For all examples showing the full
+scale, only add the chord symbols for notes being highlighted"), course-wide by the owner's choice
+at that sign-off. Guards: `unit/sheet-music/full-scale-symbols.test.mjs`, which holds every figure
+to the rule unless it is listed there with its reason, and "describes only the chord symbols still
+printed", on every course page.
 
 ### Spell voicings bottom-up
 

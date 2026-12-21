@@ -113,6 +113,7 @@ test.describe("The course price stays on the pricing page", () => {
     "/articles/block-chords/",
     "/terms-of-service/",
     "/privacy-policy/",
+    "/refund-policy/",
     "/license/",
   ]) {
     test(`${path} does not show the course price`, async ({ page }) => {

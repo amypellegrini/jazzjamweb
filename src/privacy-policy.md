@@ -5,7 +5,7 @@ title: Privacy Policy
 
 # Privacy Policy for Jazz Jam Studio
 
-Last Updated: December 16, 2026
+Last Updated: December 21, 2026
 
 ## Introduction
 
@@ -24,6 +24,7 @@ Welcome to Jazz Jam Studio. We respect your privacy and are committed to protect
 - **Contact Information**: Email address when you sign up for our beta program or newsletter
 - **Account Information**: If you create a jazzjam.app account, we collect the details described in "Accounts and Google Sign-In" below
 - **Practice Sessions**: If you are signed in, the drills you practise on the website are recorded against your account, as described in "Practice Sessions" below
+- **Purchases**: If you buy something on the Website, the purchase is handled as described in "Purchases on the Website" below
 - **Website Analytics via Plausible Analytics**: The website uses Plausible Analytics, a privacy-friendly analytics service. Plausible does not use cookies and no personally identifiable information is collected. It collects only aggregate data such as page views, referral sources, and browser/device type.
 
 ## Accounts and Google Sign-In
@@ -55,7 +56,7 @@ We use your account data only to:
 - Sign you in and keep you signed in
 - Send you account emails, such as sign-up confirmation and password reset, from accounts@jazzjam.app
 - Keep a record of your practice sessions and show you your progress through the course
-- In future, link your account to purchases you make
+- Link your account to purchases you make on the Website, as described in "Purchases on the Website" below
 
 We do not sell your account data or share it for advertising. We do not use Google user data for anything other than providing your account and sign-in.
 
@@ -64,6 +65,34 @@ Our use of information received from Google APIs adheres to the [Google API Serv
 ### Keeping and Deleting Your Account Data
 
 We keep your account data for as long as your account exists, and your practice sessions with it. You can ask us to delete your account and the data associated with it by emailing support@jazzjam.app.
+
+## Purchases on the Website
+
+The Website sells access to paid course content. Buying is optional, and you need a jazzjam.app account to buy. This section describes what happens to your data when you do. It does not apply to in-app purchases, which are described under "Through the App" above.
+
+### Paddle Takes the Payment
+
+Our order process is conducted by our online reseller Paddle.com ("Paddle"). Paddle is the merchant of record for every order placed on the Website: you buy from Paddle, and Paddle takes your payment.
+
+At checkout, Paddle collects and processes your payment details, such as your card number, together with the other details it needs to complete the sale, work out tax, send your receipt, and prevent fraud, such as your email address and your country or billing address. Paddle handles this data under its own privacy policy and is responsible for it.
+
+We never receive or store your card details.
+
+### What We Hold About a Purchase
+
+The Website uses RevenueCat, a purchase-management service, to keep track of what each account has bought. When you start a purchase, we pass RevenueCat your jazzjam.app account identifier and your account's email address, so that the purchase belongs to your account and Paddle can send your receipt to the right address.
+
+After that, RevenueCat tells us about the purchase: what you bought, when, and whether it was refunded or cancelled, together with your account identifier. That record does not include your card details.
+
+### How We Use Purchase Data
+
+We use purchase data only to:
+
+- Give your account access to what you bought, and take that access away after a refund
+- Answer your questions about a purchase, and pass a refund request to Paddle
+- Meet our legal and accounting obligations
+
+We do not sell purchase data or share it for advertising.
 
 ## How We Use Your Information
 
@@ -94,7 +123,8 @@ We use the following third-party services:
 - **Supabase**: Our authentication provider and database. Supabase Auth stores your jazzjam.app account data: your email address, your hashed password if you signed up with one, and, if you use Continue with Google, the name, profile picture, and Google account identifier we receive from Google. Supabase also stores your practice sessions, described in "Practice Sessions" above. For more details, see [Supabase's Privacy Policy](https://supabase.com/privacy).
 - **Google Sign-In**: If you choose "Continue with Google", Google acts as the sign-in provider and shares with us only the basic account information described in "Accounts and Google Sign-In" above. Your use of your Google account is governed by [Google's Privacy Policy](https://policies.google.com/privacy).
 - **Sentry**: Provides crash reporting and error tracking for the app. Sentry collects crash reports, device information (device model, OS version), and app state at the time of an error. This data is used to identify and fix bugs and improve app stability. No personally identifiable information is intentionally collected. For more details, see [Sentry's Privacy Policy](https://sentry.io/privacy/).
-- **RevenueCat**: Manages in-app purchases and subscriptions for the app. RevenueCat collects purchase receipts, an anonymous app user ID, and device data used to validate purchases and restore entitlements. This data is used solely to deliver and restore the features you have purchased. For more details, see [RevenueCat's Privacy Policy](https://www.revenuecat.com/privacy/).
+- **RevenueCat**: Manages in-app purchases and subscriptions for the app. RevenueCat collects purchase receipts, an anonymous app user ID, and device data used to validate purchases and restore entitlements. This data is used solely to deliver and restore the features you have purchased. RevenueCat also keeps track of purchases on the Website, for which it receives your jazzjam.app account identifier, your account's email address, and the record of the purchase, as described in "Purchases on the Website" above. For more details, see [RevenueCat's Privacy Policy](https://www.revenuecat.com/privacy/).
+- **Paddle**: Our online reseller and the merchant of record for purchases on the Website. Paddle takes the payment and processes your payment details, your email address, and the billing and tax details it collects at checkout. We never receive or store your card details. For more details, see [Paddle's Privacy Policy](https://www.paddle.com/legal/privacy).
 - **Plausible Analytics**: Provides privacy-friendly website analytics. Plausible does not use cookies, does not track users across sites, and does not collect personally identifiable information. All data is aggregated and no individual visitor profiles are created. For more details, see [Plausible's Privacy Policy](https://plausible.io/privacy).
 
 ## Data Storage and Security
@@ -102,6 +132,7 @@ We use the following third-party services:
 - App data is stored locally on your device
 - Website data (email addresses) is stored securely by our third-party providers (MailerLite and Google)
 - Account data and practice sessions for jazzjam.app accounts are stored by Supabase, our authentication provider and database. Passwords are stored only in hashed form
+- Payment details for purchases on the Website are held by Paddle, not by us. Records of those purchases are held by Paddle and RevenueCat
 
 ## Your Rights
 
@@ -123,7 +154,7 @@ If you are located in the European Union or European Economic Area, the General 
 - **Right to restrict or object to processing**: request that we limit or stop processing your personal data
 - **Right to data portability**: request a copy of your data in a portable format
 
-Because most app data is stored locally on your device, the personal data we can act on is limited to your email address (for website/beta communications), your jazzjam.app account data and practice sessions held with our authentication provider (if you have created an account), and purchase records held by our purchase provider. To exercise any of these rights, contact us at support@jazzjam.app and we will respond within the timeframes required by law.
+Because most app data is stored locally on your device, the personal data we can act on is limited to your email address (for website/beta communications), your jazzjam.app account data and practice sessions held with our authentication provider (if you have created an account), and purchase records held by our purchase providers (RevenueCat and, for purchases on the Website, Paddle). To exercise any of these rights, contact us at support@jazzjam.app and we will respond within the timeframes required by law.
 
 ## Children's Privacy
 

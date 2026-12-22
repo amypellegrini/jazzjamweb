@@ -1,0 +1,20 @@
+== 1. The edit: last note of m7-dorian, C5 -> D5
+-E['m7-dorian'] = ("The D Dorian mode", [[(2, None, [n], [], BLACK) for n in M7_GROUP]])
++E['m7-dorian'] = ("The D Dorian mode", [[(2, None, [n], [], BLACK) for n in ['D4','E4','F4','G4','A4','B4','D5']]])
+
+== 2. 'Decide what to render' (the workflow's planner on this push)
+lessons=minor-seventh-group-of-7
+examples=m7-dorian
+keyboards=m7-dorian
+drills=
+narration=
+
+== 3. Render exactly what the plan names (MuseScore + keyboard.js)
+
+== 4. Every file under src/assets that is now different from the PR head
+ M src/assets/articles/block-chords/m7-dorian.keyboard.svg
+ M src/assets/articles/block-chords/m7-dorian.keys.json
+ M src/assets/articles/block-chords/m7-dorian.mp3
+ M src/assets/articles/block-chords/m7-dorian.musicxml
+ M src/assets/articles/block-chords/m7-dorian.svg
+changed: 5   byte-identical: 632 of 637 tracked asset files

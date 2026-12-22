@@ -1,0 +1,58 @@
+Sign-off AC2 — jazzjamweb#110 — PR #171 head 4c0239f — run by the owner 22-12-2026
+Command: .scratch/signoff3-110/ac2-demo.sh
+
+== 1. Push triggers (main had src/articles/** here; the PR removes it)
+  push:
+    branches-ignore: [main, gh-pages]
+    paths:
+      - "scripts/sheet-music/**"
+      - "scripts/keyboards/**"
+      - "scripts/narration/**"
+      - "scripts/render-assets/**"
+      - "src/courses/**"
+      - ".github/workflows/render-assets.yml"
+  workflow_dispatch:
+-- article trigger + narration lines this PR deletes, against main:
+-      - "src/articles/**/index.html"
+-  ARTICLE: src/articles/block-chords/index.html
+-  NARRATION_OUT: src/assets/articles/block-chords/narration
+-          echo "narration=$(grep -qE '^(scripts/narration/|src/articles/.*/index\.html$|src/courses/|\.github/workflows/render-assets\.yml$)' <<<"$changed" && echo true || echo false)" >> "$GITHUB_OUTPUT"
+-          python scripts/narration/narrate.py "$ARTICLE" "$NARRATION_OUT"
+-            python scripts/narration/narrate.py "$page" "src/assets/courses/block-chords/narration/$slug"
++            python scripts/narration/narrate.py "_site/courses/block-chords/$slug/index.html" \
+
+== 2. Every narrate.py and block-chords.py call left in the workflow
+5:#   - sheet music: scripts/sheet-music/block-chords.py -> MusicXML, SVG, MP3 and cursor timings
+115:      # Never run block-chords.py without arguments here: with none it renders every example,
+126:          python3 scripts/sheet-music/block-chords.py "${targets[@]}"
+166:            python scripts/narration/narrate.py "_site/courses/block-chords/$slug/index.html" \
+
+== 3. A push that edits ONLY the article: planner output
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+
+== 4. A manual run with lessons=all: the narration list (lesson slugs only)
+building-block-chords
+sixth-diminished-scale
+diminished-passing-tones
+diatonic-passing-tones
+chromatic-passing-tones
+two-five-one-passing-tones
+minor-seventh-block-chords
+minor-seventh-group-of-7
+minor-seventh-diminished-passing-tones
+minor-seventh-diatonic-passing-tones
+minor-seventh-chromatic-passing-tones
+dominant-seventh-block-chords
+dominant-seventh-group-of-7
+dominant-seventh-diminished-passing-tones
+dominant-seventh-diatonic-passing-tones
+dominant-seventh-chromatic-passing-tones
+two-five-one-block-chords
+two-five-one-scales
+two-five-one-diminished-passing-tones
+two-five-one-diatonic-passing-tones
+two-five-one-chromatic-passing-tones

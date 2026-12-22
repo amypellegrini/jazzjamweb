@@ -1,0 +1,23 @@
+Sign-off AC1 — jazzjamweb#110 — PR #171 head 4c0239f — run by the owner 22-12-2026
+Command: .scratch/signoff3-110/ac1-demo.sh
+
+== 1. The edit: first left-hand note of progression-diminished, D4 -> E4
++E['progression-diminished'][1][0][0] = (1, 'Dm7', ['D5', 'C5', 'A4', 'F4'], ['E4'], {'rh': None, 'lh': None})  # demo: LH D4 -> E4
+
+== 2. 'Decide what to render' (the workflow's planner on this push)
+lessons=two-five-one-diminished-passing-tones
+examples=progression-diminished
+keyboards=progression-diminished
+drills=
+narration=
+lesson page(s) showing it: two-five-one-diminished-passing-tones.html 
+
+== 3. Render exactly what the plan names (MuseScore + keyboard.js)
+
+== 4. Every file under src/assets that is now different from the PR head
+ M src/assets/articles/block-chords/progression-diminished.cursor.json
+ M src/assets/articles/block-chords/progression-diminished.keys.json
+ M src/assets/articles/block-chords/progression-diminished.mp3
+ M src/assets/articles/block-chords/progression-diminished.musicxml
+ M src/assets/articles/block-chords/progression-diminished.svg
+changed: 5   byte-identical: 724 of 729 tracked asset files

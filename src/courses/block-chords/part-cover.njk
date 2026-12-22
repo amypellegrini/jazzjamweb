@@ -1,0 +1,14 @@
+---js
+{
+  // One cover per written part (amypellegrini/jazzjamweb#151): the page a part opens on, before
+  // its first lesson. A part still to come has no lessons to start, so it gets none.
+  layout: "block-chords-cover.njk",
+  pagination: {
+    data: "parts",
+    size: 1,
+    alias: "coverPart",
+    before: (parts) => parts.filter((part) => !part.comingSoon),
+  },
+  permalink: "/courses/block-chords/part-{{ coverPart.number }}/",
+}
+---

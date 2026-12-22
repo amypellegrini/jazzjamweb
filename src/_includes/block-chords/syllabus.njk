@@ -2,7 +2,8 @@
    is marked on the line, and clicking a stop toggles that lesson completed (remembered in this
    browser only; visiting a lesson never completes it). A part still to be written is a dashed,
    coming-soon stretch of line that links nowhere until its lessons exist; its planned lessons
-   are listed on it by title, with no link and no completion toggle. #}
+   are listed on it by title, with no link and no completion toggle. A written part's track
+   opens with a stop for its cover (the page the part starts on), marked when you are on it. #}
 {# The part holding the current lesson opens; on the landing page, Part 1. The rest stay folded. #}
 {% set openPart = current.part if current else 1 %}
 <ol class="course-parts">
@@ -24,6 +25,11 @@
     {% endif %}
     {% else %}
     <ol class="course-track">
+      {# The part's cover: the first stop of its track. Not a lesson, so nothing to complete. #}
+      {% set cover = part.number | partCover %}
+      <li class="track-cover{% if cover == page.url %} is-current{% endif %}">
+        <a href="{{ cover }}"{% if cover == page.url %} aria-current="page"{% endif %}>Overview</a>
+      </li>
       {% for item in lessons %}{% if item.part == part.number %}
       <li class="track-station{% if item.url == page.url %} is-current{% endif %}" data-lesson="{{ item.slug }}">
         <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “{{ item.title }}” as completed"></button>

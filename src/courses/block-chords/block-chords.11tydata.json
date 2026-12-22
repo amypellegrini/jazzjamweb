@@ -173,19 +173,23 @@
   "parts": [
     {
       "number": 1,
-      "title": "Harmonisation techniques"
+      "title": "Harmonisation techniques",
+      "summary": "We’ll build the C6 block chord in every position and harmonise the sixth-diminished scale with it. Then we’ll learn four ways to harmonise the passing tones: as diminished chords, as diatonic chords, as chromatic approaches, and with the chords of a 2 5 1."
     },
     {
       "number": 2,
-      "title": "Harmonising a minor 7th chord"
+      "title": "Harmonising a minor 7th chord",
+      "summary": "We’ll move on to the minor 7th chord, the 2 of a 2 5 1. We’ll build the Dm7 block chord in every position, practise it on the D Dorian group of 7, and harmonise its passing tones with the diminished, diatonic and chromatic techniques."
     },
     {
       "number": 3,
-      "title": "Harmonising a dominant 7th chord"
+      "title": "Harmonising a dominant 7th chord",
+      "summary": "We’ll complete the 2 5 1 with the dominant 7th chord, the 5. We’ll build the G7 block chord in every position, practise it on the G Mixolydian group of 7, and harmonise its passing tones with the diminished, diatonic and chromatic techniques."
     },
     {
       "number": 4,
-      "title": "Harmonising a 2 5 1 progression"
+      "title": "Harmonising a 2 5 1 progression",
+      "summary": "We’ll put Dm7, G7 and C6 together and play a whole 2 5 1 progression in block chords. We’ll connect the scale of each chord, ascending, starting with the chord tones alone and then adding the diminished, diatonic and chromatic passing tones."
     },
     {
       "number": 5,

@@ -27,6 +27,12 @@ not define a separate column set.
 
 ## Article assets and cloud sessions
 
+The block chords article is retired: the course replaced it. Its source stays in the repo,
+because the narration and the jazzjam-videos pipeline read it, but `.eleventy.js` leaves it out
+of the build. Its URL redirects (301) to the course from `worker/redirects.mjs`, which the
+Worker and the dev server both use. The course still embeds its examples from
+`src/assets/articles/block-chords/`.
+
 Articles live in `src/articles/<slug>/index.html`. Their notated examples and narration are
 GENERATED — edit the sources, never the outputs:
 
@@ -55,3 +61,9 @@ edit the sources, push to a branch, and the **Render Assets** workflow renders a
 outputs back (it runs on push when the sources or the workflow change; a person can also run it
 from the Actions tab — cloud session tokens can't dispatch workflows). Pull before further edits, since the workflow
 adds a commit. Changing the text of a paragraph re-records only that paragraph's narration.
+
+## Course and article content
+
+Course and article content (text, captions, alt text and the sheet music's highlighting) must
+follow [the course content style guide](docs/course-style-guide.md). It collects the owner's
+rulings, each with its source; add a new ruling there, not here.

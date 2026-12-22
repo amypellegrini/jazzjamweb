@@ -383,24 +383,7 @@ description: >-
       </section>
 
       <section aria-labelledby="buy-course-outline">
-        <h2 id="buy-course-outline">What the course covers</h2>
-        <p class="buy-intro">
-          The course runs in {{ parts.length }} parts, from building the locked-hands shape to
-          arranging a jazz standard.
-        </p>
-        <ol class="buy-parts" data-buy-parts>
-          {% for part in parts %}
-          <li>
-            <span class="buy-part-number">Part {{ part.number }}</span>
-            <span class="buy-part-title">{{ part.title }}</span>
-            {% if part.comingSoon %}<span class="buy-part-soon">Coming soon</span>{% endif %}
-          </li>
-          {% endfor %}
-        </ol>
-        <p class="buy-small">
-          {{ lessons.length }} lessons are published today. The parts marked “Coming soon” are
-          still being written.
-        </p>
+        {% include "block-chords/buy-outline.njk" %}
       </section>
 
       <section id="plans" aria-labelledby="buy-plans-heading">

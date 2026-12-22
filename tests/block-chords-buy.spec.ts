@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import nunjucks from "nunjucks";
 
 // The buy page of the Piano Block Chords course (amypellegrini/jazzjamweb#174): where buying
 // the course starts. It is the one page on the site that shows a price, and every price on it
@@ -26,6 +27,105 @@ const templateSource = readFileSync(
   join(__dirname, "..", "src", "courses", "block-chords", "buy.njk"),
   "utf8"
 );
+
+type Part = { number: number; title: string; comingSoon?: boolean };
+
+// The course outline: the same `parts` list the syllabus, the landing page and the lesson
+// pages read. The buy page's outline section lives in its own include so the checks below
+// can also render it against outlines other than today's.
+const courseData = JSON.parse(
+  readFileSync(
+    join(__dirname, "..", "src", "courses", "block-chords", "block-chords.11tydata.json"),
+    "utf8"
+  )
+);
+const courseParts: Part[] = courseData.parts;
+const outlineInclude = "block-chords/buy-outline.njk";
+const outlineSource = readFileSync(
+  join(__dirname, "..", "src", "_includes", outlineInclude),
+  "utf8"
+);
+
+// The settled five-part outline of amypellegrini/jazzjamweb#181 (Part 5 "Consolidating the
+// 2 5 1", nothing still to come), copied from that branch's course data on 22-12-2026. It is
+// only a second outline to render against, so the page is shown to need no edit when it lands.
+const settledParts: Part[] = [
+  { number: 1, title: "Harmonisation techniques" },
+  { number: 2, title: "Harmonising a minor 7th chord" },
+  { number: 3, title: "Harmonising a dominant 7th chord" },
+  { number: 4, title: "Harmonising a 2 5 1 progression" },
+  { number: 5, title: "Consolidating the 2 5 1" },
+];
+
+function expectedIntro(parts: Part[]): string {
+  return `The course runs in ${parts.length} parts, from “${parts[0].title}” to “${
+    parts[parts.length - 1].title
+  }”.`;
+}
+
+// Renders the outline include the way Eleventy does (Nunjucks, autoescaped, from
+// src/_includes) and returns its text with whitespace collapsed, as a reader sees it.
+function renderOutline(parts: Part[], lessonCount: number) {
+  const env = new nunjucks.Environment(
+    new nunjucks.FileSystemLoader(join(__dirname, "..", "src", "_includes")),
+    { autoescape: true }
+  );
+  const html = env.render(outlineInclude, {
+    parts,
+    lessons: Array.from({ length: lessonCount }),
+  });
+  const text = (pattern: RegExp) => {
+    const match = html.match(pattern);
+    return match ? match[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() : null;
+  };
+  return {
+    html,
+    intro: text(/<p[^>]*data-buy-outline-intro[^>]*>([\s\S]*?)<\/p>/),
+    note: text(/<p[^>]*data-buy-coming-soon-note[^>]*>([\s\S]*?)<\/p>/),
+    badges: (html.match(/class="buy-part-soon"/g) ?? []).length,
+  };
+}
+
+test.describe("The course outline on the buy page comes from the course data", () => {
+  test("the buy page renders its outline from the shared include", () => {
+    expect(templateSource).toContain(`{% include "${outlineInclude}" %}`);
+    expect(templateSource).not.toContain("for part in parts");
+  });
+
+  // Nothing about the outline is typed into the page: no part title, and none of the
+  // wording that went stale when the outline changed (sign-off of 22-12-2026).
+  test("no outline wording is typed into the templates", () => {
+    for (const source of [templateSource, outlineSource]) {
+      expect(source).not.toMatch(/jazz standard/i);
+      for (const part of [...courseParts, ...settledParts]) {
+        expect(source).not.toContain(part.title);
+      }
+      expect(source).not.toMatch(/\b(five|six|seven|\d+) parts\b/i);
+    }
+  });
+
+  for (const [name, parts] of [
+    ["today's course data", courseParts],
+    ["the settled five-part outline of #181", settledParts],
+  ] as const) {
+    test(`reads right with ${name}`, () => {
+      const rendered = renderOutline([...parts], 21);
+      expect(rendered.intro).toBe(expectedIntro([...parts]));
+      expect(rendered.badges).toBe(parts.filter((part) => part.comingSoon).length);
+      for (const part of parts) {
+        expect(rendered.html).toContain(`Part ${part.number}`);
+        expect(rendered.html).toContain(part.title);
+      }
+      expect(rendered.html).toContain("21 lessons are published today.");
+      if (parts.some((part) => part.comingSoon)) {
+        expect(rendered.note).toBe("The parts marked “Coming soon” are still being written.");
+      } else {
+        expect(rendered.note).toBeNull();
+        expect(rendered.html).not.toContain("Coming soon");
+      }
+    });
+  }
+});
 
 test.describe("Buying the Block Chords course", () => {
   test.beforeEach(async ({ page }) => {
@@ -53,16 +153,33 @@ test.describe("Buying the Block Chords course", () => {
   });
 
   // The outline is the course's own: the parts in the course data, with the ones still to
-  // be written marked as such, so the page promises nothing the course does not have.
+  // be written marked as such, so the page promises nothing the course does not have. Every
+  // expectation here is read off that data, so a change to the outline needs no edit here.
   test("lists the course's parts and marks the ones still to come", async ({
     page,
   }) => {
-    const parts = page.locator("[data-buy-parts] > li");
-    await expect(parts).toHaveCount(6);
-    await expect(parts.nth(0)).toContainText("Harmonisation techniques");
-    await expect(parts.nth(0)).not.toContainText("Coming soon");
-    await expect(parts.nth(5)).toContainText("Arranging a jazz standard");
-    await expect(parts.nth(5)).toContainText("Coming soon");
+    const items = page.locator("[data-buy-parts] > li");
+    await expect(items).toHaveCount(courseParts.length);
+    for (const [i, part] of courseParts.entries()) {
+      const item = items.nth(i);
+      await expect(item.locator(".buy-part-number")).toHaveText(`Part ${part.number}`);
+      await expect(item.locator(".buy-part-title")).toHaveText(part.title);
+      await expect(item.locator(".buy-part-soon")).toHaveCount(part.comingSoon ? 1 : 0);
+    }
+  });
+
+  test("introduces the outline with the number of parts and its first and last part", async ({
+    page,
+  }) => {
+    await expect(page.locator("[data-buy-outline-intro]")).toHaveText(
+      expectedIntro(courseParts)
+    );
+  });
+
+  test("explains the Coming soon badge only when a part carries one", async ({ page }) => {
+    await expect(page.locator("[data-buy-coming-soon-note]")).toHaveCount(
+      courseParts.some((part) => part.comingSoon) ? 1 : 0
+    );
   });
 
   test("shows every plan from the shared data, in order", async ({ page }) => {

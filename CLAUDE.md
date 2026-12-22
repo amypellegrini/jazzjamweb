@@ -7,6 +7,14 @@ edit it by hand. See [SHARED_CONTENT_SPEC.md](SHARED_CONTENT_SPEC.md) before tou
 the Pro Unlock section or other app-shared content. Never add pricing to the site —
 a Playwright guardrail enforces this.
 
+## Supabase migrations
+
+`supabase/migrations/` reaches production only through the Deploy workflow's `migrate` job,
+which runs before the Worker deploys. Never apply a migration by hand in the SQL Editor.
+Migrations must stay backwards-compatible with the Worker already live (additive only: no
+drop, rename or tightened constraint in the same deploy as the code change). See
+[docs/supabase-setup.md](docs/supabase-setup.md#migrations-reach-production-with-the-deploy).
+
 ## Workflow entry points
 
 These repository rules apply to Claude and Codex. Claude uses `.claude/skills/` and

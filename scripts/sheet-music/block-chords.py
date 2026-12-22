@@ -686,6 +686,16 @@ E['detail-progression-blocks'] = ("Dm7, G7 and C6 in block chords", [
 E['exercise-progression-chord-tones'] = ("Exercise: the 2 5 1 on the chord tones", [
  p_quarters(M, 'DFAC', 'Dm7'), p_quarters(D7, 'GBDF', 'G7'), p_quarters(V, 'CEGA', 'C6'), p_final(False)])
 
+# Part 4's scores of the whole line are full-scale figures of a progression, a bar a chord: each bar
+# prints the chord that governs it on its first beat (Dm7, G7, C6, and C6 again on the top C it
+# holds), and after that only the coloured blocks are named (docs/course-style-guide.md; owner
+# decision 22-12-2026 on amypellegrini/jazzjamweb#92: the full-scale rule applies to Part 4 too).
+P_GOVERNING = ['Dm7', 'G7', 'C6', 'C6']
+def p_scale(measures, lit_bars=((), (), (), ())):
+    """`scale_lit` bar by bar: each bar under its own governing chord, lighting the chord symbols
+    `lit_bars` names for that bar (a symbol can recur plain in another bar, as G7/F does)."""
+    return [scale_lit([bar], chord, chords)[0] for bar, chord, chords in zip(measures, P_GOVERNING, lit_bars, strict=True)]
+
 # The line, melody only: the D Dorian group of 7 from D4, the G Mixolydian group of 7 from G4,
 # each in six eighths and a quarter, then the sixth-diminished scale from C4 in eighths and the C
 # above it. Each scale starts on the octave that puts it on the staff without ledger lines (owner's
@@ -693,9 +703,9 @@ E['exercise-progression-chord-tones'] = ("Exercise: the 2 5 1 on the chord tones
 # their blocks. Plain black: the lesson's text explains no colour.
 def p_melody_bar(ns, sym, held=True):
     return [(2 if held and i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLACK) for i, n in enumerate(ns)]
-E['progression-line'] = ("The 2 5 1 line", [
+E['progression-line'] = ("The 2 5 1 line", p_scale([
  p_melody_bar(M7_GROUP, 'Dm7'), p_melody_bar(DOM_GROUP, 'G7'),
- p_melody_bar(['C4','D4','E4','F4','G4','Ab4','A4','B4'], 'C6', held=False), [(8, None, ['C5'], [], BLACK)]])
+ p_melody_bar(['C4','D4','E4','F4','G4','Ab4','A4','B4'], 'C6', held=False), [(8, None, ['C5'], [], BLACK)]]))
 # Exercise: the line in the left hand, an octave below the melody, the right hand adding each bar's
 # block on the chord tones in eighths and resting on the passing tones: Part 2's group of 7 bar
 # (Exercise 8), Part 3's (Exercise 13) and Part 1's scale in the left hand (Exercise 2).
@@ -703,48 +713,48 @@ E['exercise-progression-scales'] = ("Exercise: the 2 5 1 scales in the left hand
  m_lh_bar(M7_GROUP, 'Dm7'), dom_lh_bar(DOM_GROUP, 'G7'),
  [lh_step(n, i == 0) for i, n in enumerate(['C','D','E','F','G','Ab','A','B'])], p_final(False)])
 
-# Lessons 19 and 20: lesson 18's line with a block on every note, the passing tones harmonised the
-# way each part harmonised them ascending. Each bar is (voicing table, [(voicing key, symbol)], lit
-# keys, held), the Dm7 and G7 bars ending on a quarter, the C6 bar all eighths. The examples name
-# every block, so every inverted block carries its slash chord (owner ruling: a block whose bottom
-# note is not its root, beside other slash chords, is a slash chord), the C6 bar included (C6/E,
-# Cmaj9/D, G7/F ...); the exercises name only each bar's first block, a root position.
+# Lessons 19 to 21: lesson 18's line with a block on every note, the passing tones harmonised the
+# way each part harmonised them ascending. Each bar is (voicing table, [(voicing key, symbol)],
+# held), the Dm7 and G7 bars ending on a quarter, the C6 bar all eighths. Every block has its
+# symbol here, an inverted block its slash chord (C6/E, Cmaj9/D, G7/F ...); what a score prints of
+# them is decided below: the examples by `p_scale`, the exercises only each bar's first block, a
+# root position.
 def p_line(bars, named=True):
     out = []
-    for table, steps, lit, held in bars:
-        bar = []
-        for i, (v, sym) in enumerate(steps):
-            rh = table[v]
-            c = EXPLAINED_COLOR if named and v in lit else None
-            bar.append((2 if held and i == len(steps) - 1 else 1, sym if named or i == 0 else None,
-                        rh, [oct_down(rh[0])], {'rh': [c] * len(rh), 'lh': c}))
-        out.append(bar)
+    for table, steps, held in bars:
+        out.append([(2 if held and i == len(steps) - 1 else 1, sym if named or i == 0 else None,
+                     table[v], [oct_down(table[v][0])], PLAIN) for i, (v, sym) in enumerate(steps)])
     return out + [p_final(named)]
 # Chromatic (Parts 1-3's ascending approaches): over Dm7, E and B approach F and C as C#m7/E and
 # C#m7/B, G keeps Am7; over G7, E approaches F as F#7/E, A and C keep Dm7; over C6, as in Part 1,
 # G# (the scale's A-flat, spelled as it approaches A) takes G#m7 approaching Am7, B takes B6
-# approaching the top C6, D and F keep the rootless Cmaj9 and G7. The approach chords, the ones
-# the lesson's text is about, are coloured in the example.
-P_CHR = [(M, M7_CHR_UP_NAMED, {'E.C#m7', 'B.C#m7'}, True),
-         (D7, DOM_CHR_UP, {'E.F#7'}, True),
-         (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('G#.m7','G#m7'),('A','Am7'),('B.6','B6')],
-          {'G#.m7', 'B.6'}, False)]
+# approaching the top C6, D and F keep the rootless Cmaj9 and G7.
+P_CHR = [(M, M7_CHR_UP_NAMED, True),
+         (D7, DOM_CHR_UP, True),
+         (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('G#.m7','G#m7'),('A','Am7'),('B.6','B6')], False)]
 # Diatonic (Parts 1-3's): over Dm7, Am7 on E and G and G7 on B; over G7, Dm7 on A and C and C6 on E;
-# over C6, as in Part 1, the rootless Cmaj9 on D and B, G7 on F and G7(b9) on A-flat. Plain black.
-P_DIA = [(M, [('D','Dm7'),('E.Am7','Am7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.G7','G7/B'),('C','Dm7/C')], set(), True),
-         (D7, [('G','G7'),('A.Dm7','Dm7/A'),('B','G7/B'),('C.Dm7','Dm7/C'),('D','G7/D'),('E.C6','C6/E'),('F','G7/F')], set(), True),
-         (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('Ab.dim','G7b9/Ab'),('A','C6/A'),('B.maj9','Cmaj9/B')],
-          set(), False)]
-# Owner ruling 18-12-2026: plain black, only each bar's Dm7, G7 and C6 named, as in the exercise.
-E['progression-chromatic'] = ("Chromatic passing tones on a 2 5 1", p_line(P_CHR, named=False))
+# over C6, as in Part 1, the rootless Cmaj9 on D and B, G7 on F and G7(b9) on A-flat.
+P_DIA = [(M, [('D','Dm7'),('E.Am7','Am7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.G7','G7/B'),('C','Dm7/C')], True),
+         (D7, [('G','G7'),('A.Dm7','Dm7/A'),('B','G7/B'),('C.Dm7','Dm7/C'),('D','G7/D'),('E.C6','C6/E'),('F','G7/F')], True),
+         (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('Ab.dim','G7b9/Ab'),('A','C6/A'),('B.maj9','Cmaj9/B')], False)]
+# Lesson 21's text is about "the chromatic passing tones for each scale", so its example lights
+# every chromatic approach with the chord it approaches (the owner's second editorial rule,
+# "Highlight approaching and target notes when describing chromatic approaches"), bar by bar:
+# C#m7/E and Dm7/F, C#m7/B and Dm7/C; F#7/E and G7/F; G#m7 and Am7, B6 and the C6 on the top C.
+# The diatonic chords on the other passing tones stay plain and unnamed. This is the one coloured
+# figure of Part 4; the exercise stays plain, as every exercise.
+P_CHR_PAIRS = [{'C#m7/E', 'Dm7/F', 'C#m7/B', 'Dm7/C'}, {'F#7/E', 'G7/F'}, {'G#m7', 'Am7', 'B6'}, {'C6'}]
+E['progression-chromatic'] = ("Chromatic passing tones on a 2 5 1", p_scale(p_line(P_CHR), P_CHR_PAIRS))
 E['exercise-progression-chromatic'] = ("Exercise: chromatic, on a 2 5 1", p_line(P_CHR, named=False))
-E['progression-diatonic'] = ("Diatonic passing tones on a 2 5 1", p_line(P_DIA, named=False))
+# Lessons 19 and 20 name no chord beyond the three of the progression (owner decision 18-12-2026 on
+# amypellegrini/jazzjamweb#104: they "don't explain each passing chord, because Parts 1 to 3
+# already do"), so their examples stay plain black: each bar's Dm7, G7 and C6, and nothing else.
+E['progression-diatonic'] = ("Diatonic passing tones on a 2 5 1", p_scale(p_line(P_DIA)))
 E['exercise-progression-diatonic'] = ("Exercise: diatonic, on a 2 5 1", p_line(P_DIA, named=False))
 # Diminished (Parts 1-3's): over Dm7, A7b9 on E and G and Ddim7 on B; over G7, D7b9 on A and C and
-# Gdim7 on E; over C6, as in Part 1, G7b9 on every passing tone. Plain black, as all of Part 4's
-# passing-tone figures (owner ruling 18-12-2026): only each bar's Dm7, G7 and C6 named.
-P_DIM = [(M, M7_DIM, set(), True), (D7, DOM_DIM, set(), True), (V, DIM_UP, set(), False)]
-E['progression-diminished'] = ("Diminished passing tones on a 2 5 1", p_line(P_DIM, named=False))
+# Gdim7 on E; over C6, as in Part 1, G7b9 on every passing tone.
+P_DIM = [(M, M7_DIM, True), (D7, DOM_DIM, True), (V, DIM_UP, False)]
+E['progression-diminished'] = ("Diminished passing tones on a 2 5 1", p_scale(p_line(P_DIM)))
 E['exercise-progression-diminished'] = ("Exercise: diminished, on a 2 5 1", p_line(P_DIM, named=False))
 # Layout: every four-bar Part 4 figure puts Dm7 and G7 on the first line, C6 and the top C on the second.
 P4_LINES = {'progression-line', 'progression-diminished', 'progression-chromatic', 'progression-diatonic'}

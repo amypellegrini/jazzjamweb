@@ -1108,20 +1108,77 @@ test.describe("Block chords course Part 4", () => {
 
   // Owner ruling, 18-12-2026: Part 4's scores are plain black, no passing tone in blue and no
   // caption announcing one, and they name only each bar's chord (Dm7, G7, C6), not every block.
-  test("is plain black and names only Dm7, G7 and C6", async ({ page, request }) => {
+  // Owner decision, 22-12-2026 (amypellegrini/jazzjamweb#92): the full-scale rule applies to Part 4
+  // too, "chromatic approaches paired with their targets". So the one score about the chromatic
+  // approaches, Example 65, colours and names each approach with its target; every other score
+  // stays as the first ruling left it.
+  const CHROMATIC = "progression-chromatic";
+  const symbolsOf = (xml: string) =>
+    [...xml.matchAll(/<harmony>(.*?)<\/harmony>/gs)].map(([, h]) => {
+      const note = (step?: string, alter?: string) => (step ?? "") + ({ "1": "♯", "-1": "♭" }[alter ?? ""] ?? "");
+      const root = note(h.match(/<root-step>([A-G])/)?.[1], h.match(/<root-alter>(-?\d)/)?.[1]);
+      const bass = h.match(/<bass-step>([A-G])/)?.[1];
+      return root + (h.match(/<kind[^>]*text="([^"]*)"/)?.[1] ?? "") + (bass ? `/${note(bass, h.match(/<bass-alter>(-?\d)/)?.[1])}` : "");
+    });
+  test("is plain black and names only Dm7, G7 and C6, but for the chromatic approaches of Example 65", async ({
+    page,
+    request,
+  }) => {
     for (const lesson of part4) {
       await page.goto(lesson.path);
       await expect(page.locator("article .passing")).toHaveCount(0);
       await expect(page.locator("article figcaption")).not.toContainText([/blue/i]);
       for (const base of await scores(page)) {
         const xml = await (await request.get(`${base}.musicxml`)).text();
+        if (base.endsWith(`/${CHROMATIC}`)) continue; // the next test
         expect(xml.match(/color="#[0-9A-Fa-f]{6}"/g) ?? [], base).toEqual([]);
-        const named = [...xml.matchAll(/<root-step>([A-G])<\/root-step>[\s\S]*?<kind[^>]*text="([^"]*)"/g)].map(
-          ([, r, k]) => r + k,
-        );
-        for (const n of named) expect(["Dm7", "G7", "C6"], `${base}: ${n}`).toContain(n);
+        // One chord a bar: Dm7, G7, C6, and on the scores of the whole line C6 again on the top C.
+        const named = symbolsOf(xml);
+        expect(named.slice(0, 3), base).toEqual(["Dm7", "G7", "C6"]);
+        expect(named.slice(3), base).toEqual(base.split("/").pop()!.startsWith("exercise-") ? [] : ["C6"]);
       }
     }
+  });
+
+  test("names each bar's chord, then each chromatic approach with its target, in Example 65", async ({
+    page,
+    request,
+  }) => {
+    await page.goto(part4[4].path);
+    const fig = page.locator("article > figure", { has: page.locator(`audio[src$="/${CHROMATIC}.mp3"]`) });
+    await expect(fig.locator(".example-title")).toHaveText("Example 65");
+    const xml = await (await request.get(`${SCORE}${CHROMATIC}.musicxml`)).text();
+    expect(symbolsOf(xml)).toEqual([
+      "Dm7", "C♯m7/E", "Dm7/F", "C♯m7/B", "Dm7/C",
+      "G7", "F♯7/E", "G7/F",
+      "C6", "G♯m7", "Am7", "B6",
+      "C6",
+    ]);
+    // Only the blue of an explained chord, and only on those five pairs: ten blocks of five notes.
+    const colours = xml.match(/<note color="#[0-9A-Fa-f]{6}"/g) ?? [];
+    expect(new Set(colours)).toEqual(new Set(['<note color="#2563EB"']));
+    expect(colours).toHaveLength(50);
+    // The caption keeps the owner's wording and names no chord, so it bolds none.
+    await expect(fig.locator("figcaption")).toHaveText("The 2 5 1 line with chromatic passing tones, ascending.");
+    await expect(fig.locator("figcaption .explained")).toHaveCount(0);
+    // The page inlines the score's SVG in place of its <img>, the alt text becoming its label.
+    const alt = (await fig.locator(".score svg").getAttribute("aria-label")) ?? "";
+    for (const said of [
+      "The D minor seventh bar is marked Dm7 on the first beat",
+      "on E, C sharp minor seventh over E approaching D minor seventh over F on F",
+      "on B, C sharp minor seventh over B approaching D minor seventh over C on C",
+      "The G seventh bar is marked G7 on the first beat",
+      "on E, F sharp seventh over E approaching G seventh over F on F",
+      "The C sixth bar is marked C6 on the first beat",
+      "on G sharp, G sharp minor seventh approaching A minor seventh on A",
+      "on B, B sixth approaching C sixth on the top C",
+    ])
+      expect(alt).toContain(said);
+    expect(alt).not.toMatch(/[♭♯]/);
+    // The exercise under it stays plain, naming only each bar's chord.
+    const exercise = await (await request.get(`${SCORE}exercise-${CHROMATIC}.musicxml`)).text();
+    expect(exercise.match(/color="#[0-9A-Fa-f]{6}"/g) ?? []).toEqual([]);
+    expect(symbolsOf(exercise)).toEqual(["Dm7", "G7", "C6"]);
   });
 });
 
@@ -1460,6 +1517,8 @@ test.describe("Block chords course full-scale figures", () => {
     "dom7-chromatic-ascending": ["G7"],
     "dom7-chromatic-descending": ["G7"],
     "dom7-chromatic-ascending-descending": ["G7", "Dm7/A", "Dm7/C", "C6/E", "Dm7/A"],
+    // A bar a chord, each marked on its first beat.
+    "progression-chromatic": ["Dm7", "G7", "C6"],
   };
   for (const lesson of lessons) {
     test(`describes only the chord symbols still printed on ${lesson.path}`, async ({ page }) => {

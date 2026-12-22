@@ -17,5 +17,9 @@
   "scale-chord-tones": "f0978bea3da51f25f972b557fc638cafddc08f705e031f2eb61be9ef2e6b73f2",
   "m7-group-of-7": "b5b7c7778c430e254f8b1ce504af90a506ad4360b29656720877641d63c7a7d3",
   "dom7-group-of-7": "861d5059ac50e96a83244dcaab64ea0ec51571754bba917505925a53bcf39fa6",
-  "dom7-group-half-steps": "861d5059ac50e96a83244dcaab64ea0ec51571754bba917505925a53bcf39fa6"
+  "dom7-group-half-steps": "861d5059ac50e96a83244dcaab64ea0ec51571754bba917505925a53bcf39fa6",
+  "progression-line": "8e643779814dec72c74fd012a1f888fa0b5974d315e4f0a45ce39c57765f2755",
+  "progression-diminished": "a7c2e4fccda5b284d91603274fba531d32dfd76abc7395ec333c904c6a2683e4",
+  "progression-diatonic": "0e51f3f03533b3afd0db78570496e34b965f516b711b810f5af3f1777ec38fc9",
+  "progression-chromatic": "0bc64c4b9262570faa8133362ebe9737c9c524937481506acbbe6d04245b47b1"
 }

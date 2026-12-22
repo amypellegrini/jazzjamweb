@@ -69,6 +69,15 @@ const coloured = {
   "detail-dom7-g7-dm7": [["F4", "G7"], ["C5", "Dm7"]],
   "dom7-group-dm7": [["A4", "Dm7/A"], ["C5", "Dm7/C"]],
   "dom7-group-c6": [["E5", "C6/E"]],
+  // Part 4, Lesson 21 (owner decision 22-12-2026: the full-scale rule applies to Part 4, "chromatic
+  // approaches paired with their targets"): "the chromatic passing tones for each scale", each
+  // ascending approach of Parts 1 to 3 with the chord it approaches. Every other Part 4 figure is
+  // plain: Lessons 17 to 20 name no chord beyond Dm7, G7 and C6.
+  "progression-chromatic": [
+    ["E5", "C#m7/E"], ["F5", "Dm7/F"], ["B5", "C#m7/B"], ["C6", "Dm7/C"],
+    ["E5", "F#7/E"], ["F5", "G7/F"],
+    ["G#5", "G#m7"], ["A5", "Am7"], ["B5", "B6"], ["C6", "C6"],
+  ],
 };
 
 const lit = (blocks) =>
@@ -90,6 +99,7 @@ test("lights an explained chord in both hands", needsPython, () => {
     "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
     "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
     "dom7-chromatic-ascending", "dom7-chromatic-descending", "m7-chromatic-ascending",
+    "progression-chromatic",
   ]) {
     // Every block lit at all (the first test pins which ones) is lit whole: a block can recur
     // plain, as Am7/G does on the way up in m7-chromatic-up-down.
@@ -117,6 +127,10 @@ const beforeTheSymbolRule = JSON.parse(
   readFileSync(path.join(import.meta.dirname, "fixtures/figure-xml-unnamed.json"), "utf8"),
 );
 const unnamed = Object.keys(beforeTheSymbolRule);
+// Part 4's four scores of the whole line are pinned there too, as main built them at f724ea3 (PR
+// #165), before the rule reached them (owner decision 22-12-2026). Of the four, only
+// `progression-chromatic` gained colour, so it is compared without its colours as well.
+const colouredSince = ["progression-chromatic"];
 // Added at that sign-off, so neither fixture holds them: their notes are pinned to the halves of the
 // closing figure, and their colours to the approach and its target
 // (unit/sheet-music/dom7-chromatic-full-scale.test.mjs). The same for Lesson 11's full scale, which
@@ -135,7 +149,8 @@ test("leaves every figure the desk check did not name exactly as it was", needsP
 test("changes nothing but the chord symbols of the full-scale figures", needsPython, () => {
   const examples = allExamples();
   for (const key of unnamed) {
-    const withoutSymbols = examples[key].xml.replace(/<harmony>.*?<\/harmony>/gs, "");
+    let withoutSymbols = examples[key].xml.replace(/<harmony>.*?<\/harmony>/gs, "");
+    if (colouredSince.includes(key)) withoutSymbols = withoutSymbols.replace(/ color="[^"]*"/g, "");
     assert.equal(createHash("sha256").update(withoutSymbols).digest("hex"), beforeTheSymbolRule[key], key);
   }
 });

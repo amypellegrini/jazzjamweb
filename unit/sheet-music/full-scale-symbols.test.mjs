@@ -18,7 +18,12 @@ import { allExamples, needsPython } from "./probe.mjs";
 // governs it, unless it is listed below with the reason it is not one. A new figure therefore
 // fails until someone decides which it is.
 
-// The chord that governs every bar of each full-scale figure, from its lesson's text.
+// The chord that governs every bar of each full-scale figure, from its lesson's text: one chord
+// for a figure on one scale, or a chord a bar for a progression.
+// Part 4's line is a bar a chord, "the Dorian mode, the Mixolydian mode, and the sixth-diminished
+// scale played in sequence over a 2 5 1 progression in C Major", then the top C, which C6 still
+// governs.
+const TWO_FIVE_ONE = ["Dm7", "G7", "C6", "C6"];
 const governing = {
   // Part 1: the C sixth-diminished (bebop) scale, C6 on its chord tones.
   "sixth-diminished-scale": "C6",
@@ -49,7 +54,14 @@ const governing = {
   "dom7-chromatic-ascending": "G7",
   "dom7-chromatic-descending": "G7",
   "dom7-chromatic-ascending-descending": "G7",
+  // Part 4: the three scales in sequence over Dm7, G7 and C6 (owner decision 22-12-2026 on
+  // amypellegrini/jazzjamweb#92: the rule applies to Part 4's figures too).
+  "progression-line": TWO_FIVE_ONE,
+  "progression-diminished": TWO_FIVE_ONE,
+  "progression-diatonic": TWO_FIVE_ONE,
+  "progression-chromatic": TWO_FIVE_ONE,
 };
+const governs = (key, bar) => (Array.isArray(governing[key]) ? governing[key][bar] : governing[key]);
 // Of those, the scales harmonised in block chords on every note: each colours at least one block.
 const inBlockChords = [
   "diminished", "rootless-major-ninth", "dominant-seventh", "chromatic", "chromatic-descending",
@@ -57,7 +69,14 @@ const inBlockChords = [
   "m7-diminished", "m7-group-am7", "m7-group-g7", "m7-chromatic-ascending", "m7-chromatic-up-down",
   "dom7-diminished", "dom7-group-dm7", "dom7-group-c6",
   "dom7-chromatic-ascending", "dom7-chromatic-descending", "dom7-chromatic-ascending-descending",
+  "progression-chromatic",
 ];
+// Part 4's diminished and diatonic lines are in block chords on every note too, and colour
+// nothing: their lessons name no chord ("We'll now play fully harmonised scales for each chord in a
+// 2 5 1 progression, using diminished chords as passing tones"), because Parts 1 to 3 explained
+// each one (owner decision 18-12-2026 on amypellegrini/jazzjamweb#104: "Lessons 19 to 21 stay
+// short and don't explain each passing chord"). So they print each bar's chord and nothing else.
+const plainInBlockChords = ["progression-diminished", "progression-diatonic"];
 
 // Not full-scale figures, each kind with its reason.
 // The chords a paragraph spells out or compares, side by side, each one named.
@@ -87,12 +106,8 @@ const noteHeads = [
   "m7-dorian", "m7-group-tones", "m7-dorian-am7",
   "dom7-mixolydian", "dom7-group-tones", "dom7-mixolydian-dm7",
 ];
-// Part 4's four scores of the whole 2 5 1 line came in from main (PR #165, f724ea3), where they
-// were built before this rule.
-const notYetHeld = ["progression-line", "progression-diminished", "progression-diatonic", "progression-chromatic"];
 const isExempt = (key) =>
-  isDetail(key) || isExercise(key) || key in oneChord || chordCharts.includes(key) || noteHeads.includes(key) ||
-  notYetHeld.includes(key);
+  isDetail(key) || isExercise(key) || key in oneChord || chordCharts.includes(key) || noteHeads.includes(key);
 
 const isLit = ([, , rh, lh]) => [rh, lh].flat().some(Boolean);
 // [bar index, block] for every block that opens a bar, and the blocks that do not.
@@ -106,7 +121,12 @@ test("sorts every example into a full-scale figure or a named exception", needsP
   for (const key of [...Object.keys(governing), ...Object.keys(oneChord), ...chordCharts, ...noteHeads, ...inBlockChords]) {
     assert.ok(key in examples, `${key} exists`);
   }
-  for (const key of inBlockChords) assert.ok(key in governing, `${key} has a governing chord`);
+  for (const key of [...inBlockChords, ...plainInBlockChords]) assert.ok(key in governing, `${key} has a governing chord`);
+  for (const key of plainInBlockChords) assert.ok(!examples[key].blocks.some(isLit), `${key} is plain`);
+  // A progression names a chord for each of its bars.
+  for (const [key, chord] of Object.entries(governing)) {
+    if (Array.isArray(chord)) assert.equal(chord.length, examples[key].bars.length, `${key} has a chord for every bar`);
+  }
   for (const key of Object.keys(examples)) {
     assert.equal(key in governing, !isExempt(key), `${key} is a full-scale figure or an exception, not both or neither`);
   }
@@ -114,8 +134,9 @@ test("sorts every example into a full-scale figure or a named exception", needsP
 
 test("prints the governing chord on the first beat of every bar of a full-scale figure", needsPython, () => {
   const examples = allExamples();
-  for (const [key, chord] of Object.entries(governing)) {
+  for (const key of Object.keys(governing)) {
     firstBeats(examples[key]).first.forEach((block, bar) => {
+      const chord = governs(key, bar);
       // A highlighted block on the first beat keeps its own symbol in that slot.
       if (isLit(block)) assert.ok(block[1], `${key} names the coloured block that opens bar ${bar + 1}`);
       else assert.equal(block[1], chord, `${key} prints ${chord} on the first beat of bar ${bar + 1}`);
@@ -169,6 +190,11 @@ const pairs = {
   "m7-chromatic-ascending": [["C#m7/E", "Dm7/F"], ["C#m7/B", "Dm7/C"]],
   "dom7-chromatic-ascending": [["F#7/E", "G7/F"]],
   "dom7-chromatic-descending": [["Ab7/C", "G7/B"]],
+  // Lesson 21, "the chromatic passing tones for each scale": every ascending approach of Parts 1
+  // to 3, a bar a chord. B6 approaches the C6 that opens the last bar, across the barline.
+  "progression-chromatic": [
+    ["C#m7/E", "Dm7/F"], ["C#m7/B", "Dm7/C"], ["F#7/E", "G7/F"], ["G#m7", "Am7"], ["B6", "C6"],
+  ],
 };
 
 test("colours and names the target of every chromatic approach a full-scale figure colours", needsPython, () => {
@@ -190,6 +216,10 @@ test("finds the chromatic approaches a figure leaves plain, so the pairing rule 
   assert.deepEqual(found("m7-chromatic-up-down"), [[1, 2], [5, 6]]);
   // Example 59: F#7/E to G7/F ascending, Ab7/C to G7/B descending.
   assert.deepEqual(found("dom7-chromatic-ascending-descending"), [[5, 6], [10, 11]]);
+  // Exercise 21 holds the five approaches of Example 65, all plain: an exercise is not coloured.
+  assert.deepEqual(found("exercise-progression-chromatic"), [[1, 2], [5, 6], [12, 13], [19, 20], [21, 22]]);
+  // Part 4's other lines hold none.
+  for (const key of ["progression-line", "progression-diminished", "progression-diatonic"]) assert.deepEqual(found(key), []);
 });
 
 // Example 33 (owner ruling 21-12-2026: "looks good to me, no change needed"): Am7 on E and G is

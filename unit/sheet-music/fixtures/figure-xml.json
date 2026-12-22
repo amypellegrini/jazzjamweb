@@ -56,9 +56,5 @@
   "m7-group-chord-tones": "e56b7fad3c414448f2e729329d1ddbe26db4f300c7aabf82ea0f20172ea3fffb",
   "m7-group-half-steps": "f649d52c1f7969f603cb2dc9edb33dcf6b4e77a02ce0c6c53ca8d9c5b5080212",
   "m7-group-tones": "0bca4096f8d5fe28fd8d2329afd0b6413cfbce9eb14a329799d8513c49dd406e",
-  "m7-positions": "e1f4c6fb74db11796eaaa482bd474500e58fc77798a2d170865ae0deae9f36da",
-  "progression-chromatic": "1c16fcc22f47c8312394ed036d8e022b2848a1f560ae000da2005eb533d79b6a",
-  "progression-diatonic": "c2d01e1a215cc43ab8b67a4ff806b75eae37a03c7a8d7295861bedfb984c1c0f",
-  "progression-diminished": "1a8a99052448a39b9e01a86de082a0b470d4899e46930937d86968c08f9841a8",
-  "progression-line": "f36909f3b6ac47758f1eb9d98ce372687ca0261631caab1ba989073cb7b00d02"
+  "m7-positions": "e1f4c6fb74db11796eaaa482bd474500e58fc77798a2d170865ae0deae9f36da"
 }

@@ -1,0 +1,9 @@
+.github/workflows/render-assets.yml:130:9: shellcheck reported issue in this script: SC2206:warning:2:10: Quote to prevent word splitting/globbing, or split robustly with mapfile or read -a [shellcheck]
+    |
+130 |         run: |
+    |         ^~~~
+.github/workflows/render-assets.yml:140:9: shellcheck reported issue in this script: SC2086:info:3:49: Double quote to prevent globbing and word splitting [shellcheck]
+    |
+140 |         run: |
+    |         ^~~~
+5f316d0a26e169627ea0b01a3917e045a5b314f4

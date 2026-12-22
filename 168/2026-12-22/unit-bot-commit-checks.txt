@@ -1,0 +1,17 @@
+✔ ci.yml can be started by workflow_dispatch (0.589083ms)
+✔ registry-guard.yml can be started by workflow_dispatch (0.138666ms)
+✔ shared-content.yml can be started by workflow_dispatch (0.230834ms)
+✔ Render Assets may dispatch workflows and look up the branch's pull request (0.0525ms)
+✔ the bot's commit carries no instruction to skip workflow runs (0.095875ms)
+✔ the commit step says whether it pushed (0.06975ms)
+✔ after its push, Render Assets dispatches CI, Registry guard and Shared Content on its branch (0.060333ms)
+✔ Shared Content is dispatched against the pull request's base branch, main when there is none (0.3105ms)
+✔ a dispatched Shared Content judges the branch head against the base it is given (0.273625ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.211583

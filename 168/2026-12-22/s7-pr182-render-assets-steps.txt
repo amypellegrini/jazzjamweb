@@ -1,0 +1,15 @@
+Set up job: success
+Run actions/checkout@v4: success
+Decide what to render: success
+Install system packages: skipped
+Install MuseScore v4.7.6: skipped
+Render sheet music: skipped
+Render keyboard charts: skipped
+Set up Python for Kokoro: skipped
+Cache Kokoro model: skipped
+Record course narration: skipped
+Build the site: success
+Commit rendered assets: success
+Run the PR checks on the rendered commit: skipped
+Post Run actions/checkout@v4: success
+Complete job: success

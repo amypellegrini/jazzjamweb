@@ -1,0 +1,12 @@
+no-hand-edits	Run actions/checkout@v4	2026-12-22T17:08:32.4836972Z  * [new branch]      main                    -> origin/main
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7014269Z [36;1m  BASE_REF="$DISPATCH_BASE"[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7016592Z [36;1m  # Resolve the LIVE base branch, not the base.sha recorded in the[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7018113Z [36;1m  # its merge base against that stale sha and drag mainline commits[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7019184Z [36;1m  git fetch --no-tags --quiet origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7019922Z [36;1m  echo "base=origin/${BASE_REF}" >> "$GITHUB_OUTPUT"[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7024091Z [36;1m  echo "base=${PUSH_BEFORE}" >> "$GITHUB_OUTPUT"[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7070300Z   BASE_REF: 
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7018612Z [36;1m  # into the range.[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7019922Z [36;1m  echo "base=origin/${BASE_REF}" >> "$GITHUB_OUTPUT"[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7021258Z [36;1m  # Branch creation reports an all-zero 'before'; there is no range to[0m
+no-hand-edits	Resolve range	2026-12-22T17:08:32.7071487Z   DISPATCH_BASE: main

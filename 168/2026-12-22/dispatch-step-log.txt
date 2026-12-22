@@ -1,0 +1,20 @@
+render	Run the PR checks on the rendered commit	﻿2026-12-22T17:08:09.5775279Z ##[group]Run set -euo pipefail
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5775837Z [36;1mset -euo pipefail[0m
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5776501Z [36;1mbase=$(gh pr list --head "$GITHUB_REF_NAME" --state open --json baseRefName --jq '.[0].baseRefName // "main"')[0m
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5777212Z [36;1mgh workflow run ci.yml --ref "$GITHUB_REF_NAME"[0m
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5777821Z [36;1mgh workflow run registry-guard.yml --ref "$GITHUB_REF_NAME"[0m
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5778443Z [36;1mgh workflow run shared-content.yml --ref "$GITHUB_REF_NAME" -f base="$base"[0m
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5821696Z shell: /usr/bin/bash -e {0}
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5822193Z env:
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5822535Z   MUSESCORE_VERSION: v4.7.6
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5822988Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5823641Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5824284Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5824807Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5825511Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5826032Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5829454Z   GH_TOKEN: ***
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:09.5829789Z ##[endgroup]
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:12.9067697Z https://github.com/amypellegrini/jazzjamweb/actions/runs/51118708489
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:14.3018200Z https://github.com/amypellegrini/jazzjamweb/actions/runs/51118713009
+render	Run the PR checks on the rendered commit	2026-12-22T17:08:15.7318199Z https://github.com/amypellegrini/jazzjamweb/actions/runs/51118717756

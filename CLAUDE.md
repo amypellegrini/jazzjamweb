@@ -7,6 +7,14 @@ edit it by hand. See [SHARED_CONTENT_SPEC.md](SHARED_CONTENT_SPEC.md) before tou
 the Pro Unlock section or other app-shared content. Never add pricing to the site —
 a Playwright guardrail enforces this.
 
+## Supabase migrations
+
+`supabase/migrations/` reaches production only through the Deploy workflow's `migrate` job,
+which runs before the Worker deploys. Never apply a migration by hand in the SQL Editor.
+Migrations must stay backwards-compatible with the Worker already live (additive only: no
+drop, rename or tightened constraint in the same deploy as the code change). See
+[docs/supabase-setup.md](docs/supabase-setup.md#migrations-reach-production-with-the-deploy).
+
 ## Workflow entry points
 
 These repository rules apply to Claude and Codex. Claude uses `.claude/skills/` and
@@ -18,6 +26,12 @@ and next steps are owned by the workbench `docs/board-columns.md`; this repo doe
 not define a separate column set.
 
 ## Article assets and cloud sessions
+
+The block chords article is retired: the course replaced it. Its source stays in the repo,
+because the narration and the jazzjam-videos pipeline read it, but `.eleventy.js` leaves it out
+of the build. Its URL redirects (301) to the course from `worker/redirects.mjs`, which the
+Worker and the dev server both use. The course still embeds its examples from
+`src/assets/articles/block-chords/`.
 
 Articles live in `src/articles/<slug>/index.html`. Their notated examples and narration are
 GENERATED — edit the sources, never the outputs:
@@ -49,3 +63,9 @@ edit the sources, push to a branch, and the **Render Assets** workflow renders a
 outputs back (it runs on push when the sources or the workflow change; a person can also run it
 from the Actions tab — cloud session tokens can't dispatch workflows). Pull before further edits, since the workflow
 adds a commit. Changing the text of a paragraph re-records only that paragraph's narration.
+
+## Course and article content
+
+Course and article content (text, captions, alt text and the sheet music's highlighting) must
+follow [the course content style guide](docs/course-style-guide.md). It collects the owner's
+rulings, each with its source; add a new ruling there, not here.

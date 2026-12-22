@@ -168,6 +168,62 @@
       "exampleStart": 62,
       "exerciseStart": 20,
       "part": 4
+    },
+    {
+      "url": "/courses/block-chords/two-five-one-block-chords-descending/",
+      "slug": "two-five-one-block-chords-descending",
+      "title": "The 2 5 1 block chords, descending",
+      "exampleStart": 63,
+      "exerciseStart": 21,
+      "part": 5
+    },
+    {
+      "url": "/courses/block-chords/two-five-one-scales-descending/",
+      "slug": "two-five-one-scales-descending",
+      "title": "The 2 5 1 scales, descending",
+      "exampleStart": 64,
+      "exerciseStart": 22,
+      "part": 5
+    },
+    {
+      "url": "/courses/block-chords/two-five-one-diminished-passing-tones-descending/",
+      "slug": "two-five-one-diminished-passing-tones-descending",
+      "title": "Diminished passing tones on a 2 5 1, descending",
+      "exampleStart": 66,
+      "exerciseStart": 23,
+      "part": 5
+    },
+    {
+      "url": "/courses/block-chords/two-five-one-diatonic-passing-tones-descending/",
+      "slug": "two-five-one-diatonic-passing-tones-descending",
+      "title": "Diatonic passing tones on a 2 5 1, descending",
+      "exampleStart": 67,
+      "exerciseStart": 24,
+      "part": 5
+    },
+    {
+      "url": "/courses/block-chords/two-five-one-chromatic-passing-tones-descending/",
+      "slug": "two-five-one-chromatic-passing-tones-descending",
+      "title": "Chromatic passing tones on a 2 5 1, descending",
+      "exampleStart": 68,
+      "exerciseStart": 25,
+      "part": 5
+    },
+    {
+      "url": "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/",
+      "slug": "two-five-one-passing-tones-on-the-one-chord",
+      "title": "2 5 1 passing tones on the 1 chord",
+      "exampleStart": 69,
+      "exerciseStart": 26,
+      "part": 5
+    },
+    {
+      "url": "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/",
+      "slug": "two-five-one-passing-tones-on-the-one-chord-descending",
+      "title": "2 5 1 passing tones on the 1 chord, descending",
+      "exampleStart": 70,
+      "exerciseStart": 27,
+      "part": 5
     }
   ],
   "parts": [
@@ -189,13 +245,7 @@
     },
     {
       "number": 5,
-      "title": "Harmonising a minor 2 5 1 progression",
-      "comingSoon": true
-    },
-    {
-      "number": 6,
-      "title": "Arranging a jazz standard",
-      "comingSoon": true
+      "title": "Consolidating the 2 5 1"
     }
   ],
   "drills": {
@@ -360,6 +410,48 @@
       "number": 21,
       "title": "Chromatic passing tones on a 2 5 1, ascending",
       "lesson": "two-five-one-chromatic-passing-tones"
+    },
+    {
+      "id": "block-chords/exercise-progression-descending-chord-tones",
+      "number": 22,
+      "title": "Preparation for block chords in a 2 5 1, descending",
+      "lesson": "two-five-one-block-chords-descending"
+    },
+    {
+      "id": "block-chords/exercise-progression-descending-scales",
+      "number": 23,
+      "title": "2 5 1 scales in the left hand, descending, blocks on chord tones",
+      "lesson": "two-five-one-scales-descending"
+    },
+    {
+      "id": "block-chords/exercise-progression-descending-diminished",
+      "number": 24,
+      "title": "Diminished passing tones on a 2 5 1, descending",
+      "lesson": "two-five-one-diminished-passing-tones-descending"
+    },
+    {
+      "id": "block-chords/exercise-progression-descending-diatonic",
+      "number": 25,
+      "title": "Diatonic passing tones on a 2 5 1, descending",
+      "lesson": "two-five-one-diatonic-passing-tones-descending"
+    },
+    {
+      "id": "block-chords/exercise-progression-descending-chromatic",
+      "number": 26,
+      "title": "Chromatic passing tones on a 2 5 1, descending",
+      "lesson": "two-five-one-chromatic-passing-tones-descending"
+    },
+    {
+      "id": "block-chords/exercise-progression-two-five-one",
+      "number": 27,
+      "title": "2 5 1 passing tones on the 1 chord, ascending",
+      "lesson": "two-five-one-passing-tones-on-the-one-chord"
+    },
+    {
+      "id": "block-chords/exercise-progression-descending-two-five-one",
+      "number": 28,
+      "title": "2 5 1 passing tones on the 1 chord, descending",
+      "lesson": "two-five-one-passing-tones-on-the-one-chord-descending"
     }
   ]
 }

@@ -215,7 +215,8 @@ for (const key of PART5.filter((k) => !k.endsWith("-line"))) {
 // Plain black, naming only each bar's chord, as Part 4's scores (owner ruling, 18-12-2026). The two
 // figures that introduce the variant colour and name the chromatic approach and its target
 // (editorial rule, 21-12-2026: "Highlight approaching and target notes when describing chromatic
-// approaches"), on top of each bar's governing chord.
+// approaches"), on top of each bar's governing chord. The examples are full-scale figures, so C6
+// governs the closing C too (amypellegrini/jazzjamweb#92); the exercises leave it unnamed.
 const LIT = {
   "progression-two-five-one": { "G#": "C#m7", A: "Dm7" },
   "progression-descending-two-five-one": { Ab: "Db6/Ab", G: "C6/G" },
@@ -234,7 +235,8 @@ for (const key of PART5) {
           assert.equal(o.symbol, lit[pitch]);
         } else {
           assert.ok(colours.every((c) => c === null), `bar ${i + 1} ${pitch} is black`);
-          assert.equal(o.symbol, j === 0 && i < 3 ? ["Dm7", "G7", "C6"][i] : null, `bar ${i + 1} ${pitch}`);
+          const closing = key.startsWith("exercise-") ? null : "C6";
+          assert.equal(o.symbol, j === 0 ? ["Dm7", "G7", "C6", closing][i] : null, `bar ${i + 1} ${pitch}`);
         }
       }
   });

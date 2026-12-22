@@ -1,2 +1,5 @@
 kokoro>=0.9.4
 soundfile
+# torch 2.16 (17-12-2026) dropped torch.jit.script, which spaCy's curated transformers (pulled in by
+# kokoro's English pipeline) still decorate with at import: narration fails to load until they catch up.
+torch<2.16

@@ -148,12 +148,10 @@ in-memory fake of the Supabase Auth API (`tests/support/fake-supabase.mjs`).
 ## 8. Practice sessions table
 
 Every drill run a signed-in student finishes is stored in `public.practice_sessions`
-(issue #116), created by the migrations in `supabase/migrations/`. Apply each one, in
-file-name order, once per project:
-
-- **Dashboard:** **SQL Editor → New query**, paste the file's contents, **Run**.
-- **or the Supabase CLI**, from a checkout: `supabase link --project-ref <project-ref>`,
-  then `supabase db push`.
+(issue #116), created by the migrations in `supabase/migrations/`. The deploy applies
+them to production; see [Migrations reach production with the deploy](#migrations-reach-production-with-the-deploy).
+Never paste a migration into the SQL Editor by hand: production's migration history would
+not record it, and the next deploy would try to apply it again.
 
 The table's row-level security lets a signed-in student read and add only their own
 sessions; nobody edits or removes them through the API, and they are deleted with the
@@ -181,10 +179,11 @@ and its rows go with it.
 
 `20261216140000_practice_session_assessment.sql` adds `assessment` to the table: the
 student's answer to the question the Drills box asks after a run of four or more repeats
-(`done`, `progress` or `attempted`; empty for a run that was not asked). The first
-migration was applied by hand in the SQL Editor, so apply this one the same way, after
-it. **Until it is applied, every answer a signed-in student gives fails to store** (the
-Worker answers 503 and the key keeps its colour only until the page is reloaded).
+(`done`, `progress` or `attempted`; empty for a run that was not asked). Both this
+migration and the first one were applied to production by hand in the SQL Editor, before
+the deploy applied migrations itself (the one-off repair below records them). **Without
+it, every answer a signed-in student gives fails to store** (the Worker answers 503 and
+the key keeps its colour only until the page is reloaded).
 
 To check it, post a run with an answer from the console, then see `assessment` filled in
 on its row and the key's `status` in `GET /api/practice-sessions`:
@@ -196,6 +195,76 @@ await fetch("/api/practice-sessions", {
   body: JSON.stringify({ exerciseId: "block-chords/c6-positions", key: "Eb", tempoBpm: 80, repeats: 4, assessment: "done" }),
 }).then((r) => r.json());
 ```
+
+### Migrations reach production with the deploy
+
+Merging a migration to `main` is the only step needed to get it into production (issue
+#169). The **Deploy** workflow (`.github/workflows/deploy.yml`) runs, after the tests pass:
+
+1. **`migrate`**: with the Supabase CLI (version pinned in the workflow), it checks that
+   production's migration history lists the two hand-applied migrations
+   (`scripts/supabase/check-migration-history.mjs`), then runs
+   `supabase db push --remote=<project-ref> --yes`, which applies every migration in
+   `supabase/migrations/` that production's history does not list yet, in file-name order.
+2. **`deploy-cloudflare`**: deploys the Worker, **only if `migrate` succeeded**. If a
+   migration fails to apply, or a credential is missing, the `migrate` job fails, the Worker
+   is not deployed, and the previous Worker keeps serving. Nothing is rolled back: fix the
+   migration in a new PR (a failed migration is not recorded, so the fixed one applies on the
+   next deploy).
+
+The GitHub Pages job does not wait on `migrate`; it serves only static files.
+
+Every pull request also runs the **migrations** job (`.github/workflows/ci.yml`):
+`supabase db start` applies every migration, in order, to a throwaway local Supabase
+database (the real Supabase Postgres image, with its `auth` schema and roles), so a
+migration that fails to apply fails the PR. `npm test` applies them to an in-process
+Postgres as well (`unit/practice/`) to exercise the row-level security. To run the PR
+check locally (needs Docker): `supabase db start`, then `supabase stop --no-backup`.
+`supabase/config.jsonc` is the local stack's configuration, used only by these commands.
+
+#### Rule: migrations stay backwards-compatible with the previous Worker
+
+Migrations apply **before** the new Worker deploys, and if the Worker deploy then fails,
+the previous Worker keeps running against the new schema. So every migration must work
+with the Worker that is live when it is applied:
+
+- **Additive only**: add tables, nullable columns (or columns with a default), indexes,
+  policies and grants.
+- **Never** in the same deploy as the code that stops using them: drop or rename a table
+  or column, tighten a constraint the live Worker might violate, or revoke a grant it uses.
+  Remove something in two deploys: first a Worker that no longer uses it, then, in a later
+  PR, the migration that drops it.
+
+The rule is documented, not enforced by a check; reviewers hold a migration to it.
+
+#### Credentials the `migrate` job reads
+
+Set once, under the repository's **Settings → Secrets and variables → Actions**:
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `SUPABASE_ACCESS_TOKEN` | secret | A Supabase personal access token: dashboard → **Account → Access Tokens → Generate new token** |
+| `SUPABASE_DB_PASSWORD` | secret | The production database password: the one chosen when the project was created (reset it under **Project Settings → Database** if it is lost; nothing else in this repo uses it) |
+| `SUPABASE_PROJECT_REF` | variable | The project ref: the `<project-ref>` in `SUPABASE_URL` (`https://<project-ref>.supabase.co`), also under **Project Settings → General** |
+
+If any is missing, the job stops at its first check and names it.
+
+#### One-off: record the two hand-applied migrations
+
+`20261216120000_practice_sessions.sql` and `20261216140000_practice_session_assessment.sql`
+were pasted into the SQL Editor by hand, so production's migration history does not list
+them. Until it does, `supabase db push` would apply them a second time, so the `migrate`
+job refuses to push (and the Worker is not deployed) until this has been run once, from a
+checkout with the Supabase CLI (`supabase login` first):
+
+```bash
+supabase migration list --remote=<project-ref>      # both show an empty Remote column
+supabase migration repair --status applied 20261216120000 20261216140000 --remote=<project-ref>
+supabase migration list --remote=<project-ref>      # both now listed under Remote
+```
+
+The CLI asks for the database password (or pass `--password`). `repair` writes only to the
+history table (`supabase_migrations.schema_migrations`); it runs no migration SQL.
 
 ## 9. Check it works
 

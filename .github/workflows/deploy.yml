@@ -71,10 +71,66 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # Runs beside the GitHub Pages job during the migration, so a failure in
-  # either one leaves the other's deploy untouched.
-  deploy-cloudflare:
+  # Applies the pending migrations in supabase/migrations/ to the production Supabase
+  # project before the Worker that needs them goes live (#169). If anything here fails,
+  # deploy-cloudflare does not run and the previous Worker keeps serving, which is why
+  # migrations must stay backwards-compatible with it (docs/supabase-setup.md).
+  migrate:
     needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # Two merges in a row must not push migrations at the same time.
+    concurrency:
+      group: supabase-migrate
+      cancel-in-progress: false
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    # bash with pipefail, so a failing `supabase migration list` fails the guard step too.
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: "3.7.0"
+
+      - name: Check the production credentials are set
+        run: |
+          missing=""
+          [ -n "$SUPABASE_ACCESS_TOKEN" ] || missing="$missing secret SUPABASE_ACCESS_TOKEN,"
+          [ -n "$SUPABASE_DB_PASSWORD" ] || missing="$missing secret SUPABASE_DB_PASSWORD,"
+          [ -n "$SUPABASE_PROJECT_REF" ] || missing="$missing variable SUPABASE_PROJECT_REF,"
+          if [ -n "$missing" ]; then
+            echo "::error::Cannot apply migrations; missing repository${missing%,}. See docs/supabase-setup.md."
+            exit 1
+          fi
+
+      # The first two migrations were applied by hand; until production's history records
+      # them, a push would apply them again. The guard refuses, naming the repair command.
+      - name: Check production's migration history lists the hand-applied migrations
+        run: >-
+          supabase migration list --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --output-format json
+          | node scripts/supabase/check-migration-history.mjs
+
+      - name: Apply pending migrations to production
+        run: supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
+
+  # Runs beside the GitHub Pages job during the migration, so a failure in
+  # either one leaves the other's deploy untouched. Waits on migrate, so the
+  # Worker never goes live ahead of the schema it needs.
+  deploy-cloudflare:
+    needs: [test, migrate]
     runs-on: ubuntu-latest
     permissions:
       contents: read

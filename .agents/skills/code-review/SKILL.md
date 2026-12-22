@@ -40,7 +40,10 @@ Verify suspected findings against surrounding code and prior behavior. For each 
 give severity, a tight file/line reference, the triggering condition, consequence and
 why this change causes it. Separate pre-existing issues. Avoid speculative findings.
 
-Read CI status and failing-run links, but do not rerun jobs or wait indefinitely. Green
+Read CI status and failing-run links, but do not rerun jobs or wait for pending runs.
+CI is part of this review: a failing check on the reviewed head is a blocking finding
+(cite the failing run), so the verdict is request-changes. A pending check does not
+change the verdict; report `CI: pending` and the caller's handoff waits for green. Green
 CI is not proof of correctness. This is static review: do not install dependencies,
 execute repository scripts, or modify files. Record verification limits for QA.
 

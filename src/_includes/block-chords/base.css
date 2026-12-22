@@ -168,34 +168,12 @@ html {
         margin: 1rem 0 0;
         padding-left: 0;
       }
-      .course-part,
-      .course-intro {
+      .course-part {
         position: relative;
         padding-left: var(--gutter);
       }
-      .course-intro + .course-part,
       .course-part + .course-part {
         margin-top: 1.1rem;
-      }
-      /* The course's introduction, where the line starts: a solid dot, not a stop to complete. */
-      .course-intro {
-        font-size: 0.95rem;
-        line-height: 1.4;
-      }
-      .course-intro::before {
-        content: "";
-        position: absolute;
-        z-index: 1;
-        left: calc(var(--track-x) - 6px);
-        top: calc(0.7em - 6px);
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--line);
-      }
-      .course-intro.is-current::before {
-        background: var(--ink);
-        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
       }
       .course-part > details > summary {
         display: block;
@@ -216,7 +194,8 @@ html {
         text-transform: uppercase;
         color: var(--ink-muted);
       }
-      .course-part-number::after {
+      .course-part-number::after,
+      .course-intro .course-part-title::after {
         /* folds open and closed */
         content: "";
         display: inline-block;
@@ -228,7 +207,8 @@ html {
         transform: translateY(-0.15rem) rotate(45deg);
         transition: transform 0.15s;
       }
-      .course-part > details:not([open]) .course-part-number::after {
+      .course-part > details:not([open]) .course-part-number::after,
+      .course-intro > details:not([open]) .course-part-title::after {
         transform: translateY(-0.05rem) rotate(-45deg);
       }
       .course-part > details > summary:hover .course-part-number {
@@ -293,17 +273,14 @@ html {
       .planned-station + .planned-station {
         margin-top: 0.55rem;
       }
-      .course-track a,
-      .course-intro a {
+      .course-track a {
         color: var(--link);
         text-decoration: none;
       }
-      .course-track a:hover,
-      .course-intro a:hover {
+      .course-track a:hover {
         text-decoration: underline;
       }
-      .course-track a[aria-current="page"],
-      .course-intro a[aria-current="page"] {
+      .course-track a[aria-current="page"] {
         color: var(--ink);
         font-weight: 600;
       }
@@ -333,6 +310,26 @@ html {
         border-color: var(--ink);
         box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
       }
+      /* The course's introduction, in its own container before Part 1: on the line, but no lesson
+         to complete, so a solid dot takes the place of a stop. */
+      .track-page {
+        position: relative;
+      }
+      .track-page::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: calc(var(--track-x) - var(--gutter) - 6px);
+        top: calc(0.7em - 6px);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+      .track-page.is-current::before {
+        background: var(--ink);
+        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
+      }
       .is-completed > .track-stop {
         border-color: var(--line-strong);
         background: var(--line-strong);
@@ -360,6 +357,9 @@ html {
         bottom: 0;
         width: 3px;
         background: var(--line);
+      }
+      .course-part:not(.is-coming-soon):first-child::before {
+        top: 0.5rem; /* starts at the first station, the Intro's: a title with no "Part N" above it */
       }
       .course-part:not(.is-coming-soon) .course-part-title {
         position: relative;

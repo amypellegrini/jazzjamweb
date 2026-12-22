@@ -2,15 +2,23 @@
    is marked on the line, and clicking a stop toggles that lesson completed (remembered in this
    browser only; visiting a lesson never completes it). A part still to be written is a dashed,
    coming-soon stretch of line that links nowhere until its lessons exist; its planned lessons
-   are listed on it by title, with no link and no completion toggle. The line starts at the
-   course's introduction, which is no lesson and so has no toggle either. #}
-{# The part holding the current lesson opens; on the landing page and the introduction, Part 1.
-   The rest stay folded. #}
-{% set openPart = current.part or 1 %}
+   are listed on it by title, with no link and no completion toggle. The Intro
+   container before Part 1 holds the course's introduction, which is no lesson and so has no
+   toggle either. #}
+{# The part holding the current page opens; on the landing page, the Intro and Part 1. The rest
+   stay folded. #}
+{% set openPart = current.part if current else 1 %}
 {% set intro = collections.blockChordsIntro[0] %}
 <ol class="course-parts">
-  <li class="course-intro{% if intro.url == page.url %} is-current{% endif %}">
-    <a href="{{ intro.url }}"{% if intro.url == page.url %} aria-current="page"{% endif %}>{{ intro.data.title }}</a>
+  <li class="course-part course-intro">
+    <details{% if not current or intro.url == page.url %} open{% endif %}>
+    <summary><span class="course-part-title">Intro</span></summary>
+    <ol class="course-track">
+      <li class="track-page{% if intro.url == page.url %} is-current{% endif %}">
+        <a href="{{ intro.url }}"{% if intro.url == page.url %} aria-current="page"{% endif %}>{{ intro.data.title }}</a>
+      </li>
+    </ol>
+    </details>
   </li>
   {% for part in parts %}
   <li class="course-part{% if part.comingSoon %} is-coming-soon{% endif %}">

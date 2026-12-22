@@ -117,13 +117,24 @@ print(json.dumps([m.drill_scores(course, set(o)) for o in ([], ["drills"], ["dri
   assert.deepEqual(picks, [["a", "b"], ["a", "b"], ["b"], []]);
 });
 
-// The strongest oracle: the site's own committed assets, rendered by the generator on main. If
-// `stale` rebuilt any example differently from how its render built it (Part 4's line breaks and
-// clef changes, say), that example would count as out of date on every push and be re-rendered,
-// rewriting files of lessons the push never touched.
-test("every committed example and drill is up to date, Part 4 included", needsPython, () => {
-  const stale = python(`print(json.dumps(m.stale()))`);
-  assert.deepEqual(stale, { examples: [], drills: [] });
+// `stale` rebuilds each example with `example_xml`, so that is where Part 4's layout has to live: if
+// it built an example without the line break or clef changes its render wrote, that example would
+// count as out of date on every push and be re-rendered. Asserted on the MusicXML alone, so an edit
+// to an example's source never fails this before MuseScore has re-rendered it.
+test("a Part 4 example keeps its line break and clef changes", needsPython, () => {
+  const [k, xml, breaks, clefs] = python(`
+k = "progression-diminished"
+print(json.dumps([k, m.example_xml(k), sorted(m.BREAKS[k]), m.CLEF_CHANGES[k]]))`);
+  const measures = [...xml.matchAll(/<measure number="(\d+)"[^>]*>(.*?)<\/measure>/gs)];
+  const newSystems = measures.filter(([, , body]) => body.includes('<print new-system="yes"/>')).map(([, n]) => Number(n));
+  assert.deepEqual(newSystems, breaks, k);
+  const changes = Object.fromEntries(
+    measures.flatMap(([, n, body]) => {
+      const clef = body.match(/<clef number="2"><sign>(\w)<\/sign>/);
+      return clef ? [[n, clef[1]]] : [];
+    }),
+  );
+  assert.deepEqual(changes, { 1: "G", ...clefs }, k);
 });
 
 // A Part 4 exercise drilled in another key keeps the bass clef for its G7 bar, and its MusicXML is

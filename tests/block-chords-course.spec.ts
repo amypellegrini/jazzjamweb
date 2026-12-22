@@ -212,8 +212,9 @@ async function expectSyllabus(contents: import("@playwright/test").Locator) {
   for (const [i, part] of parts.entries()) {
     const item = items.nth(i);
     if (part.lessons.length) {
-      // The part's cover comes first on its track, then its lessons.
-      await expect(item.locator(".track-cover a")).toHaveAttribute("href", coverOf(i + 1));
+      // The part's heading leads to its cover; its track holds only its lessons.
+      await expect(item.locator("a.course-part-link")).toHaveAttribute("href", coverOf(i + 1));
+      await expect(item.locator(".track-cover")).toHaveCount(0);
       await expect(item.locator(".track-station a")).toHaveText(part.lessons.map((l) => l.h1));
       await expect(item.locator(".coming-soon")).toHaveCount(0);
       await expect(item.locator(".planned-lesson")).toHaveCount(0);
@@ -1882,7 +1883,7 @@ test.describe("Block chords course sidebar", () => {
     const part2 = page.locator("nav.course-index .course-part").nth(1);
     await expect(part2.locator(".track-stop").first()).toBeHidden();
     await part2.locator("summary").click();
-    await expect(part2.locator("a").first()).toBeVisible();
+    await expect(part2.locator(".track-station a").first()).toBeVisible();
     await expect(part2.locator(".track-stop")).toHaveCount(parts[1].lessons.length);
 
     const part1 = page.locator("nav.course-index .course-part").nth(0);

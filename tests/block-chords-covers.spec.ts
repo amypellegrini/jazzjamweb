@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 
 // Chapter covers (amypellegrini/jazzjamweb#151): each written Part of the course opens on a cover
 // of its own, a page showing the Part's number, title and a short summary and none of the lesson
-// content, which starts only once the student presses Start. The cover is a stop on the course
-// index's line, at the head of its Part's track.
+// content, which starts only once the student presses Start. The Part's own heading on the course
+// index's line is the cover's station: no separate stop.
 const BASE = "/courses/block-chords/";
 const course = JSON.parse(
   readFileSync("src/courses/block-chords/block-chords.11tydata.json", "utf8"),
@@ -73,7 +73,7 @@ test.describe("Block chords course chapter covers", () => {
         await expect(page.locator(".course-eyebrow")).toContainText(`Part ${part.number}`);
       });
 
-      test("is a stop on the index's line, at the head of the part's track", async ({ page }) => {
+      test("is the part's own station on the index's line, with no separate stop", async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(coverOf(part.number));
         const item = page.locator("nav.course-index .course-part").nth(part.number - 1);
@@ -86,34 +86,64 @@ test.describe("Block chords course chapter covers", () => {
         await expect(cover.locator("h1")).toHaveText(
           (await item.locator(".course-part-title").textContent())!.trim(),
         );
-        // Its stop comes first on the track, before the part's lessons, and is where you are.
-        const stop = item.locator(".course-track > li").first();
-        await expect(stop).toHaveClass(/track-cover/);
-        await expect(stop.locator("a")).toHaveText("Overview");
-        await expect(stop.locator("a")).toHaveAttribute("href", coverOf(part.number));
-        await expect(stop.locator("a")).toHaveAttribute("aria-current", "page");
+        // No "Overview" stop: the track holds the part's lessons and nothing else.
+        await expect(item.locator(".track-cover")).toHaveCount(0);
+        await expect(item.locator(".course-track > li")).toHaveCount(lessonsOf(part.number).length);
+        await expect(item.locator(".course-track")).not.toContainText("Overview");
+        // The part's heading is the cover's station: it links to the cover and is where you are.
+        const station = item.locator(".course-part-head");
+        const link = station.locator("a.course-part-link");
+        await expect(link).toHaveAttribute("href", coverOf(part.number));
+        await expect(link).toHaveAttribute("aria-current", "page");
+        await expect(link.locator(".course-part-number")).toHaveText(`Part ${part.number}`);
+        await expect(link.locator(".course-part-title")).toHaveText(shown(part.title));
+        await expect(station).toHaveClass(/is-current/);
         await expect(page.locator("nav.course-index .is-current")).toHaveCount(1);
-        await expect(stop).toHaveClass(/is-current/);
+        await expect(page.locator('nav.course-index [aria-current="page"]')).toHaveCount(1);
+        const halo = await item
+          .locator(".course-part-title")
+          .evaluate((el) => getComputedStyle(el, "::before").boxShadow);
+        expect(halo).not.toBe("none");
         await expect(cover.locator(".course-eyebrow")).toContainText("Overview");
-        const dot = await stop.evaluate((el) => getComputedStyle(el, "::before").content);
-        expect(dot).not.toBe("none");
-        // A cover is not a lesson: nothing to mark completed, and the lessons' stops are unchanged.
-        await expect(stop.locator("button")).toHaveCount(0);
+        // A cover is not a lesson: the lessons' stops are unchanged and nothing else is a toggle.
         await expect(item.locator(".track-stop")).toHaveCount(lessonsOf(part.number).length);
         await expect(item.locator(".track-station a")).toHaveText(
           lessonsOf(part.number).map((l) => l.title),
         );
       });
 
+      test("still folds from its own control, apart from the link to the cover", async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.goto(coverOf(part.number));
+        const item = page.locator("nav.course-index .course-part").nth(part.number - 1);
+        const details = item.locator("details");
+        const fold = details.locator("summary");
+        // The fold control is not the link and does not hold it, and it is named for the part.
+        await expect(fold.locator("a")).toHaveCount(0);
+        await expect(fold).toHaveAccessibleName(`Part ${part.number} lessons`);
+        await fold.click();
+        await expect(details).not.toHaveAttribute("open");
+        await expect(page).toHaveURL(new RegExp(`${coverOf(part.number)}$`));
+        // Folded, the part's station and its link to the cover stay on the line.
+        await expect(item.locator("a.course-part-link")).toBeVisible();
+        await expect(item.locator(".track-station a").first()).toBeHidden();
+        // From the keyboard too: the link and the fold control are separate stops.
+        await item.locator("a.course-part-link").focus();
+        await page.keyboard.press("Tab");
+        await expect(fold).toBeFocused();
+        await page.keyboard.press("Enter");
+        await expect(details).toHaveAttribute("open", "");
+      });
+
       test("opens from the index of any other page", async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(BASE);
         const item = page.locator("nav.course-index .course-part").nth(part.number - 1);
-        if ((await item.locator("details").getAttribute("open")) === null)
-          await item.locator("summary").click();
-        const stop = item.locator(".track-cover");
-        await expect(stop).not.toHaveClass(/is-current/);
-        await stop.locator("a").click();
+        // Folded or not, the part's heading leads to its cover.
+        const station = item.locator(".course-part-head");
+        await expect(station).not.toHaveClass(/is-current/);
+        await expect(station.locator("a")).not.toHaveAttribute("aria-current", "page");
+        await station.locator("a.course-part-link").click();
         await expect(page).toHaveURL(new RegExp(`${coverOf(part.number)}$`));
         await expect(page.locator("main.part-cover h1")).toHaveText(shown(part.title));
       });
@@ -169,6 +199,7 @@ test.describe("Block chords course chapter covers", () => {
       await page.goto(BASE);
       const item = page.locator("nav.course-index .course-part").nth(part.number - 1);
       await expect(item.locator(".track-cover")).toHaveCount(0);
+      await expect(item.locator(".course-part-link")).toHaveCount(0);
       await expect(item.locator("a")).toHaveCount(0);
     });
   }

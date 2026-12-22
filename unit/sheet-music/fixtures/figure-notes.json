@@ -73,5 +73,15 @@
   "exercise-dom7-chromatic": "8adf2d3eeaee453470b0c4fc7b56765ca6d2d65fcd65c1e53cda04f786fb543e",
   "dom7-chromatic-ascending-descending": "8adf2d3eeaee453470b0c4fc7b56765ca6d2d65fcd65c1e53cda04f786fb543e",
   "dom7-chromatic-ascending": "2c67ba5778c2712c0d4ed16c0024fb7e868c6f29a7d6bedef041c41d5bf9ab36",
-  "dom7-chromatic-descending": "2fb98cd0b2ad4e2949f4245230efc63c234f0d3a46a333b8fc47639ec4a51c55"
+  "dom7-chromatic-descending": "2fb98cd0b2ad4e2949f4245230efc63c234f0d3a46a333b8fc47639ec4a51c55",
+  "detail-progression-blocks": "fbc52fa03ea746c64910905b82d7d3cf4eb06f8538e1f4e32214273a493c892c",
+  "exercise-progression-chord-tones": "c11a026a008c15d38583f4f7481f95a0a27699ef0ee709f29ee5a8b0e55e1b4f",
+  "progression-line": "8e643779814dec72c74fd012a1f888fa0b5974d315e4f0a45ce39c57765f2755",
+  "exercise-progression-scales": "c668cc466c618aa12facca936127d31ca47afa75b4a6f9cb8a4a942deaa0c85a",
+  "progression-chromatic": "0bc64c4b9262570faa8133362ebe9737c9c524937481506acbbe6d04245b47b1",
+  "exercise-progression-chromatic": "0bc64c4b9262570faa8133362ebe9737c9c524937481506acbbe6d04245b47b1",
+  "progression-diatonic": "0e51f3f03533b3afd0db78570496e34b965f516b711b810f5af3f1777ec38fc9",
+  "exercise-progression-diatonic": "0e51f3f03533b3afd0db78570496e34b965f516b711b810f5af3f1777ec38fc9",
+  "progression-diminished": "a7c2e4fccda5b284d91603274fba531d32dfd76abc7395ec333c904c6a2683e4",
+  "exercise-progression-diminished": "a7c2e4fccda5b284d91603274fba531d32dfd76abc7395ec333c904c6a2683e4"
 }

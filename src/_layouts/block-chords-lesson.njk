@@ -125,6 +125,57 @@
         color: #3670a0;
       }
 
+      /* The sign-in alert before the Drills (#139): a note's layout, in red, under its own title
+         instead of the notes' "Note". */
+      .note-alert {
+        border-left-color: #c81e1e;
+        background: #fdf0f0;
+      }
+      .note-alert[hidden] {
+        display: none;
+      }
+      .note-alert::before {
+        content: none;
+      }
+      .note-alert-title {
+        margin-bottom: 0.25rem;
+        font:
+          600 0.75rem system-ui,
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #a31616;
+      }
+      /* A link that reads as one: the page's link blue in the UI face, with a chevron, as easy
+         to hit with a thumb as the Drills box's buttons. */
+      .note-alert a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        min-height: 44px;
+        font:
+          600 0.975rem system-ui,
+          -apple-system,
+          sans-serif;
+        color: #2563eb;
+        text-decoration: none;
+      }
+      .note-alert a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+      .note-alert a:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .note-alert-chevron {
+        flex-shrink: 0;
+      }
+      .note-alert a:hover .note-alert-chevron {
+        transform: translateX(2px);
+      }
+
       /* Exercises: collapsible practice tasks, set apart from the explanation in a warm tint. */
       .exercise {
         margin: 1.75rem 0;
@@ -336,12 +387,16 @@
         data-exercise-start="{{ current.exerciseStart }}"
       >
 {#- A Drills box follows each exercise the course data gives a drill (block-chords.11tydata.json:
-     `exercises`, numbered course-wide like the Exercise badges). -#}
+     `exercises`, numbered course-wide like the Exercise badges). The sign-in alert sits between
+     the exercise and its Drills box, once a lesson: before its first Drills box. -#}
 {%- set body = content -%}
+{%- set alerted = false -%}
 {%- for exercise in exercises -%}
   {%- if exercise.drill -%}
-    {%- set drillsBox %}{% include "block-chords/drills-box.njk" %}{% endset -%}
+    {%- set drillsBox %}{% if not alerted %}{% include "block-chords/signin-alert.njk" %}{% endif %}{% include "block-chords/drills-box.njk" %}{% endset -%}
+    {%- set before = body -%}
     {%- set body = body | afterExercise(exercise.number - current.exerciseStart, drillsBox) -%}
+    {%- if body != before %}{% set alerted = true %}{% endif -%}
   {%- endif -%}
 {%- endfor %}
 {{ body | safe }}      </article>

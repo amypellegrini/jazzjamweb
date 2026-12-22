@@ -2,8 +2,9 @@
 """Generate the block-chords examples: MusicXML -> SVG + MP3 via MuseScore 4.
 
 The article's examples (which are also Part 1 of the course), then the course's Part 2 examples
-on the minor 7th chord (keys containing `m7-`) and its Part 3 examples on the dominant 7th chord
-(keys containing `dom7-`)."""
+on the minor 7th chord (keys containing `m7-`), its Part 3 examples on the dominant 7th chord
+(keys containing `dom7-`) and its Part 4 examples on the whole 2 5 1 (keys containing
+`progression-`)."""
 import re, sys
 STEP={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
 def pitch(n):
@@ -38,17 +39,17 @@ def harmony(sym):
     if not sym: return ''
     sym, _, bass = sym.partition('/')   # slash chord: "Bbm7/Ab" plays Bbm7 over A-flat
     m=re.fullmatch(r'([A-G])(b|#)?(.*)',sym); r,a,k=m.groups()
-    if k == '7b9':  # dominant seventh with a flattened ninth
-        alt={'b':-1,'#':1,None:0}[a]
-        return (f"<harmony><root><root-step>{r}</root-step>{f'<root-alter>{alt}</root-alter>' if alt else ''}</root>"
-                f"<kind text=\"7(b9)\">dominant</kind><degree><degree-value>9</degree-value><degree-alter>-1</degree-alter>"
-                f"<degree-type>add</degree-type></degree></harmony>")
-    kind={'6':('major-sixth','6'),'dim7':('diminished-seventh','o7'),'maj9':('major-ninth','maj9'),'m7':('minor-seventh','m7'),'7':('dominant','7'),'maj7':('major-seventh','maj7'),'m7b5':('half-diminished','m7b5'),'':('major','')}[k]
-    alt={'b':-1,'#':1,None:0}[a]
     b=''
     if bass:
         bm=re.fullmatch(r'([A-G])(b|#)?',bass); balt={'b':-1,'#':1,None:0}[bm[2]]
         b=f"<bass><bass-step>{bm[1]}</bass-step>{f'<bass-alter>{balt}</bass-alter>' if balt else ''}</bass>"
+    if k == '7b9':  # dominant seventh with a flattened ninth
+        alt={'b':-1,'#':1,None:0}[a]
+        return (f"<harmony><root><root-step>{r}</root-step>{f'<root-alter>{alt}</root-alter>' if alt else ''}</root>"
+                f"<kind text=\"7(b9)\">dominant</kind>{b}<degree><degree-value>9</degree-value><degree-alter>-1</degree-alter>"
+                f"<degree-type>add</degree-type></degree></harmony>")
+    kind={'6':('major-sixth','6'),'dim7':('diminished-seventh','o7'),'maj9':('major-ninth','maj9'),'m7':('minor-seventh','m7'),'7':('dominant','7'),'maj7':('major-seventh','maj7'),'m7b5':('half-diminished','m7b5'),'':('major','')}[k]
+    alt={'b':-1,'#':1,None:0}[a]
     return f"<harmony><root><root-step>{r}</root-step>{f'<root-alter>{alt}</root-alter>' if alt else ''}</root><kind text=\"{kind[1]}\">{kind[0]}</kind>{b}</harmony>"
 def o(c): return c[4] if len(c) > 4 else {}  # optional per-chord overrides
 def label(opts, staff=2):
@@ -68,19 +69,25 @@ def number(opts, xml):
     if 'num' not in opts: return xml
     return xml.replace('</note>', f'<lyric number="1"><syllabic>single</syllabic><text>{opts["num"]}</text></lyric></note>', 1)
 def one_staff(measures): return all(not c[3] for meas in measures for c in meas)
-def build(title, measures, lines=False, bass=False, fifths=0):
+CLEF = {'G': '<sign>G</sign><line>2</line>', 'F': '<sign>F</sign><line>4</line>'}
+def build(title, measures, lines=False, bass=False, fifths=0, breaks=None, clefs=None):
     # measures: list of list of (dur, symbol, rh_notes(top first), lh_notes[, overrides])
     # overrides: {'rh': colour or per-note colours, 'lh': colour, 'text': (words, colour)}
+    # clefs: {measure number: 'F' or 'G'}, a clef change on the left-hand staff from that measure.
     # Right hand only (no left-hand note anywhere): one treble staff instead of the grand staff.
     single = one_staff(measures)
     staves = '<clef><sign>G</sign><line>2</line></clef>' if single else '<staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef>' + ('<clef number="2"><sign>F</sign><line>4</line></clef>' if bass else '<clef number="2"><sign>G</sign><line>2</line></clef>')
     body=[]
     for mi,meas in enumerate(measures,1):
         attrs = f"<attributes><divisions>2</divisions><key><fifths>{fifths}</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time>{staves}</attributes>" if mi==1 else ''
+        if clefs and mi in clefs and not single and mi != 1:
+            attrs += f'<attributes><clef number="2">{CLEF[clefs[mi]]}</clef></attributes>'
         rh=''.join(label(o(c), 1 if single else 2)+harmony(c[1])+black_stem(o(c), number(o(c), notes(c[2],c[0],1,1,o(c).get('rh')))) for c in meas)
         tot=sum(c[0] for c in meas)
         lh=''.join(notes(c[3],c[0],2,5,o(c).get('lh')) for c in meas)
-        brk='<print new-system="yes"/>' if lines and mi == 2 else ''  # exercises: the way up on its own line, then down + the final chord
+        # Exercises: the ascending run on its own line, then the descending run + the final chord.
+        # `breaks` names the measures that start a line instead, for longer examples.
+        brk='<print new-system="yes"/>' if (mi in breaks if breaks is not None else lines and mi == 2) else ''
         bar='<barline location="right"><bar-style>light-heavy</bar-style></barline>' if mi==len(measures) else ''
         hands = rh if single else f'{rh}<backup><duration>{tot}</duration></backup>{lh}'
         body.append(f'<measure number="{mi}">{brk}{attrs}{tempo if mi==1 else ""}{hands}{bar}</measure>')
@@ -322,7 +329,7 @@ E['exercise-two-five-one'] = ("Exercise: 2 5 1",    up_down(TFO_UP, desc(TFO_UP)
 # chords (A7(b9) and D dim7, Am7, G7 on B, C#m7) only on the passing tones in between. The
 # material is the "group of 7", the mode from the root up to the seventh, D E F G A B C. In
 # eighth notes the chord tones D, F, A, C fall on the beat and the passing tones E, G, B between
-# them, both on the way up and (from C) on the way back down; the last note fills its beat.
+# them, both ascending and (from C) descending; the last note fills its beat.
 M7_TONES = {'D', 'F', 'A', 'C'}
 def m7_passing(n): return n[:-1] not in M7_TONES
 # Block voicings by melody note, top first; the left hand doubles the top note an octave lower.
@@ -657,6 +664,96 @@ E['dom7-chromatic-ascending-descending'] = ("Chromatic, on G7, ascending and des
                                (lambda up, down: scale_lit([up], 'G7', melodies={'A4','C5'}) + scale_lit([down], 'G7', melodies={'E5','A4'}))(
                                    *d_up_down(DOM_CHR_UP, DOM_CHR_DOWN, named=True)))
 
+# ---- Course Part 4: harmonising a 2 5 1 progression -------------------------------------------
+# Dm7, G7 and C6 together, always ascending, each chord as its own part taught it and in the same
+# register: Dm7 with Part 2's voicings (the M table, melody D5 to C6), G7 with Part 3's (the D7
+# table, melody G4 to F5) and C6, the 1, with Part 1's (the V table, melody C5 to the top C6).
+# Each chord's run starts from its root, and no voicing is new here.
+# One bar a chord, then the top C held: the Dm7 bar, the G7 bar, the C6 bar and C' as a whole note.
+def p_final(named): return [(8, 'C6' if named else None, V["C'"], [oct_down(V["C'"][0])], PLAIN)]
+def p_quarters(table, keys, sym):
+    """A bar of chord tones in quarter notes, a block on each, the bar's chord named on the first."""
+    return [(2, sym if i == 0 else None, table[k], [oct_down(table[k][0])], PLAIN) for i, k in enumerate(keys)]
+
+# The three blocks in root position, as each part built them: Dm7 (D-F-A-C-D) and G7 (G-B-D-F-G)
+# as half notes, then C6 (C-E-G-A-C) as a whole note.
+E['detail-progression-blocks'] = ("Dm7, G7 and C6 in block chords", [
+ [(4, 'Dm7', M['D'], [oct_down(M['D'][0])], PLAIN), (4, 'G7', D7['G'], [oct_down(D7['G'][0])], PLAIN)],
+ [(8, 'C6', V['C'], [oct_down(V['C'][0])], PLAIN)]])
+# Exercise: the first exercise of each part, ascending only, one after the other: the chord tones in
+# quarter notes, a block on every note. Dm7 on D, F, A, C; G7 on G, B, D, F; C6 on C, E, G, A; then
+# the top C. Each bar's chord named on its first block only, a root position, so no slash chord.
+E['exercise-progression-chord-tones'] = ("Exercise: the 2 5 1 on the chord tones", [
+ p_quarters(M, 'DFAC', 'Dm7'), p_quarters(D7, 'GBDF', 'G7'), p_quarters(V, 'CEGA', 'C6'), p_final(False)])
+
+# The line, melody only: the D Dorian group of 7 from D4, the G Mixolydian group of 7 from G4,
+# each in six eighths and a quarter, then the sixth-diminished scale from C4 in eighths and the C
+# above it. Each scale starts on the octave that puts it on the staff without ledger lines (owner's
+# readability rule, sign-off 21-12-2026), so the Dm7 and C6 runs sit an octave below the top of
+# their blocks. Plain black: the lesson's text explains no colour.
+def p_melody_bar(ns, sym, held=True):
+    return [(2 if held and i == len(ns) - 1 else 1, sym if i == 0 else None, [n], [], BLACK) for i, n in enumerate(ns)]
+E['progression-line'] = ("The 2 5 1 line", [
+ p_melody_bar(M7_GROUP, 'Dm7'), p_melody_bar(DOM_GROUP, 'G7'),
+ p_melody_bar(['C4','D4','E4','F4','G4','Ab4','A4','B4'], 'C6', held=False), [(8, None, ['C5'], [], BLACK)]])
+# Exercise: the line in the left hand, an octave below the melody, the right hand adding each bar's
+# block on the chord tones in eighths and resting on the passing tones: Part 2's group of 7 bar
+# (Exercise 8), Part 3's (Exercise 13) and Part 1's scale in the left hand (Exercise 2).
+E['exercise-progression-scales'] = ("Exercise: the 2 5 1 scales in the left hand", [
+ m_lh_bar(M7_GROUP, 'Dm7'), dom_lh_bar(DOM_GROUP, 'G7'),
+ [lh_step(n, i == 0) for i, n in enumerate(['C','D','E','F','G','Ab','A','B'])], p_final(False)])
+
+# Lessons 19 and 20: lesson 18's line with a block on every note, the passing tones harmonised the
+# way each part harmonised them ascending. Each bar is (voicing table, [(voicing key, symbol)], lit
+# keys, held), the Dm7 and G7 bars ending on a quarter, the C6 bar all eighths. The examples name
+# every block, so every inverted block carries its slash chord (owner ruling: a block whose bottom
+# note is not its root, beside other slash chords, is a slash chord), the C6 bar included (C6/E,
+# Cmaj9/D, G7/F ...); the exercises name only each bar's first block, a root position.
+def p_line(bars, named=True):
+    out = []
+    for table, steps, lit, held in bars:
+        bar = []
+        for i, (v, sym) in enumerate(steps):
+            rh = table[v]
+            c = EXPLAINED_COLOR if named and v in lit else None
+            bar.append((2 if held and i == len(steps) - 1 else 1, sym if named or i == 0 else None,
+                        rh, [oct_down(rh[0])], {'rh': [c] * len(rh), 'lh': c}))
+        out.append(bar)
+    return out + [p_final(named)]
+# Chromatic (Parts 1-3's ascending approaches): over Dm7, E and B approach F and C as C#m7/E and
+# C#m7/B, G keeps Am7; over G7, E approaches F as F#7/E, A and C keep Dm7; over C6, as in Part 1,
+# G# (the scale's A-flat, spelled as it approaches A) takes G#m7 approaching Am7, B takes B6
+# approaching the top C6, D and F keep the rootless Cmaj9 and G7. The approach chords, the ones
+# the lesson's text is about, are coloured in the example.
+P_CHR = [(M, M7_CHR_UP_NAMED, {'E.C#m7', 'B.C#m7'}, True),
+         (D7, DOM_CHR_UP, {'E.F#7'}, True),
+         (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('G#.m7','G#m7'),('A','Am7'),('B.6','B6')],
+          {'G#.m7', 'B.6'}, False)]
+# Diatonic (Parts 1-3's): over Dm7, Am7 on E and G and G7 on B; over G7, Dm7 on A and C and C6 on E;
+# over C6, as in Part 1, the rootless Cmaj9 on D and B, G7 on F and G7(b9) on A-flat. Plain black.
+P_DIA = [(M, [('D','Dm7'),('E.Am7','Am7/E'),('F','Dm7/F'),('G.Am7','Am7/G'),('A','Dm7/A'),('B.G7','G7/B'),('C','Dm7/C')], set(), True),
+         (D7, [('G','G7'),('A.Dm7','Dm7/A'),('B','G7/B'),('C.Dm7','Dm7/C'),('D','G7/D'),('E.C6','C6/E'),('F','G7/F')], set(), True),
+         (V, [('C','C6'),('D.maj9','Cmaj9/D'),('E','C6/E'),('F.G7','G7/F'),('G','C6/G'),('Ab.dim','G7b9/Ab'),('A','C6/A'),('B.maj9','Cmaj9/B')],
+          set(), False)]
+# Owner ruling 18-12-2026: plain black, only each bar's Dm7, G7 and C6 named, as in the exercise.
+E['progression-chromatic'] = ("Chromatic passing tones on a 2 5 1", p_line(P_CHR, named=False))
+E['exercise-progression-chromatic'] = ("Exercise: chromatic, on a 2 5 1", p_line(P_CHR, named=False))
+E['progression-diatonic'] = ("Diatonic passing tones on a 2 5 1", p_line(P_DIA, named=False))
+E['exercise-progression-diatonic'] = ("Exercise: diatonic, on a 2 5 1", p_line(P_DIA, named=False))
+# Diminished (Parts 1-3's): over Dm7, A7b9 on E and G and Ddim7 on B; over G7, D7b9 on A and C and
+# Gdim7 on E; over C6, as in Part 1, G7b9 on every passing tone. Plain black, as all of Part 4's
+# passing-tone figures (owner ruling 18-12-2026): only each bar's Dm7, G7 and C6 named.
+P_DIM = [(M, M7_DIM, set(), True), (D7, DOM_DIM, set(), True), (V, DIM_UP, set(), False)]
+E['progression-diminished'] = ("Diminished passing tones on a 2 5 1", p_line(P_DIM, named=False))
+E['exercise-progression-diminished'] = ("Exercise: diminished, on a 2 5 1", p_line(P_DIM, named=False))
+# Layout: every four-bar Part 4 figure puts Dm7 and G7 on the first line, C6 and the top C on the second.
+P4_LINES = {'progression-line', 'progression-diminished', 'progression-chromatic', 'progression-diatonic'}
+BREAKS = {k: {3} for k in P4_LINES | {k for k in E if k.startswith('exercise-progression-')}}
+# Readability (owner's rule, sign-off 21-12-2026): the left hand's G7 bar runs G3 to F4, half of it
+# on ledger lines under the treble staff, so the left-hand staff changes to the bass clef for that
+# bar and back to the treble clef for C6. Every Part 4 grand staff whose left hand plays the G7 bar.
+CLEF_CHANGES = {k: {2: 'F', 3: 'G'} for k in (P4_LINES - {'progression-line'}) | {k for k in E if k.startswith('exercise-progression-')}}
+
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
 import os, subprocess
 # MSCORE overrides; otherwise the macOS app if present, else `mscore` on PATH (Linux/CI).
@@ -740,13 +837,13 @@ def write_cursor(k, measures, out=None, timed=True):
         events = [{f: v for f, v in e.items() if f not in ("t", "end")} for e in events]
     json.dump(events, open(os.path.join(out, f"{k}.cursor.json"), "w"))
 
-MULTI_LINE = {'m7-chromatic-up-down', 'dom7-chromatic-ascending-descending'}  # non-exercise examples laid out like the exercises
+MULTI_LINE = {'m7-chromatic-up-down', 'dom7-chromatic-ascending-descending'} | P4_LINES  # non-exercise examples laid out like the exercises
 def render_examples(only):
     for k, (t, m) in E.items():
         if only and k not in only: continue
         src = os.path.join(OUT, f"{k}.musicxml")
         multi = k.startswith('exercise-')
-        xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF)
+        xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, breaks=BREAKS.get(k), clefs=CLEF_CHANGES.get(k))
         open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
         # The exercises and other examples on several lines keep their lines close together
         # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
@@ -821,7 +918,7 @@ def render_drills(only):
             style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
             for key in course["drills"]["keys"]:
                 measures = transposed(m, key)
-                xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key])
+                xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key], clefs=CLEF_CHANGES.get(k))
                 src = os.path.join(out, f"{key}.musicxml")
                 open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
                 subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],

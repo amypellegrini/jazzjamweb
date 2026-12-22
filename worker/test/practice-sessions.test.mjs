@@ -168,6 +168,22 @@ test("says storage is unavailable when Supabase is not configured", async () => 
   assert.deepEqual(await response.json(), { error: "unavailable" });
 });
 
+// The student is signed in; Supabase just cannot say so right now. Answering signed_out would
+// have the Drills page invite them to log in again (amypellegrini/jazzjamweb#139).
+test("an outage at Supabase is storage being unavailable, not the student being signed out", async () => {
+  const context = setup();
+  await signIn(context, "student@example.com");
+  const before = { access: context.jar.get("jj_at"), refresh: context.jar.get("jj_rt") };
+  context.env.SUPABASE_URL = "https://down.supabase.test"; // the test fetch throws for any other host
+
+  const read = await context.request("/api/practice-sessions");
+  assert.equal(read.status, 503);
+  assert.deepEqual(await read.json(), { error: "unavailable" });
+  assert.equal((await post(context, RUN)).status, 503);
+  // The session is left for the next visit to try again.
+  assert.deepEqual({ access: context.jar.get("jj_at"), refresh: context.jar.get("jj_rt") }, before);
+});
+
 test("unknown API routes are not found", async () => {
   const { request } = setup();
   assert.equal((await request("/api/nope")).status, 404);

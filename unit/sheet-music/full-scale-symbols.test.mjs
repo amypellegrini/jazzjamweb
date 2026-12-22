@@ -64,6 +64,10 @@ const inBlockChords = [
 const isDetail = (key) => key.startsWith("detail-");
 // Exercises are plain, and name only their opening chord: the lesson text explains the voicings.
 const isExercise = (key) => key.startsWith("exercise-");
+// Part 4's exercises play the whole 2 5 1, a bar a chord, so each names the chord of each bar on
+// its first beat, and nothing on the top C that C6 holds into the last bar.
+const isProgressionExercise = (key) => key.startsWith("exercise-progression-");
+const PROGRESSION = ["Dm7", "G7", "C6", null];
 // One block built up in three steps, and one chord in each of its positions (the exercises of the
 // three lessons that introduce a block): a single chord, named once, not a scale.
 const oneChord = {
@@ -83,8 +87,12 @@ const noteHeads = [
   "m7-dorian", "m7-group-tones", "m7-dorian-am7",
   "dom7-mixolydian", "dom7-group-tones", "dom7-mixolydian-dm7",
 ];
+// Part 4's four scores of the whole 2 5 1 line came in from main (PR #165, f724ea3), where they
+// were built before this rule.
+const notYetHeld = ["progression-line", "progression-diminished", "progression-diatonic", "progression-chromatic"];
 const isExempt = (key) =>
-  isDetail(key) || isExercise(key) || key in oneChord || chordCharts.includes(key) || noteHeads.includes(key);
+  isDetail(key) || isExercise(key) || key in oneChord || chordCharts.includes(key) || noteHeads.includes(key) ||
+  notYetHeld.includes(key);
 
 const isLit = ([, , rh, lh]) => [rh, lh].flat().some(Boolean);
 // [bar index, block] for every block that opens a bar, and the blocks that do not.
@@ -198,10 +206,23 @@ test("names only the opening chord of the one-chord figures and the exercises", 
   const examples = allExamples();
   for (const [key, { blocks }] of Object.entries(examples)) {
     if (!(key in oneChord) && !isExercise(key)) continue;
+    if (isProgressionExercise(key)) continue; // the next test
     const symbols = blocks.map(([, symbol]) => symbol);
     assert.ok(symbols[0], `${key} names its opening chord`);
     if (key in oneChord) assert.equal(symbols[0], oneChord[key], key);
     assert.deepEqual(symbols.slice(1).filter(Boolean), [], `${key} names nothing after it`);
+  }
+});
+
+test("names each bar's chord, and nothing else, on the exercises of the whole 2 5 1", needsPython, () => {
+  const examples = allExamples();
+  const keys = Object.keys(examples).filter(isProgressionExercise);
+  assert.equal(keys.length, 5);
+  for (const key of keys) {
+    const { first, rest } = firstBeats(examples[key]);
+    assert.deepEqual(first.map(([, symbol]) => symbol), PROGRESSION, `${key} names each bar's chord`);
+    assert.deepEqual(rest.map(([, symbol]) => symbol).filter(Boolean), [], `${key} names nothing after it`);
+    assert.ok(!examples[key].blocks.some(isLit), `${key} is plain`);
   }
 });
 

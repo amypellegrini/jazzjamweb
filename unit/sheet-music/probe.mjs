@@ -17,7 +17,8 @@ def colours(c):
     rh = m.o(c).get("rh")
     return [rh if isinstance(rh, list) else [rh] * len(c[2]), m.o(c).get("lh")]
 def xml(k, t, measures):  # exactly as render_examples writes the example's .musicxml
-    x = m.build(t, measures, lines=k.startswith("exercise-") or k in m.MULTI_LINE, bass=k in m.BASS_CLEF)
+    x = m.build(t, measures, lines=k.startswith("exercise-") or k in m.MULTI_LINE, bass=k in m.BASS_CLEF,
+                breaks=m.BREAKS.get(k), clefs=m.CLEF_CHANGES.get(k))
     return m.stemless(x, m.STEMLESS[k]) if k in m.STEMLESS else x
 def one(k):
     t, measures = m.E[k]

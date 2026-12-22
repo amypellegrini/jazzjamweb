@@ -21,6 +21,7 @@
   "detail-m7-ddim-dm7": "5562b1b262700a7e9dfe3086ce88560b7c2e045c78bb5f5166003edd09abc44f",
   "detail-m7-dm7-am7": "a928c83e32c286e990a9079312da542f93751fffe37c9b47a78e6387ff81dc69",
   "detail-m7-dominant-tonic": "7c09942f4cf5daffaa9d7e76a5ed5b2c0a4a7a52bee6247b13fd44304aaf400c",
+  "detail-progression-blocks": "fc7371d009dbaa36b4e269354d7cf7e7174b237509c818a79b378cd1e45c3ffa",
   "detail-rootless": "96284319999a57e176dd572eabe9ed1436a8232b22b5259c2679f97d1df14ae6",
   "detail-two-five-one-cadence": "2ae886c4316e91ee220c5a37c1fcf68510e1a40cd5604f81bb7a95510f7907ed",
   "detail-two-five-one-chromatic": "8ed9677353bd0d54d14c8386ea8d19dbadeb971bf8d1e9f9dfc61acc6b7ce083",
@@ -42,6 +43,11 @@
   "exercise-m7-diatonic": "f486773518b091e846436213cf21d3c9c81e5df2c7fa983bd95158ac170ec671",
   "exercise-m7-diminished": "357d24c77222b74d8f29410e7a26a50fe5d10d7c2a0ebcd17d7f427f7a751461",
   "exercise-m7-group-chord-tones": "28c70a29566256221072ea0a9c9415883f5dda4d16f34eb943ca2eac75ec9fda",
+  "exercise-progression-chord-tones": "3ba7d34a5c285cf4733f97d788adb3e4543d5760f867aaa9257bf1c532cf229b",
+  "exercise-progression-chromatic": "1c16fcc22f47c8312394ed036d8e022b2848a1f560ae000da2005eb533d79b6a",
+  "exercise-progression-diatonic": "c2d01e1a215cc43ab8b67a4ff806b75eae37a03c7a8d7295861bedfb984c1c0f",
+  "exercise-progression-diminished": "1a8a99052448a39b9e01a86de082a0b470d4899e46930937d86968c08f9841a8",
+  "exercise-progression-scales": "465ba9354ec360fc768cadda36326aa42e73322f837107f921fbda80d778d1ed",
   "exercise-scale-chord-tones": "8907be8bab64e53168d07f22258f01cd4ecc1470df3326d20cce91a29069246f",
   "exercise-two-five-one": "d47df86dbf7b9fe9874ba3752c49a0222e31744ffc9a5058a50fc052e392310e",
   "m7-c-diatonic": "5269eeda8a83caa08310ff19b725975a9465cb2083895ad8cdcef34f95c0d522",
@@ -50,5 +56,9 @@
   "m7-group-chord-tones": "e56b7fad3c414448f2e729329d1ddbe26db4f300c7aabf82ea0f20172ea3fffb",
   "m7-group-half-steps": "f649d52c1f7969f603cb2dc9edb33dcf6b4e77a02ce0c6c53ca8d9c5b5080212",
   "m7-group-tones": "0bca4096f8d5fe28fd8d2329afd0b6413cfbce9eb14a329799d8513c49dd406e",
-  "m7-positions": "e1f4c6fb74db11796eaaa482bd474500e58fc77798a2d170865ae0deae9f36da"
+  "m7-positions": "e1f4c6fb74db11796eaaa482bd474500e58fc77798a2d170865ae0deae9f36da",
+  "progression-chromatic": "1c16fcc22f47c8312394ed036d8e022b2848a1f560ae000da2005eb533d79b6a",
+  "progression-diatonic": "c2d01e1a215cc43ab8b67a4ff806b75eae37a03c7a8d7295861bedfb984c1c0f",
+  "progression-diminished": "1a8a99052448a39b9e01a86de082a0b470d4899e46930937d86968c08f9841a8",
+  "progression-line": "f36909f3b6ac47758f1eb9d98ce372687ca0261631caab1ba989073cb7b00d02"
 }

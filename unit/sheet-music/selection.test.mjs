@@ -116,3 +116,26 @@ course = ${JSON.stringify(course)}
 print(json.dumps([m.drill_scores(course, set(o)) for o in ([], ["drills"], ["drill:b"], ["c6-positions"])]))`);
   assert.deepEqual(picks, [["a", "b"], ["a", "b"], ["b"], []]);
 });
+
+// The strongest oracle: the site's own committed assets, rendered by the generator on main. If
+// `stale` rebuilt any example differently from how its render built it (Part 4's line breaks and
+// clef changes, say), that example would count as out of date on every push and be re-rendered,
+// rewriting files of lessons the push never touched.
+test("every committed example and drill is up to date, Part 4 included", needsPython, () => {
+  const stale = python(`print(json.dumps(m.stale()))`);
+  assert.deepEqual(stale, { examples: [], drills: [] });
+});
+
+// A Part 4 exercise drilled in another key keeps the bass clef for its G7 bar, and its MusicXML is
+// byte for byte what main's drill render wrote before this module built it in one place: `clefs=`,
+// but not the examples' `breaks=`.
+test("a Part 4 drill keeps the left hand's clef change, as main's drill render builds it", needsPython, () => {
+  const [xml, mains] = python(`
+k, key = "exercise-progression-chord-tones", "F"
+t, ms = m.E[k]
+main = m.build(t, m.transposed(ms, key), lines=True, bass=k in m.BASS_CLEF, fifths=m.KEY_FIFTHS[key], clefs=m.CLEF_CHANGES.get(k))
+print(json.dumps([m.drill_xml(k, key), m.stemless(main, m.STEMLESS[k]) if k in m.STEMLESS else main]))`);
+  const clefs = xml.match(/<clef number="2">.*?<\/clef>/gs) ?? [];
+  assert.deepEqual(clefs.map((c) => c.match(/<sign>(\w)<\/sign>/)[1]), ["G", "F", "G"]);
+  assert.equal(xml, mains);
+});

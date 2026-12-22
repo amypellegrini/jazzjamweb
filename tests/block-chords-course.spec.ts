@@ -360,6 +360,29 @@ test.describe("Block chords course", () => {
         }
       });
 
+      // A title's direction is one long word, "(descending)", and system-ui is wider on Linux
+      // and Android than on a Mac: wider type stands in for those fonts, so the previous and
+      // next links must give way by stacking, never by widening the page.
+      test("keeps the previous and next links inside a phone's width in wider type", async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: 320, height: 844 });
+        await page.goto(lesson.path);
+        await page.addStyleTag({ content: ".lesson-nav * { letter-spacing: 0.08em !important }" });
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth,
+        );
+        expect(overflow).toBe(false);
+        for (const link of await page.locator("nav.lesson-nav a").all()) {
+          const { left, right } = (await link.boundingBox().then((box) => ({
+            left: box!.x,
+            right: box!.x + box!.width,
+          })))!;
+          expect(left).toBeGreaterThanOrEqual(0);
+          expect(right).toBeLessThanOrEqual(320);
+        }
+      });
+
       test("continues the course's example numbering", async ({ page }) => {
         await page.goto(lesson.path);
         await expect(page.locator(".example-title").first()).toHaveText(

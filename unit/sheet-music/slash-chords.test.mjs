@@ -15,8 +15,13 @@ const dir = path.join(import.meta.dirname, "../../src/assets/articles/block-chor
 // Part 5's figure of the descending approach to C6 over G follows the later full-scale rule instead
 // (owner, 21-12-2026): each bar's governing chord, then only the highlighted approach and its
 // target, named D flat 6 over A flat and C6 over G as the owner named them in Lesson 6. Its other
-// blocks are left unnamed on purpose; unit/courses/part5-scores.test.mjs pins its symbols.
-const FULL_SCALE_RULE = new Set(["progression-descending-two-five-one.musicxml"]);
+// blocks are left unnamed on purpose; unit/courses/part5-scores.test.mjs pins its symbols. So does
+// Lesson 26's descending chromatic line, which names only its approaches and their targets
+// (A flat 7 over C to G7 over B; B flat minor 7 over A flat to A minor 7 over G, and over F to E),
+// after each bar's governing chord on a first beat that opens on its seventh.
+const FULL_SCALE_RULE = new Set([
+  "progression-descending-two-five-one.musicxml", "progression-descending-chromatic.musicxml",
+]);
 const part4 = readdirSync(dir).filter(
   (f) => f.endsWith(".musicxml") && f.includes("progression-") && !FULL_SCALE_RULE.has(f),
 );

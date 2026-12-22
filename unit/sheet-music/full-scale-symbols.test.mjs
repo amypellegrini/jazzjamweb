@@ -78,16 +78,17 @@ const inBlockChords = [
   "dom7-diminished", "dom7-group-dm7", "dom7-group-c6",
   "dom7-chromatic-ascending", "dom7-chromatic-descending", "dom7-chromatic-ascending-descending",
   "progression-chromatic", "progression-two-five-one", "progression-descending-two-five-one",
+  "progression-descending-chromatic",
 ];
 // Part 4's diminished and diatonic lines are in block chords on every note too, and colour
 // nothing: their lessons name no chord ("We'll now play fully harmonised scales for each chord in a
 // 2 5 1 progression, using diminished chords as passing tones"), because Parts 1 to 3 explained
 // each one (owner decision 18-12-2026 on amypellegrini/jazzjamweb#104: "Lessons 19 to 21 stay
 // short and don't explain each passing chord"). So they print each bar's chord and nothing else.
-// Part 5's descending diminished, diatonic and chromatic lines are plain for the same reason.
+// Part 5's descending diminished and diatonic lines are plain for the same reason.
 const plainInBlockChords = [
   "progression-diminished", "progression-diatonic",
-  "progression-descending-diminished", "progression-descending-diatonic", "progression-descending-chromatic",
+  "progression-descending-diminished", "progression-descending-diatonic",
 ];
 
 // Not full-scale figures, each kind with its reason.
@@ -207,6 +208,8 @@ const pairs = {
   "progression-chromatic": [
     ["C#m7/E", "Dm7/F"], ["C#m7/B", "Dm7/C"], ["F#7/E", "G7/F"], ["G#m7", "Am7"], ["B6", "C6"],
   ],
+  // Part 5, Lesson 26: every descending approach, a half step above its target.
+  "progression-descending-chromatic": [["Ab7/C", "G7/B"], ["Bbm7/Ab", "Am7/G"], ["Bbm7/F", "Am7/E"]],
   // Part 5, Lessons 27 and 28: the approach to the sixth degree's Dm7, and the approach to C6/G.
   "progression-two-five-one": [["C#m7", "Dm7"]],
   "progression-descending-two-five-one": [["Db6/Ab", "C6/G"]],

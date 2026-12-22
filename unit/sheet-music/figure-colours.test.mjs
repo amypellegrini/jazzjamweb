@@ -80,8 +80,13 @@ const coloured = {
   ],
   // Part 5, Lessons 27 and 28 (amypellegrini/jazzjamweb#105): "G♯ is now harmonised as C♯m7, the
   // same shape as Dm7 a half step lower"; descending, "the G♯/A♭ chromatic passing tone approaches
-  // the upcoming C6/G as D♭6/A♭". Each approach with its target, as Lesson 6. Every other Part 5
+  // the upcoming C6/G as D♭6/A♭". Each approach with its target, as Lesson 6. Lesson 26, as Lesson
+  // 21: "descending, each approach comes from a half step above its chord tone". Every other Part 5
   // figure is plain: Lessons 22 to 25 name no chord beyond Dm7, G7 and C6.
+  "progression-descending-chromatic": [
+    ["C5", "Ab7/C"], ["B4", "G7/B"],
+    ["Ab5", "Bbm7/Ab"], ["G5", "Am7/G"], ["F5", "Bbm7/F"], ["E5", "Am7/E"],
+  ],
   "progression-two-five-one": [["G#5", "C#m7"], ["A5", "Dm7"]],
   "progression-descending-two-five-one": [["Ab5", "Db6/Ab"], ["G5", "C6/G"]],
 };
@@ -106,6 +111,7 @@ test("lights an explained chord in both hands", needsPython, () => {
     "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
     "dom7-chromatic-ascending", "dom7-chromatic-descending", "m7-chromatic-ascending",
     "progression-chromatic", "progression-two-five-one", "progression-descending-two-five-one",
+    "progression-descending-chromatic",
   ]) {
     // Every block lit at all (the first test pins which ones) is lit whole: a block can recur
     // plain, as Am7/G does on the way up in m7-chromatic-up-down.

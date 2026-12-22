@@ -797,8 +797,12 @@ P5_DIA = [(M, M7_DIA[::-1], True), (D7, DOM_DIA[::-1], True), (V, desc(DIA_UP), 
 # F approaches E, each as its target's block a half step higher, and B and D keep the rootless
 # Cmaj9 (Part 1).
 P5_CHR = [(M, M7_CHR_DOWN, True), (D7, bar_named(DOM_CHR_DOWN, 'G7'), True), (V, CHROM_DOWN, False)]
-for _k, _bars in [('diminished', P5_DIM), ('diatonic', P5_DIA), ('chromatic', P5_CHR)]:
-    E[f'progression-descending-{_k}'] = (f"{_k.capitalize()} passing tones on a 2 5 1, descending", p_scale(p_line(_bars, final=p_final_low())))
+# Lesson 26's text explains the approaches ("descending, each approach comes from a half step above
+# its chord tone"), so, as Lesson 21's figure, its example lights each approach with the chord it
+# approaches: Ab7/C and G7/B; Bbm7/Ab and Am7/G, Bbm7/F and Am7/E. Lessons 24 and 25 name no chord.
+P5_CHR_PAIRS = [(), {'Ab7/C', 'G7/B'}, {'Bbm7/Ab', 'Am7/G', 'Bbm7/F', 'Am7/E'}, ()]
+for _k, _bars, _lit in [('diminished', P5_DIM, None), ('diatonic', P5_DIA, None), ('chromatic', P5_CHR, P5_CHR_PAIRS)]:
+    E[f'progression-descending-{_k}'] = (f"{_k.capitalize()} passing tones on a 2 5 1, descending", p_scale(p_line(_bars, final=p_final_low()), *([_lit] if _lit else [])))
     E[f'exercise-progression-descending-{_k}'] = (f"Exercise: {_k}, on a 2 5 1, descending", p_line(_bars, named=False, final=p_final_low()))
 # The harmonisation Part 4 leaves out: Part 1's 2 5 1 passing tones (Lesson 6) on the C6 bar. D, F
 # and B take G7 and the sixth degree, A, takes Dm7 instead of Am7, so the chromatic passing tone

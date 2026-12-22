@@ -217,7 +217,10 @@ for (const key of PART5.filter((k) => !k.endsWith("-line"))) {
 // (editorial rule, 21-12-2026: "Highlight approaching and target notes when describing chromatic
 // approaches"), on top of each bar's governing chord. The examples are full-scale figures, so C6
 // governs the closing C too (amypellegrini/jazzjamweb#92); the exercises leave it unnamed.
+// Lesson 26 explains every descending approach, so its example lights each with its target, bar by
+// bar, as Lesson 21's figure does ascending.
 const LIT = {
+  "progression-descending-chromatic": [{}, { C: "Ab7/C", B: "G7/B" }, { Ab: "Bbm7/Ab", G: "Am7/G", F: "Bbm7/F", E: "Am7/E" }],
   "progression-two-five-one": { "G#": "C#m7", A: "Dm7" },
   "progression-descending-two-five-one": { Ab: "Db6/Ab", G: "C6/G" },
 };
@@ -225,14 +228,15 @@ for (const key of PART5) {
   test(`${key}: names each bar's chord, and colours only an approach the text explains`, () => {
     const score = read(key);
     const lit = LIT[key] ?? {};
+    const litIn = (i) => (Array.isArray(lit) ? lit[i] ?? {} : i === 2 ? lit : {});
     for (const [i, bar] of score.entries())
       for (const [j, o] of bar.entries()) {
         const pitch = melody(o).pitch;
-        const explained = i === 2 && pitch in lit;
+        const explained = pitch in litIn(i);
         const colours = [...o.rh, ...o.lh].map((n) => n.colour);
         if (explained) {
           assert.ok(colours.every((c) => c === "#2563EB"), `${pitch} is coloured in both hands`);
-          assert.equal(o.symbol, lit[pitch]);
+          assert.equal(o.symbol, litIn(i)[pitch]);
         } else {
           assert.ok(colours.every((c) => c === null), `bar ${i + 1} ${pitch} is black`);
           const closing = key.startsWith("exercise-") ? null : "C6";

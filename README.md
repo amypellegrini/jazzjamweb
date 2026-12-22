@@ -52,8 +52,8 @@ construction (a unit test checks the onset count of every published key against 
 `src/assets/js/drills/render-api.mjs` is the only code that knows its contract. Built without
 that variable, as local, test and preview builds are, the box plays a stand-in instead
 (`src/assets/js/drills/standin.mjs`: it reads the same published MusicXML and plays a tone and a
-click on the contract's timing) and says so on the page. No deploy sets the variable yet, so the
-live site plays the stand-in until it does.
+click on the contract's timing, swung 2:1 as the endpoint swings) and says so on the page. No
+deploy sets the variable yet, so the live site plays the stand-in until it does.
 
 ## Tests
 

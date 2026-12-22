@@ -6,14 +6,15 @@
 // (the file published beside the key's SVG) and plays one block per note onset of it. It is not
 // the real audio. The "piano" is a plain tone on each block's top note and the "backing" is a
 // click: a side-stick-like count-in (two half notes, then four quarters), then a tick on every
-// beat. Eighth notes are not swung, as the engine's are. The timing otherwise follows the
-// contract: eight beats of count-in, the first block right after it, repeats rendered into the
-// one track, and two stems of the same length that run on past durationSeconds (where the music
-// ends) while the last note rings.
+// beat. Eighth notes are swung as the engine swings them (swing.mjs), unless the score is marked
+// straight. The timing follows the contract: eight beats of count-in, the first block right after
+// it, repeats rendered into the one track, and two stems of the same length that run on past
+// durationSeconds (where the music ends) while the last note rings.
 //
 // The box uses it only when the site is built without DRILLS_RENDER_URL, and says so on the page.
 
-import { onsets, passBeats } from "./musicxml.mjs";
+import { isStraight, onsets, passBeats } from "./musicxml.mjs";
+import { swung } from "./swing.mjs";
 
 export const STANDIN_ENDPOINT = "https://drills-standin.invalid";
 
@@ -107,7 +108,8 @@ export function createStandinFetch({
     } catch (cause) {
       return json(502, { error: `the site could not be reached: ${cause.message}` });
     }
-    const notes = onsets(xml);
+    const time = isStraight(xml) ? (at) => at : swung;
+    const notes = onsets(xml).map((onset) => ({ ...onset, beat: time(onset.beat) }));
     const pass = passBeats(xml);
     if (!notes.length || !(pass > 0)) return json(422, { error: `nothing to play in ${score}` });
 

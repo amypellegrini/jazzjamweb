@@ -156,7 +156,7 @@ const lessons = [
   },
   {
     path: `${BASE}two-five-one-block-chords-descending/`,
-    h1: "The 2 5 1 block chords, descending",
+    h1: "The 2 5 1 block chords (descending)",
     part: 5,
     // As in Part 4, the first two lessons show their exercise score first as an example.
     firstExample: 64,
@@ -164,28 +164,28 @@ const lessons = [
   },
   {
     path: `${BASE}two-five-one-scales-descending/`,
-    h1: "The 2 5 1 scales, descending",
+    h1: "The 2 5 1 scales (descending)",
     part: 5,
     firstExample: 65,
     examples: 2,
   },
   {
     path: `${BASE}two-five-one-diminished-passing-tones-descending/`,
-    h1: "Diminished passing tones on a 2 5 1, descending",
+    h1: "Diminished passing tones on a 2 5 1 (descending)",
     part: 5,
     firstExample: 67,
     examples: 1,
   },
   {
     path: `${BASE}two-five-one-diatonic-passing-tones-descending/`,
-    h1: "Diatonic passing tones on a 2 5 1, descending",
+    h1: "Diatonic passing tones on a 2 5 1 (descending)",
     part: 5,
     firstExample: 68,
     examples: 1,
   },
   {
     path: `${BASE}two-five-one-chromatic-passing-tones-descending/`,
-    h1: "Chromatic passing tones on a 2 5 1, descending",
+    h1: "Chromatic passing tones on a 2 5 1 (descending)",
     part: 5,
     firstExample: 69,
     examples: 1,
@@ -199,7 +199,7 @@ const lessons = [
   },
   {
     path: `${BASE}two-five-one-passing-tones-on-the-one-chord-descending/`,
-    h1: "2 5 1 passing tones on the 1 chord, descending",
+    h1: "2 5 1 passing tones on the 1 chord (descending)",
     part: 5,
     firstExample: 71,
     examples: 1,
@@ -1185,13 +1185,13 @@ test.describe("Block chords course Part 5", () => {
   const part4 = lessons.filter((l) => l.part === 4);
   const part5 = lessons.filter((l) => l.part === 5);
   const titles = [
-    "The 2 5 1 block chords, descending",
-    "The 2 5 1 scales, descending",
-    "Diminished passing tones on a 2 5 1, descending",
-    "Diatonic passing tones on a 2 5 1, descending",
-    "Chromatic passing tones on a 2 5 1, descending",
+    "The 2 5 1 block chords (descending)",
+    "The 2 5 1 scales (descending)",
+    "Diminished passing tones on a 2 5 1 (descending)",
+    "Diatonic passing tones on a 2 5 1 (descending)",
+    "Chromatic passing tones on a 2 5 1 (descending)",
     "2 5 1 passing tones on the 1 chord",
-    "2 5 1 passing tones on the 1 chord, descending",
+    "2 5 1 passing tones on the 1 chord (descending)",
   ];
   const SCORE = "/assets/articles/block-chords/";
   const lessonText = (page: import("@playwright/test").Page) =>

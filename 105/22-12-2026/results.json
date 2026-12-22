@@ -1,0 +1,309 @@
+{
+ "results": {
+  "S6": [
+   {
+    "ok": true,
+    "note": "outline shows Part 5: Consolidating the 2 5 1"
+   },
+   {
+    "ok": true,
+    "note": "Part 5 lesson links in outline order: [21,22,23,24,25,26,27]"
+   }
+  ],
+  "S8": [
+   {
+    "ok": true,
+    "note": "outline: no Part 6, no 'coming soon'"
+   },
+   {
+    "ok": true,
+    "note": "L22: no Part 6 / coming soon on page"
+   },
+   {
+    "ok": true,
+    "note": "L23: no Part 6 / coming soon on page"
+   },
+   {
+    "ok": true,
+    "note": "L24: no Part 6 / coming soon on page"
+   },
+   {
+    "ok": true,
+    "note": "L25: no Part 6 / coming soon on page"
+   },
+   {
+    "ok": true,
+    "note": "L26: no Part 6 / coming soon on page"
+   },
+   {
+    "ok": true,
+    "note": "L27: no Part 6 / coming soon on page"
+   },
+   {
+    "ok": true,
+    "note": "L28: no Part 6 / coming soon on page"
+   },
+   {
+    "ok": true,
+    "note": "L28 nav: prev /courses/block-chords/two-five-one-passing-tones-on-the-one-chord/, next null; text \"← Lesson 27 2 5 1 passing tones on the 1 chord\""
+   }
+  ],
+  "S9": [
+   {
+    "ok": true,
+    "note": "L22 two-five-one-block-chords-descending: exercise labels [\"Exercise 22\"]"
+   },
+   {
+    "ok": true,
+    "note": "L23 two-five-one-scales-descending: exercise labels [\"Exercise 23\"]"
+   },
+   {
+    "ok": true,
+    "note": "L24 two-five-one-diminished-passing-tones-descending: exercise labels [\"Exercise 24\"]"
+   },
+   {
+    "ok": true,
+    "note": "L25 two-five-one-diatonic-passing-tones-descending: exercise labels [\"Exercise 25\"]"
+   },
+   {
+    "ok": true,
+    "note": "L26 two-five-one-chromatic-passing-tones-descending: exercise labels [\"Exercise 26\"]"
+   },
+   {
+    "ok": true,
+    "note": "L27 two-five-one-passing-tones-on-the-one-chord: exercise labels [\"Exercise 27\"]"
+   },
+   {
+    "ok": true,
+    "note": "L28 two-five-one-passing-tones-on-the-one-chord-descending: exercise labels [\"Exercise 28\"]"
+   }
+  ],
+  "S3": [
+   {
+    "ok": false,
+    "note": "L22: 2 audio, 0 img (all rendered: true), narration json 200, 3 narration mp3 [200,200,200], 4xx: [\"404 http://localhost:8182/auth/session\"]"
+   },
+   {
+    "ok": false,
+    "note": "L23: 3 audio, 0 img (all rendered: true), narration json 200, 4 narration mp3 [200,200,200,200], 4xx: [\"404 http://localhost:8182/auth/session\"]"
+   },
+   {
+    "ok": false,
+    "note": "L24: 2 audio, 0 img (all rendered: true), narration json 200, 3 narration mp3 [200,200,200], 4xx: [\"404 http://localhost:8182/auth/session\"]"
+   },
+   {
+    "ok": false,
+    "note": "L25: 2 audio, 0 img (all rendered: true), narration json 200, 3 narration mp3 [200,200,200], 4xx: [\"404 http://localhost:8182/auth/session\"]"
+   },
+   {
+    "ok": false,
+    "note": "L26: 2 audio, 0 img (all rendered: true), narration json 200, 3 narration mp3 [200,200,200], 4xx: [\"404 http://localhost:8182/auth/session\"]"
+   },
+   {
+    "ok": false,
+    "note": "L27: 2 audio, 0 img (all rendered: true), narration json 200, 4 narration mp3 [200,200,200,200], 4xx: [\"404 http://localhost:8182/auth/session\"]"
+   },
+   {
+    "ok": false,
+    "note": "L28: 2 audio, 0 img (all rendered: true), narration json 200, 3 narration mp3 [200,200,200], 4xx: [\"404 http://localhost:8182/auth/session\"]"
+   },
+   {
+    "ok": false,
+    "note": "console errors: [\"http://localhost:8182/courses/block-chords/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-block-chords-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-block-chords-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-scales-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-scales-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-diminished-passing-tones-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-diminished-passing-tones-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-diatonic-passing-tones-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-diatonic-passing-tones-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-chromatic-passing-tones-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-chromatic-passing-tones-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-block-chords/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-block-chords/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-scales/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-scales/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-diminished-passing-tones/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-diminished-passing-tones/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-diatonic-passing-tones/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-diatonic-passing-tones/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-chromatic-passing-tones/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-chromatic-passing-tones/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-block-chords/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-block-chords/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-scales/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-scales/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-diminished-passing-tones/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-diminished-passing-tones/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-diatonic-passing-tones/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-diatonic-passing-tones/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-chromatic-passing-tones/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-chromatic-passing-tones/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-block-chords-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-block-chords-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-scales-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-scales-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-diminished-passing-tones-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-diminished-passing-tones-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-diatonic-passing-tones-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-diatonic-passing-tones-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-chromatic-passing-tones-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-chromatic-passing-tones-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/ :: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\",\"http://localhost:8182/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/ :: Failed to load resource: the server responded with a status of 404 (Not Found)\"]"
+   }
+  ],
+  "nav": {
+   "22": {
+    "prev": "/courses/block-chords/two-five-one-chromatic-passing-tones/",
+    "next": "/courses/block-chords/two-five-one-scales-descending/",
+    "upcoming": 0
+   },
+   "23": {
+    "prev": "/courses/block-chords/two-five-one-block-chords-descending/",
+    "next": "/courses/block-chords/two-five-one-diminished-passing-tones-descending/",
+    "upcoming": 0
+   },
+   "24": {
+    "prev": "/courses/block-chords/two-five-one-scales-descending/",
+    "next": "/courses/block-chords/two-five-one-diatonic-passing-tones-descending/",
+    "upcoming": 0
+   },
+   "25": {
+    "prev": "/courses/block-chords/two-five-one-diminished-passing-tones-descending/",
+    "next": "/courses/block-chords/two-five-one-chromatic-passing-tones-descending/",
+    "upcoming": 0
+   },
+   "26": {
+    "prev": "/courses/block-chords/two-five-one-diatonic-passing-tones-descending/",
+    "next": "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/",
+    "upcoming": 0
+   },
+   "27": {
+    "prev": "/courses/block-chords/two-five-one-chromatic-passing-tones-descending/",
+    "next": "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/",
+    "upcoming": 0
+   },
+   "28": {
+    "prev": "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/",
+    "next": null,
+    "upcoming": 0
+   }
+  },
+  "S7": [
+   {
+    "ok": true,
+    "note": "L22: sidebar shows Part 5 and no Part 6"
+   },
+   {
+    "ok": true,
+    "note": "L22: aria-current = [\"The 2 5 1 block chords (descending)\"]"
+   },
+   {
+    "ok": true,
+    "note": "L28: sidebar shows Part 5 and no Part 6"
+   },
+   {
+    "ok": true,
+    "note": "L28: aria-current = [\"2 5 1 passing tones on the 1 chord (descending)\"]"
+   }
+  ],
+  "S12": [
+   {
+    "ok": true,
+    "note": "L22: h1 \"The 2 5 1 block chords (descending)\" · exercise \"EXERCISE 22\nPreparation for block chords in a 2 5 1 (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L23: h1 \"The 2 5 1 scales (descending)\" · exercise \"EXERCISE 23\n2 5 1 scales in the left hand, blocks on chord tones (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L24: h1 \"Diminished passing tones on a 2 5 1 (descending)\" · exercise \"EXERCISE 24\nDiminished passing tones on a 2 5 1 (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L25: h1 \"Diatonic passing tones on a 2 5 1 (descending)\" · exercise \"EXERCISE 25\nDiatonic passing tones on a 2 5 1 (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L26: h1 \"Chromatic passing tones on a 2 5 1 (descending)\" · exercise \"EXERCISE 26\nChromatic passing tones on a 2 5 1 (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L27: h1 \"2 5 1 passing tones on the 1 chord\" · exercise \"EXERCISE 27\n2 5 1 passing tones on the 1 chord (ascending)\""
+   },
+   {
+    "ok": true,
+    "note": "L28: h1 \"2 5 1 passing tones on the 1 chord (descending)\" · exercise \"EXERCISE 28\n2 5 1 passing tones on the 1 chord (descending)\""
+   }
+  ],
+  "S1": [
+   {
+    "ok": true,
+    "note": "L17 \"Building the 2 5 1 block chords\" -> L22 \"The 2 5 1 block chords (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L18 \"The 2 5 1 scales\" -> L23 \"The 2 5 1 scales (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L19 \"Diminished passing tones on a 2 5 1\" -> L24 \"Diminished passing tones on a 2 5 1 (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L20 \"Diatonic passing tones on a 2 5 1\" -> L25 \"Diatonic passing tones on a 2 5 1 (descending)\""
+   },
+   {
+    "ok": true,
+    "note": "L21 \"Chromatic passing tones on a 2 5 1\" -> L26 \"Chromatic passing tones on a 2 5 1 (descending)\""
+   }
+  ],
+  "S10": [
+   {
+    "ok": true,
+    "note": "next-chain: two-five-one-block-chords -> two-five-one-scales -> two-five-one-diminished-passing-tones -> two-five-one-diatonic-passing-tones -> two-five-one-chromatic-passing-tones -> two-five-one-block-chords-descending -> two-five-one-scales-descending -> two-five-one-diminished-passing-tones-descending -> two-five-one-diatonic-passing-tones-descending -> two-five-one-chromatic-passing-tones-descending -> two-five-one-passing-tones-on-the-one-chord -> two-five-one-passing-tones-on-the-one-chord-descending"
+   }
+  ],
+  "S11": [
+   {
+    "ok": true,
+    "note": "L22 @320px (Verdana): scrollWidth 320 / clientWidth 320"
+   },
+   {
+    "ok": true,
+    "note": "L23 @320px (Verdana): scrollWidth 320 / clientWidth 320"
+   },
+   {
+    "ok": true,
+    "note": "L24 @320px (Verdana): scrollWidth 320 / clientWidth 320"
+   },
+   {
+    "ok": true,
+    "note": "L25 @320px (Verdana): scrollWidth 320 / clientWidth 320"
+   },
+   {
+    "ok": true,
+    "note": "L26 @320px (Verdana): scrollWidth 320 / clientWidth 320"
+   },
+   {
+    "ok": true,
+    "note": "L27 @320px (Verdana): scrollWidth 320 / clientWidth 320"
+   },
+   {
+    "ok": true,
+    "note": "L28 @320px (Verdana): scrollWidth 320 / clientWidth 320"
+   }
+  ],
+  "S13": [
+   {
+    "ok": true,
+    "note": "L28 example audio: {\"duration\":13.505188,\"currentTime\":1.460029,\"src\":\"http://localhost:8182/assets/articles/block-chords/progression-descending-two-five-one.mp3\"}"
+   },
+   {
+    "ok": true,
+    "note": "L28 ▶ Listen visible on localhost: true"
+   },
+   {
+    "ok": true,
+    "note": "after ▶ Listen: button \"❚❚ Pause\", narration requests [\"two-five-one-passing-tones-on-the-one-chord-descending/0.mp3\"]"
+   }
+  ],
+  "S15": [
+   {
+    "ok": true,
+    "note": "signed-out L22: HTTP 200, article chars 590 (no gate on this head)"
+   }
+  ]
+ },
+ "titles": {
+  "22": {
+   "h1": "The 2 5 1 block chords (descending)",
+   "exTitle": "EXERCISE 22\nPreparation for block chords in a 2 5 1 (descending)"
+  },
+  "23": {
+   "h1": "The 2 5 1 scales (descending)",
+   "exTitle": "EXERCISE 23\n2 5 1 scales in the left hand, blocks on chord tones (descending)"
+  },
+  "24": {
+   "h1": "Diminished passing tones on a 2 5 1 (descending)",
+   "exTitle": "EXERCISE 24\nDiminished passing tones on a 2 5 1 (descending)"
+  },
+  "25": {
+   "h1": "Diatonic passing tones on a 2 5 1 (descending)",
+   "exTitle": "EXERCISE 25\nDiatonic passing tones on a 2 5 1 (descending)"
+  },
+  "26": {
+   "h1": "Chromatic passing tones on a 2 5 1 (descending)",
+   "exTitle": "EXERCISE 26\nChromatic passing tones on a 2 5 1 (descending)"
+  },
+  "27": {
+   "h1": "2 5 1 passing tones on the 1 chord",
+   "exTitle": "EXERCISE 27\n2 5 1 passing tones on the 1 chord (ascending)"
+  },
+  "28": {
+   "h1": "2 5 1 passing tones on the 1 chord (descending)",
+   "exTitle": "EXERCISE 28\n2 5 1 passing tones on the 1 chord (descending)"
+  }
+ }
+}

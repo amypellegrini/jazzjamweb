@@ -15,7 +15,7 @@ test.describe("Terms of Service", () => {
 
   test("includes a last updated date", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 21, 2026"
+      "Last Updated: December 22, 2026"
     );
   });
 
@@ -61,6 +61,91 @@ test.describe("Terms of Service", () => {
       main.getByRole("link", { name: "Refund Policy" }).first()
     ).toHaveAttribute("href", "/refund-policy/");
     await expect(main).toContainText("within 14 days of the date of purchase");
+  });
+
+  // The terms of the two web plans (amypellegrini/jazzjamweb#174, decided 22-12-2026): what
+  // each plan covers, how the subscription renews and is cancelled, and what is refundable.
+  // The plans' prices stay on the buy page; none of this names an amount.
+  const websitePurchases = (page: import("@playwright/test").Page) =>
+    page.locator("main li, main p");
+
+  test("says the Lifetime plan covers the whole course, later parts included, and never expires", async ({
+    page,
+  }) => {
+    const item = websitePurchases(page).filter({ hasText: "What the Lifetime plan covers." });
+    await expect(item).toContainText(
+      "the whole Piano Block Chords course and its drills, including parts of that course released after you buy"
+    );
+    await expect(item).toContainText("A Lifetime purchase does not expire");
+    await expect(item).toContainText(
+      "New courses are part of the monthly subscription, not the Lifetime plan"
+    );
+  });
+
+  test("says the monthly subscription renews automatically until cancelled, charged by Paddle", async ({
+    page,
+  }) => {
+    const item = websitePurchases(page).filter({ hasText: "Automatic renewal." });
+    await expect(item).toContainText(
+      "The monthly subscription renews automatically each month until you cancel it"
+    );
+    await expect(item).toContainText("Paddle charges the payment method you used at checkout");
+  });
+
+  test("explains how to cancel and that it takes effect at the end of the billing period", async ({
+    page,
+  }) => {
+    const item = websitePurchases(page).filter({ hasText: /^Cancelling\./ });
+    await expect(item).toContainText("You can cancel the monthly subscription at any time");
+    await expect(item).toContainText("the receipt Paddle emailed you");
+    await expect(item.getByRole("link", { name: "paddle.net" })).toHaveAttribute(
+      "href",
+      "https://paddle.net/"
+    );
+    await expect(
+      item.getByRole("link", { name: "support@jazzjam.app" })
+    ).toHaveAttribute("href", "mailto:support@jazzjam.app");
+    await expect(item).toContainText(
+      "Cancelling takes effect at the end of your current billing period"
+    );
+    await expect(item).toContainText("you are not charged again");
+  });
+
+  test("says access lasts to the end of the paid period after cancelling", async ({
+    page,
+  }) => {
+    const item = websitePurchases(page).filter({ hasText: "Access after cancelling." });
+    await expect(item).toContainText(
+      "you keep the subscription's access until the end of the period you have already paid for"
+    );
+    await expect(item).toContainText("Then that access ends");
+  });
+
+  test("says subscribers are told before a higher price is charged", async ({
+    page,
+  }) => {
+    const item = websitePurchases(page).filter({ hasText: "Price changes." });
+    await expect(item).toContainText(
+      "you will be told before the new price is charged"
+    );
+    await expect(item).toContainText("you can cancel before that renewal");
+  });
+
+  test("limits refunds to a Lifetime purchase and the first subscription payment", async ({
+    page,
+  }) => {
+    const item = websitePurchases(page).filter({ hasText: "Refunds." }).first();
+    await expect(item).toContainText(
+      "within 14 days of the date of purchase of a Lifetime plan, or of your first payment for the monthly subscription"
+    );
+    await expect(item).toContainText(
+      "Renewal payments are not refundable, except where the law requires it"
+    );
+    await expect(item).toContainText("Cancelling stops future charges");
+  });
+
+  test("names no price in the terms", async ({ page }) => {
+    await expect(page.locator("main")).not.toContainText(/[$€£]\s?\d/);
   });
 
   test("grants a personal licence to the paid course content", async ({

@@ -5,7 +5,7 @@ title: Terms of Service
 
 # Terms of Service for Jazz Jam Studio
 
-Last Updated: December 21, 2026
+Last Updated: December 22, 2026
 
 ## Introduction
 
@@ -44,7 +44,13 @@ The Website sells access to paid course content, such as the Piano Block Chords 
 - **Price.** The plans for what the Website sells, and the price of each, are shown on the course's [buy page](/courses/block-chords/buy/). The price, and whether it is a one-time payment or a recurring one, is shown again at checkout before you pay.
 - **Your account.** A purchase on the Website is tied to the jazzjam.app account you are signed in to when you buy, so you need an account to buy. You are responsible for keeping your sign-in details to yourself.
 - **What you get.** When you buy paid course content, we grant you a personal, non-transferable, non-exclusive licence to access that content on the Website through your account, for your own non-commercial study. You may not share your account, or copy, redistribute, or resell the lessons, notated examples, or recordings. All intellectual property rights in the course content remain with us and our licensors.
-- **Refunds.** You can ask for a full refund within 14 days of the date of purchase. Our [Refund Policy](/refund-policy/) explains how. Paddle processes the refund.
+- **What the Lifetime plan covers.** The Lifetime plan is a one-time payment. It covers the whole Piano Block Chords course and its drills, including parts of that course released after you buy. A Lifetime purchase does not expire and is never charged again. It does not cover other courses we may publish. New courses are part of the monthly subscription, not the Lifetime plan.
+- **What the monthly subscription covers.** The monthly subscription is a recurring payment. For as long as it is active, it covers the paid course content on the Website, including new courses and drills as they become available.
+- **Automatic renewal.** The monthly subscription renews automatically each month until you cancel it. On each renewal date, Paddle charges the payment method you used at checkout for the next month, together with any sales tax or VAT that applies.
+- **Cancelling.** You can cancel the monthly subscription at any time. Use the link in the receipt Paddle emailed you, or go to [paddle.net](https://paddle.net/), Paddle's help site for buyers, and look up your subscription with the email address you used at checkout. You can also email [support@jazzjam.app](mailto:support@jazzjam.app) from that address and we will ask Paddle to cancel it for you. Cancelling takes effect at the end of your current billing period: you are not charged again after that. To avoid the next charge, cancel before your renewal date.
+- **Access after cancelling.** After you cancel, you keep the subscription's access until the end of the period you have already paid for. Then that access ends. Cancelling does not refund the period you have already paid for.
+- **Price changes.** If the price of the monthly subscription goes up, you will be told before the new price is charged, and the new price applies only from a later renewal, never to a period you have already paid for. If you do not accept the new price, you can cancel before that renewal.
+- **Refunds.** You can ask for a full refund within 14 days of the date of purchase of a Lifetime plan, or of your first payment for the monthly subscription. Renewal payments are not refundable, except where the law requires it. Cancelling stops future charges. Our [Refund Policy](/refund-policy/) explains how. Paddle processes the refund.
 
 A purchase on the Website does not include the App's Pro Unlock, and Pro Unlock does not include paid content on the Website. They are separate purchases.
 

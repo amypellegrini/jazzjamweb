@@ -42,9 +42,17 @@ const pageExercises = (lesson) => {
 const byNumber = (a, b) => a.number - b.number;
 const catalogued = course.exercises.map(({ id, number, title, lesson }) => ({ id, number, title, lesson }));
 
+// Pages of the course that are not lessons: its landing page and its introduction.
+const NOT_LESSONS = ["index.html", "how-to-use-this-course.html"];
+
+test("the pages that are not lessons hold no exercise", () => {
+  for (const file of NOT_LESSONS)
+    assert.doesNotMatch(readFileSync(path.join(courseDir, file), "utf8"), /class="exercise"/, file);
+});
+
 test("every lesson page of the course is a listed lesson, so none of its exercises go unchecked", () => {
   const pages = readdirSync(courseDir)
-    .filter((file) => file.endsWith(".html") && file !== "index.html")
+    .filter((file) => file.endsWith(".html") && !NOT_LESSONS.includes(file))
     .map((file) => file.replace(/\.html$/, ""))
     .sort();
   assert.deepEqual(pages, course.lessons.map((lesson) => lesson.slug).sort());

@@ -154,6 +154,9 @@ const lessons = [
     examples: 1,
   },
 ];
+// The introduction opens the outline and leads to lesson 1 without being a lesson itself
+// (tests/block-chords-intro.spec.ts).
+const intro = { path: `${BASE}how-to-use-this-course/`, h1: "How to use this course" };
 const lastOfPart1 = lessons.findLastIndex((l) => l.part === 1);
 
 const lastOfPart2 = lessons.findLastIndex((l) => l.part === 2);
@@ -332,12 +335,10 @@ test.describe("Block chords course", () => {
 
         const prev = nav.locator('a[rel="prev"]');
         const next = nav.locator('a[rel="next"]');
-        if (i === 0) await expect(prev).toHaveCount(0);
-        else {
-          await expect(prev).toHaveAttribute("href", lessons[i - 1].path);
-          // Named exactly as the lesson it leads to is titled.
-          await expect(prev.locator(".lesson-nav-title")).toHaveText(lessons[i - 1].h1);
-        }
+        const before = lessons[i - 1] ?? intro;
+        await expect(prev).toHaveAttribute("href", before.path);
+        // Named exactly as the page it leads to is titled.
+        await expect(prev.locator(".lesson-nav-title")).toHaveText(before.h1);
         if (i === lessons.length - 1) {
           // The last written lesson points ahead to the part after its own (Part 5), announced
           // but not yet linked.
@@ -364,7 +365,7 @@ test.describe("Block chords course", () => {
         await page.goto(lesson.path);
         const index = page.locator("nav.course-index");
         // Each entry reads word for word as its lesson's title.
-        await expect(index.locator("ol a")).toHaveText(lessons.map((l) => l.h1));
+        await expect(index.locator("ol a")).toHaveText([intro, ...lessons].map((l) => l.h1));
         await expect(index.locator('[aria-current="page"]')).toHaveAttribute(
           "href",
           lesson.path,
@@ -1203,7 +1204,7 @@ test.describe("Block chords course lesson 1", () => {
 });
 
 test.describe("Block chords course landing page", () => {
-  test("introduces the course and starts it at the first lesson", async ({
+  test("introduces the course and starts it at the introduction", async ({
     page,
   }) => {
     const response = await page.goto(BASE);
@@ -1225,12 +1226,12 @@ test.describe("Block chords course landing page", () => {
       "Block chords, also called locked hands, harmonise a melody so that every note gets its own chord, moving in parallel with the melody. The sound is closely associated with George Shearing, Red Garland and Oscar Peterson, and it's one of the quickest ways to make a melody sound like a full horn section at the piano.",
     ]);
     await expect(summary.locator("p").first()).toHaveClass(/lede/);
-    // The call to action leads to lesson 1.
+    // The call to action leads to the introduction, the first entry of the outline.
     const start = page.getByRole("link", { name: "Start the course" });
     await expect(start).toBeVisible();
-    await expect(start).toHaveAttribute("href", lessons[0].path);
+    await expect(start).toHaveAttribute("href", intro.path);
     await start.click();
-    await expect(page.locator("article h1")).toHaveText(lessons[0].h1);
+    await expect(page.locator("article h1")).toHaveText(intro.h1);
   });
 
   test("outlines the course in the same sidebar as the lessons, left of the page", async ({
@@ -1275,7 +1276,7 @@ test.describe("Block chords course landing page", () => {
   });
 
   test("links only to pages that exist", async ({ page, request }) => {
-    for (const path of [BASE, ...lessons.map((l) => l.path)]) {
+    for (const path of [BASE, intro.path, ...lessons.map((l) => l.path)]) {
       await page.goto(path);
       const hrefs = await page.$$eval("a[href^='/']", (as) =>
         as.map((a) => a.getAttribute("href")!),

@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
-    {% set current = lessons[lesson - 1] %}
+    {#- Lesson 0 is the course's introduction: laid out as a lesson, but outside the parts and the
+         course-wide numbering of lessons, examples and exercises. -#}
+    {% set current = lessons[lesson - 1] if lesson else { title: title, slug: page.fileSlug } %}
     {% set pageTitle = current.title + " - Piano Block Chords - Jazz Jam Studio" %}
     {% include "block-chords/head.njk" %}
     <style>
@@ -377,13 +379,15 @@
 {% include "block-chords/course-index.njk" %}
       <div class="course-main">
       <p class="course-eyebrow">
-        <a href="/courses/block-chords/">Piano Block Chords</a> · Part
-        {{ current.part }} · Lesson {{ lesson }}
+        <a href="/courses/block-chords/">Piano Block Chords</a> ·
+        {% if lesson %}Part {{ current.part }} · Lesson {{ lesson }}{% else %}Introduction{% endif %}
       </p>
       <article
         data-narration="/assets/courses/block-chords/narration/{{ current.slug }}/"
+        {%- if lesson %}
         data-example-start="{{ current.exampleStart }}"
         data-exercise-start="{{ current.exerciseStart }}"
+        {%- endif %}
       >
 {#- A Drills box follows each exercise the course data gives a drill (block-chords.11tydata.json:
      `exercises`, numbered course-wide like the Exercise badges). The sign-in alert sits between
@@ -405,6 +409,11 @@
           <a rel="prev" href="{{ prev.url }}"
             ><span class="lesson-nav-step">← Lesson {{ lesson - 1 }}</span
             ><span class="lesson-nav-title">{{ prev.title }}</span></a
+          >
+          {% elif lesson == 1 %}{% set intro = collections.blockChordsIntro[0] %}
+          <a rel="prev" href="{{ intro.url }}"
+            ><span class="lesson-nav-step">← Introduction</span
+            ><span class="lesson-nav-title">{{ intro.data.title }}</span></a
           >
           {% endif %}{% if lesson < lessons.length %}{% set next = lessons[lesson] %}
           <a rel="next" href="{{ next.url }}"
@@ -456,7 +465,8 @@
 
         // Number the examples in page order so each one can be referred to as "Example N".
         // Exercises are not examples: they keep their own count, "Exercise N", on their label.
-        [...article.querySelectorAll("figure")]
+        // The course's introduction has no place in either count: its example goes unnumbered.
+        if ("exampleStart" in article.dataset) [...article.querySelectorAll("figure")]
           .filter((fig) => !fig.closest(".exercise"))
           .forEach((fig, i) => {
             const title = document.createElement("div");

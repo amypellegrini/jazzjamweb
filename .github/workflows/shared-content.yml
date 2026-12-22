@@ -10,8 +10,10 @@ on:
   # which is cheap and keeps the trigger simple.
   push:
     branches: [main]
-  # Render Assets starts this on its own commit, which skips the pull_request run GitHub would
-  # hold for approval (#168). It judges the branch head against the PR's base branch.
+  # Render Assets starts this on its own commit, because GitHub holds that commit's pull_request
+  # run for approval (#168); the held run still shows on the PR. It judges the branch head against
+  # the PR's base branch and reports its result on the PR as the "Shared Content (bot commit)"
+  # commit status.
   workflow_dispatch:
     inputs:
       base:
@@ -26,8 +28,24 @@ concurrency:
 jobs:
   no-hand-edits:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write # post the bot-commit status on a dispatched run (#168)
 
     steps:
+      - name: Report the bot-commit check as pending on the PR
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          STATE: pending
+          CONTEXT: Shared Content (bot commit)
+          TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DESCRIPTION: Running on the dispatched commit
+        run: >-
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT"
+          -f target_url="$TARGET_URL" -f description="$DESCRIPTION"
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -74,3 +92,16 @@ jobs:
           node scripts/check-shared-content.js \
             --base "${{ steps.range.outputs.base }}" \
             --head "${{ steps.range.outputs.head }}"
+
+      - name: Report the bot-commit check's result on the PR
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+          CONTEXT: Shared Content (bot commit)
+          TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DESCRIPTION: "Finished: ${{ job.status }}"
+        run: >-
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT"
+          -f target_url="$TARGET_URL" -f description="$DESCRIPTION"

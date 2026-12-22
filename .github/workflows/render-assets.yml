@@ -17,8 +17,9 @@ name: Render Assets
 # GitHub does start the PR's pull_request runs for such a commit, but holds them as
 # action_required until a person approves them. So this workflow then dispatches CI, Registry
 # guard and Shared Content on it (workflow_dispatch is the GITHUB_TOKEN event that starts a run,
-# with no approval): they report on the branch head, the PR's head commit (#168). The held runs
-# may still show beside them; nothing requires them. The commit carries no skip instruction: the
+# with no approval) (#168). A PR's checks leave workflow_dispatch runs out, so each of them
+# posts its result on that commit as a "(bot commit)" commit status, which the PR does show. The
+# held runs may still show beside them; nothing requires them. The commit carries no skip instruction: the
 # repo squash-merges with commit messages in the body, so one would skip main's runs too.
 
 on:

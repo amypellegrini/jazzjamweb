@@ -8,9 +8,9 @@ import yaml from "js-yaml";
 // the pull_request runs such a push would start as action_required until a person approves them
 // (amypellegrini/jazzjamweb#168). So Render Assets also starts CI, Registry guard and Shared
 // Content on its own commit by workflow_dispatch: the one GITHUB_TOKEN event that does start a
-// workflow, with no approval. The dispatched runs report on the branch head, which is the PR's
-// head commit, so they are the PR's checks. The held runs may still show beside them; nothing
-// requires them (no branch protection).
+// workflow, with no approval. The PR's checks leave dispatched runs out, so each one posts its
+// result on the commit it tested as a "(bot commit)" commit status (below), which the PR shows.
+// The held runs may still show beside them; nothing requires them (no branch protection).
 const root = path.join(import.meta.dirname, "../..");
 const workflow = (name) => yaml.load(readFileSync(path.join(root, ".github/workflows", name), "utf8"));
 const render = workflow("render-assets.yml");
@@ -68,3 +68,47 @@ test("a dispatched Shared Content judges the branch head against the base it is 
   assert.equal(range.env.DISPATCH_HEAD, "${{ github.sha }}");
   assert.match(range.run, /if \[ "\$EVENT" = "pull_request" \] \|\| \[ "\$EVENT" = "workflow_dispatch" \]; then/);
 });
+
+// GitHub leaves workflow_dispatch check suites out of a PR's checks (QA on #168, 22-12-2026: on
+// the bot's head `gh pr checks` reported nothing and the statusCheckRollup was null). Commit
+// statuses are in the rollup, so each dispatched job reports its result as one on the commit it
+// tested: pending when it starts, success or failure when it ends.
+const runUrl = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}";
+const statusJobs = [
+  { file: "ci.yml", job: "test", context: "CI / test (bot commit)" },
+  { file: "ci.yml", job: "migrations", context: "CI / migrations (bot commit)" },
+  { file: "registry-guard.yml", job: "registry-guard", context: "Registry guard (bot commit)" },
+  { file: "shared-content.yml", job: "no-hand-edits", context: "Shared Content (bot commit)" },
+];
+const postsStatus = (step) =>
+  typeof step.run === "string" &&
+  /gh api "repos\/\$GITHUB_REPOSITORY\/statuses\/\$SHA"/.test(step.run) &&
+  /-f state="\$STATE"/.test(step.run) &&
+  /-f context="\$CONTEXT"/.test(step.run) &&
+  /-f target_url="\$TARGET_URL"/.test(step.run);
+
+for (const { file, job: id, context } of statusJobs) {
+  const target = workflow(file).jobs[id];
+  const statusSteps = target.steps.filter(postsStatus);
+
+  test(`${file} ${id} may post commit statuses and read the repo, nothing more`, () => {
+    assert.deepEqual(target.permissions, { contents: "read", statuses: "write" });
+  });
+
+  test(`${file} ${id} posts "${context}" pending first and its result last, on dispatch only`, () => {
+    assert.equal(statusSteps.length, 2, "expected a pending and a final status step");
+    const [pending, final] = statusSteps;
+    assert.equal(target.steps[0], pending, "the pending status is not the first step");
+    assert.equal(target.steps.at(-1), final, "the final status is not the last step");
+    assert.equal(pending.if, "github.event_name == 'workflow_dispatch'");
+    assert.equal(final.if, "always() && github.event_name == 'workflow_dispatch'");
+    assert.equal(pending.env.STATE, "pending");
+    assert.equal(final.env.STATE, "${{ job.status == 'success' && 'success' || 'failure' }}");
+    for (const step of statusSteps) {
+      assert.equal(step.env.GH_TOKEN, "${{ github.token }}");
+      assert.equal(step.env.CONTEXT, context);
+      assert.equal(step.env.SHA, "${{ github.sha }}");
+      assert.equal(step.env.TARGET_URL, runUrl);
+    }
+  });
+}

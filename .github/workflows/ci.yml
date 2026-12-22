@@ -11,7 +11,23 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write # post the bot-commit status on a dispatched run (#168)
     steps:
+      - name: Report the bot-commit check as pending on the PR
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          STATE: pending
+          CONTEXT: CI / test (bot commit)
+          TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DESCRIPTION: Running on the dispatched commit
+        run: >-
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT"
+          -f target_url="$TARGET_URL" -f description="$DESCRIPTION"
+
       - uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -44,12 +60,41 @@ jobs:
           path: test-results/
           retention-days: 7
 
+      - name: Report the bot-commit check's result on the PR
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+          CONTEXT: CI / test (bot commit)
+          TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DESCRIPTION: "Finished: ${{ job.status }}"
+        run: >-
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT"
+          -f target_url="$TARGET_URL" -f description="$DESCRIPTION"
+
   # Applies every migration in supabase/migrations/, in order, to a throwaway local
   # Supabase database (the real Supabase Postgres image, with its auth schema and roles),
   # so a migration that fails to apply fails the PR before it reaches the deploy (#169).
   migrations:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write # post the bot-commit status on a dispatched run (#168)
     steps:
+      - name: Report the bot-commit check as pending on the PR
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          STATE: pending
+          CONTEXT: CI / migrations (bot commit)
+          TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DESCRIPTION: Running on the dispatched commit
+        run: >-
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT"
+          -f target_url="$TARGET_URL" -f description="$DESCRIPTION"
+
       - uses: actions/checkout@v4
 
       - name: Setup Supabase CLI
@@ -59,3 +104,16 @@ jobs:
 
       - name: Apply every migration to a throwaway Supabase database
         run: supabase db start
+
+      - name: Report the bot-commit check's result on the PR
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+          CONTEXT: CI / migrations (bot commit)
+          TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DESCRIPTION: "Finished: ${{ job.status }}"
+        run: >-
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT"
+          -f target_url="$TARGET_URL" -f description="$DESCRIPTION"

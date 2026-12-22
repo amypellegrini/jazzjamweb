@@ -11,7 +11,7 @@
  * the three surfaces cannot disagree about what an export format is.
  *
  * The rule is re-derived here rather than read off the data because this repo
- * is checked out standalone by CI and the Pages deploy: whatever the workbench
+ * is checked out standalone by CI and the deploy: whatever the workbench
  * validated at sync time, the site has only src/_data/shared.json to go on.
  * Anything that cannot be placed throws, which fails the Eleventy build — a
  * benefit must never be dropped from the page or appended to some arbitrary

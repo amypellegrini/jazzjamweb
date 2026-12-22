@@ -13,7 +13,7 @@ submodules plus `content/shared.json` and a sync harness.
 | `src/_data/shared.json` | `content/shared.json` (workbench) |
 
 **Never edit `src/_data/shared.json` by hand** — it carries a `__generated` banner key.
-It is deliberately committed (not gitignored) because CI and the Pages deploy check this
+It is deliberately committed (not gitignored) because CI and the deploy check this
 repo out standalone. The workbench's `sync --check` gate will flag any manual edit as
 drift the next time it runs.
 
@@ -67,7 +67,7 @@ template, so a benefit added in the workbench lands in the right group here with
 template edit.
 
 The rule is re-derived rather than read off the data because this repo is checked out
-standalone by CI and the Pages deploy. Anything it cannot place — a benefit matching no
+standalone by CI and the deploy. Anything it cannot place — a benefit matching no
 group, a benefit two group namespaces both claim, two `catchAll` groups, a group left
 with no benefits — throws and fails the Eleventy build. A benefit is never dropped from
 the page or appended to an arbitrary group. `tests/pro-benefit-groups.spec.ts` covers

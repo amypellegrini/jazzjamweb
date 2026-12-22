@@ -54,38 +54,80 @@ description: >-
   </p>
   <h2>Exercises</h2>
   <p>
-    Every lesson ends with an exercise, in a yellow box with its number. Click
-    the box to open it. It tells you what to play and what to aim for, with
-    its own score and keyboard.
+    Every lesson ends with an exercise, in a yellow box with its number. It
+    tells you what to play, with its own score and keyboard. Here is the one
+    from lesson 1.
   </p>
   <p>
-    Listen to the exercise first. Then play it slowly, without the audio,
-    until you can get from start to finish without stopping.
+    Listen to it first. Then play it slowly, without the audio, until you can
+    get from start to finish without stopping.
   </p>
+  <!-- Prompts, exercise and drills are not read aloud, as in the lessons. Each prompt leads to the
+       control its data-try selects (/assets/js/try-it.mjs). -->
+  <ul class="try-it" aria-label="Try the exercise">
+    <li><button type="button" data-try=".exercise summary">Open the exercise</button></li>
+    <li><button type="button" data-try=".exercise audio">Play the exercise</button></li>
+  </ul>
+  <details class="exercise">
+    <summary>
+      <span class="exercise-label">Exercise</span> Preparation for block
+      chords scale in C6
+    </summary>
+    <div class="exercise-body">
+      <p>
+        Play the C6 block chord in every position, ascending and then
+        descending, one block per beat. The left hand doubles the melody an
+        octave lower.
+      </p>
+      <figure>
+        <img
+          src="/assets/articles/block-chords/c6-positions.svg"
+          alt="The C6 block chord with the melody ascending through C, E, G, A and the top C, then descending to C, one per beat"
+        />
+        <audio
+          controls
+          preload="none"
+          src="/assets/articles/block-chords/c6-positions.mp3"
+        ></audio>
+        <figcaption>
+          The C6 block in every position, ascending and descending.
+        </figcaption>
+      </figure>
+    </div>
+  </details>
   <h2>Drills</h2>
   <p>
     Drills take an exercise through all twelve keys, with a piano and drums to
     play along with. When an exercise has drills, they're in a box right below
-    it. You'll find the first ones after Exercise 1, in the lesson “Building
-    block chords”.
+    it. These are the drills for the exercise above.
   </p>
   <p>
-    Pick a key, set the tempo with the minus and plus buttons, and choose the
-    number of repeats. Then press Play, wait for the count-in and play along,
-    following the cursor on the score. The first time you play a new key or
-    tempo, the audio can take half a minute to get ready.
+    Choose a key, a tempo and the number of repeats, then press Play. After
+    the count-in, play along, following the cursor on the score. The first
+    time you play a new key or tempo, the audio can take half a minute to get
+    ready.
   </p>
   <p>
-    To take over from the recorded piano, turn off Piano under Sound and play
-    along with the drums. To hear the piano without the drums, turn off
-    Backing.
+    Turn off Piano to play the part yourself over the drums, or turn off
+    Backing to hear the piano alone.
   </p>
   <p>
-    After a run of four repeats or more, the box asks you how it went.
-    Your answer marks the key as Done, In progress or Attempted, so you can
-    see which keys need more practice. Log in to save your progress:
-    otherwise, your answers are lost when you leave the page.
+    After a run of four repeats or more, the box asks you how it went. Your
+    answer marks the key as Done, In progress or Attempted. Log in to save
+    your progress: it counts for lesson 1 too.
   </p>
+  <ul class="try-it" aria-label="Try the drills">
+    <li><button type="button" data-try=".drills-keys">Choose a key</button></li>
+    <li><button type="button" data-try=".drills-tempo">Change the tempo</button></li>
+    <li><button type="button" data-try=".drills-repeats">Choose the repeats</button></li>
+    <li><button type="button" data-try=".drills-play">Play along</button></li>
+    <li><button type="button" data-try=".drills [data-stem=piano]">Turn off the piano</button></li>
+    <li><button type="button" data-try=".drills [data-stem=backing]">Turn off the drums</button></li>
+    <li><button type="button" data-try=".drills-assess, .drills-play">Say how it went</button></li>
+  </ul>
+  {% set exercise = exercises[0] %}
+  {% include "block-chords/signin-alert.njk" %}
+  {% include "block-chords/drills-box.njk" %}
   <h2>Notes</h2>
   <p>
     Notes are the blue boxes set apart from the main explanation, like this
@@ -102,11 +144,4 @@ description: >-
     Each word is marked as it's spoken, and the examples play when the reading
     gets to them. Once it has started, click any paragraph or example to jump
     to it.
-  </p>
-  <h2>Keeping track of your lessons</h2>
-  <p>
-    Course contents lists every lesson: beside the page on a wide screen, and
-    folded above it on a smaller one. Click the circle next to a lesson to mark it as
-    completed, and click it again to clear it. The circles are remembered in
-    this browser only.
   </p>

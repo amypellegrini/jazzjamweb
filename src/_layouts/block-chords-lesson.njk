@@ -248,6 +248,41 @@
 
 {% include "block-chords/drills.css" %}
 
+      /* "Try it": prompts that lead to the controls of the box below (/assets/js/try-it.mjs). */
+      .try-it {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1.25rem 0;
+        padding: 0;
+        list-style: none;
+      }
+      .try-it button {
+        min-height: 44px;
+        padding: 0.4rem 0.9rem;
+        border: 1px solid #2563eb;
+        border-radius: 8px;
+        background: #fff;
+        color: #2563eb;
+        font:
+          600 0.95rem system-ui,
+          -apple-system,
+          sans-serif;
+        cursor: pointer;
+      }
+      .try-it button:hover {
+        background: #eff6ff;
+      }
+      .try-it button:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      article .is-pointed {
+        outline: 3px solid #2563eb;
+        outline-offset: 4px;
+        border-radius: 8px;
+      }
+
       /* Read-along mode */
       .score {
         position: relative;
@@ -380,7 +415,7 @@
       <div class="course-main">
       <p class="course-eyebrow">
         <a href="/courses/block-chords/">Piano Block Chords</a> ·
-        {% if lesson %}Part {{ current.part }} · Lesson {{ lesson }}{% else %}Introduction{% endif %}
+        {% if lesson %}Part {{ current.part }} · Lesson {{ lesson }}{% else %}Intro{% endif %}
       </p>
       <article
         data-narration="/assets/courses/block-chords/narration/{{ current.slug }}/"
@@ -412,7 +447,7 @@
           >
           {% elif lesson == 1 %}{% set intro = collections.blockChordsIntro[0] %}
           <a rel="prev" href="{{ intro.url }}"
-            ><span class="lesson-nav-step">← Introduction</span
+            ><span class="lesson-nav-step">← Intro</span
             ><span class="lesson-nav-title">{{ intro.data.title }}</span></a
           >
           {% endif %}{% if lesson < lessons.length %}{% set next = lessons[lesson] %}
@@ -433,6 +468,7 @@
     {% include "block-chords/footer.njk" %}
     <button id="listen" type="button" hidden>▶ Listen</button>
     <script type="module" src="/assets/js/drills/drills-box.mjs"></script>
+    {% if not lesson %}<script type="module" src="/assets/js/try-it.mjs"></script>{% endif %}
 
     <script>
       // Read-along: narrates the lesson (pre-recorded with Kokoro TTS per lesson, see
@@ -465,8 +501,9 @@
 
         // Number the examples in page order so each one can be referred to as "Example N".
         // Exercises are not examples: they keep their own count, "Exercise N", on their label.
-        // The course's introduction has no place in either count: its example goes unnumbered.
-        if ("exampleStart" in article.dataset) [...article.querySelectorAll("figure")]
+        // The course's introduction has no place in either count: what it shows goes unnumbered.
+        const numbered = "exampleStart" in article.dataset;
+        if (numbered) [...article.querySelectorAll("figure")]
           .filter((fig) => !fig.closest(".exercise"))
           .forEach((fig, i) => {
             const title = document.createElement("div");
@@ -474,7 +511,7 @@
             title.textContent = `Example ${exampleStart + i + 1}`;
             fig.prepend(title);
           });
-        article.querySelectorAll(".exercise-label").forEach((label, i) => {
+        if (numbered) article.querySelectorAll(".exercise-label").forEach((label, i) => {
           label.textContent = `Exercise ${exerciseStart + i + 1}`;
         });
 

@@ -45,9 +45,15 @@ const catalogued = course.exercises.map(({ id, number, title, lesson }) => ({ id
 // Pages of the course that are not lessons: its landing page and its introduction.
 const NOT_LESSONS = ["index.html", "how-to-use-this-course.html"];
 
-test("the pages that are not lessons hold no exercise", () => {
-  for (const file of NOT_LESSONS)
-    assert.doesNotMatch(readFileSync(path.join(courseDir, file), "utf8"), /class="exercise"/, file);
+test("the pages that are not lessons add no exercise: any they show is a lesson's own", () => {
+  const catalogue = new Set(course.exercises.map((exercise) => exercise.id));
+  for (const file of NOT_LESSONS) {
+    const html = readFileSync(path.join(courseDir, file), "utf8");
+    for (const [box] of html.matchAll(/<details class="exercise">[\s\S]*?<\/details>/g)) {
+      const score = box.match(/src="\/assets\/articles\/block-chords\/([^"]+)\.svg"/)[1];
+      assert.ok(catalogue.has(`block-chords/${score}`), `${file}: ${score}`);
+    }
+  }
 });
 
 test("every lesson page of the course is a listed lesson, so none of its exercises go unchecked", () => {

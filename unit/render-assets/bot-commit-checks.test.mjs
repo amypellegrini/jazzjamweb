@@ -6,10 +6,11 @@ import yaml from "js-yaml";
 
 // Render Assets commits back to the branch with GITHUB_TOKEN as github-actions[bot]. GitHub holds
 // the pull_request runs such a push would start as action_required until a person approves them
-// (amypellegrini/jazzjamweb#168). So the bot's commit skips them ([skip ci]), and Render Assets
-// starts CI, Registry guard and Shared Content on its own commit by workflow_dispatch: the one
-// GITHUB_TOKEN event that does start a workflow, with no approval. The dispatched runs report on
-// the branch head, which is the PR's head commit, so they are the PR's checks.
+// (amypellegrini/jazzjamweb#168). So Render Assets also starts CI, Registry guard and Shared
+// Content on its own commit by workflow_dispatch: the one GITHUB_TOKEN event that does start a
+// workflow, with no approval. The dispatched runs report on the branch head, which is the PR's
+// head commit, so they are the PR's checks. The held runs may still show beside them; nothing
+// requires them (no branch protection).
 const root = path.join(import.meta.dirname, "../..");
 const workflow = (name) => yaml.load(readFileSync(path.join(root, ".github/workflows", name), "utf8"));
 const render = workflow("render-assets.yml");
@@ -32,8 +33,12 @@ test("Render Assets may dispatch workflows and look up the branch's pull request
   assert.equal(render.permissions["pull-requests"], "read");
 });
 
-test("the bot's commit skips the pull_request runs GitHub would hold for approval", () => {
-  assert.match(commitStep.run, /commit -m "chore\(assets\): render sheet music and narration \[skip ci\]"/);
+test("the bot's commit carries no instruction to skip workflow runs", () => {
+  // The repo squash-merges with the commit messages in the body, so a skip instruction here would
+  // reach main's squash commit and skip Deploy, Registry guard and Shared Content there.
+  assert.match(commitStep.run, /commit -m "chore\(assets\): render sheet music and narration"/);
+  for (const marker of ["[skip ci]", "[ci skip]", "[no ci]", "[skip actions]", "[actions skip]", "skip-checks: true"])
+    assert.ok(!commitStep.run.toLowerCase().includes(marker), `the bot's commit message carries ${marker}`);
 });
 
 test("the commit step says whether it pushed", () => {

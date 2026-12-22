@@ -47,5 +47,23 @@
         "description": "Open in MuseScore, Dorico, Finale"
       }
     ]
+  },
+  "web": {
+    "plans": [
+      {
+        "id": "lifetime",
+        "name": "Lifetime",
+        "price": "$39.99",
+        "period": "one-time purchase",
+        "includes": "The whole Block Chords course and its drills, including parts released later"
+      },
+      {
+        "id": "monthly",
+        "name": "Monthly subscription",
+        "price": "$4.99",
+        "period": "per month",
+        "includes": "Includes future access to any new courses and drills as they become available"
+      }
+    ]
   }
 }

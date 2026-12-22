@@ -35,7 +35,7 @@ the figures:
   passing chords of Examples 40, 52, 53 and 59 stay highlighted on their own, with no target.
 
 Agent-drafted, not the owner's wording: a lesson that explains a chromatic approach shows it once
-in the whole scale, approach and target highlighted (Examples 38, 56 and 58), and a clarification
+in the whole scale, approach and target highlighted (Examples 38, 56, 58 and 65), and a clarification
 that adds no new content goes in a Note (`<aside class="note">`), with its detail figure if it has
 one.
 
@@ -52,7 +52,8 @@ text explains, colour nothing.
   no passing-tone default.
 - A chromatic approach is lit with the chord it approaches (the second editorial rule): C♯m7 and
   Dm7, D♭6/A♭ and C6/G in Lesson 6; C♯m7/E and Dm7/F, C♯m7/B and Dm7/C in Lesson 11; F♯7/E and
-  G7/F, A♭7/C and G7/B in Lesson 16.
+  G7/F, A♭7/C and G7/B in Lesson 16; and in Lesson 21 every ascending pair of the 2 5 1: C♯m7/E
+  and Dm7/F, C♯m7/B and Dm7/C, F♯7/E and G7/F, G♯m7 and Am7, B6 and C6.
 - A caption bolds, with `<strong class="explained">`, the coloured chords it already names, and
   nothing else. It never adds words to say what is coloured.
 - `unit/sheet-music/figure-colours.test.mjs` lists every coloured block of every figure, and
@@ -90,6 +91,22 @@ confirmed the wording.
   Dm7 for the D Dorian group of 7, G7 for the G Mixolydian group of 7. It is printed plain (G7, not
   G7/F), whichever inversion opens the bar, and on every bar: a figure of two bars prints it twice.
   When the block on the first beat is itself highlighted, its own symbol takes that slot.
+- A progression has a governing chord for each bar. Part 4's line is a bar a chord, so its
+  full-scale figures (Examples 61, 63, 64 and 65) print Dm7, G7 and C6 on the first beat of their
+  bars, and C6 again on the last bar, which holds the top C, as the last bar of Part 1's scales
+  does. In `scripts/sheet-music/block-chords.py` that is `p_scale`, which applies `scale_lit` bar
+  by bar.
+- Part 4 colours only Example 65. Lesson 21 is about "the chromatic passing tones for each scale",
+  so its example highlights and names each chromatic approach with its target. Lessons 18 to 20
+  name no chord beyond Dm7, G7 and C6, so Examples 61, 63 and 64 stay plain black and print only
+  each bar's chord, as the owner ruled for Part 4 on 18-12-2026 (amypellegrini/jazzjamweb#104:
+  "plain black", naming "only Dm7, G7 and C6"; lessons 19 to 21 "don't explain each passing
+  chord, because Parts 1 to 3 already do"). Example 65's caption keeps the owner's wording, which
+  names no chord, so it bolds none.
+- Part 4's slash-chord ruling (a score that notates a slash chord marks every inverted block with
+  its slash chord) holds for every symbol a full-scale figure prints: C♯m7/E, Dm7/F, F♯7/E, G7/F.
+  It does not ask a full-scale figure to name the blocks it leaves black
+  (`unit/sheet-music/slash-chords.test.mjs`).
 - A chromatic approach is found by its notes: a block whose every note sits the same half step
   from the next block's (C♯m7/E → Dm7/F). That is what the guard pairs.
 - In `scripts/sheet-music/block-chords.py` a full-scale figure is built with `scale_lit`, or wrapped
@@ -98,7 +115,9 @@ confirmed the wording.
 - The rule does not reach:
   - detail figures, which set the chords a paragraph spells out side by side, each one named;
   - exercises, and the figures of one chord (the build-up of a block, a block in each of its
-    positions), which name only their opening chord;
+    positions), which name only their opening chord. Part 4's exercises play three chords, so
+    they name each bar's chord (Dm7, G7, C6) and nothing else; two of them are also shown in the
+    lesson as Examples 60 and 62, unchanged;
   - the two charts of the diatonic seventh chords of C major (Examples 31 and 50): seven different
     chords, none governing the bar, whose names are what the figure shows;
   - a mode or a group of 7 set out as note heads (Examples 23, 26, 30, 42, 45 and 49): no stems
@@ -110,7 +129,10 @@ Source: sign-off of amypellegrini/jazzjamweb#92, 21-12-2026, on Examples 56 and 
 harmony chord symbol should be present (G7 displayed once at the beginning of the bar)"; "Both the
 approach and the target harmony should be notated and highlighted"), the rule's wording confirmed
 by the owner and applied course-wide; scoped to chromatic approaches by the owner's rulings of
-21-12-2026 after the code review at `baf713f`, quoted above. It replaces the rule of the same day's earlier sign-off, "Name
+21-12-2026 after the code review at `baf713f`, quoted above; applied to the figures of Part 4 by
+the owner's decision of 22-12-2026 on the same issue (asked whether the rule also applies to them:
+"Yes, in #163"). Part 4 merged while this rule was in review, with example numbers two lower than
+they are now (Examples 60 to 65 were 58 to 63). It replaces the rule of the same day's earlier sign-off, "Name
 only the highlighted chords on a full scale" ("For all examples showing the full scale, only add the
 chord symbols for notes being highlighted"). Guards: `unit/sheet-music/full-scale-symbols.test.mjs`,
 which holds every figure to the rule unless it is listed there with its reason, and "describes only

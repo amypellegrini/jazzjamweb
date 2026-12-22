@@ -27,6 +27,12 @@ not define a separate column set.
 
 ## Article assets and cloud sessions
 
+The block chords article is retired: the course replaced it. Its source stays in the repo,
+because the narration and the jazzjam-videos pipeline read it, but `.eleventy.js` leaves it out
+of the build. Its URL redirects (301) to the course from `worker/redirects.mjs`, which the
+Worker and the dev server both use. The course still embeds its examples from
+`src/assets/articles/block-chords/`.
+
 Articles live in `src/articles/<slug>/index.html`. Their notated examples and narration are
 GENERATED — edit the sources, never the outputs:
 
@@ -65,3 +71,9 @@ byte as they are. A generator change renders every lesson's out-of-date examples
 (`.mss`) change, every lesson's examples; a keyboard script change, every lesson's keyboards; a
 narration script change, every lesson's narration. A run by hand takes `lessons` (slugs, or `all`)
 and renders those lessons in full. An example only the article shows is never rendered.
+
+## Course and article content
+
+Course and article content (text, captions, alt text and the sheet music's highlighting) must
+follow [the course content style guide](docs/course-style-guide.md). It collects the owner's
+rulings, each with its source; add a new ruling there, not here.

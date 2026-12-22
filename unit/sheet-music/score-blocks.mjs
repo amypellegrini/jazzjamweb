@@ -42,10 +42,12 @@ export function blocks(xml) {
   return out;
 }
 
-// The rule itself: what is wrong with each block of a score, if anything.
-export function misnamed(xml) {
+// The rule itself: what is wrong with each block of a score, if anything. `unnamed: false` reads
+// only the blocks that carry a symbol, for a full-scale figure, which names only its coloured blocks.
+export function misnamed(xml, { unnamed = true } = {}) {
   if (!/<bass>/.test(xml)) return []; // no slash chord in this score: the ruling does not apply
   return blocks(xml)
+    .filter(({ named }) => named || unnamed)
     .filter(({ symbol, named, lowest }) =>
       named ? (lowest === symbol.root ? symbol.bass : symbol.bass !== lowest) : lowest !== symbol.root,
     )

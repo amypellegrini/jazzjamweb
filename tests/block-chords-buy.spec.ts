@@ -158,12 +158,37 @@ test.describe("Buying the Block Chords course", () => {
     ).toBeVisible();
   });
 
+  // The plans' own words come from shared data. What the page adds under "Good to know" is
+  // the terms that hold for any one-off purchase or subscription (decided 22-12-2026), so it
+  // names no plan and no price.
+  test("says which payments the 14-day refund covers", async ({ page }) => {
+    const refunds = page.locator(".buy-details li").filter({ hasText: "Refunds." });
+    await expect(refunds).toContainText(
+      "within 14 days of a one-off purchase, or of the first payment of a subscription"
+    );
+    await expect(refunds).toContainText("Renewal payments are not refunded");
+  });
+
+  test("says a subscription renews until cancelled and how long access lasts", async ({
+    page,
+  }) => {
+    const item = page.locator(".buy-details li").filter({ hasText: "Subscriptions." });
+    await expect(item).toContainText("renews automatically each month until you cancel");
+    await expect(item).toContainText(
+      "you keep access until the end of the period you have paid for"
+    );
+    await expect(item.getByRole("link", { name: "Terms of Service" })).toHaveAttribute(
+      "href",
+      "/terms-of-service/"
+    );
+  });
+
   test("links to the terms, the refund policy and the privacy policy", async ({
     page,
   }) => {
     const main = page.locator("main");
     await expect(
-      main.getByRole("link", { name: "Terms of Service" })
+      main.getByRole("link", { name: "Terms of Service" }).last()
     ).toHaveAttribute("href", "/terms-of-service/");
     await expect(
       main.getByRole("link", { name: "Refund Policy" })

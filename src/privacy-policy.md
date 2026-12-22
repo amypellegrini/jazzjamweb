@@ -5,7 +5,7 @@ title: Privacy Policy
 
 # Privacy Policy for Jazz Jam Studio
 
-Last Updated: December 21, 2026
+Last Updated: December 22, 2026
 
 ## Introduction
 
@@ -74,7 +74,7 @@ The Website sells access to paid course content. Buying is optional, and you nee
 
 Our order process is conducted by our online reseller Paddle.com ("Paddle"). Paddle is the merchant of record for every order placed on the Website: you buy from Paddle, and Paddle takes your payment.
 
-At checkout, Paddle collects and processes your payment details, such as your card number, together with the other details it needs to complete the sale, work out tax, send your receipt, and prevent fraud, such as your email address and your country or billing address. Paddle handles this data under its own privacy policy and is responsible for it.
+At checkout, Paddle collects and processes your payment details, such as your card number, together with the other details it needs to complete the sale, work out tax, send your receipt, and prevent fraud, such as your email address and your country or billing address. If you buy a subscription, Paddle keeps your payment method so that it can charge each renewal until you cancel. Paddle handles this data under its own privacy policy and is responsible for it.
 
 We never receive or store your card details.
 
@@ -82,13 +82,13 @@ We never receive or store your card details.
 
 The Website uses RevenueCat, a purchase-management service, to keep track of what each account has bought. When you start a purchase, we pass RevenueCat your jazzjam.app account identifier and your account's email address, so that the purchase belongs to your account and Paddle can send your receipt to the right address.
 
-After that, RevenueCat tells us about the purchase: what you bought, when, and whether it was refunded or cancelled, together with your account identifier. That record does not include your card details.
+After that, RevenueCat tells us about the purchase: what you bought, when, whether a subscription renewed, and whether it was refunded or cancelled, together with your account identifier. That record does not include your card details.
 
 ### How We Use Purchase Data
 
 We use purchase data only to:
 
-- Give your account access to what you bought, and take that access away after a refund
+- Give your account access to what you bought, and take that access away after a refund or when a subscription ends
 - Answer your questions about a purchase, and pass a refund request to Paddle
 - Meet our legal and accounting obligations
 

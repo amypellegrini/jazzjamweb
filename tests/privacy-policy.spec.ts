@@ -123,7 +123,7 @@ test.describe("Privacy Policy", () => {
 
   test("shows when the policy was last updated", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 21, 2026"
+      "Last Updated: December 22, 2026"
     );
   });
 
@@ -352,7 +352,21 @@ test.describe("Privacy Policy", () => {
       "your jazzjam.app account identifier and your account's email address"
     );
     await expect(body).toContainText(
-      "what you bought, when, and whether it was refunded or cancelled"
+      "what you bought, when, whether a subscription renewed, and whether it was refunded or cancelled"
+    );
+  });
+
+  // The monthly subscription (decided 22-12-2026) is charged again at each renewal, so Paddle
+  // keeps the payment method, and access ends with the subscription as well as on a refund.
+  test("discloses that Paddle keeps the payment method to charge subscription renewals", async ({
+    page,
+  }) => {
+    const body = page.locator("body");
+    await expect(body).toContainText(
+      "If you buy a subscription, Paddle keeps your payment method so that it can charge each renewal until you cancel"
+    );
+    await expect(body).toContainText(
+      "take that access away after a refund or when a subscription ends"
     );
   });
 

@@ -141,12 +141,14 @@ test.describe("Block chords course chapter covers", () => {
       });
 
       test("fits a phone without sideways scrolling", async ({ page }) => {
-        await page.setViewportSize({ width: 375, height: 812 });
-        await page.goto(coverOf(part.number));
-        const overflows = await page.evaluate(
-          () => document.documentElement.scrollWidth > window.innerWidth,
-        );
-        expect(overflows).toBe(false);
+        for (const width of [320, 375]) {
+          await page.setViewportSize({ width, height: 812 });
+          await page.goto(coverOf(part.number));
+          const overflows = await page.evaluate(
+            () => document.documentElement.scrollWidth > window.innerWidth,
+          );
+          expect(overflows, `at ${width}px`).toBe(false);
+        }
         await expect(page.locator("main.part-cover").getByRole("link", { name: "Start", exact: true })).toBeVisible();
       });
     });

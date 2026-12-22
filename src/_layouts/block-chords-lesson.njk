@@ -335,7 +335,9 @@
       }
       .lesson-nav-steps a {
         flex: 1 1 0;
+        min-width: 0;
         max-width: 50%;
+        overflow-wrap: anywhere; /* a long word (a part's title) breaks rather than widen a phone's page */
         padding: 0.75rem 1rem;
         border: 1px solid #d1d5db;
         border-radius: 8px;

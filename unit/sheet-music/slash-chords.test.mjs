@@ -12,7 +12,14 @@ import { misnamed } from "./score-blocks.mjs";
 // block without one sounds under the last symbol written, so it must be that chord in root
 // position: an inverted block left unnamed is as wrong as a misnamed one (QA gap S10, 17-12-2026).
 const dir = path.join(import.meta.dirname, "../../src/assets/articles/block-chords");
-const part4 = readdirSync(dir).filter((f) => f.endsWith(".musicxml") && f.includes("progression-"));
+// Part 5's figure of the descending approach to C6 over G follows the later full-scale rule instead
+// (owner, 21-12-2026): each bar's governing chord, then only the highlighted approach and its
+// target, named D flat 6 over A flat and C6 over G as the owner named them in Lesson 6. Its other
+// blocks are left unnamed on purpose; unit/courses/part5-scores.test.mjs pins its symbols.
+const FULL_SCALE_RULE = new Set(["progression-descending-two-five-one.musicxml"]);
+const part4 = readdirSync(dir).filter(
+  (f) => f.endsWith(".musicxml") && f.includes("progression-") && !FULL_SCALE_RULE.has(f),
+);
 
 // The rule on hand-made scores, so it is known to catch what it is for.
 const score = (...measures) =>

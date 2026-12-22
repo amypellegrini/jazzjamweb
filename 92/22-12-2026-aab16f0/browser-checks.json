@@ -1,0 +1,758 @@
+{
+ "lessons": [
+  {
+   "blocks": 3,
+   "manifestLen": 3,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 3",
+     "src": "/assets/articles/block-chords/sixth-diminished-scale.mp3",
+     "caption": "The C sixth-diminished scale: C6 on the beat, passing tones in between.",
+     "alt": "The C sixth-diminished scale in eighth notes: C, D, E, F, G, A flat, A, B, then C; D, F, A flat and B are the passing tones",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 4",
+     "src": "/assets/articles/block-chords/scale-chord-tones.mp3",
+     "caption": "The scale in the left hand, C6 in the right hand on the chord tones only.",
+     "alt": "The sixth-diminished scale ascending in eighth notes in the left hand, with the right hand adding C6 blocks on C, E, G and A and resting on the passing tones, ending on C6",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The C bebop scale ascending and descending in eighth notes in the left hand, with C6 blocks in the right hand on C, E, G and A and rests on the passing tones"
+    }
+   ],
+   "listen": true,
+   "slug": "sixth-diminished-scale",
+   "errors": []
+  },
+  {
+   "blocks": 4,
+   "manifestLen": 4,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 1",
+     "src": "/assets/articles/block-chords/basic-shape.mp3",
+     "caption": "Building the block on C: the melody, then three chord tones beneath it, then the melody doubled in the left hand.",
+     "alt": "Building a block chord on C in three steps: the melody note alone, then with three chord tones beneath it, then with the melody doubled an octave lower in the left hand",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 2",
+     "src": "/assets/articles/block-chords/basic-shape-from-below.mp3",
+     "caption": "The same block from below: the root in the left hand, then three chord tones above it, then the melody doubled on top.",
+     "alt": "Building the same block chord on C from the lowest note: the root alone in the left hand, then with three chord tones stacked above it, then with the melody doubled an octave higher on top",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "The C6 block in every position, ascending and descending.",
+     "alt": "The C6 block chord with the melody on C, E, G, A and the top C, then descending to C, one per beat"
+    }
+   ],
+   "listen": true,
+   "slug": "building-block-chords",
+   "errors": []
+  },
+  {
+   "blocks": 11,
+   "manifestLen": 11,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 9",
+     "src": "/assets/articles/block-chords/detail-rootless.mp3",
+     "caption": "Cmaj9 (C–E–G–B–D), then without its root: E–G–B–D.",
+     "alt": "Cmaj9, C E G B D, then the same chord without its root, E G B D",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 10",
+     "src": "/assets/articles/block-chords/rootless-major-ninth.mp3",
+     "caption": "C6 on the chord tones, rootless Cmaj9 on D and B.",
+     "alt": "A C major melody from C to C harmonised with C6 on chord tones and rootless C major ninth on D and B",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 11",
+     "src": "/assets/articles/block-chords/detail-g7-maj9.mp3",
+     "caption": "Rootless Cmaj9 (E–G–B–D) and G7 (F–G–B–D–F): both stacked thirds, sharing G, B and D.",
+     "alt": "The rootless C major ninth, E G B D, next to G7, F G B D F",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 12",
+     "src": "/assets/articles/block-chords/dominant-seventh.mp3",
+     "caption": "The full scale: C6, rootless Cmaj9, G7 on the fourth degree, and G7♭9 on A♭.",
+     "alt": "A C bebop scale from C to C harmonised with C6, rootless C major ninth, G7 and G seven flat nine block chords",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The C bebop scale ascending and descending in eighth-note block chords, with C6, rootless C major ninth, G7 and G seven flat nine"
+    }
+   ],
+   "listen": true,
+   "slug": "diatonic-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 6,
+   "manifestLen": 6,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 5",
+     "src": "/assets/articles/block-chords/detail-c6-bdim7.mp3",
+     "caption": "C6 (C–E–G–A) and G7♭9 (D–F–A♭–B), voiced from D so each note sits a step from a note of C6. Between them, every note of the scale.",
+     "alt": "A C6 chord, C E G A, next to a rootless G7 flat 9 chord voiced from D: D F A flat B; then the scale in eighth notes, each note belonging to one of the two chords",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 6",
+     "src": "/assets/articles/block-chords/diminished.mp3",
+     "caption": "C6 and G7♭9 alternating on the ascending scale.",
+     "alt": "C6 and rootless G7 flat 9 block chords alternating on the ascending C scale",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 7",
+     "src": "/assets/articles/block-chords/detail-g7b9-c6.mp3",
+     "caption": "G7♭9 (D–F–A♭–B over G) resolving to C6: the B°7 notes over a G bass.",
+     "alt": "G7 flat 9, with D F A flat B in the right hand over a G bass, resolving to C6, C E G A over a C bass",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 8",
+     "src": "/assets/articles/block-chords/detail-dim-names.mp3",
+     "caption": "The same four notes, named from each one in turn, ascending from D: D°7, F°7, A♭°7 and B°7.",
+     "alt": "The same four notes stacked from each of them in turn, ascending from D: D diminished seventh, F diminished seventh, A flat diminished seventh and B diminished seventh",
+     "svgInlined": true,
+     "inNote": true
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The C bebop scale ascending and descending in eighth-note block chords, alternating C6 and G seven flat nine"
+    }
+   ],
+   "listen": true,
+   "slug": "diminished-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 4,
+   "manifestLen": 4,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 13",
+     "src": "/assets/articles/block-chords/detail-chromatic-up.mp3",
+     "caption": "G♯m7 (B–D♯–F♯–G♯) ascending to Am7 (C–E–G–A); B6 (D♯–F♯–G♯–B) ascending to C6 (E–G–A–C).",
+     "alt": "G sharp minor seventh, B D sharp F sharp G sharp, ascending a half step to A minor seventh, C E G A; then B6, D sharp F sharp G sharp B, ascending to C6, E G A C",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 14",
+     "src": "/assets/articles/block-chords/chromatic.mp3",
+     "caption": "G♯m7 approaching Am7, and B6 approaching C6, each from a half step below.",
+     "alt": "A C bebop scale where G sharp is harmonised as G sharp minor seventh approaching A minor seventh, and B as B6 approaching C6",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 15",
+     "src": "/assets/articles/block-chords/detail-chromatic-down.mp3",
+     "caption": "B♭m7/A♭ (B♭–D♭–F–A♭) descending to Am7/G (A–C–E–G); B♭m7/F (A♭–B♭–D♭–F) descending to Am7/E (G–A–C–E).",
+     "alt": "B flat minor seventh over A flat, B flat D flat F A flat, descending a half step to A minor seventh over G, A C E G; then B flat minor seventh over F, A flat B flat D flat F, descending to A minor seventh over E, G A C E",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 16",
+     "src": "/assets/articles/block-chords/chromatic-descending.mp3",
+     "caption": "Descending: B♭m7/A♭ approaching Am7/G, and B♭m7/F approaching Am7/E, each from a half step above.",
+     "alt": "The C bebop scale descending, with A flat harmonised as B flat minor seventh over A flat approaching A minor seventh over G, and F as B flat minor seventh over F approaching A minor seventh over E, each from a half step above",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The C bebop scale ascending and descending in eighth-note block chords, with chromatic approach chords from below ascending and from above descending"
+    }
+   ],
+   "listen": true,
+   "slug": "chromatic-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 6,
+   "manifestLen": 6,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 17",
+     "src": "/assets/articles/block-chords/detail-two-five-one-voicings.mp3",
+     "caption": "G7 on D (D–F–G–B–D) and on F (F–G–B–D–F); Dm7 on A (A–C–D–F–A); G7 on B (B–D–F–G–B).",
+     "alt": "In ascending order: G7 blocks with D and F on top, D F G B D and F G B D F, the Dm7 block with A on top, A C D F A, and the G7 block with B on top, B D F G B",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 18",
+     "src": "/assets/articles/block-chords/detail-two-five-one-cadence.mp3",
+     "caption": "A, B and C as Dm7, G7 and C6: a 2 5 1 into the top of the scale.",
+     "alt": "Dm7 with A on top, G7 with B on top, then C6 with C on top",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 19",
+     "src": "/assets/articles/block-chords/detail-two-five-one-chromatic.mp3",
+     "caption": "C♯m7 (G♯–E–C♯–B) ascending a half step to Dm7 (A–F–D–C).",
+     "alt": "C sharp minor seventh with G sharp on top, G sharp E C sharp B, ascending a half step to Dm7 with A on top, A F D C",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 20",
+     "src": "/assets/articles/block-chords/two-five-one.mp3",
+     "caption": "C6 on C, E and G; G7 on D, F and B; C♯m7 on G♯; Dm7 on A.",
+     "alt": "A C bebop scale harmonised with C6 on the chord tones, G7 on D, F and B, C sharp minor seventh on G sharp, and Dm7 on A",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 21",
+     "src": "/assets/articles/block-chords/two-five-one-descending.mp3",
+     "caption": "Descending: C6 on C and E; C6/G on G; G7 on B, F and D; Dm7 on A; D♭6/A♭ on A♭.",
+     "alt": "The C bebop scale descending from the top C, with C6 on C and E, C6 over G on G, G7 on B, F and D, Dm7 on A, and D flat 6 over A flat on A flat",
+     "svgInlined": true,
+     "inNote": false,
+     "play": {
+      "duration": 8.28075,
+      "currentTime": 1.460041,
+      "error": null
+     }
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The C bebop scale ascending and descending in eighth-note block chords, with C6, G7, G seven flat nine and D minor seventh"
+    }
+   ],
+   "listen": true,
+   "slug": "two-five-one-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 5,
+   "manifestLen": 5,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 23",
+     "src": "/assets/articles/block-chords/m7-dorian.mp3",
+     "caption": "The D Dorian mode: D, E, F, G, A, B and C.",
+     "alt": "The D Dorian mode as note heads, ascending from D above middle C: D, E, F, G, A, B and C",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 24",
+     "src": "/assets/articles/block-chords/m7-group-of-7.mp3",
+     "caption": "The D Dorian group of 7, ascending and descending: Dm7 on the beat, passing tones in between.",
+     "alt": "The D Dorian group of 7 in eighth notes: D, E, F, G, A, B, C ascending, then C, B, A, G, F, E, D descending; E, G and B are the passing tones",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 25",
+     "src": "/assets/articles/block-chords/m7-group-chord-tones.mp3",
+     "caption": "The D Dorian group of 7 in the left hand, with Dm7 in the right hand on chord tones only.",
+     "alt": "The D Dorian group of 7 ascending in eighth notes in the left hand, with the right hand adding D minor seventh blocks on D, F, A and C and resting on the passing tones",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Dorian group of 7 ascending and descending in eighth notes",
+     "alt": "The D Dorian group of 7 ascending and descending in eighth notes in the left hand, with D minor seventh blocks in the right hand on D, F, A and C and rests on the passing tones"
+    }
+   ],
+   "listen": true,
+   "slug": "minor-seventh-group-of-7",
+   "errors": []
+  },
+  {
+   "blocks": 3,
+   "manifestLen": 3,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 22",
+     "src": "/assets/articles/block-chords/detail-m7-block.mp3",
+     "caption": "The Dm7 block chord: D–F–A–C–D, with the D doubled an octave lower.",
+     "alt": "The D minor seventh block chord as a whole note, from the bottom: D, F, A, C and D, the melody D on top doubled an octave lower",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "The Dm7 block in every position, ascending and descending.",
+     "alt": "The D minor seventh block chord in all positions"
+    }
+   ],
+   "listen": true,
+   "slug": "minor-seventh-block-chords",
+   "errors": []
+  },
+  {
+   "blocks": 7,
+   "manifestLen": 7,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 26",
+     "src": "/assets/articles/block-chords/m7-group-tones.mp3",
+     "caption": "The D Dorian group of 7: the chord tones D, F, A and C and the passing tones E, G and B.",
+     "alt": "The D Dorian group of 7 as note heads, D to C: the chord tones D, F, A and C and the passing tones E, G and B",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 27",
+     "src": "/assets/articles/block-chords/detail-m7-dominant-tonic.mp3",
+     "caption": "A7♭9 (E–G–B♭–C♯ over A) resolving to Dm7: the bass moves from the dominant, A, to the tonic, D.",
+     "alt": "A7 flat 9, E G B flat C sharp in the right hand over A in the bass, resolving to D minor seventh, F A C D over D: the bass moves from A to D, marked V and i",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 28",
+     "src": "/assets/articles/block-chords/detail-m7-ddim-dm7.mp3",
+     "caption": "D°7 moving to Dm7: D and F, shared by both chords, stay in place.",
+     "alt": "The D diminished seventh block, D F A flat B, next to the D minor seventh block it leads to, D F A C, with the shared notes D and F staying in place",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 29",
+     "src": "/assets/articles/block-chords/m7-diminished.mp3",
+     "caption": "Dm7 and the diminished chords alternating on the ascending group of 7.",
+     "alt": "D minor seventh and diminished block chords alternating on the ascending D Dorian group of 7: A7 flat 9 on E and G, D diminished seventh on B",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "D Dorian group of 7 ascending and descending in eighth notes.",
+     "alt": "The D Dorian group of 7 ascending and descending in eighth-note block chords, alternating D minor seventh with A seven flat nine on E and G and D diminished seventh on B"
+    }
+   ],
+   "listen": true,
+   "slug": "minor-seventh-diminished-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 10,
+   "manifestLen": 10,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 30",
+     "src": "/assets/articles/block-chords/m7-dorian-am7.mp3",
+     "caption": "The D Dorian mode, with Am7 (A–C–E–G) built on its fifth degree, A.",
+     "alt": "The D Dorian mode as note heads, D to C, numbered 1 to 7, with A minor seventh, A C E G, stacked on A, and a bracket from D to A marking the fifth between them",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 31",
+     "src": "/assets/articles/block-chords/m7-c-diatonic.mp3",
+     "caption": "The seventh chords of C major, one on each note of the scale, with Am7 on the sixth degree.",
+     "alt": "The diatonic seventh chords of C major as note heads, numbered 1 to 7: C major seventh, D minor seventh, E minor seventh, F major seventh, G seventh, A minor seventh, and B minor seven flat five, with a bracket from C to A",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 32",
+     "src": "/assets/articles/block-chords/detail-m7-dm7-am7.mp3",
+     "caption": "Dm7 (D–F–A–C) and Am7 (A–C–E–G): A and C are shared by both chords.",
+     "alt": "D minor seventh, D F A C, then A minor seventh, A C E G, as half notes, with A and C shared by both chords",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 33",
+     "src": "/assets/articles/block-chords/m7-group-am7.mp3",
+     "caption": "Am7 on E (E–G–A–C–E) and G (G–A–C–E–G).",
+     "alt": "The D Dorian group of 7 in eighth notes, marked Dm7 on the first beat: D minor seventh blocks on D, F, A and C; A minor seventh blocks on E and G, marked Am7/E and Am7/G; B skipped in the right hand, the left hand playing it alone",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 34",
+     "src": "/assets/articles/block-chords/m7-group-g7.mp3",
+     "caption": "The complete D Dorian group of 7 in block chords: Dm7, Am7 on E and G, and G7 on B.",
+     "alt": "The D Dorian group of 7 in eighth-note block chords, marked Dm7 on the first beat: D minor seventh on D, F, A and C; A minor seventh on E and G; and G seventh over B on B, marked G7/B",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The D Dorian group of 7 ascending and descending in eighth-note block chords, with D minor seventh, A minor seventh and G seventh"
+    }
+   ],
+   "listen": true,
+   "slug": "minor-seventh-diatonic-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 8,
+   "manifestLen": 8,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 35",
+     "src": "/assets/articles/block-chords/m7-group-half-steps.mp3",
+     "caption": "Ascending, E leads to F and B leads to C, each by a half step.",
+     "alt": "The ascending D Dorian group of 7 in eighth notes, D to C, with brackets under E to F and under B to C; E, G and B are the passing tones",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 36",
+     "src": "/assets/articles/block-chords/detail-m7-chromatic-e.mp3",
+     "caption": "C♯m7/E (E–G♯–B–C♯–E) ascending to Dm7/F (F–A–C–D–F).",
+     "alt": "C sharp minor seventh over E, G sharp B C sharp E, ascending a half step to D minor seventh over F, A C D F",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 37",
+     "src": "/assets/articles/block-chords/detail-m7-chromatic-b.mp3",
+     "caption": "C♯m7/B (B–C♯–E–G♯–B) ascending to Dm7/C (C–D–F–A–C).",
+     "alt": "C sharp minor seventh over B, C sharp E G sharp B, ascending to D minor seventh over C, D F A C",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 38",
+     "src": "/assets/articles/block-chords/m7-chromatic-ascending.mp3",
+     "caption": "The ascending D Dorian group of 7, with C♯m7/E on E approaching Dm7/F on F, and C♯m7/B on B approaching Dm7/C on C.",
+     "alt": "The D Dorian group of 7 ascending from D to C in eighth-note block chords, marked Dm7 on the first beat; on E, C sharp minor seventh over E approaching D minor seventh over F on F; on B, C sharp minor seventh over B approaching D minor seventh over C on C",
+     "svgInlined": true,
+     "inNote": false,
+     "play": {
+      "duration": 5.6685,
+      "currentTime": 1.459504,
+      "error": null
+     }
+    },
+    {
+     "title": "Example 39",
+     "src": "/assets/articles/block-chords/detail-m7-am7-g.mp3",
+     "caption": "Am7/G (G–A–C–E–G) ascending to Dm7/A (A–C–D–F–A).",
+     "alt": "A minor seventh over G, A C E G, ascending a whole step to D minor seventh over A, C D F A",
+     "svgInlined": true,
+     "inNote": true
+    },
+    {
+     "title": "Example 40",
+     "src": "/assets/articles/block-chords/m7-chromatic-up-down.mp3",
+     "caption": "The ascending and descending D Dorian group of 7 with diatonic and chromatic passing tones.",
+     "alt": "The D Dorian group of 7 ascending and descending in eighth-note block chords, each bar marked Dm7 on its first beat: ascending, C sharp minor seventh over E approaching D minor seventh over F, A minor seventh over G, and C sharp minor seventh over B approaching D minor seventh over C; descending, G seventh on B, marked G7/B, and A minor seventh on G and E, marked Am7/G and Am7/E",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The D Dorian group of 7 ascending and descending in eighth-note block chords, with chromatic approach chords from below ascending and diatonic voicings descending"
+    }
+   ],
+   "listen": true,
+   "slug": "minor-seventh-chromatic-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 4,
+   "manifestLen": 4,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 42",
+     "src": "/assets/articles/block-chords/dom7-mixolydian.mp3",
+     "caption": "The G Mixolydian mode: G, A, B, C, D, E and F.",
+     "alt": "The G Mixolydian mode as note heads, ascending from the G above middle C: G, A, B, C, D, E and F",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 43",
+     "src": "/assets/articles/block-chords/dom7-group-of-7.mp3",
+     "caption": "The G Mixolydian group of 7, ascending and descending: G7 on the beat, passing tones in between.",
+     "alt": "The G Mixolydian group of 7 in eighth notes: G, A, B, C, D, E, F ascending, then F, E, D, C, B, A, G descending; A, C and E are the passing tones",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 44",
+     "src": "/assets/articles/block-chords/dom7-group-chord-tones.mp3",
+     "caption": "The G Mixolydian group of 7 in the left hand, with G7 in the right hand on chord tones only.",
+     "alt": "The G Mixolydian group of 7 ascending in eighth notes in the left hand, with the right hand adding G seventh blocks on G, B, D and F and resting on the passing tones",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Mixolydian group of 7 ascending and descending in eighth notes",
+     "alt": "The G Mixolydian group of 7 ascending and descending in eighth notes in the left hand, with G seventh blocks in the right hand on G, B, D and F and rests on the passing tones"
+    }
+   ],
+   "listen": true,
+   "slug": "dominant-seventh-group-of-7",
+   "errors": []
+  },
+  {
+   "blocks": 2,
+   "manifestLen": 2,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 41",
+     "src": "/assets/articles/block-chords/detail-dom7-block.mp3",
+     "caption": "The G7 block chord: G–B–D–F–G, with the G doubled an octave lower.",
+     "alt": "The G seventh block chord as a whole note, from the bottom: G, B, D, F and G, the melody G on top doubled an octave lower",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "The G7 block in every position, ascending and descending.",
+     "alt": "The G seventh block chord in all positions"
+    }
+   ],
+   "listen": true,
+   "slug": "dominant-seventh-block-chords",
+   "errors": []
+  },
+  {
+   "blocks": 6,
+   "manifestLen": 6,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 45",
+     "src": "/assets/articles/block-chords/dom7-group-tones.mp3",
+     "caption": "The G Mixolydian group of 7: the chord tones G, B, D and F and the passing tones A, C and E.",
+     "alt": "The G Mixolydian group of 7 as note heads, G to F: the chord tones G, B, D and F and the passing tones A, C and E",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 46",
+     "src": "/assets/articles/block-chords/detail-dom7-dominant.mp3",
+     "caption": "D7♭9 (F♯–A–C–E♭ over D) resolving to G7: the bass moves from D to G, as a dominant moves to its tonic.",
+     "alt": "D7 flat 9, F sharp A C E flat in the right hand over D in the bass, resolving to G seventh, F G B D over G: the bass moves from D to G, marked V and I",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 47",
+     "src": "/assets/articles/block-chords/detail-dom7-gdim-g7.mp3",
+     "caption": "G°7 moving to G7: G, shared by both chords, stays in place.",
+     "alt": "The G diminished seventh block, G B flat D flat E, next to the G seventh block it leads to, G B D F, with the shared note G staying in place",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 48",
+     "src": "/assets/articles/block-chords/dom7-diminished.mp3",
+     "caption": "G7 and the diminished chords alternating on the ascending group of 7.",
+     "alt": "G seventh and diminished block chords alternating on the ascending G Mixolydian group of 7: D7 flat 9 on A and C, G diminished seventh on E",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "G Mixolydian group of 7 ascending and descending in eighth notes.",
+     "alt": "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, alternating G seventh with D seven flat nine on A and C and G diminished seventh on E"
+    }
+   ],
+   "listen": true,
+   "slug": "dominant-seventh-diminished-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 10,
+   "manifestLen": 10,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 49",
+     "src": "/assets/articles/block-chords/dom7-mixolydian-dm7.mp3",
+     "caption": "The G Mixolydian mode, with Dm7 (D–F–A–C) built on its fifth degree, D.",
+     "alt": "The G Mixolydian mode as note heads, G to F, numbered 1 to 7, with D minor seventh, D F A C, stacked on D, and a bracket from G to D marking the fifth between them",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 50",
+     "src": "/assets/articles/block-chords/dom7-c-diatonic.mp3",
+     "caption": "The seventh chords of C major, one on each note of the scale, with Dm7 on the second degree.",
+     "alt": "The diatonic seventh chords of C major as note heads, numbered 1 to 7: C major seventh, D minor seventh, E minor seventh, F major seventh, G seventh, A minor seventh and B minor seven flat five, with a bracket from C to D",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 51",
+     "src": "/assets/articles/block-chords/detail-dom7-g7-dm7.mp3",
+     "caption": "G7 (G–B–D–F) and Dm7 (D–F–A–C): D and F are shared by both chords.",
+     "alt": "G seventh, G B D F, then D minor seventh, D F A C, as half notes, with D and F shared by both chords",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 52",
+     "src": "/assets/articles/block-chords/dom7-group-dm7.mp3",
+     "caption": "Dm7 on A (A–C–D–F–A) and C (C–D–F–A–C).",
+     "alt": "The G Mixolydian group of 7 in eighth notes, marked G7 on the first beat: G seventh blocks on G, B, D and F; D minor seventh blocks on A and C, marked Dm7/A and Dm7/C; E skipped in the right hand, the left hand playing it alone",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 53",
+     "src": "/assets/articles/block-chords/dom7-group-c6.mp3",
+     "caption": "The complete G Mixolydian group of 7 in block chords: G7, Dm7 on A and C, and C6 on E.",
+     "alt": "The G Mixolydian group of 7 in eighth-note block chords, marked G7 on the first beat: G seventh on G, B, D and F; D minor seventh on A and C; and C sixth over E on E, marked C6/E",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, with G seventh, D minor seventh and C sixth"
+    }
+   ],
+   "listen": true,
+   "slug": "dominant-seventh-diatonic-passing-tones",
+   "errors": []
+  },
+  {
+   "blocks": 6,
+   "manifestLen": 6,
+   "unwrapped": [],
+   "figs": [
+    {
+     "title": "Example 54",
+     "src": "/assets/articles/block-chords/dom7-group-half-steps.mp3",
+     "caption": "Ascending, E leads to F by a half step; descending, C leads to B by a half step.",
+     "alt": "The G Mixolydian group of 7 in eighth notes, ascending from G to F and descending from F to G, with brackets under E to F ascending and under C to B descending; A, C and E are the passing tones",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 55",
+     "src": "/assets/articles/block-chords/detail-dom7-chromatic-e.mp3",
+     "caption": "F♯7/E (E–F♯–A♯–C♯–E) moving to G7/F (F–G–B–D–F).",
+     "alt": "F sharp seventh over E, F sharp A sharp C sharp E, moving a half step higher to G seventh over F, G B D F",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 56",
+     "src": "/assets/articles/block-chords/dom7-chromatic-ascending.mp3",
+     "caption": "The ascending G Mixolydian group of 7, with F♯7/E on E approaching G7/F on F.",
+     "alt": "The G Mixolydian group of 7 ascending from G to F in eighth-note block chords, marked G7 on the first beat; on E, F sharp 7 over E approaching G7 over F on F",
+     "svgInlined": true,
+     "inNote": false,
+     "play": {
+      "duration": 5.6685,
+      "currentTime": 1.458434,
+      "error": null
+     }
+    },
+    {
+     "title": "Example 57",
+     "src": "/assets/articles/block-chords/detail-dom7-chromatic-c.mp3",
+     "caption": "A♭7/C (C–E♭–G♭–A♭–C) moving to G7/B (B–D–F–G–B).",
+     "alt": "A flat seventh over C, E flat G flat A flat C, moving a half step lower to G seventh over B, D F G B",
+     "svgInlined": true,
+     "inNote": false
+    },
+    {
+     "title": "Example 58",
+     "src": "/assets/articles/block-chords/dom7-chromatic-descending.mp3",
+     "caption": "The descending G Mixolydian group of 7, with A♭7/C on C approaching G7/B on B.",
+     "alt": "The G Mixolydian group of 7 descending from F to G in eighth-note block chords, marked G7 on the first beat; on C, A flat 7 over C approaching G7 over B on B",
+     "svgInlined": true,
+     "inNote": false,
+     "play": {
+      "duration": 5.6685,
+      "currentTime": 1.459837,
+      "error": null
+     }
+    },
+    {
+     "title": "Example 59",
+     "src": "/assets/articles/block-chords/dom7-chromatic-ascending-descending.mp3",
+     "caption": "The ascending and descending G Mixolydian group of 7 with diatonic and chromatic passing tones.",
+     "alt": "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, each bar marked G7 on its first beat: ascending, D minor seventh over A and over C, marked Dm7/A and Dm7/C, and F sharp seventh over E approaching G seventh over F; descending, C sixth over E, marked C6/E, A flat seventh over C approaching G seventh over B, and D minor seventh over A, marked Dm7/A",
+     "svgInlined": true,
+     "inNote": false
+    }
+   ],
+   "exAlts": [
+    {
+     "caption": "Ascending and descending, in eighth notes.",
+     "alt": "The G Mixolydian group of 7 ascending and descending in eighth-note block chords, with a chromatic approach chord from below ascending and from above descending"
+    }
+   ],
+   "listen": true,
+   "slug": "dominant-seventh-chromatic-passing-tones",
+   "errors": []
+  }
+ ],
+ "noteReadalong": {
+  "words": 17,
+  "text": "G is a whole step below A, so it keeps the Am7 voicing from the diatonic technique.",
+  "reached": true,
+  "wordLitDuringPlayback": 1
+ }
+}

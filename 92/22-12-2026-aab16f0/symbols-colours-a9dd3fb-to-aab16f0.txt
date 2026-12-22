@@ -1,0 +1,23 @@
+chromatic-descending.musicxml | bar1#1: None -> C6 ; bar2#1: None -> C6
+chromatic.musicxml | bar1#1: None -> C6
+diminished.musicxml | bar1#1: None -> C6 ; bar2#1: None -> C6
+dom7-chromatic-ascending-descending.musicxml | bar1#1: None -> G7 ; bar2#1: None -> G7
+dom7-chromatic-ascending.musicxml | bar1#1: None -> G7 ; bar1#7: None -> G7/F*
+dom7-chromatic-descending.musicxml | bar1#1: None -> G7 ; bar1#5: None -> G7/B*
+dom7-diminished.musicxml | bar1#1: None -> G7
+dom7-group-c6.musicxml | bar1#1: None -> G7
+dom7-group-dm7.musicxml | bar1#1: None -> G7
+dom7-group-half-steps.musicxml | bar2#1: None -> G7
+dom7-group-of-7.musicxml | bar2#1: None -> G7
+dominant-seventh.musicxml | bar1#1: None -> C6 ; bar2#1: None -> C6
+NEW m7-chromatic-ascending.musicxml
+m7-chromatic-up-down.musicxml | bar1#1: None -> Dm7 ; bar2#1: None -> Dm7
+m7-diminished.musicxml | bar1#1: None -> Dm7
+m7-group-am7.musicxml | bar1#1: None -> Dm7
+m7-group-g7.musicxml | bar1#1: None -> Dm7
+m7-group-of-7.musicxml | bar2#1: None -> Dm7
+rootless-major-ninth.musicxml | bar1#1: None -> C6 ; bar2#1: None -> C6
+scale-chord-tones.musicxml | bar2#1: None -> C6
+sixth-diminished-scale.musicxml | bar2#1: None -> C6
+two-five-one-descending.musicxml | bar1#1: None -> C6 ; bar2#1: None -> C6
+two-five-one.musicxml | bar1#1: None -> C6 ; bar2#1: None -> C6

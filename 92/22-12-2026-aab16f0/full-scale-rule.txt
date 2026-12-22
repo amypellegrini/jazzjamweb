@@ -1,0 +1,27 @@
+sixth-diminished-scale                 bars=2 coloured=['(note)', '(note)', '(note)', '(note)'] OK
+scale-chord-tones                      bars=2 coloured=[] OK
+diminished                             bars=2 coloured=['G7(b9)b9', 'G7(b9)b9', 'G7(b9)b9', 'G7(b9)b9'] OK
+rootless-major-ninth                   bars=2 coloured=['Cmaj9', 'Cmaj9'] OK
+dominant-seventh                       bars=2 coloured=['Cmaj9', 'G7', 'G7(b9)b9', 'Cmaj9'] OK
+chromatic                              bars=2 coloured=['G#m7', 'Am7', 'B6', 'C6'] OK
+chromatic-descending                   bars=2 coloured=['Bbm7/Ab', 'Am7/G', 'Bbm7/F', 'Am7/E'] OK
+two-five-one                           bars=2 coloured=['C#m7', 'Dm7'] OK
+two-five-one-descending                bars=2 coloured=['Db6/Ab', 'C6/G'] OK
+m7-group-of-7                          bars=2 coloured=[] OK
+m7-group-half-steps                    bars=1 coloured=[] OK
+m7-group-chord-tones                   bars=1 coloured=[] OK
+m7-diminished                          bars=1 coloured=['A7(b9)b9', 'A7(b9)b9', 'Do7'] OK
+m7-group-am7                           bars=1 coloured=['Am7/E', 'Am7/G'] OK
+m7-group-g7                            bars=1 coloured=['G7/B'] OK
+m7-chromatic-ascending                 bars=1 coloured=['C#m7/E', 'Dm7/F', 'C#m7/B', 'Dm7/C'] OK
+m7-chromatic-up-down                   bars=2 coloured=['G7/B', 'Am7/G', 'Am7/E'] OK
+dom7-group-of-7                        bars=2 coloured=[] OK
+dom7-group-half-steps                  bars=2 coloured=[] OK
+dom7-group-chord-tones                 bars=1 coloured=[] OK
+dom7-diminished                        bars=1 coloured=['D7(b9)b9', 'D7(b9)b9', 'Go7'] OK
+dom7-group-dm7                         bars=1 coloured=['Dm7/A', 'Dm7/C'] OK
+dom7-group-c6                          bars=1 coloured=['C6/E'] OK
+dom7-chromatic-ascending               bars=1 coloured=['F#7/E', 'G7/F'] OK
+dom7-chromatic-descending              bars=1 coloured=['Ab7/C', 'G7/B'] OK
+dom7-chromatic-ascending-descending    bars=2 coloured=['Dm7/A', 'Dm7/C', 'C6/E', 'Dm7/A'] OK
+figures with issues: 0

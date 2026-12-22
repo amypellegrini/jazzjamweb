@@ -1,0 +1,4 @@
+NEW (not in c63b8af): src/assets/articles/block-chords/dom7-chromatic-ascending.musicxml
+NEW (not in c63b8af): src/assets/articles/block-chords/dom7-chromatic-descending.musicxml
+NEW (not in c63b8af): src/assets/articles/block-chords/m7-chromatic-ascending.musicxml
+REMOVED: src/assets/articles/block-chords/detail-m7-chromatic-up.musicxml

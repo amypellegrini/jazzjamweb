@@ -91,7 +91,8 @@
         margin-top: -0.35rem;
         text-wrap: balance;
       }
-      .passing {
+      /* In a caption, the chord the lesson text explains: the colour its sheet music lights it in. */
+      .explained {
         color: #2563eb;
         font-weight: 600;
       }
@@ -329,6 +330,9 @@
       }
       .lesson-nav-steps {
         display: flex;
+        /* Side by side while both fit. A long word in a title, "(descending)", takes a link past
+           its half on a narrow phone: the links then stack, and the page keeps its width. */
+        flex-wrap: wrap;
         gap: 1rem;
         justify-content: space-between;
       }

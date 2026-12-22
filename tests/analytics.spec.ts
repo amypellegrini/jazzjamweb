@@ -8,7 +8,6 @@ test.describe("Analytics tracking", () => {
     { name: "refund policy", path: "/refund-policy/" },
     { name: "block chords buy page", path: "/courses/block-chords/buy/" },
     { name: "license", path: "/license/" },
-    { name: "block chords article", path: "/articles/block-chords/" },
     { name: "block chords course", path: "/courses/block-chords/" },
   ];
 

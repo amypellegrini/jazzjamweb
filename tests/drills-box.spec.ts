@@ -22,9 +22,11 @@ test.describe("Drills box on the lesson page", () => {
   test("leaves the Exercise box exactly as it was", async ({ request }) => {
     const html = await (await request.get(LESSON)).text();
     const exerciseBox = html.match(/<details class="exercise">[\s\S]*?<\/details>/)![0];
-    // The markup of the box as it is on main, before the Drills box existed.
+    // The markup of the box as it was before the Drills box existed, with only its direction
+    // wording since changed to "ascending" and "descending" (amypellegrini/jazzjamweb#92), then put
+    // in parentheses (amypellegrini/jazzjamweb#105).
     expect(createHash("sha1").update(exerciseBox).digest("hex")).toBe(
-      "ba126a92f5627caba510748600c37e4205ffd3a2",
+      "0fa432ebdaf805d1e8ed426ea1ef3f769e9c20c0",
     );
   });
 

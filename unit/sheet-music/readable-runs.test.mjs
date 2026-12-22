@@ -43,13 +43,13 @@ for (const file of part4) {
 // The cases the owner named, pinned to the notes and clefs they asked for.
 const startsOf = (file) => runs(read(file)).map(({ measure, staff, clef, notes }) => `m${measure} s${staff} ${clef} ${name(notes[0])}`);
 
-test("Example 59: Dorian from D4, Mixolydian from G4, sixth-diminished from C4, then C5", () => {
+test("Example 61: Dorian from D4, Mixolydian from G4, sixth-diminished from C4, then C5", () => {
   const xml = read("progression-line.musicxml");
   assert.deepEqual(startsOf("progression-line.musicxml"), ["m1 s1 G D4", "m2 s1 G G4", "m3 s1 G C4"]);
   const last = [...xml.matchAll(/<measure number="4".*?<\/measure>/gs)][0][0];
   assert.match(last, /<step>C<\/step><octave>5<\/octave>/);
 });
 
-test("Example 60: the left-hand G7 run in the bass clef, Dm7 and C6 in the treble clef", () => {
+test("Example 62: the left-hand G7 run in the bass clef, Dm7 and C6 in the treble clef", () => {
   assert.deepEqual(startsOf("exercise-progression-scales.musicxml"), ["m1 s2 G D4", "m2 s2 F G3", "m3 s2 G C4"]);
 });

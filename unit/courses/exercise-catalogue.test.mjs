@@ -13,9 +13,9 @@ const root = path.join(import.meta.dirname, "../..");
 const courseDir = path.join(root, "src/courses/block-chords");
 const course = JSON.parse(readFileSync(path.join(courseDir, "block-chords.11tydata.json"), "utf8"));
 
-// Parts 5 and 6 were descoped to a later course; their exercises are not in this catalogue.
-const DESCOPED_PARTS = new Set([5, 6]);
-const inScope = course.lessons.filter((lesson) => !DESCOPED_PARTS.has(lesson.part));
+// Every part is in scope: Part 5, descoped on 02-12-2026, came back as the course's last part
+// on 21-12-2026 (amypellegrini/jazzjamweb#105), and the planned Part 6 was dropped.
+const inScope = course.lessons;
 
 const text = (html) =>
   html
@@ -52,6 +52,13 @@ test("every lesson page of the course is a listed lesson, so none of its exercis
 
 test("the lesson pages hold exercises to catalogue", () => {
   assert.ok(inScope.flatMap(pageExercises).length > 0);
+});
+
+test("Part 5's lessons are catalogued, one exercise each", () => {
+  const part5 = course.lessons.filter((lesson) => lesson.part === 5);
+  assert.ok(part5.length > 0, "Part 5 has lessons");
+  for (const lesson of part5)
+    assert.equal(course.exercises.filter((exercise) => exercise.lesson === lesson.slug).length, 1, lesson.slug);
 });
 
 test("every exercise of the in-scope lessons appears in the catalogue exactly once", () => {

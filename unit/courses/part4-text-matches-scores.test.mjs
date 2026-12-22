@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { blocks, symbols } from "../sheet-music/score-blocks.mjs";
 
-// Part 4's text says only what its scores show (QA gap S10, 17-12-2026: a paragraph and an alt
+// The text of Parts 4 and 5 says only what its scores show (QA gap S10, 17-12-2026: a paragraph and an alt
 // text named Dm7/A, Dm7/F, G7/B … on a score that named only each bar's first block). Each lesson
 // is read in page order, paragraph by paragraph and figure by figure, against the rendered
 // MusicXML of its figures, the files the site publishes:
@@ -19,6 +19,8 @@ const courseDir = path.join(root, "src/courses/block-chords");
 const scoreDir = path.join(root, "src/assets/articles/block-chords");
 const course = JSON.parse(readFileSync(path.join(courseDir, "block-chords.11tydata.json"), "utf8"));
 const part4 = course.lessons.filter((lesson) => lesson.part === 4);
+// Part 5 (amypellegrini/jazzjamweb#105) mirrors Part 4 and is held to the same rule.
+const part5 = course.lessons.filter((lesson) => lesson.part === 5);
 
 const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 // Written symbols: C♯m7/E, G7♭9/A♭, Cmaj9, C6 … (a bare note name is not a chord symbol).
@@ -66,7 +68,11 @@ test("Part 4 has lessons to read", () => {
   assert.ok(part4.length >= 4);
 });
 
-for (const lesson of part4) {
+test("Part 5 has lessons to read", () => {
+  assert.ok(part5.length >= part4.length);
+});
+
+for (const lesson of [...part4, ...part5]) {
   const html = readFileSync(path.join(courseDir, `${lesson.slug}.html`), "utf8");
   test(`${lesson.slug}: its text names only chord symbols its scores show`, () => {
     const wrong = [];

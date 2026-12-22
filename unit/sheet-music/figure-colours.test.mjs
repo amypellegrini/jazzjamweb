@@ -78,6 +78,17 @@ const coloured = {
     ["E5", "F#7/E"], ["F5", "G7/F"],
     ["G#5", "G#m7"], ["A5", "Am7"], ["B5", "B6"], ["C6", "C6"],
   ],
+  // Part 5, Lessons 27 and 28 (amypellegrini/jazzjamweb#105): "G♯ is now harmonised as C♯m7, the
+  // same shape as Dm7 a half step lower"; descending, "the G♯/A♭ chromatic passing tone approaches
+  // the upcoming C6/G as D♭6/A♭". Each approach with its target, as Lesson 6. Lesson 26, as Lesson
+  // 21: "descending, each approach comes from a half step above its chord tone". Every other Part 5
+  // figure is plain: Lessons 22 to 25 name no chord beyond Dm7, G7 and C6.
+  "progression-descending-chromatic": [
+    ["C5", "Ab7/C"], ["B4", "G7/B"],
+    ["Ab5", "Bbm7/Ab"], ["G5", "Am7/G"], ["F5", "Bbm7/F"], ["E5", "Am7/E"],
+  ],
+  "progression-two-five-one": [["G#5", "C#m7"], ["A5", "Dm7"]],
+  "progression-descending-two-five-one": [["Ab5", "Db6/Ab"], ["G5", "C6/G"]],
 };
 
 const lit = (blocks) =>
@@ -99,7 +110,8 @@ test("lights an explained chord in both hands", needsPython, () => {
     "sixth-diminished-scale", "diminished", "rootless-major-ninth", "dominant-seventh",
     "m7-diminished", "m7-chromatic-up-down", "dom7-diminished", "dom7-chromatic-ascending-descending",
     "dom7-chromatic-ascending", "dom7-chromatic-descending", "m7-chromatic-ascending",
-    "progression-chromatic",
+    "progression-chromatic", "progression-two-five-one", "progression-descending-two-five-one",
+    "progression-descending-chromatic",
   ]) {
     // Every block lit at all (the first test pins which ones) is lit whole: a block can recur
     // plain, as Am7/G does on the way up in m7-chromatic-up-down.
@@ -137,9 +149,13 @@ const colouredSince = ["progression-chromatic"];
 // the owner's rulings of the same day put in place of the detail `detail-m7-chromatic-up`
 // (unit/sheet-music/m7-chromatic-full-scale.test.mjs).
 const added = ["dom7-chromatic-ascending", "dom7-chromatic-descending", "m7-chromatic-ascending"];
+// Part 5 (amypellegrini/jazzjamweb#105) came after both fixtures: its notes are pinned in
+// fixtures/figure-notes.json to the renders the owner approved, and against Part 4's scores in
+// unit/courses/part5-scores.test.mjs; its colours by the table above.
+const part5 = (key) => key.includes("progression-descending-") || key.endsWith("progression-two-five-one");
 test("leaves every figure the desk check did not name exactly as it was", needsPython, () => {
   const examples = allExamples();
-  const others = Object.keys(examples).filter((k) => ![...recoloured, ...unnamed, ...added].includes(k)).sort();
+  const others = Object.keys(examples).filter((k) => ![...recoloured, ...unnamed, ...added].includes(k) && !part5(k)).sort();
   assert.deepEqual(others, Object.keys(atDeskCheck).sort(), "every other figure is pinned");
   for (const key of others) {
     assert.equal(createHash("sha256").update(examples[key].xml).digest("hex"), atDeskCheck[key], key);

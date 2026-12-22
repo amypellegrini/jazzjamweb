@@ -913,13 +913,20 @@ def write_cursor(k, measures, out=None, timed=True):
     json.dump(events, open(os.path.join(out, f"{k}.cursor.json"), "w"))
 
 MULTI_LINE = {'m7-chromatic-up-down', 'dom7-chromatic-ascending-descending'} | P4_LINES | P5_LINES  # non-exercise examples laid out like the exercises
+def example_xml(k, measures=None, fifths=0, breaks=True):
+    """The MusicXML the example `k` is engraved from (its `measures` transposed, for a drill; a
+    drill keeps the example's clef changes but not its line `breaks`)."""
+    t, m = E[k]
+    multi = k.startswith('exercise-')
+    xml = build(t, measures or m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=fifths,
+                breaks=BREAKS.get(k) if breaks else None, clefs=CLEF_CHANGES.get(k))
+    return stemless(xml, STEMLESS[k]) if k in STEMLESS else xml
 def render_examples(only):
     for k, (t, m) in E.items():
         if only and k not in only: continue
         src = os.path.join(OUT, f"{k}.musicxml")
         multi = k.startswith('exercise-')
-        xml = build(t, m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, breaks=BREAKS.get(k), clefs=CLEF_CHANGES.get(k))
-        open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
+        open(src, "w").write(example_xml(k))
         # The exercises and other examples on several lines keep their lines close together
         # (multi-line.mss; MuseScore ignores layout settings in MusicXML).
         mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
@@ -979,33 +986,57 @@ def transposed(measures, key):
               [transpose(n, key) for n in c[3]], *c[4:]) for c in meas] for meas in measures]
 COURSE = os.path.join(os.path.dirname(__file__), "..", "..", "src", "courses", "block-chords", "block-chords.11tydata.json")
 DRILLS_OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "courses", "block-chords", "drills")
+def drill_xml(k, key):
+    """The MusicXML of the example `k`'s drill in `key`."""
+    return example_xml(k, transposed(E[k][1], key), fifths=KEY_FIFTHS[key], breaks=False)
+def drill_scores(course, only):
+    """The drills to render: every one with no selection or with `drills`, else each `drill:<score>`."""
+    scores = [e["drill"]["score"] for e in course.get("exercises", []) if e.get("drill", {}).get("score")]
+    if not only or 'drills' in only: return scores
+    return [k for k in scores if f"drill:{k}" in only]
 def render_drills(only):
-    if not only or 'drills' in only:
-        course = json.load(open(COURSE))
-        for exercise in course.get("exercises", []):
-            k = exercise.get("drill", {}).get("score")
-            if not k: continue
-            t, m = E[k]
-            out = os.path.join(DRILLS_OUT, k)
-            os.makedirs(out, exist_ok=True)
-            multi = k.startswith('exercise-')
-            mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
-            style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
-            for key in course["drills"]["keys"]:
-                measures = transposed(m, key)
-                xml = build(t, measures, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=KEY_FIFTHS[key], clefs=CLEF_CHANGES.get(k))
-                src = os.path.join(out, f"{key}.musicxml")
-                open(src, "w").write(stemless(xml, STEMLESS[k]) if k in STEMLESS else xml)
-                subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-                os.replace(os.path.join(out, f"{key}-1.svg"), os.path.join(out, f"{key}.svg"))
-                write_cursor(key, measures, out=out, timed=False)
-                print("rendered drill", k, key)
+    course = json.load(open(COURSE))
+    for k in drill_scores(course, only):
+        t, m = E[k]
+        out = os.path.join(DRILLS_OUT, k)
+        os.makedirs(out, exist_ok=True)
+        multi = k.startswith('exercise-')
+        mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
+        style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
+        for key in course["drills"]["keys"]:
+            measures = transposed(m, key)
+            src = os.path.join(out, f"{key}.musicxml")
+            open(src, "w").write(drill_xml(k, key))
+            subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            os.replace(os.path.join(out, f"{key}-1.svg"), os.path.join(out, f"{key}.svg"))
+            write_cursor(key, measures, out=out, timed=False)
+            print("rendered drill", k, key)
+
+# Out of date: what a render would change. An example or drill key is out of date when the
+# MusicXML the generator builds now differs from the committed one, or a file its render writes
+# is missing. The Render Assets workflow renders only these (scripts/render-assets/plan.mjs):
+# MuseScore's SVG and MP3 need not come out byte-for-byte the same twice, so rendering an
+# up-to-date example again could still rewrite its files.
+#   python3 scripts/sheet-music/block-chords.py stale     prints {"examples": [...], "drills": [...]}
+def _current(path, xml, others):
+    if not os.path.exists(path) or open(path).read() != xml: return False
+    return all(os.path.exists(path[:-len("musicxml")] + ext) for ext in others)
+def stale(out=OUT, drills_out=DRILLS_OUT, course=COURSE):
+    examples = [k for k in E if not _current(os.path.join(out, f"{k}.musicxml"), example_xml(k), ("svg", "mp3", "cursor.json"))]
+    data = json.load(open(course))
+    drills = [k for k in drill_scores(data, set())
+              if not all(_current(os.path.join(drills_out, k, f"{key}.musicxml"), drill_xml(k, key), ("svg", "cursor.json"))
+                         for key in data["drills"]["keys"])]
+    return {"examples": examples, "drills": drills}
 
 # Rendering only when run as a script: the separate jazzjam-videos pipeline imports this module
 # for its example data, and importing it must not overwrite the site's assets.
 if __name__ == "__main__":
-    only = set(sys.argv[1:])  # optional example keys (or `drills`): render just those
+    if sys.argv[1:] == ["stale"]:
+        print(json.dumps(stale()))
+        sys.exit(0)
+    only = set(sys.argv[1:])  # optional example keys, `drills` or `drill:<score>`: render just those
     os.makedirs(OUT, exist_ok=True)
     render_examples(only)
     render_drills(only)

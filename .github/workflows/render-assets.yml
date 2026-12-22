@@ -13,7 +13,12 @@ name: Render Assets
 # rendered nor narrated, and neither is an example only it shows.
 # Runs on pushes to non-main branches that touch the sources, or by hand from the Actions tab
 # (or `gh workflow run render-assets.yml -r <branch> -f lessons=<slug>`).
-# Commits made with GITHUB_TOKEN don't trigger workflows, so the commit-back can't loop.
+# Commits made with GITHUB_TOKEN don't trigger push workflows, so the commit-back can't loop.
+# GitHub does start the PR's pull_request runs for such a commit, but holds them as
+# action_required until a person approves them. So the commit carries [skip ci], and this
+# workflow then dispatches CI, Registry guard and Shared Content on it (workflow_dispatch is the
+# GITHUB_TOKEN event that starts a run, with no approval): they report on the branch head, the
+# PR's head commit (#168).
 
 on:
   push:
@@ -45,7 +50,9 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: write # commit the rendered assets back
+  actions: write # dispatch the PR checks on that commit
+  pull-requests: read # find the branch's PR, for Shared Content's base
 
 concurrency:
   group: render-assets-${{ github.ref }}
@@ -174,6 +181,7 @@ jobs:
           npm run build
 
       - name: Commit rendered assets
+        id: commit
         env:
           HUSKY: "0" # the pre-commit test run is for people; CI already tests every PR
           LESSONS: ${{ steps.what.outputs.lessons }}
@@ -186,6 +194,20 @@ jobs:
           fi
           git diff --cached --stat
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "chore(assets): render sheet music and narration" \
+            commit -m "chore(assets): render sheet music and narration [skip ci]" \
             -m "Lessons: ${LESSONS:-none}." -m "Rendered by the Render Assets workflow, run ${{ github.run_id }}."
           git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # The commit skipped its pull_request runs ([skip ci]), so start the PR's checks on it here.
+      # Run right after the push, the dispatches check out the branch head, which is that commit.
+      - name: Run the PR checks on the rendered commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base=$(gh pr list --head "$GITHUB_REF_NAME" --state open --json baseRefName --jq '.[0].baseRefName // "main"')
+          gh workflow run ci.yml --ref "$GITHUB_REF_NAME"
+          gh workflow run registry-guard.yml --ref "$GITHUB_REF_NAME"
+          gh workflow run shared-content.yml --ref "$GITHUB_REF_NAME" -f base="$base"

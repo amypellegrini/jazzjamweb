@@ -10,6 +10,14 @@ on:
   # which is cheap and keeps the trigger simple.
   push:
     branches: [main]
+  # Render Assets starts this on its own commit, which skips the pull_request run GitHub would
+  # hold for approval (#168). It judges the branch head against the PR's base branch.
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Base branch to judge the branch head against"
+        type: string
+        default: main
 
 concurrency:
   group: shared-content-${{ github.event.pull_request.number || github.ref }}
@@ -32,10 +40,17 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
           PUSH_AFTER: ${{ github.event.after }}
+          DISPATCH_BASE: ${{ inputs.base }}
+          DISPATCH_HEAD: ${{ github.sha }}
         run: |
           set -euo pipefail
 
-          if [ "$EVENT" = "pull_request" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            BASE_REF="$DISPATCH_BASE"
+            HEAD_SHA="$DISPATCH_HEAD"
+          fi
+
+          if [ "$EVENT" = "pull_request" ] || [ "$EVENT" = "workflow_dispatch" ]; then
             # Resolve the LIVE base branch, not the base.sha recorded in the
             # event payload. A branch that has since merged main in would take
             # its merge base against that stale sha and drag mainline commits

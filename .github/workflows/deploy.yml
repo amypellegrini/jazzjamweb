@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
 on:
   push:
@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   test:
@@ -37,39 +35,6 @@ jobs:
 
       - name: Run e2e tests
         run: npm test
-
-  deploy:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build site
-        run: npm run build
-        env:
-          # Base URL of the drills render endpoint; unset, the Drills box plays its stand-in.
-          DRILLS_RENDER_URL: ${{ vars.DRILLS_RENDER_URL }}
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./_site
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
 
   # Applies the pending migrations in supabase/migrations/ to the production Supabase
   # project before the Worker that needs them goes live (#169). If anything here fails,
@@ -126,9 +91,7 @@ jobs:
       - name: Apply pending migrations to production
         run: supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
 
-  # Runs beside the GitHub Pages job during the migration, so a failure in
-  # either one leaves the other's deploy untouched. Waits on migrate, so the
-  # Worker never goes live ahead of the schema it needs.
+  # Waits on migrate, so the Worker never goes live ahead of the schema it needs.
   deploy-cloudflare:
     needs: [test, migrate]
     runs-on: ubuntu-latest

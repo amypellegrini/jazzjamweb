@@ -1,0 +1,32 @@
+## P4-4 — manual runs naming Part 4 lessons
+$ node scripts/render-assets/plan.mjs --lessons two-five-one-diminished-passing-tones
+lessons=two-five-one-diminished-passing-tones
+examples=progression-diminished exercise-progression-diminished
+keyboards=progression-diminished exercise-progression-diminished
+drills=
+narration=two-five-one-diminished-passing-tones
+exit 0
+$ node scripts/render-assets/plan.mjs --lessons two-five-one-block-chords
+lessons=two-five-one-block-chords
+examples=exercise-progression-chord-tones
+keyboards=exercise-progression-chord-tones
+drills=
+narration=two-five-one-block-chords
+exit 0
+$ node scripts/render-assets/plan.mjs --lessons two-five-one-scales --no-narration
+lessons=two-five-one-scales
+examples=progression-line exercise-progression-scales
+keyboards=progression-line exercise-progression-scales
+drills=
+narration=
+exit 0
+$ node scripts/render-assets/plan.mjs --lessons two-five-one-scales --no-sheet
+lessons=two-five-one-scales
+examples=
+keyboards=
+drills=
+narration=two-five-one-scales
+exit 0
+Page check: examples shown by two-five-one-diminished-passing-tones.html:
+/assets/articles/block-chords/exercise-progression-diminished.
+/assets/articles/block-chords/progression-diminished.

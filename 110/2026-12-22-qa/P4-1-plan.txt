@@ -1,0 +1,26 @@
+## P4-1 — one paragraph of two-five-one-scales edited
+ src/courses/block-chords/two-five-one-scales.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/src/courses/block-chords/two-five-one-scales.html b/src/courses/block-chords/two-five-one-scales.html
+index 5708d34..a947d3b 100644
+--- a/src/courses/block-chords/two-five-one-scales.html
++++ b/src/courses/block-chords/two-five-one-scales.html
+@@ -5,7 +5,7 @@ description: >-
+ ---
+   <h1>The 2 5 1 scales</h1>
+   <p>
+-    Now we’ll learn how to play all the scales connected in a 2 5 1 progression with their different passing tone variants. Playing them all in sequence will help us internalise the use of different scales and techniques associated to each chord across changing harmonies.
++    Now we will learn how to play all the scales connected in a 2 5 1 progression with their different passing tone variants. Playing them all in sequence will help us internalise the use of different scales and techniques associated to each chord across changing harmonies.
+   </p>
+   <p>
+     The next example shows the Dorian mode, the Mixolydian mode, and the sixth-diminished scale played in sequence over a 2 5 1 progression in C Major, before being reharmonised as block chords.
+$ git stash create  -> 5461a39d348f33017aa567494175ffa04ec117ba
+$ git diff --name-only 666806647aea126987d620945ff86bed3a994e21 5461a39d348f33017aa567494175ffa04ec117ba
+src/courses/block-chords/two-five-one-scales.html
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 5461a39d348f33017aa567494175ffa04ec117ba
+lessons=two-five-one-scales
+examples=
+keyboards=
+drills=
+narration=two-five-one-scales
+exit 0

@@ -1,0 +1,46 @@
+## S3 — manual runs (Parts 1-3)
+$ node scripts/render-assets/plan.mjs --lessons minor-seventh-group-of-7
+lessons=minor-seventh-group-of-7
+examples=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+keyboards=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+drills=
+narration=minor-seventh-group-of-7
+exit 0
+$ node scripts/render-assets/plan.mjs --lessons minor-seventh-group-of-7 --no-narration
+lessons=minor-seventh-group-of-7
+examples=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+keyboards=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones
+drills=
+narration=
+exit 0
+$ node scripts/render-assets/plan.mjs --lessons minor-seventh-group-of-7,two-five-one-scales
+lessons=minor-seventh-group-of-7 two-five-one-scales
+examples=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones progression-line exercise-progression-scales
+keyboards=m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones progression-line exercise-progression-scales
+drills=
+narration=minor-seventh-group-of-7 two-five-one-scales
+exit 0
+## S8 — lessons=all
+$ node scripts/render-assets/plan.mjs --lessons all
+lessons=building-block-chords sixth-diminished-scale diminished-passing-tones diatonic-passing-tones chromatic-passing-tones two-five-one-passing-tones minor-seventh-block-chords minor-seventh-group-of-7 minor-seventh-diminished-passing-tones minor-seventh-diatonic-passing-tones minor-seventh-chromatic-passing-tones dominant-seventh-block-chords dominant-seventh-group-of-7 dominant-seventh-diminished-passing-tones dominant-seventh-diatonic-passing-tones dominant-seventh-chromatic-passing-tones two-five-one-block-chords two-five-one-scales two-five-one-diminished-passing-tones two-five-one-diatonic-passing-tones two-five-one-chromatic-passing-tones
+examples=basic-shape basic-shape-from-below c6-positions sixth-diminished-scale scale-chord-tones exercise-scale-chord-tones detail-c6-bdim7 diminished detail-g7b9-c6 detail-dim-names exercise-diminished detail-rootless rootless-major-ninth detail-g7-maj9 dominant-seventh exercise-diatonic detail-chromatic-up chromatic detail-chromatic-down chromatic-descending exercise-chromatic detail-two-five-one-voicings detail-two-five-one-cadence detail-two-five-one-chromatic two-five-one two-five-one-descending exercise-two-five-one detail-m7-block m7-positions m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones m7-group-tones detail-m7-dominant-tonic detail-m7-ddim-dm7 m7-diminished exercise-m7-diminished m7-dorian-am7 m7-c-diatonic detail-m7-dm7-am7 m7-group-am7 m7-group-g7 exercise-m7-diatonic m7-group-half-steps detail-m7-chromatic-e detail-m7-chromatic-b detail-m7-chromatic-up detail-m7-am7-g m7-chromatic-up-down exercise-m7-chromatic detail-dom7-block dom7-positions dom7-mixolydian dom7-group-of-7 dom7-group-chord-tones exercise-dom7-group-chord-tones dom7-group-tones detail-dom7-dominant detail-dom7-gdim-g7 dom7-diminished exercise-dom7-diminished dom7-mixolydian-dm7 dom7-c-diatonic detail-dom7-g7-dm7 dom7-group-dm7 dom7-group-c6 exercise-dom7-diatonic dom7-group-half-steps detail-dom7-chromatic-e detail-dom7-chromatic-c dom7-chromatic-ascending-descending exercise-dom7-chromatic exercise-progression-chord-tones progression-line exercise-progression-scales progression-diminished exercise-progression-diminished progression-diatonic exercise-progression-diatonic progression-chromatic exercise-progression-chromatic
+keyboards=basic-shape basic-shape-from-below c6-positions sixth-diminished-scale scale-chord-tones exercise-scale-chord-tones detail-c6-bdim7 diminished detail-g7b9-c6 detail-dim-names exercise-diminished detail-rootless rootless-major-ninth detail-g7-maj9 dominant-seventh exercise-diatonic detail-chromatic-up chromatic detail-chromatic-down chromatic-descending exercise-chromatic detail-two-five-one-voicings detail-two-five-one-cadence detail-two-five-one-chromatic two-five-one two-five-one-descending exercise-two-five-one detail-m7-block m7-positions m7-dorian m7-group-of-7 m7-group-chord-tones exercise-m7-group-chord-tones m7-group-tones detail-m7-dominant-tonic detail-m7-ddim-dm7 m7-diminished exercise-m7-diminished m7-dorian-am7 m7-c-diatonic detail-m7-dm7-am7 m7-group-am7 m7-group-g7 exercise-m7-diatonic m7-group-half-steps detail-m7-chromatic-e detail-m7-chromatic-b detail-m7-chromatic-up detail-m7-am7-g m7-chromatic-up-down exercise-m7-chromatic detail-dom7-block dom7-positions dom7-mixolydian dom7-group-of-7 dom7-group-chord-tones exercise-dom7-group-chord-tones dom7-group-tones detail-dom7-dominant detail-dom7-gdim-g7 dom7-diminished exercise-dom7-diminished dom7-mixolydian-dm7 dom7-c-diatonic detail-dom7-g7-dm7 dom7-group-dm7 dom7-group-c6 exercise-dom7-diatonic dom7-group-half-steps detail-dom7-chromatic-e detail-dom7-chromatic-c dom7-chromatic-ascending-descending exercise-dom7-chromatic exercise-progression-chord-tones progression-line exercise-progression-scales progression-diminished exercise-progression-diminished progression-diatonic exercise-progression-diatonic progression-chromatic exercise-progression-chromatic
+drills=c6-positions
+narration=building-block-chords sixth-diminished-scale diminished-passing-tones diatonic-passing-tones chromatic-passing-tones two-five-one-passing-tones minor-seventh-block-chords minor-seventh-group-of-7 minor-seventh-diminished-passing-tones minor-seventh-diatonic-passing-tones minor-seventh-chromatic-passing-tones dominant-seventh-block-chords dominant-seventh-group-of-7 dominant-seventh-diminished-passing-tones dominant-seventh-diatonic-passing-tones dominant-seventh-chromatic-passing-tones two-five-one-block-chords two-five-one-scales two-five-one-diminished-passing-tones two-five-one-diatonic-passing-tones two-five-one-chromatic-passing-tones
+exit 0
+## S6 — unknown slug
+    for (const s of slugs) if (!all.includes(s)) throw new Error(`no lesson "${s}" in ${DATA}`);
+Error: no lesson "no-such-lesson" in src/courses/block-chords/block-chords.11tydata.json
+exit 1
+ls: /Users/amypellegrini/Documents/GitHub/JazzJam/.scratch/pqa-110/ev/s6-out: No such file or directory
+## S8 — static workflow checks
+$ grep -n "narrate.py\|block-chords.py\|src/articles\|ARTICLE" .github/workflows/render-assets.yml
+5:#   - sheet music: scripts/sheet-music/block-chords.py -> MusicXML, SVG, MP3 and cursor timings
+115:      # Never run block-chords.py without arguments here: with none it renders every example,
+126:          python3 scripts/sheet-music/block-chords.py "${targets[@]}"
+166:            python scripts/narration/narrate.py "_site/courses/block-chords/$slug/index.html" \
+$ git diff --stat a365642 HEAD -- .github/workflows/render-assets.yml src/articles scripts/render-assets
+(empty = unchanged since the last QA)
+## article-only examples vs lessons=all
+lessons: 21 lesson examples: 82 article examples: 27 article-only: none
+committed examples: 83 committed but in no lesson: detail-progression-blocks

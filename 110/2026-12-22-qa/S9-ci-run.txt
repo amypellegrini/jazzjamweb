@@ -1,0 +1,8 @@
+$ git diff --stat 4d75f54 6668066
+ unit/sheet-music/selection.test.mjs | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+$ git diff --stat 4d75f54 6668066 -- scripts .github src
+(empty)
+
+## S9 — real Render Assets push run on the merge 4d75f54 (Part 4 present): https://github.com/amypellegrini/jazzjamweb/actions/runs/51028677768
+Plan: lessons=narration=the 5 Part 4 lessons (pages new from the branch's view), examples/keyboards/drills empty. MuseScore + sheet music + keyboards skipped. Narration: 15 blocks kept, 0 recorded. Commit step: 'Nothing changed.'

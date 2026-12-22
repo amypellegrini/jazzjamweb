@@ -1,0 +1,27 @@
+## P4-2 — one note (LH D4 -> E4, bar 1 beat 1) of progression-diminished, shown only by two-five-one-diminished-passing-tones
+$ grep -l progression-diminished src/courses/block-chords/*.html src/articles/block-chords/index.html
+src/courses/block-chords/two-five-one-diminished-passing-tones.html
+diff --git a/scripts/sheet-music/block-chords.py b/scripts/sheet-music/block-chords.py
+index c895604..eef73cd 100644
+--- a/scripts/sheet-music/block-chords.py
++++ b/scripts/sheet-music/block-chords.py
+@@ -683,6 +683,7 @@ E['exercise-progression-diatonic'] = ("Exercise: diatonic, on a 2 5 1", p_line(P
+ P_DIM = [(M, M7_DIM, set(), True), (D7, DOM_DIM, set(), True), (V, DIM_UP, set(), False)]
+ E['progression-diminished'] = ("Diminished passing tones on a 2 5 1", p_line(P_DIM, named=False))
+ E['exercise-progression-diminished'] = ("Exercise: diminished, on a 2 5 1", p_line(P_DIM, named=False))
++E['progression-diminished'][1][0][0] = (1, 'Dm7', ['D5', 'C5', 'A4', 'F4'], ['E4'], {'rh': [None] * 4, 'lh': None})  # QA throwaway: LH D4 -> E4
+ # Layout: every four-bar Part 4 figure puts Dm7 and G7 on the first line, C6 and the top C on the second.
+ P4_LINES = {'progression-line', 'progression-diminished', 'progression-chromatic', 'progression-diatonic'}
+ BREAKS = {k: {3} for k in P4_LINES | {k for k in E if k.startswith('exercise-progression-')}}
+$ python3 scripts/sheet-music/block-chords.py stale
+{"examples": ["progression-diminished"], "drills": []}
+$ git stash create  -> fde344906f617e18aadecd7b7a1f55c53cc0bb4c
+$ git diff --name-only 666806647aea126987d620945ff86bed3a994e21 fde344906f617e18aadecd7b7a1f55c53cc0bb4c
+scripts/sheet-music/block-chords.py
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head fde344906f617e18aadecd7b7a1f55c53cc0bb4c
+lessons=two-five-one-diminished-passing-tones
+examples=progression-diminished
+keyboards=progression-diminished
+drills=
+narration=
+exit 0

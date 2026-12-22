@@ -1,0 +1,33 @@
+## P4-3 — re-render Part 4 examples that use BREAKS and CLEF_CHANGES, no source change
+Stale at tested SHA (before): {"examples": [], "drills": []}
+$ python3 scripts/sheet-music/block-chords.py progression-chromatic exercise-progression-chromatic
+rendered progression-chromatic
+rendered exercise-progression-chromatic
+$ git status --porcelain -- src/assets
+ M src/assets/articles/block-chords/exercise-progression-chromatic.cursor.json
+ M src/assets/articles/block-chords/exercise-progression-chromatic.mp3
+ M src/assets/articles/block-chords/exercise-progression-chromatic.svg
+ M src/assets/articles/block-chords/progression-chromatic.cursor.json
+ M src/assets/articles/block-chords/progression-chromatic.mp3
+ M src/assets/articles/block-chords/progression-chromatic.svg
+$ git diff --quiet -- src/assets/articles/block-chords/*progression-chromatic.musicxml
+MusicXML byte-identical to committed
+$ python3 scripts/sheet-music/block-chords.py stale  (after re-render)
+{"examples": [], "drills": []}
+## and a generator push that changes no MusicXML (comment added), planned on top of the re-render
+$ git stash create  -> 9272866bd9625982f607cb5293aadfd49aa0da5e
+$ git diff --name-only 666806647aea126987d620945ff86bed3a994e21 9272866bd9625982f607cb5293aadfd49aa0da5e
+scripts/sheet-music/block-chords.py
+src/assets/articles/block-chords/exercise-progression-chromatic.cursor.json
+src/assets/articles/block-chords/exercise-progression-chromatic.mp3
+src/assets/articles/block-chords/exercise-progression-chromatic.svg
+src/assets/articles/block-chords/progression-chromatic.cursor.json
+src/assets/articles/block-chords/progression-chromatic.mp3
+src/assets/articles/block-chords/progression-chromatic.svg
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 9272866bd9625982f607cb5293aadfd49aa0da5e
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+exit 0

@@ -1,0 +1,4 @@
+HEAD=666806647aea126987d620945ff86bed3a994e21
+$ python3 scripts/sheet-music/block-chords.py stale
+{"examples": [], "drills": []}
+exit 0

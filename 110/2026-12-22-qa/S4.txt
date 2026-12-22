@@ -1,0 +1,54 @@
+## S4a — course data: retitle
+ src/courses/block-chords/block-chords.11tydata.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git stash create  -> 996ccb9893cc20611df4b665a4f0431fbf8e5afc
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 996ccb9893cc20611df4b665a4f0431fbf8e5afc
+lessons=two-five-one-chromatic-passing-tones
+examples=
+keyboards=
+drills=
+narration=two-five-one-chromatic-passing-tones
+exit 0
+## S4b — course data: tempo
+ src/courses/block-chords/block-chords.11tydata.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git stash create  -> 8ba3a04333158dfeaba46ea6972c726d13289a00
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 8ba3a04333158dfeaba46ea6972c726d13289a00
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+exit 0
+## S4c — course data: dropkey
+ src/courses/block-chords/block-chords.11tydata.json | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+$ git stash create  -> 082fca4a4d638ec5d6e2b6e924b5f72a2fe0f7a6
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 082fca4a4d638ec5d6e2b6e924b5f72a2fe0f7a6
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+exit 0
+## S4e — course data: swap two drill keys, with c6-positions/G.svg missing
+ D src/assets/courses/block-chords/drills/c6-positions/G.svg
+ M src/courses/block-chords/block-chords.11tydata.json
+stale: {"examples": [], "drills": ["c6-positions"]}
+$ git stash create  -> 14e371fb59edfc2e45e197093575421b65f46bdf
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 14e371fb59edfc2e45e197093575421b65f46bdf
+lessons=building-block-chords
+examples=
+keyboards=
+drills=c6-positions
+narration=
+exit 0
+## S4d — course data: unsupported key F#
+    '  File "/Users/amypellegrini/Documents/GitHub/JazzJam/.scratch/pqa-110/qa-jazzjamweb-110/scripts/sheet-music/block-chords.py", line 853, in drill_xml\n' +
+    '    return example_xml(k, transposed(E[k][1], key), fifths=KEY_FIFTHS[key], breaks=False)\n' +
+    '                                                           ~~~~~~~~~~^^^^^\n' +
+    "KeyError: 'F#'\n"
+}
+
+Node.js v26.13.1
+exit 1

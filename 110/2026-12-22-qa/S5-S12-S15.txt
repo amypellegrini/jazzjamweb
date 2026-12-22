@@ -1,0 +1,48 @@
+## S5 — two lessons edited in one push (Part 1 + Part 4)
+ src/courses/block-chords/building-block-chords.html | 2 +-
+ src/courses/block-chords/two-five-one-scales.html   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+$ git stash create  -> eb8ac1e8395d37f3c6ba8d760b4f543eef9e7d72
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head eb8ac1e8395d37f3c6ba8d760b4f543eef9e7d72
+lessons=building-block-chords two-five-one-scales
+examples=
+keyboards=
+drills=
+narration=building-block-chords two-five-one-scales
+exit 0
+## S12 — generator edit that changes no MusicXML (comment)
+$ git stash create  -> 820c9186ab687388b199b3795797b93676931a63
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 820c9186ab687388b199b3795797b93676931a63
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+exit 0
+## S13 — narration script change
+$ git stash create  -> 72891006417e55a2bed9b863bfcd722fcb95b22e
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 72891006417e55a2bed9b863bfcd722fcb95b22e
+lessons=building-block-chords sixth-diminished-scale diminished-passing-tones diatonic-passing-tones chromatic-passing-tones two-five-one-passing-tones minor-seventh-block-chords minor-seventh-group-of-7 minor-seventh-diminished-passing-tones minor-seventh-diatonic-passing-tones minor-seventh-chromatic-passing-tones dominant-seventh-block-chords dominant-seventh-group-of-7 dominant-seventh-diminished-passing-tones dominant-seventh-diatonic-passing-tones dominant-seventh-chromatic-passing-tones two-five-one-block-chords two-five-one-scales two-five-one-diminished-passing-tones two-five-one-diatonic-passing-tones two-five-one-chromatic-passing-tones
+examples=
+keyboards=
+drills=
+narration=building-block-chords sixth-diminished-scale diminished-passing-tones diatonic-passing-tones chromatic-passing-tones two-five-one-passing-tones minor-seventh-block-chords minor-seventh-group-of-7 minor-seventh-diminished-passing-tones minor-seventh-diatonic-passing-tones minor-seventh-chromatic-passing-tones dominant-seventh-block-chords dominant-seventh-group-of-7 dominant-seventh-diminished-passing-tones dominant-seventh-diatonic-passing-tones dominant-seventh-chromatic-passing-tones two-five-one-block-chords two-five-one-scales two-five-one-diminished-passing-tones two-five-one-diatonic-passing-tones two-five-one-chromatic-passing-tones
+exit 0
+## S14 — keyboard script change
+$ git stash create  -> 4769402b9a84b6bcdcfc4019f80d8e6e57fc4c12= (0 items)
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 4769402b9a84b6bcdcfc4019f80d8e6e57fc4c12= (0 items)
+lessons= (21 items)
+examples= (0 items)
+keyboards= (82 items)
+drills= (0 items)
+narration= (0 items)
+exit 0= (0 items)
+## S15 — .mss style change
+$ git stash create  -> 29ee4e7fa58f7ad4eeb8426749596576bcfe3f62= (0 items)
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 29ee4e7fa58f7ad4eeb8426749596576bcfe3f62= (0 items)
+lessons= (21 items)
+examples= (82 items)
+keyboards= (82 items)
+drills= (1 items) c6-positions
+narration= (0 items) 
+exit 0= (0 items)

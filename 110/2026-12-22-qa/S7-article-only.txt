@@ -1,0 +1,21 @@
+## S7 — article-only edit
+ src/articles/block-chords/index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+on.push.paths globs:
+      - "scripts/sheet-music/**"
+      - "scripts/keyboards/**"
+      - "scripts/narration/**"
+      - "scripts/render-assets/**"
+      - "src/courses/**"
+      - ".github/workflows/render-assets.yml"
+prefix check: false
+$ git stash create  -> 35255f99d6bf0e7109848a2cff89ead9cac08af4
+$ git diff --name-only 666806647aea126987d620945ff86bed3a994e21 35255f99d6bf0e7109848a2cff89ead9cac08af4
+src/articles/block-chords/index.html
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 35255f99d6bf0e7109848a2cff89ead9cac08af4
+lessons=
+examples=
+keyboards=
+drills=
+narration=
+exit 0

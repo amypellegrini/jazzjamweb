@@ -1,0 +1,32 @@
+$ python3 scripts/sheet-music/block-chords.py progression-diminished   (MuseScore 4.7.7, /Applications)
+rendered progression-diminished
+$ node scripts/keyboards/keyboard.js block-chords progression-diminished
+keyboard progression-diminished
+$ git status --porcelain -- src/assets
+ M src/assets/articles/block-chords/progression-diminished.cursor.json
+ M src/assets/articles/block-chords/progression-diminished.keys.json
+ M src/assets/articles/block-chords/progression-diminished.mp3
+ M src/assets/articles/block-chords/progression-diminished.musicxml
+ M src/assets/articles/block-chords/progression-diminished.svg
+$ git diff --stat -- src/assets
+ .../progression-diminished.cursor.json             |   2 +-
+ .../block-chords/progression-diminished.keys.json  |   2 +-
+ .../block-chords/progression-diminished.mp3        | Bin 216083 -> 216083 bytes
+ .../block-chords/progression-diminished.musicxml   |   2 +-
+ .../block-chords/progression-diminished.svg        | 542 ++++++++++-----------
+ 5 files changed, 274 insertions(+), 274 deletions(-)
+## sha1 comparison
+files:      717
+changed vs baseline:
+  src/assets/articles/block-chords/progression-diminished.cursor.json
+  src/assets/articles/block-chords/progression-diminished.keys.json
+  src/assets/articles/block-chords/progression-diminished.mp3
+  src/assets/articles/block-chords/progression-diminished.musicxml
+  src/assets/articles/block-chords/progression-diminished.svg
+untracked new assets:
+identical:      712
+$ python3 scripts/sheet-music/block-chords.py stale  (after render)
+{"examples": [], "drills": []}
+$ grep -c new-system / clef in rendered musicxml
+   1 new-system="yes"
+<sign>G</sign> <sign>G</sign> <sign>F</sign> <sign>G</sign> 

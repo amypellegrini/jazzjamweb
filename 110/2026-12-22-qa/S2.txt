@@ -1,0 +1,31 @@
+## S2 — one note of m7-dorian (D4 -> E4)
+ scripts/sheet-music/block-chords.py | 1 +
+ 1 file changed, 1 insertion(+)
+stale: {"examples": ["m7-dorian"], "drills": []}
+$ git stash create  -> ad5a6f160d16118952a9926e0ddcfb10914532ea
+$ git diff --name-only 666806647aea126987d620945ff86bed3a994e21 ad5a6f160d16118952a9926e0ddcfb10914532ea
+scripts/sheet-music/block-chords.py
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head ad5a6f160d16118952a9926e0ddcfb10914532ea
+lessons=minor-seventh-group-of-7
+examples=m7-dorian
+keyboards=m7-dorian
+drills=
+narration=
+exit 0
+rendered m7-dorian
+keyboard m7-dorian
+ M src/assets/articles/block-chords/m7-dorian.keyboard.svg
+ M src/assets/articles/block-chords/m7-dorian.keys.json
+ M src/assets/articles/block-chords/m7-dorian.mp3
+ M src/assets/articles/block-chords/m7-dorian.musicxml
+ M src/assets/articles/block-chords/m7-dorian.svg
+files:      717
+changed vs baseline:
+  src/assets/articles/block-chords/m7-dorian.keyboard.svg
+  src/assets/articles/block-chords/m7-dorian.keys.json
+  src/assets/articles/block-chords/m7-dorian.mp3
+  src/assets/articles/block-chords/m7-dorian.musicxml
+  src/assets/articles/block-chords/m7-dorian.svg
+untracked new assets:
+identical:      712
+stale after render: {"examples": [], "drills": []}

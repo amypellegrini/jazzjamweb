@@ -1,0 +1,27 @@
+## S1 — one paragraph of minor-seventh-group-of-7 edited
+ src/courses/block-chords/minor-seventh-group-of-7.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git stash create  -> 5c01a71fd57b4d348503a6dfb6960c0acb0ebc06
+$ git diff --name-only 666806647aea126987d620945ff86bed3a994e21 5c01a71fd57b4d348503a6dfb6960c0acb0ebc06
+src/courses/block-chords/minor-seventh-group-of-7.html
+$ node scripts/render-assets/plan.mjs --base 666806647aea126987d620945ff86bed3a994e21 --head 5c01a71fd57b4d348503a6dfb6960c0acb0ebc06
+lessons=minor-seventh-group-of-7
+examples=
+keyboards=
+drills=
+narration=minor-seventh-group-of-7
+exit 0
+$ python scripts/narration/narrate.py _site/courses/block-chords/minor-seventh-group-of-7/index.html src/assets/courses/block-chords/narration/minor-seventh-group-of-7
+ 0  kept  The minor 7th group of 7
+ 1   9.4s  In a 2 5 1 progression, the minor seventh chord is paired wi
+ 2  kept  To practise this scale we'll use a simple melodic pattern ca
+ 3  kept  Why not a bebop scale? Bebop scales work well in a context o
+ 4  kept  We can arrange the scale progressively, starting with the ch
+ M src/assets/courses/block-chords/narration/minor-seventh-group-of-7/1.mp3
+ M src/assets/courses/block-chords/narration/minor-seventh-group-of-7/narration.json
+files:      717
+changed vs baseline:
+  src/assets/courses/block-chords/narration/minor-seventh-group-of-7/1.mp3
+  src/assets/courses/block-chords/narration/minor-seventh-group-of-7/narration.json
+untracked new assets:
+identical:      715

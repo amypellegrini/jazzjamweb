@@ -1,0 +1,21 @@
+$ npx eleventy
+[11ty] Writing ./_site/terms-of-service/index.html from ./src/terms-of-service.md (njk)
+[11ty] Copied 719 Wrote 32 files in 0.23 seconds (v3.1.6)
+$ python scripts/narration/narrate.py _site/courses/block-chords/two-five-one-scales/index.html src/assets/courses/block-chords/narration/two-five-one-scales
+  super().__init__("LSTM", *args, **kwargs)
+  WeightNorm.apply(module, name, dim)
+ 0  kept  The 2 5 1 scales
+ 1  15.6s  Now we will learn how to play all the scales connected in a 
+ 2  kept  The next example shows the Dorian mode, the Mixolydian mode,
+ 3  kept  To introduce each element progressively, we’ll start by play
+exit 
+$ git status --porcelain -- src/assets
+ M src/assets/courses/block-chords/narration/two-five-one-scales/1.mp3
+ M src/assets/courses/block-chords/narration/two-five-one-scales/narration.json
+## sha1 comparison
+files:      717
+changed vs baseline:
+  src/assets/courses/block-chords/narration/two-five-one-scales/1.mp3
+  src/assets/courses/block-chords/narration/two-five-one-scales/narration.json
+untracked new assets:
+identical:      715

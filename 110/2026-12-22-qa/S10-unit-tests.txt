@@ -1,0 +1,62 @@
+$ node --test "unit/**/*.test.mjs"
+✔ the history guard runs before the push (0.181542ms)
+✔ the migrate job reads its credentials by name and never runs two at once (0.076666ms)
+✔ pull requests apply every migration to a throwaway Supabase database (0.095916ms)
+✔ the PR check and the deploy use the same pinned Supabase CLI (0.122917ms)
+ℹ tests 453
+ℹ suites 0
+ℹ pass 453
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18784.43975
+$ node --test unit/sheet-music/selection.test.mjs unit/render-assets/*.test.mjs unit/keyboards/selection.test.mjs
+$ node --test --test-reporter=spec unit/sheet-music/selection.test.mjs unit/render-assets/plan.test.mjs unit/render-assets/workflow.test.mjs unit/keyboards/selection.test.mjs
+keyboard m7-dorian
+keyboard c6-positions
+keyboard m7-dorian
+✔ naming examples draws only their keyboards (50.40075ms)
+✔ naming no example draws every keyboard (87.521625ms)
+✔ a lesson's examples are the figures its page shows (0.849625ms)
+✔ a keyboard chart or cursor file names its example once (0.073708ms)
+✔ editing one lesson narrates that lesson only (0.28175ms)
+✔ editing one lesson renders only that lesson's out-of-date examples (0.134667ms)
+✔ editing a lesson's text alone renders no sheet music (0.09375ms)
+✔ an edited lesson's out-of-date drill is rendered with it (0.069917ms)
+✔ a sheet music change renders the out-of-date examples of every lesson, not their narration (0.06775ms)
+✔ an example only the retired article shows is never rendered (0.0875ms)
+✔ the retired article's page drives nothing (0.089833ms)
+✔ an example two lessons share is rendered once (0.465ms)
+✔ the course landing page is not a lesson (0.157208ms)
+✔ changing one lesson's course data re-renders that lesson only (0.234333ms)
+✔ renaming a lesson's title re-narrates only that lesson (0.0775ms)
+✔ changing the drill keys renders every lesson's out-of-date drills (0.066458ms)
+✔ a style sheet change re-renders every lesson's examples (0.041083ms)
+✔ a keyboard script change redraws every lesson's keyboards and nothing else (0.053084ms)
+✔ a narration script change narrates every lesson (0.030542ms)
+✔ a change to the workflow alone renders nothing that is up to date (0.036208ms)
+✔ a run by hand renders the lessons it names in full (0.036166ms)
+✔ a run by hand for every lesson renders every lesson and nothing of the article (0.029084ms)
+✔ a run by hand can leave out the sheet music or the narration (0.044834ms)
+✔ a run by hand naming no such lesson fails (0.153625ms)
+✔ the article's page does not trigger a render (0.403875ms)
+✔ no step narrates the article (0.093208ms)
+✔ the sheet music script only runs with the planner's targets (0.250334ms)
+✔ with nothing rendered, every example and drill is out of date (43.261125ms)
+✔ an example rendered from today's source is up to date (42.489792ms)
+✔ an example whose source changed since its render is out of date (45.363ms)
+✔ an example missing a rendered file is out of date (41.287459ms)
+✔ a drill is up to date when every key is rendered from today's source (43.088042ms)
+✔ a drill missing a key is out of date (41.854208ms)
+✔ drill:<score> selects that drill alone, `drills` every drill, example keys none (35.311125ms)
+✔ a Part 4 example keeps its line break and clef changes (35.688042ms)
+✔ a Part 4 drill keeps the left hand's clef change, as main's drill render builds it (41.7255ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 435.966333

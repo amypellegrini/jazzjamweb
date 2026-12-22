@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 // The refund policy for purchases on jazzjam.app (amypellegrini/jazzjamweb#174): a full
-// refund on request within 14 days of purchase, handled by Paddle, the merchant of record.
+// refund on request within 14 days of a Lifetime purchase or of the first subscription
+// payment, handled by Paddle, the merchant of record. Renewal payments are not refundable.
 test.describe("Refund Policy", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/refund-policy/");
@@ -18,7 +19,7 @@ test.describe("Refund Policy", () => {
 
   test("includes a last updated date", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 21, 2026"
+      "Last Updated: December 22, 2026"
     );
   });
 
@@ -26,8 +27,53 @@ test.describe("Refund Policy", () => {
     page,
   }) => {
     await expect(page.locator("main")).toContainText(
-      "you can ask for a full refund within 14 days of the date of purchase"
+      "you can ask for a full refund within 14 days"
     );
+    await expect(page.locator("main")).toContainText(
+      "You do not have to give a reason"
+    );
+  });
+
+  // Decided 22-12-2026: the 14 days cover a Lifetime purchase and the first payment of the
+  // monthly subscription, never a renewal.
+  test("applies the 14 days to a Lifetime purchase and the first subscription payment", async ({
+    page,
+  }) => {
+    const main = page.locator("main");
+    await expect(main).toContainText(
+      "A Lifetime purchase: within 14 days of the date of purchase"
+    );
+    await expect(main).toContainText(
+      "The monthly subscription: within 14 days of your first payment"
+    );
+  });
+
+  test("says renewal payments are not refundable and cancelling stops future charges", async ({
+    page,
+  }) => {
+    const main = page.locator("main");
+    await expect(
+      page.getByRole("heading", { name: "Subscription Renewals" })
+    ).toBeVisible();
+    await expect(main).toContainText(
+      "Renewal payments are not refundable, except where the law requires it"
+    );
+    await expect(main).toContainText("Cancelling stops future charges");
+    await expect(main).toContainText(
+      "you keep the subscription's access until the end of the period you have already paid for"
+    );
+  });
+
+  test("says a refunded first payment does not by itself stop the subscription renewing", async ({
+    page,
+  }) => {
+    await expect(page.locator("main")).toContainText(
+      "make sure the subscription is cancelled as well"
+    );
+  });
+
+  test("names no price in the policy", async ({ page }) => {
+    await expect(page.locator("main")).not.toContainText(/[$€£]\s?\d/);
   });
 
   test("says Paddle, the merchant of record, processes refunds", async ({
@@ -73,7 +119,7 @@ test.describe("Refund Policy", () => {
     const main = page.locator("main");
     await expect(main).toContainText("Google Play");
     await expect(
-      main.getByRole("link", { name: "Terms of Service" })
+      main.getByRole("link", { name: "Terms of Service" }).last()
     ).toHaveAttribute("href", "/terms-of-service/");
   });
 

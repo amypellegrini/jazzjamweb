@@ -1,0 +1,617 @@
+{
+  "lessons": [
+    {
+      "slug": "building-block-chords",
+      "figs": 3,
+      "examples": [
+        "Example 1 basic-shape.mp3",
+        "Example 2 basic-shape-from-below.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 4,
+      "blocks": 4,
+      "hashOk": 4,
+      "wrapped": 4,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session",
+        "404 http://localhost:8084/api/practice-sessions"
+      ],
+      "drillsEls": 73
+    },
+    {
+      "slug": "sixth-diminished-scale",
+      "figs": 3,
+      "examples": [
+        "Example 3 sixth-diminished-scale.mp3",
+        "Example 4 scale-chord-tones.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 3,
+      "blocks": 3,
+      "hashOk": 3,
+      "wrapped": 3,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "diminished-passing-tones",
+      "figs": 5,
+      "examples": [
+        "Example 5 detail-c6-bdim7.mp3",
+        "Example 6 diminished.mp3",
+        "Example 7 detail-g7b9-c6.mp3",
+        "Example 8 (note) detail-dim-names.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 6,
+      "blocks": 6,
+      "hashOk": 6,
+      "wrapped": 6,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "diatonic-passing-tones",
+      "figs": 5,
+      "examples": [
+        "Example 9 detail-rootless.mp3",
+        "Example 10 rootless-major-ninth.mp3",
+        "Example 11 detail-g7-maj9.mp3",
+        "Example 12 dominant-seventh.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 11,
+      "blocks": 11,
+      "hashOk": 11,
+      "wrapped": 11,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "chromatic-passing-tones",
+      "figs": 5,
+      "examples": [
+        "Example 13 detail-chromatic-up.mp3",
+        "Example 14 chromatic.mp3",
+        "Example 15 detail-chromatic-down.mp3",
+        "Example 16 chromatic-descending.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 4,
+      "blocks": 4,
+      "hashOk": 4,
+      "wrapped": 4,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "two-five-one-passing-tones",
+      "figs": 6,
+      "examples": [
+        "Example 17 detail-two-five-one-voicings.mp3",
+        "Example 18 detail-two-five-one-cadence.mp3",
+        "Example 19 detail-two-five-one-chromatic.mp3",
+        "Example 20 two-five-one.mp3",
+        "Example 21 two-five-one-descending.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 6,
+      "blocks": 6,
+      "hashOk": 6,
+      "wrapped": 6,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "minor-seventh-block-chords",
+      "figs": 2,
+      "examples": [
+        "Example 22 detail-m7-block.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 3,
+      "blocks": 3,
+      "hashOk": 3,
+      "wrapped": 3,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "minor-seventh-group-of-7",
+      "figs": 4,
+      "examples": [
+        "Example 23 m7-dorian.mp3",
+        "Example 24 m7-group-of-7.mp3",
+        "Example 25 m7-group-chord-tones.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 5,
+      "blocks": 5,
+      "hashOk": 5,
+      "wrapped": 5,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "minor-seventh-diminished-passing-tones",
+      "figs": 5,
+      "examples": [
+        "Example 26 m7-group-tones.mp3",
+        "Example 27 detail-m7-dominant-tonic.mp3",
+        "Example 28 detail-m7-ddim-dm7.mp3",
+        "Example 29 m7-diminished.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 7,
+      "blocks": 7,
+      "hashOk": 7,
+      "wrapped": 7,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "minor-seventh-diatonic-passing-tones",
+      "figs": 6,
+      "examples": [
+        "Example 30 m7-dorian-am7.mp3",
+        "Example 31 m7-c-diatonic.mp3",
+        "Example 32 detail-m7-dm7-am7.mp3",
+        "Example 33 m7-group-am7.mp3",
+        "Example 34 m7-group-g7.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 10,
+      "blocks": 10,
+      "hashOk": 10,
+      "wrapped": 10,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "minor-seventh-chromatic-passing-tones",
+      "figs": 7,
+      "examples": [
+        "Example 35 m7-group-half-steps.mp3",
+        "Example 36 detail-m7-chromatic-e.mp3",
+        "Example 37 detail-m7-chromatic-b.mp3",
+        "Example 38 m7-chromatic-ascending.mp3",
+        "Example 39 (note) detail-m7-am7-g.mp3",
+        "Example 40 m7-chromatic-up-down.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 8,
+      "blocks": 8,
+      "hashOk": 8,
+      "wrapped": 8,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "dominant-seventh-block-chords",
+      "figs": 2,
+      "examples": [
+        "Example 41 detail-dom7-block.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 2,
+      "blocks": 2,
+      "hashOk": 2,
+      "wrapped": 2,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "dominant-seventh-group-of-7",
+      "figs": 4,
+      "examples": [
+        "Example 42 dom7-mixolydian.mp3",
+        "Example 43 dom7-group-of-7.mp3",
+        "Example 44 dom7-group-chord-tones.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 4,
+      "blocks": 4,
+      "hashOk": 4,
+      "wrapped": 4,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "dominant-seventh-diminished-passing-tones",
+      "figs": 5,
+      "examples": [
+        "Example 45 dom7-group-tones.mp3",
+        "Example 46 detail-dom7-dominant.mp3",
+        "Example 47 detail-dom7-gdim-g7.mp3",
+        "Example 48 dom7-diminished.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 6,
+      "blocks": 6,
+      "hashOk": 6,
+      "wrapped": 6,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "dominant-seventh-diatonic-passing-tones",
+      "figs": 6,
+      "examples": [
+        "Example 49 dom7-mixolydian-dm7.mp3",
+        "Example 50 dom7-c-diatonic.mp3",
+        "Example 51 detail-dom7-g7-dm7.mp3",
+        "Example 52 dom7-group-dm7.mp3",
+        "Example 53 dom7-group-c6.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 10,
+      "blocks": 10,
+      "hashOk": 10,
+      "wrapped": 10,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "dominant-seventh-chromatic-passing-tones",
+      "figs": 7,
+      "examples": [
+        "Example 54 dom7-group-half-steps.mp3",
+        "Example 55 detail-dom7-chromatic-e.mp3",
+        "Example 56 dom7-chromatic-ascending.mp3",
+        "Example 57 detail-dom7-chromatic-c.mp3",
+        "Example 58 dom7-chromatic-descending.mp3",
+        "Example 59 dom7-chromatic-ascending-descending.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 6,
+      "blocks": 6,
+      "hashOk": 6,
+      "wrapped": 6,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "two-five-one-block-chords",
+      "figs": 2,
+      "examples": [
+        "Example 60 exercise-progression-chord-tones.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 2,
+      "blocks": 2,
+      "hashOk": 2,
+      "wrapped": 2,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "two-five-one-scales",
+      "figs": 3,
+      "examples": [
+        "Example 61 progression-line.mp3",
+        "Example 62 exercise-progression-scales.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 4,
+      "blocks": 4,
+      "hashOk": 4,
+      "wrapped": 4,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "two-five-one-diminished-passing-tones",
+      "figs": 2,
+      "examples": [
+        "Example 63 progression-diminished.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 3,
+      "blocks": 3,
+      "hashOk": 3,
+      "wrapped": 3,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "two-five-one-diatonic-passing-tones",
+      "figs": 2,
+      "examples": [
+        "Example 64 progression-diatonic.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 3,
+      "blocks": 3,
+      "hashOk": 3,
+      "wrapped": 3,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    },
+    {
+      "slug": "two-five-one-chromatic-passing-tones",
+      "figs": 2,
+      "examples": [
+        "Example 65 progression-chromatic.mp3"
+      ],
+      "allScores": true,
+      "allKeyboards": true,
+      "manifest": 3,
+      "blocks": 3,
+      "hashOk": 3,
+      "wrapped": 3,
+      "errors": [],
+      "bad": [
+        "404 http://localhost:8084/auth/session"
+      ],
+      "drillsEls": 0
+    }
+  ],
+  "titles": [
+    "Example 1",
+    "Example 2",
+    "Example 3",
+    "Example 4",
+    "Example 5",
+    "Example 6",
+    "Example 7",
+    "Example 8",
+    "Example 9",
+    "Example 10",
+    "Example 11",
+    "Example 12",
+    "Example 13",
+    "Example 14",
+    "Example 15",
+    "Example 16",
+    "Example 17",
+    "Example 18",
+    "Example 19",
+    "Example 20",
+    "Example 21",
+    "Example 22",
+    "Example 23",
+    "Example 24",
+    "Example 25",
+    "Example 26",
+    "Example 27",
+    "Example 28",
+    "Example 29",
+    "Example 30",
+    "Example 31",
+    "Example 32",
+    "Example 33",
+    "Example 34",
+    "Example 35",
+    "Example 36",
+    "Example 37",
+    "Example 38",
+    "Example 39",
+    "Example 40",
+    "Example 41",
+    "Example 42",
+    "Example 43",
+    "Example 44",
+    "Example 45",
+    "Example 46",
+    "Example 47",
+    "Example 48",
+    "Example 49",
+    "Example 50",
+    "Example 51",
+    "Example 52",
+    "Example 53",
+    "Example 54",
+    "Example 55",
+    "Example 56",
+    "Example 57",
+    "Example 58",
+    "Example 59",
+    "Example 60",
+    "Example 61",
+    "Example 62",
+    "Example 63",
+    "Example 64",
+    "Example 65"
+  ],
+  "audio": [
+    {
+      "lesson": "two-five-one-block-chords",
+      "src": "/assets/articles/block-chords/exercise-progression-chord-tones.mp3",
+      "duration": 13.505188,
+      "t": 1.160203,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-block-chords",
+      "src": "/assets/articles/block-chords/exercise-progression-chord-tones.mp3",
+      "duration": 13.505188,
+      "t": 1.160025,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-scales",
+      "src": "/assets/articles/block-chords/progression-line.mp3",
+      "duration": 13.505188,
+      "t": 1.160951,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-scales",
+      "src": "/assets/articles/block-chords/exercise-progression-scales.mp3",
+      "duration": 13.505188,
+      "t": 1.159886,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-scales",
+      "src": "/assets/articles/block-chords/exercise-progression-scales.mp3",
+      "duration": 13.505188,
+      "t": 1.160382,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-diminished-passing-tones",
+      "src": "/assets/articles/block-chords/progression-diminished.mp3",
+      "duration": 13.505188,
+      "t": 1.160552,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-diminished-passing-tones",
+      "src": "/assets/articles/block-chords/exercise-progression-diminished.mp3",
+      "duration": 13.505188,
+      "t": 1.160065,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-diatonic-passing-tones",
+      "src": "/assets/articles/block-chords/progression-diatonic.mp3",
+      "duration": 13.505188,
+      "t": 1.160008,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-diatonic-passing-tones",
+      "src": "/assets/articles/block-chords/exercise-progression-diatonic.mp3",
+      "duration": 13.505188,
+      "t": 1.160152,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-chromatic-passing-tones",
+      "src": "/assets/articles/block-chords/progression-chromatic.mp3",
+      "duration": 13.505188,
+      "t": 1.159603,
+      "paused": false,
+      "err": null
+    },
+    {
+      "lesson": "two-five-one-chromatic-passing-tones",
+      "src": "/assets/articles/block-chords/exercise-progression-chromatic.mp3",
+      "duration": 13.505188,
+      "t": 1.160349,
+      "paused": false,
+      "err": null
+    }
+  ],
+  "readalong": [
+    {
+      "slug": "two-five-one-block-chords",
+      "firstWordsLit": true,
+      "readingEls": 1,
+      "lastParagraphLit": true
+    },
+    {
+      "slug": "two-five-one-scales",
+      "firstWordsLit": true,
+      "readingEls": 1,
+      "lastParagraphLit": true
+    },
+    {
+      "slug": "two-five-one-diminished-passing-tones",
+      "firstWordsLit": true,
+      "readingEls": 1,
+      "lastParagraphLit": true
+    },
+    {
+      "slug": "two-five-one-diatonic-passing-tones",
+      "firstWordsLit": true,
+      "readingEls": 1,
+      "lastParagraphLit": true
+    },
+    {
+      "slug": "two-five-one-chromatic-passing-tones",
+      "firstWordsLit": true,
+      "readingEls": 1,
+      "lastParagraphLit": true
+    }
+  ],
+  "shots": []
+}

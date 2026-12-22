@@ -1,0 +1,24 @@
+NEW (no counterpart on base): src/assets/articles/block-chords/dom7-chromatic-ascending.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/dom7-chromatic-descending.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/m7-chromatic-ascending.musicxml
+REMOVED vs base: src/assets/articles/block-chords/detail-m7-chromatic-up.musicxml
+base=f724ea3 total=97 identical_notes=94 differ=0 new=3 removed=1
+
+NEW (no counterpart on base): src/assets/articles/block-chords/dom7-chromatic-ascending.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/dom7-chromatic-descending.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/m7-chromatic-ascending.musicxml
+REMOVED vs base: src/assets/articles/block-chords/detail-m7-chromatic-up.musicxml
+base=origin/main total=97 identical_notes=94 differ=0 new=3 removed=1
+
+NEW (no counterpart on base): src/assets/articles/block-chords/detail-progression-blocks.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/exercise-progression-chord-tones.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/exercise-progression-chromatic.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/exercise-progression-diatonic.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/exercise-progression-diminished.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/exercise-progression-scales.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/progression-chromatic.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/progression-diatonic.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/progression-diminished.musicxml
+NEW (no counterpart on base): src/assets/articles/block-chords/progression-line.musicxml
+base=aab16f0 total=97 identical_notes=87 differ=0 new=10 removed=0
+

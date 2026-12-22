@@ -1,0 +1,121 @@
+## sixth-diminished-scale (governing C6) bars=2 coloured_blocks=4
+  symbols: bar1:C6 | bar2:C6
+  chromatic pairs: none
+  issues: bar 1 onset 1: coloured block unnamed; bar 1 onset 3: coloured block unnamed; bar 1 onset 5: coloured block unnamed; bar 1 onset 7: coloured block unnamed
+## scale-chord-tones (governing C6) bars=2 coloured_blocks=0
+  symbols: bar1:C6 | bar2:C6
+  chromatic pairs: none
+  issues: none
+## diminished (governing C6) bars=2 coloured_blocks=4
+  symbols: bar1:C6 | bar1@1:G7(b9)(col) | bar1@3:G7(b9)(col) | bar1@5:G7(b9)(col) | bar1@7:G7(b9)(col) | bar2:C6
+  chromatic pairs: none
+  issues: none
+## rootless-major-ninth (governing C6) bars=2 coloured_blocks=2
+  symbols: bar1:C6 | bar1@2:Cmaj9(col) | bar2:C6 | bar2@2:Cmaj9(col)
+  chromatic pairs: none
+  issues: none
+## dominant-seventh (governing C6) bars=2 coloured_blocks=4
+  symbols: bar1:C6 | bar1@1:Cmaj9(col) | bar1@3:G7(col) | bar1@5:G7(b9)(col) | bar1@7:Cmaj9(col) | bar2:C6
+  chromatic pairs: none
+  issues: none
+## chromatic (governing C6) bars=2 coloured_blocks=4
+  symbols: bar1:C6 | bar1@5:G♯m7(col) | bar1@6:Am7(col) | bar1@7:B6(col) | bar2:C6(col)
+  chromatic pairs: G♯m7->Am7; B6->C6
+  issues: none
+## chromatic-descending (governing C6) bars=2 coloured_blocks=4
+  symbols: bar1:C6 | bar1@3:B♭m7/A♭(col) | bar1@4:Am7/G(col) | bar1@5:B♭m7/F(col) | bar1@6:Am7/E(col) | bar2:C6
+  chromatic pairs: B♭m7/A♭->Am7/G; B♭m7/F->Am7/E
+  issues: none
+## two-five-one (governing C6) bars=2 coloured_blocks=2
+  symbols: bar1:C6 | bar1@5:C♯m7(col) | bar1@6:Dm7(col) | bar2:C6
+  chromatic pairs: C♯m7->Dm7
+  issues: none
+## two-five-one-descending (governing C6) bars=2 coloured_blocks=2
+  symbols: bar1:C6 | bar1@3:D♭6/A♭(col) | bar1@4:C6/G(col) | bar2:C6
+  chromatic pairs: D♭6/A♭->C6/G
+  issues: none
+## m7-group-of-7 (governing Dm7) bars=2 coloured_blocks=0
+  symbols: bar1:Dm7 | bar2:Dm7
+  chromatic pairs: none
+  issues: none
+## m7-group-half-steps (governing Dm7) bars=1 coloured_blocks=0
+  symbols: bar1:Dm7
+  chromatic pairs: none
+  issues: none
+## m7-group-chord-tones (governing Dm7) bars=1 coloured_blocks=0
+  symbols: bar1:Dm7
+  chromatic pairs: none
+  issues: none
+## m7-diminished (governing Dm7) bars=1 coloured_blocks=3
+  symbols: bar1:Dm7 | bar1@1:A7(b9)(col) | bar1@3:A7(b9)(col) | bar1@5:Do7(col)
+  chromatic pairs: none
+  issues: none
+## m7-group-am7 (governing Dm7) bars=1 coloured_blocks=2
+  symbols: bar1:Dm7 | bar1@1:Am7/E(col) | bar1@3:Am7/G(col)
+  chromatic pairs: none
+  issues: none
+## m7-group-g7 (governing Dm7) bars=1 coloured_blocks=1
+  symbols: bar1:Dm7 | bar1@5:G7/B(col)
+  chromatic pairs: none
+  issues: none
+## m7-chromatic-ascending (governing Dm7) bars=1 coloured_blocks=4
+  symbols: bar1:Dm7 | bar1@1:C♯m7/E(col) | bar1@2:Dm7/F(col) | bar1@5:C♯m7/B(col) | bar1@6:Dm7/C(col)
+  chromatic pairs: C♯m7/E->Dm7/F; C♯m7/B->Dm7/C
+  issues: none
+## m7-chromatic-up-down (governing Dm7) bars=2 coloured_blocks=3
+  symbols: bar1:Dm7 | bar2:Dm7 | bar2@1:G7/B(col) | bar2@3:Am7/G(col) | bar2@5:Am7/E(col)
+  chromatic pairs: [plain parallel half-step None->None bar 1]; [plain parallel half-step None->None bar 1]
+  issues: none
+## dom7-group-of-7 (governing G7) bars=2 coloured_blocks=0
+  symbols: bar1:G7 | bar2:G7
+  chromatic pairs: none
+  issues: none
+## dom7-group-half-steps (governing G7) bars=2 coloured_blocks=0
+  symbols: bar1:G7 | bar2:G7
+  chromatic pairs: none
+  issues: none
+## dom7-group-chord-tones (governing G7) bars=1 coloured_blocks=0
+  symbols: bar1:G7
+  chromatic pairs: none
+  issues: none
+## dom7-diminished (governing G7) bars=1 coloured_blocks=3
+  symbols: bar1:G7 | bar1@1:D7(b9)(col) | bar1@3:D7(b9)(col) | bar1@5:Go7(col)
+  chromatic pairs: none
+  issues: none
+## dom7-group-dm7 (governing G7) bars=1 coloured_blocks=2
+  symbols: bar1:G7 | bar1@1:Dm7/A(col) | bar1@3:Dm7/C(col)
+  chromatic pairs: none
+  issues: none
+## dom7-group-c6 (governing G7) bars=1 coloured_blocks=1
+  symbols: bar1:G7 | bar1@5:C6/E(col)
+  chromatic pairs: none
+  issues: none
+## dom7-chromatic-ascending (governing G7) bars=1 coloured_blocks=2
+  symbols: bar1:G7 | bar1@5:F♯7/E(col) | bar1@6:G7/F(col)
+  chromatic pairs: F♯7/E->G7/F
+  issues: none
+## dom7-chromatic-descending (governing G7) bars=1 coloured_blocks=2
+  symbols: bar1:G7 | bar1@3:A♭7/C(col) | bar1@4:G7/B(col)
+  chromatic pairs: A♭7/C->G7/B
+  issues: none
+## dom7-chromatic-ascending-descending (governing G7) bars=2 coloured_blocks=4
+  symbols: bar1:G7 | bar1@1:Dm7/A(col) | bar1@3:Dm7/C(col) | bar2:G7 | bar2@1:C6/E(col) | bar2@5:Dm7/A(col)
+  chromatic pairs: [plain parallel half-step None->None bar 1]; [plain parallel half-step None->None bar 2]
+  issues: none
+## progression-line (governing ['Dm7', 'G7', 'C6', 'C6']) bars=4 coloured_blocks=0
+  symbols: bar1:Dm7 | bar2:G7 | bar3:C6 | bar4:C6
+  chromatic pairs: none
+  issues: none
+## progression-diminished (governing ['Dm7', 'G7', 'C6', 'C6']) bars=4 coloured_blocks=0
+  symbols: bar1:Dm7 | bar2:G7 | bar3:C6 | bar4:C6
+  chromatic pairs: none
+  issues: none
+## progression-diatonic (governing ['Dm7', 'G7', 'C6', 'C6']) bars=4 coloured_blocks=0
+  symbols: bar1:Dm7 | bar2:G7 | bar3:C6 | bar4:C6
+  chromatic pairs: none
+  issues: none
+## progression-chromatic (governing ['Dm7', 'G7', 'C6', 'C6']) bars=4 coloured_blocks=10
+  symbols: bar1:Dm7 | bar1@1:C♯m7/E(col) | bar1@2:Dm7/F(col) | bar1@5:C♯m7/B(col) | bar1@6:Dm7/C(col) | bar2:G7 | bar2@5:F♯7/E(col) | bar2@6:G7/F(col) | bar3:C6 | bar3@5:G♯m7(col) | bar3@6:Am7(col) | bar3@7:B6(col) | bar4:C6(col)
+  chromatic pairs: C♯m7/E->Dm7/F; C♯m7/B->Dm7/C; F♯7/E->G7/F; G♯m7->Am7; B6->C6
+  issues: none
+TOTAL ISSUES 4 FILES 30

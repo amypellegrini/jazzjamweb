@@ -1,0 +1,18 @@
+ℹ tests 95
+ℹ suites 0
+ℹ pass 95
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.230583
+✔ highlights only the C#m7 and Dm7 blocks (151.862083ms)
+✔ keeps every note of the original example, so its audio is unchanged (78.371ms)
+ℹ tests 442
+ℹ suites 0
+ℹ pass 442
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20138.7815

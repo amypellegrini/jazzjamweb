@@ -1,33 +1,34 @@
 {#- The Drills box of one exercise: the same exercise in every key, played along with a rendered
     piano stem and drums backing. Everything in it comes from course data: `exercise` (one entry
-    of `exercises`, set by the lesson layout) and the course-wide `drills` settings. The behaviour
-    is /assets/js/drills/drills-box.mjs, which reads the JSON below. The audio is asked for by the
-    path of the MusicXML published for the selected key under `scores`, the same file its SVG was
-    engraved from.
+    of `exercises`) and its `drill` (scripts/drills/drill-of.mjs), both set by the lesson layout,
+    and the course-wide `drills` settings. The behaviour is /assets/js/drills/drills-box.mjs, which
+    reads the JSON below. The audio is asked for by the path of the MusicXML published for the
+    selected key under `scores`, the same file its SVG was engraved from.
     Not a <figure>, and none inside: figures are the lesson's notated examples. -#}
 {%- set drillsConfig = {
   exerciseId: exercise.id,
-  chord: exercise.drill.chord,
-  scores: "/assets/courses/block-chords/drills/" + exercise.drill.score + "/",
+  chord: drill.chord,
+  home: drill.home,
+  names: drill.names,
+  scores: "/assets/courses/block-chords/drills/" + drill.score + "/",
   keys: drills.keys,
   tempo: drills.tempo,
   repeats: drills.repeats,
   endpoint: drillsRender.endpoint
 } -%}
-{%- set firstKey = drills.keys[0] -%}
-{%- set firstChord = exercise.drill.chord | replace("{key}", firstKey | replace("b", "♭")) -%}
+{%- set firstChord = drill.chord | replace("{key}", drill.names[drill.home]) -%}
 <section class="drills" data-state="idle" aria-labelledby="drills-title-{{ exercise.number }}">
   <script type="application/json" class="drills-config">{{ drillsConfig | dump | safe }}</script>
   <div class="drills-head">
     <span class="drills-label">Drills</span>
-    <h2 class="drills-title" id="drills-title-{{ exercise.number }}">{{ exercise.drill.title }}</h2>
+    <h2 class="drills-title" id="drills-title-{{ exercise.number }}">{{ drill.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</h2>
   </div>
-  <p class="drills-intro">{{ exercise.drill.intro }}</p>
+  <p class="drills-intro">{{ drill.intro }}</p>
   <div class="drills-group-label" id="drills-keys-{{ exercise.number }}">Key</div>
   <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ exercise.number }}">
     {%- for key in drills.keys %}
-    {%- set name = key | replace("b", "♭") %}
-    <button type="button" data-key="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ exercise.drill.chord | replace('{key}', name) }}, not started"><span class="drills-key-name">{{ name }}</span><span class="drills-key-tempo" aria-hidden="true">–</span></button>
+    {%- set name = drill.names[key] %}
+    <button type="button" data-key="{{ key }}" aria-pressed="{{ 'true' if key == drill.home else 'false' }}" aria-label="{{ drill.chord | replace('{key}', name) }}, not started"><span class="drills-key-name">{{ name }}</span><span class="drills-key-tempo" aria-hidden="true">–</span></button>
     {%- endfor %}
   </div>
   {#- What a key's colour says: its latest self-assessment, or none yet. -#}
@@ -49,7 +50,7 @@
       </div>
     </div>
     <div class="drills-score">
-      <img src="{{ drillsConfig.scores }}{{ firstKey }}.svg" alt="Sheet music for the {{ firstChord }} drill" />
+      <img src="{{ drillsConfig.scores }}{{ drill.home }}.svg" alt="Sheet music for the {{ firstChord }} drill" />
       <div class="drills-cursor" hidden></div>
     </div>
   </div>

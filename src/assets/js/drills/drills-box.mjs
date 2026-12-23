@@ -12,8 +12,6 @@ import { positionAt } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
 
-const flat = (key) => key.replace("b", "♭");
-
 // A run of at least this many completed repeats asks the student how it went (#118).
 const ASSESS_AFTER = 4;
 // What a key's status reads as, and the mark before its tempo on the key.
@@ -69,7 +67,7 @@ function initDrillsBox(box) {
 
   const state = {
     mode: "idle", // idle | loading | playing | assess
-    key: config.keys[0],
+    key: config.home, // the key the exercise is written in
     tempo: config.tempo.start,
     repeats: config.repeats.start,
     muted: { piano: false, backing: false },
@@ -111,7 +109,7 @@ function initDrillsBox(box) {
     else if (!finished) report("wait_abandoned", { waitMs: waited() });
   };
 
-  const chordOf = (key) => config.chord.replace("{key}", flat(key));
+  const chordOf = (key) => config.chord.replace("{key}", config.names[key]);
 
   // Fetches the key's positions unless they are loaded or on their way. Called on every Play, so
   // a fetch that failed is tried again; a run follows them from whenever they arrive.

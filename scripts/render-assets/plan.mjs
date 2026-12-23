@@ -21,6 +21,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { drillScore } from "../drills/drill-of.mjs";
 
 const COURSE_DIR = "src/courses/block-chords";
 const DATA = `${COURSE_DIR}/block-chords.11tydata.json`;
@@ -56,7 +57,7 @@ export function plan({ changed = [], courseBefore, courseAfter, pages, stale, on
   const all = courseAfter.lessons.map((l) => l.slug);
   const examplesOf = (slugs) => [...new Set(slugs.flatMap((s) => lessonExamples(pages[s] || "")))];
   const drillsOf = (slugs) =>
-    courseAfter.exercises.filter((e) => slugs.includes(e.lesson) && e.drill?.score).map((e) => e.drill.score);
+    courseAfter.exercises.filter((e) => slugs.includes(e.lesson)).map(drillScore);
   const inOrder = (slugs) => all.filter((s) => slugs.has(s));
 
   if (only) {

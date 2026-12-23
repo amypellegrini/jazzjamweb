@@ -319,7 +319,7 @@ test.describe("Block chords course", () => {
         await page.goto(lesson.path);
         const article = page.locator("article");
         await expect(article.locator("details.exercise")).toHaveCount(1);
-        // Nothing follows the exercise but its own Drills box, where it has one, after the sign-in
+        // Nothing follows the exercise but its own Drills box, after the sign-in
         // alert (tests/drills-box.spec.ts, tests/drills-signin.spec.ts).
         const ending = await article.evaluate((el) =>
           [...el.children].filter((child) => !child.matches("section.drills, .signin-alert")).at(-1)!.className,
@@ -327,7 +327,7 @@ test.describe("Block chords course", () => {
         expect(ending).toMatch(/exercise/);
         expect(
           await article.evaluate((el) =>
-            el.lastElementChild!.matches(".exercise, .exercise + .signin-alert + section.drills"),
+            el.lastElementChild!.matches(".exercise + .signin-alert + section.drills"),
           ),
         ).toBe(true);
         await expect(article.locator(".exercise-label")).toHaveText(
@@ -621,9 +621,10 @@ test.describe("Block chords course", () => {
 
       test("loads every example asset", async ({ page, request }) => {
         await page.goto(lesson.path);
+        // The Drills box's own scores are checked in tests/drills-every-lesson.spec.ts.
         const sources = await page
           .locator("img[src], audio[src]")
-          .evaluateAll((els) => els.map((el) => el.getAttribute("src")!));
+          .evaluateAll((els) => els.filter((el) => !el.closest(".drills")).map((el) => el.getAttribute("src")!));
         expect(sources.length).toBeGreaterThan(0);
         for (const src of sources) {
           const res = await request.get(src);
@@ -1419,7 +1420,9 @@ test.describe("Block chords course Part 5", () => {
       await expect(page.locator("article details.exercise figure")).toHaveCount(1);
       await expect(page.locator("article details.exercise .exercise-label")).toHaveText(`Exercise ${22 + i}`);
       expect(
-        await page.locator("article").evaluate((el) => el.lastElementChild!.matches("details.exercise")),
+        await page
+          .locator("article")
+          .evaluate((el) => el.lastElementChild!.matches("details.exercise + .signin-alert + section.drills")),
       ).toBe(true);
     });
 

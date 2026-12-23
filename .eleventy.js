@@ -36,6 +36,10 @@ module.exports = async function (eleventyConfig) {
   // Where a part of the block chords course opens: its cover, the page before its first lesson.
   eleventyConfig.addFilter("partCover", (number) => `/courses/block-chords/part-${number}/`);
 
+  // What an exercise's Drills box plays, shows and is called, from the course data alone.
+  const { drillOf } = await import("./scripts/drills/drill-of.mjs");
+  eleventyConfig.addFilter("drillOf", drillOf);
+
   // Watch for CSS changes
   eleventyConfig.addWatchTarget("./src/css/");
 

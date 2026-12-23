@@ -332,6 +332,17 @@ test.describe("Privacy Policy", () => {
     ).toContainText("practice sessions");
   });
 
+  // The lessons a student has read are kept with the account too (amypellegrini/jazzjamweb#140).
+  test("discloses that the lessons read are stored with the account", async ({ page }) => {
+    const body = page.locator("body");
+    await expect(page.getByRole("heading", { name: "Lessons Read" })).toBeVisible();
+    await expect(body).toContainText("we record against your account that you have read it: which lesson, and when");
+    await expect(body).toContainText("No lesson is recorded when you are not signed in");
+    await expect(
+      page.locator("li").filter({ has: page.locator("strong") }).filter({ hasText: /^Supabase:/ }),
+    ).toContainText("the lessons you have read");
+  });
+
   // Purchases on jazzjam.app go through Paddle, with RevenueCat keeping track of what was
   // bought (amypellegrini/jazzjamweb#174). Paddle takes the payment as merchant of record, so
   // card details never reach us.

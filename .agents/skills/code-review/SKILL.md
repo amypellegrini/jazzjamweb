@@ -66,7 +66,8 @@ Use request-changes for supported blockers, comment for unresolved review questi
 and unreviewed when essential evidence or the target could not be inspected. Approve
 means the review completed without blockers or unresolved questions; it is a
 recommendation, never a formal approval on the user's behalf. Say explicitly when no
-actionable findings were found. Recheck the PR head; a changed head makes this review
+actionable findings were found. Recheck the PR head; a changed head (other than through `Main sync` records, see
+`docs/workflow-lifecycle.md`) makes this review
 stale and ineligible for a passing board handoff.
 
 Do not post comments, approve PRs, merge, commit, push, or change board status. The

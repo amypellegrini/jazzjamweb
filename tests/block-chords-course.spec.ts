@@ -1984,8 +1984,8 @@ test.describe("Block chords course landing page", () => {
 });
 
 // The course index is a metro-style track: one stop per lesson, the current lesson marked on
-// the line, and each stop a toggle the learner clicks to mark that lesson completed. Visiting a
-// lesson never completes it; only the click does, and it is remembered in this browser.
+// the line. A stop shows whether the lesson has been read, which the course records by itself for a
+// signed-in student (tests/course-progress.spec.ts); here, with no Worker, nobody is signed in.
 test.describe("Block chords course progress track", () => {
   const stops = (page: import("@playwright/test").Page) =>
     page.locator("nav.course-index .course-track .track-stop");
@@ -2011,61 +2011,12 @@ test.describe("Block chords course progress track", () => {
     expect(line).not.toBe("none");
   });
 
-  test("starts with no lesson completed, and visiting one does not complete it", async ({
-    page,
-  }) => {
+  test("starts with no lesson read, and visiting one does not read it", async ({ page }) => {
     await page.goto(lessons[0].path);
     await page.goto(lessons[1].path);
     await expect(stops(page)).toHaveCount(lessons.length);
-    for (const stop of await stops(page).all())
-      await expect(stop).toHaveAttribute("aria-pressed", "false");
-  });
-
-  test("toggles a lesson completed by clicking its stop, without leaving the page", async ({
-    page,
-  }) => {
-    await page.goto(lessons[0].path);
-    const stop = stops(page).nth(3);
-    await expect(stop).toHaveAccessibleName(`Mark “${lessons[3].h1}” as completed`);
-    await stop.click();
-    await expect(page).toHaveURL(new RegExp(`${lessons[0].path}$`));
-    await expect(stop).toHaveAttribute("aria-pressed", "true");
-    await expect(stop.locator("xpath=..")).toHaveClass(/is-completed/);
-
-    // Remembered across pages and reloads.
-    await page.goto(lessons[lastOfPart1].path);
-    await expect(stops(page).nth(3)).toHaveAttribute("aria-pressed", "true");
-    await expect(stops(page).nth(0)).toHaveAttribute("aria-pressed", "false");
-
-    // A second click undoes it.
-    await stops(page).nth(3).click();
-    await expect(stops(page).nth(3)).toHaveAttribute("aria-pressed", "false");
-    await page.reload();
-    await expect(stops(page).nth(3)).toHaveAttribute("aria-pressed", "false");
-  });
-
-  test("shows the same progress on the landing page's contents", async ({ page }) => {
-    await page.goto(lessons[0].path);
-    await stops(page).nth(0).click();
-    await page.goto(BASE);
-    const landingStops = page.locator("nav.course-index .track-stop");
-    await expect(landingStops).toHaveCount(lessons.length);
-    await expect(landingStops.nth(0)).toHaveAttribute("aria-pressed", "true");
-    await expect(landingStops.nth(1)).toHaveAttribute("aria-pressed", "false");
-  });
-
-  test("still lists every lesson when the browser blocks storage", async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(window, "localStorage", {
-        get() {
-          throw new Error("blocked");
-        },
-      });
-    });
-    await page.goto(lessons[0].path);
-    await expect(stops(page)).toHaveCount(lessons.length);
-    await stops(page).nth(0).click();
-    await expect(stops(page).nth(0)).toHaveAttribute("aria-pressed", "true");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("nav.course-index .is-completed")).toHaveCount(0);
   });
 });
 
@@ -2161,7 +2112,7 @@ test.describe("Block chords course sidebar", () => {
     await expect(part1.locator(".track-stop").first()).toBeHidden();
   });
 
-  test("keeps a folded written part on the line, filled once all its lessons are done", async ({ page }) => {
+  test("keeps a folded written part on the line, whatever this browser once marked", async ({ page }) => {
     await page.goto(lessons[lastOfPart1 + 1].path);
     const part1 = page.locator("nav.course-index .course-part").nth(0);
     await expect(part1.locator("details")).not.toHaveAttribute("open");
@@ -2179,18 +2130,18 @@ test.describe("Block chords course sidebar", () => {
         });
     const before = await station();
     expect(before.content).not.toBe("none");
-    // Not yet done, the station is a ring with a dot in the middle, not a solid fill.
+    // Not all read, the station is a ring with a dot in the middle, not a solid fill.
     expect(before.image).toContain("radial-gradient");
 
+    // Lessons used to be marked by hand, in this browser only. Those marks are dropped.
     await page.evaluate(
       (slugs) => localStorage.setItem("jazzjam:block-chords:completed", JSON.stringify(slugs)),
       await part1.locator(".track-station").evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.lesson)),
     );
     await page.reload();
-    await expect(part1).toHaveClass(/is-completed/);
-    const after = await station();
-    expect(after.image).toBe("none");
-    expect(after.background).toBe(after.border);
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("nav.course-index .is-completed")).toHaveCount(0);
+    expect(await station()).toEqual(before);
   });
 
   test("sets the sidebar dark against the light page", async ({ page }) => {

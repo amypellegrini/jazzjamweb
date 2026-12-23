@@ -1,0 +1,315 @@
+import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+// "Continue the course where you left off" (amypellegrini/jazzjamweb#140). The course records a
+// lesson as read when the student uses its link to the next one (the last lesson, when it opens),
+// in their account; the outline's stops only show it, and the course page's button continues at the
+// first lesson not read. Every test runs against the auth harness
+// (tests/support/auth-harness.mjs): the real Worker in front of a fake Supabase.
+const BASE = "/courses/block-chords/";
+const course = JSON.parse(
+  readFileSync("src/courses/block-chords/block-chords.11tydata.json", "utf8"),
+) as { lessons: { url: string; slug: string; title: string; part: number }[] };
+const lessons = course.lessons;
+const last = lessons.length - 1;
+const lastOfPart1 = lessons.findLastIndex((l) => l.part === 1);
+const idOf = (i: number) => `block-chords/${lessons[i].slug}`;
+
+const AUTH_ORIGIN = `http://localhost:${process.env.PLAYWRIGHT_AUTH_PORT ?? 8788}`;
+const FAKE = `${AUTH_ORIGIN}/__fake-supabase`;
+const API = "/api/lesson-reads";
+
+const CONTINUE = "Continue where you left off";
+const START = "Start the course";
+
+let counter = 0;
+const uniqueEmail = () => `course-progress-${Date.now()}-${process.pid}-${++counter}@example.com`;
+
+// Signs the browser in the way a finished sign-in leaves it: the Worker's two cookies.
+async function signIn(context: BrowserContext, email = uniqueEmail()) {
+  const response = await context.request.post(`${FAKE}/__control/sessions`, { data: { email } });
+  const session = await response.json();
+  await context.addCookies([
+    { name: "jj_at", value: session.access_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
+    { name: "jj_rt", value: session.refresh_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
+  ]);
+}
+
+const markRead = async (context: BrowserContext, ...indexes: number[]) => {
+  for (const i of indexes) {
+    const response = await context.request.post(`${AUTH_ORIGIN}${API}`, { data: { lessonId: idOf(i) } });
+    expect(response.status()).toBe(201);
+  }
+};
+const stored = async (context: BrowserContext): Promise<string[]> =>
+  (await (await context.request.get(`${AUTH_ORIGIN}${API}`)).json()).lessons;
+
+const isRead = (r: { url(): string; method(): string }) => r.url().endsWith(API) && r.method() === "GET";
+const isRecord = (r: { url(): string; method(): string }) => r.url().endsWith(API) && r.method() === "POST";
+
+// Opens a course page and waits for the answer on what has been read.
+async function open(page: Page, path: string) {
+  const answered = page.waitForResponse((r) => isRead(r.request()));
+  await page.goto(`${AUTH_ORIGIN}${path}`);
+  await answered;
+}
+
+const station = (page: Page, i: number) => page.locator("nav.course-index .track-station").nth(i);
+const readStations = (page: Page) => page.locator("nav.course-index .track-station.is-completed");
+const next = (page: Page) => page.locator('.lesson-nav a[rel="next"]');
+const cta = (page: Page) => page.locator("a.course-start");
+
+test.beforeEach(async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+});
+
+test.describe("Lessons read, in the outline", () => {
+  test("using the link to the next lesson marks the lesson just left as read", async ({ page, context }) => {
+    await signIn(context);
+    await open(page, lessons[0].url);
+    await expect(readStations(page)).toHaveCount(0);
+
+    await next(page).click();
+
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    await expect(station(page, 0).getByRole("img", { name: "Read" })).toBeVisible();
+    // Only that one: the lesson now open is not read by being visited.
+    await expect(readStations(page)).toHaveCount(1);
+    expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("the step from a part's last lesson, to the next part's cover, marks it read too", async ({ page, context }) => {
+    await signIn(context);
+    await open(page, lessons[lastOfPart1].url);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${BASE}part-2/`);
+    await expect(station(page, lastOfPart1)).toHaveClass(/is-completed/);
+  });
+
+  test("leaving a lesson any other way keeps it unread", async ({ page, context }) => {
+    await signIn(context);
+    await open(page, lessons[1].url);
+    await page.locator('.lesson-nav a[rel="prev"]').click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[0].url}`);
+    // The outline's own link to the lesson that comes next is not the link to the next lesson.
+    await station(page, 1).locator("a").click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await open(page, BASE);
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+
+  test("opening the last lesson marks it read", async ({ page, context }) => {
+    await signIn(context);
+    await open(page, lessons[last].url);
+    await expect(station(page, last)).toHaveClass(/is-completed/);
+    await expect(readStations(page)).toHaveCount(1);
+    expect(await stored(context)).toEqual([idOf(last)]);
+  });
+
+  test("a lesson read on one device shows as read after signing in on another", async ({ page, context, browser }) => {
+    const email = uniqueEmail();
+    await signIn(context, email);
+    await open(page, lessons[0].url);
+    await next(page).click();
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+
+    const other = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const phone = await other.newPage();
+    await open(phone, BASE);
+    await expect(readStations(phone)).toHaveCount(0);
+    await signIn(other, email);
+    await open(phone, BASE);
+    await expect(station(phone, 0)).toHaveClass(/is-completed/);
+    await expect(readStations(phone)).toHaveCount(1);
+    await other.close();
+  });
+
+  test("a part's station fills once all its lessons are read", async ({ page, context }) => {
+    await signIn(context);
+    const part1 = page.locator("nav.course-index .course-part").first();
+    const image = () =>
+      part1.locator(".course-part-title").evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
+    const ofPart1 = lessons.slice(0, lastOfPart1 + 1).map((_, i) => i);
+    await markRead(context, ...ofPart1.slice(1));
+    await open(page, BASE);
+    await expect(readStations(page)).toHaveCount(lastOfPart1);
+    await expect(part1).not.toHaveClass(/is-completed/);
+    expect(await image()).toContain("radial-gradient");
+
+    await markRead(context, 0);
+    await open(page, BASE);
+    await expect(part1).toHaveClass(/is-completed/);
+    expect(await image()).toBe("none");
+  });
+
+  test("the stops are not controls: nothing marks a lesson by hand", async ({ page, context }) => {
+    await signIn(context);
+    await open(page, lessons[0].url);
+    await expect(page.locator("nav.course-index .track-stop")).toHaveCount(lessons.length);
+    await expect(page.locator("nav.course-index button")).toHaveCount(0);
+    await station(page, 0).locator(".track-stop").click();
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+});
+
+test.describe("Recording never gets in the way", () => {
+  test("a lost record does not hold the student back, and is stored from the next page", async ({ page, context }) => {
+    await signIn(context);
+    let attempts = 0;
+    await page.route(`**${API}`, (route) =>
+      isRecord(route.request()) && ++attempts === 1 ? route.abort("failed") : route.continue(),
+    );
+    await open(page, lessons[0].url);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(attempts).toBe(2);
+    expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("a browser that blocks storage still records the lesson", async ({ page, context }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "sessionStorage", {
+        get() {
+          throw new Error("blocked");
+        },
+      });
+    });
+    await signIn(context);
+    await open(page, lessons[0].url);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect.poll(() => stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("a record that never gets an answer does not hold the student back", async ({ page, context }) => {
+    await signIn(context);
+    await page.route(`**${API}`, (route) => (isRecord(route.request()) ? undefined : route.continue()));
+    await open(page, lessons[0].url);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect(page.locator("article h1")).toHaveText(lessons[1].title);
+  });
+
+  for (const status of [503, 404]) {
+    test(`with ${status} answers, the lessons still lead on and the original button stays`, async ({ page, context }) => {
+      await signIn(context);
+      await markRead(context, 0);
+      await page.route(`**${API}`, (route) =>
+        route.fulfill({ status, contentType: "application/json", body: '{"error":"unavailable"}' }),
+      );
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(String(error)));
+      await open(page, lessons[1].url);
+      await next(page).click();
+      await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[2].url}`);
+      await expect(page.locator("article h1")).toHaveText(lessons[2].title);
+      await open(page, BASE);
+      await expect(cta(page)).toHaveText(START);
+      await expect(cta(page)).toHaveAttribute("href", `${BASE}part-1/`);
+      await expect(readStations(page)).toHaveCount(0);
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test.describe("Continue where you left off", () => {
+  test("opens the first lesson not yet read, even with later ones read", async ({ page, context }) => {
+    await signIn(context);
+    await markRead(context, 0, 1, 3);
+    await open(page, BASE);
+    await expect(cta(page)).toHaveText(CONTINUE);
+    await cta(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[2].url}`);
+    await expect(page.locator("article h1")).toHaveText(lessons[2].title);
+  });
+
+  test("follows the student back to the course page with the browser's Back button", async ({ page, context }) => {
+    await signIn(context);
+    await markRead(context, 0);
+    await open(page, BASE);
+    await cta(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    await next(page).click();
+    await expect(station(page, 1)).toHaveClass(/is-completed/);
+    await page.goBack();
+    await page.goBack();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${BASE}`);
+    await expect(cta(page)).toHaveAttribute("href", lessons[2].url);
+  });
+
+  // Playwright's browser keeps no page for Back, so the event that brings one back is sent by hand.
+  test("is brought up to date when the browser restores the course page it kept", async ({ page, context }) => {
+    await signIn(context);
+    await markRead(context, 0);
+    await open(page, BASE);
+    await expect(cta(page)).toHaveAttribute("href", lessons[1].url);
+    await markRead(context, 1);
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    await expect(cta(page)).toHaveAttribute("href", lessons[2].url);
+  });
+
+  test("with no lesson read yet there is nothing to continue: the original button starts the course", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(cta(page)).toHaveText(START);
+    await expect(cta(page)).toHaveAttribute("href", `${BASE}part-1/`);
+  });
+
+  test("once the last lesson is opened with all the others read, the original button is back", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await markRead(context, ...lessons.slice(0, last).map((_, i) => i));
+    await open(page, BASE);
+    await expect(cta(page)).toHaveText(CONTINUE);
+    await cta(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[last].url}`);
+    await expect(station(page, last)).toHaveClass(/is-completed/);
+
+    await open(page, BASE);
+    await expect(readStations(page)).toHaveCount(lessons.length);
+    await expect(cta(page)).toHaveText(START);
+    await expect(cta(page)).toHaveAttribute("href", `${BASE}part-1/`);
+  });
+
+  test("keeps the button inside a phone's width", async ({ page, context }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await signIn(context, "p@example.com"); // short: the header prints the address in full
+    await markRead(context, 0);
+    await open(page, BASE);
+    await expect(cta(page)).toHaveText(CONTINUE);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+});
+
+test("a signed-out visitor sees the original button, and nothing they open is recorded", async ({ page, context }) => {
+  await open(page, lessons[0].url);
+  await next(page).click();
+  await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+  // Opening the last lesson offers it to the Worker, which turns a signed-out visitor down.
+  const refused = page.waitForResponse((r) => isRecord(r.request()));
+  await open(page, lessons[last].url);
+  expect((await refused).status()).toBe(401);
+  await open(page, BASE);
+  await page.waitForLoadState("networkidle");
+  await expect(cta(page)).toHaveText(START);
+  await expect(cta(page)).toHaveAttribute("href", `${BASE}part-1/`);
+  await expect(readStations(page)).toHaveCount(0);
+
+  // Nor does signing in afterwards bring any of it into the account.
+  await signIn(context);
+  await open(page, lessons[1].url);
+  await page.waitForLoadState("networkidle");
+  await expect(readStations(page)).toHaveCount(0);
+  expect(await stored(context)).toEqual([]);
+});

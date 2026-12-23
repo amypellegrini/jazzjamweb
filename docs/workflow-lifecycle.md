@@ -10,6 +10,14 @@ or `docs/board-columns.md` in its local checkout. The procedures below implement
 its handoffs; they do not define another column set. When that contract changes,
 update this procedure in both children in the same coordinated change.
 
+## Main sync carries evidence forward
+
+A PR head reached from a recorded SHA only through `Main sync — <date> — <old-sha> →
+<new-sha>` issue records (the workbench `sync-main` skill: a rebase onto `origin/main`,
+chained record to record) counts as that recorded SHA everywhere below: "unchanged
+head", "the same SHA" and "current head" accept it. Green CI is still required on the
+actual current head. Any commit not covered by such a record is a changed head.
+
 ## Review handoff (the caller coordinates)
 
 1. Run `.agents/skills/code-review/SKILL.md` against the captured full PR head SHA.

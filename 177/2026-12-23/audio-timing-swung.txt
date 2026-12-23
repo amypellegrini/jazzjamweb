@@ -1,0 +1,65 @@
+files 98 with offbeats 59 without 39
+P1    chromatic-descending                           n   4 min 0.668 med 0.672 max 0.673
+P1    chromatic                                      n   4 min 0.671 med 0.674 max 0.678
+P1    detail-c6-bdim7                                n   4 min 0.624 med 0.680 max 0.686
+P1    diminished                                     n   4 min 0.669 med 0.671 max 0.673
+P3    dom7-chromatic-ascending-descending            n   6 min 0.676 med 0.680 max 0.682
+P3    dom7-chromatic-ascending                       n   3 min 0.676 med 0.677 max 0.680
+P3    dom7-chromatic-descending                      n   3 min 0.671 med 0.673 max 0.677
+P3    dom7-diminished                                n   3 min 0.677 med 0.679 max 0.680
+P3    dom7-group-c6                                  n   3 min 0.676 med 0.680 max 0.680
+P3    dom7-group-chord-tones                         n   3 min 0.661 med 0.673 max 0.680
+P3    dom7-group-dm7                                 n   3 min 0.676 med 0.680 max 0.692
+P3    dom7-group-half-steps                          n   6 min 0.637 med 0.649 max 0.673
+P3    dom7-group-of-7                                n   6 min 0.637 med 0.649 max 0.673
+P1    dominant-seventh                               n   4 min 0.671 med 0.673 max 0.675
+P1    exercise-chromatic                             n   8 min 0.669 med 0.673 max 0.678
+P1    exercise-diatonic                              n   8 min 0.669 med 0.671 max 0.675
+P1    exercise-diminished                            n   8 min 0.669 med 0.671 max 0.674
+P3    exercise-dom7-chromatic                        n   6 min 0.676 med 0.680 max 0.682
+P3    exercise-dom7-diatonic                         n   6 min 0.673 med 0.680 max 0.681
+P3    exercise-dom7-diminished                       n   6 min 0.677 med 0.679 max 0.682
+P3    exercise-dom7-group-chord-tones                n   6 min 0.661 med 0.680 max 0.686
+P2    exercise-m7-chromatic                          n   6 min 0.666 med 0.673 max 0.674
+P2    exercise-m7-diatonic                           n   6 min 0.665 med 0.673 max 0.674
+P2    exercise-m7-diminished                         n   6 min 0.665 med 0.668 max 0.682
+P2    exercise-m7-group-chord-tones                  n   6 min 0.612 med 0.667 max 0.680
+P4    exercise-progression-chromatic                 n  10 min 0.663 med 0.670 max 0.674
+P5    exercise-progression-descending-chromatic      n  10 min 0.670 med 0.674 max 0.677
+P5    exercise-progression-descending-diatonic       n  10 min 0.667 med 0.673 max 0.677
+P5    exercise-progression-descending-diminished     n  10 min 0.667 med 0.671 max 0.676
+P5    exercise-progression-descending-scales         n  10 min 0.643 med 0.667 max 0.680
+P5    exercise-progression-descending-two-five-one   n  10 min 0.668 med 0.673 max 0.677
+P4    exercise-progression-diatonic                  n  10 min 0.663 med 0.669 max 0.674
+P4    exercise-progression-diminished                n  10 min 0.665 med 0.669 max 0.671
+P4    exercise-progression-scales                    n  10 min 0.612 med 0.655 max 0.692
+P5    exercise-progression-two-five-one              n  10 min 0.663 med 0.669 max 0.674
+P1    exercise-scale-chord-tones                     n   8 min 0.631 med 0.667 max 0.692
+P1    exercise-two-five-one                          n   8 min 0.669 med 0.671 max 0.674
+P2    m7-chromatic-ascending                         n   3 min 0.668 med 0.673 max 0.674
+P2    m7-chromatic-up-down                           n   6 min 0.666 med 0.673 max 0.674
+P2    m7-diminished                                  n   3 min 0.665 med 0.668 max 0.670
+P2    m7-group-am7                                   n   3 min 0.624 med 0.673 max 0.674
+P2    m7-group-chord-tones                           n   3 min 0.612 med 0.649 max 0.680
+P2    m7-group-g7                                    n   3 min 0.665 med 0.673 max 0.674
+P2    m7-group-half-steps                            n   3 min 0.624 med 0.643 max 0.673
+P2    m7-group-of-7                                  n   6 min 0.624 med 0.673 max 0.692
+P4    progression-chromatic                          n  10 min 0.663 med 0.670 max 0.674
+P5    progression-descending-chromatic               n  10 min 0.670 med 0.674 max 0.677
+P5    progression-descending-diatonic                n  10 min 0.667 med 0.673 max 0.677
+P5    progression-descending-diminished              n  10 min 0.667 med 0.671 max 0.676
+P5    progression-descending-line                    n  10 min 0.643 med 0.667 max 0.680
+P5    progression-descending-two-five-one            n  10 min 0.668 med 0.673 max 0.677
+P4    progression-diatonic                           n  10 min 0.663 med 0.669 max 0.674
+P4    progression-diminished                         n  10 min 0.665 med 0.669 max 0.671
+P4    progression-line                               n  10 min 0.618 med 0.643 max 0.686
+P5    progression-two-five-one                       n  10 min 0.663 med 0.669 max 0.674
+P1    scale-chord-tones                              n   4 min 0.649 med 0.686 max 0.692
+P1    sixth-diminished-scale                         n   4 min 0.618 med 0.686 max 0.692
+P1    two-five-one-descending                        n   4 min 0.667 med 0.668 max 0.672
+P1    two-five-one                                   n   4 min 0.669 med 0.671 max 0.673
+block 289 min 0.663 med 0.672 max 0.682 closer to even 0
+note 101 min 0.612 med 0.667 max 0.692 closer to even 0
+onbeat blocks 574 max abs ms 25.7
+{"1":{"files":27,"off":14,"n":76},"2":{"files":24,"off":12,"n":54},"3":{"files":24,"off":13,"n":60},"4":{"files":9,"off":8,"n":80},"5":{"files":13,"off":12,"n":120},"-":{"files":1,"off":0,"n":0}}
+no offbeats: basic-shape-from-below basic-shape c6-positions detail-chromatic-down detail-chromatic-up detail-dim-names detail-dom7-block detail-dom7-chromatic-c detail-dom7-chromatic-e detail-dom7-dominant detail-dom7-g7-dm7 detail-dom7-gdim-g7 detail-g7-maj9 detail-g7b9-c6 detail-m7-am7-g detail-m7-block detail-m7-chromatic-b detail-m7-chromatic-e detail-m7-ddim-dm7 detail-m7-dm7-am7 detail-m7-dominant-tonic detail-progression-blocks detail-rootless detail-two-five-one-cadence detail-two-five-one-chromatic detail-two-five-one-voicings dom7-c-diatonic dom7-group-tones dom7-mixolydian-dm7 dom7-mixolydian dom7-positions exercise-progression-chord-tones exercise-progression-descending-chord-tones m7-c-diatonic m7-dorian-am7 m7-dorian m7-group-tones m7-positions rootless-major-ninth

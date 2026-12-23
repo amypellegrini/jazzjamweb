@@ -1,0 +1,49 @@
+B P2 m7-diminished chords 7/7 late ms 0..17 offbeat frac 0.670..0.692 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P2 m7-group-of-7 chords 14/14 late ms 0..16 offbeat frac 0.670..0.691 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P2 exercise-m7-diminished chords 14/14 late ms 0..17 offbeat frac 0.671..0.692 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P2 exercise-m7-group-chord-tones chords 14/14 late ms 0..17 offbeat frac 0.670..0.692 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P1 chromatic-descending chords 9/9 late ms 0..10 offbeat frac 0.672..0.682 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P1 exercise-chromatic chords 17/17 late ms 0..16 offbeat frac 0.669..0.692 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P1 exercise-two-five-one chords 17/17 late ms 0..17 offbeat frac 0.670..0.691 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P3 exercise-dom7-chromatic chords 14/14 late ms 1..17 offbeat frac 0.668..0.689 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P4 progression-diatonic chords 23/23 late ms 0..17 offbeat frac 0.668..0.693 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P4 progression-line chords 23/23 late ms 1..17 offbeat frac 0.669..0.691 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 progression-descending-line chords 23/23 late ms 0..14 offbeat frac 0.669..0.688 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 progression-descending-diminished chords 23/23 late ms 0..16 offbeat frac 0.668..0.690 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P3 dom7-chromatic-ascending chords 7/7 late ms 0..11 offbeat frac 0.677..0.684 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P1 two-five-one chords 9/9 late ms 0..17 offbeat frac 0.670..0.691 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P4 exercise-progression-scales chords 23/23 late ms 0..16 offbeat frac 0.668..0.691 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P4 exercise-progression-diatonic chords 23/23 late ms 0..17 offbeat frac 0.670..0.693 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 exercise-progression-descending-scales chords 23/23 late ms 0..15 offbeat frac 0.668..0.690 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 exercise-progression-descending-diminished chords 23/23 late ms 0..17 offbeat frac 0.668..0.690 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 progression-descending-diatonic chords 23/23 late ms 0..17 offbeat frac 0.671..0.692 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 exercise-progression-descending-diatonic chords 23/23 late ms 0..15 offbeat frac 0.667..0.689 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 progression-descending-chromatic chords 23/23 late ms 0..16 offbeat frac 0.668..0.690 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 exercise-progression-descending-chromatic chords 23/23 late ms -0..16 offbeat frac 0.666..0.692 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 progression-two-five-one chords 23/23 late ms 0..16 offbeat frac 0.667..0.689 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 exercise-progression-two-five-one chords 23/23 late ms 0..17 offbeat frac 0.669..0.693 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 progression-descending-two-five-one chords 23/23 late ms 0..16 offbeat frac 0.669..0.689 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+B P5 exercise-progression-descending-two-five-one chords 23/23 late ms 0..16 offbeat frac 0.671..0.691 keys wrong 0 (pc 0) head count wrong 0 head pitch wrong 0 
+A served mp3s 97 differing from measured files 0
+C eighths exercise 240 bpm blocks 14/14 order wrong 0 cursor x wrong/hidden 0 cursor max off ms 12 cursor offbeat frac 0.693..0.702 audio max off ms 1.7 audio offbeat frac 0.660..0.667
+C published c6-positions 240 bpm blocks 9/9 order wrong 0 cursor x wrong/hidden 0 cursor max off ms 13 cursor offbeat frac none audio max off ms 1.7 audio offbeat frac none
+C eighths exercise 120 bpm blocks 14/14 order wrong 0 cursor x wrong/hidden 0 cursor max off ms 6 cursor offbeat frac 0.668..0.679 audio max off ms 1.7 audio offbeat frac 0.663..0.667
+C published c6-positions 120 bpm blocks 9/9 order wrong 0 cursor x wrong/hidden 0 cursor max off ms 21 cursor offbeat frac none audio max off ms 1.6 audio offbeat frac none
+C eighths exercise 40 bpm blocks 14/14 order wrong 0 cursor x wrong/hidden 0 cursor max off ms 16 cursor offbeat frac 0.674..0.677 audio max off ms 1.7 audio offbeat frac 0.666..0.667
+C published c6-positions 40 bpm blocks 9/9 order wrong 0 cursor x wrong/hidden 0 cursor max off ms 13 cursor offbeat frac none audio max off ms 1.7 audio offbeat frac none
+D seek {"start":"11,30,31,32,84","paused":"","resumed":"11,30,31,32,84","b160":["1.56","55,65,66,67,70"],"b170":["1.71","35,37,41,42,79"],"b2":["2.03","47,48,50,52,71"],"back0":["0.06","11,30,31,32,84"],"b060":["0.56","11,30,31,32,84"],"b068":["0.70","8,45,58,63,81"],"loop":["0.24","11,30,31,32,84",false],"ended":[true,""]}
+D example playing {"ex":true,"drill":"idle","cur":false,"btn":"Play"}
+D drill started {"ex":false,"drill":"playing","cur":true,"btn":"Stop"}
+D drill stopped {"ex":false,"drill":"idle","cur":false,"btn":"Play"}
+D drill restarted {"ex":false,"drill":"playing","cur":true,"btn":"Stop"}
+D example over drill {"ex":true,"drill":"idle","cur":false,"btn":"Play"}
+D read-along figure lit heads 10
+E example width [ 390, 390 ]
+E phone highlights 23 / 23 max late ms 17
+E drill width [ 390, 390 ]
+G error: The drill's audio could not be loaded. Please try again. state idle
+G plays again; error hidden true
+H live 60 api.jazzjam.app blocks 9/9 cursor hidden 0 max off ms 6
+H live 120 api.jazzjam.app blocks 9/9 cursor hidden 0 max off ms 15
+H live 200 api.jazzjam.app blocks 9/9 cursor hidden 0 max off ms 17
+usage posts blocked 4

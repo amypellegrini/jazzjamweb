@@ -395,13 +395,14 @@
         data-example-start="{{ current.exampleStart }}"
         data-exercise-start="{{ current.exerciseStart }}"
       >
-{#- A Drills box follows each exercise the course data gives a drill (block-chords.11tydata.json:
-     `exercises`, numbered course-wide like the Exercise badges). The sign-in alert sits between
+{#- A Drills box follows each exercise of the lesson (block-chords.11tydata.json: `exercises`,
+     numbered course-wide like the Exercise badges). The sign-in alert sits between
      the exercise and its Drills box, once a lesson: before its first Drills box. -#}
 {%- set body = content -%}
 {%- set alerted = false -%}
 {%- for exercise in exercises -%}
-  {%- if exercise.drill -%}
+  {%- if exercise.lesson == current.slug -%}
+    {%- set drill = exercise | drillOf({ lessons: lessons, parts: parts, drills: drills }) -%}
     {%- set drillsBox %}{% if not alerted %}{% include "block-chords/signin-alert.njk" %}{% endif %}{% include "block-chords/drills-box.njk" %}{% endset -%}
     {%- set before = body -%}
     {%- set body = body | afterExercise(exercise.number - current.exerciseStart, drillsBox) -%}

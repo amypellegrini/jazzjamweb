@@ -9,8 +9,8 @@ on the minor 7th chord (keys containing `m7-`), its Part 3 examples on the domin
 import re, sys
 STEP={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
 def pitch(n):
-    m=re.fullmatch(r'([A-G])(bb|b|#)?(\d)',n); s,a,o=m.groups()  # bb: double flat (Ebb, Gbb)
-    alt={'bb':-2,'b':-1,'#':1,None:0}[a]
+    m=re.fullmatch(r'([A-G])(bb|b|##|#)?(\d)',n); s,a,o=m.groups()  # bb: double flat (Ebb, Gbb); ##: double sharp
+    alt={'bb':-2,'b':-1,'#':1,'##':2,None:0}[a]
     return f"<pitch><step>{s}</step>{f'<alter>{alt}</alter>' if alt else ''}<octave>{o}</octave></pitch>"
 def acc(n):
     a = 'flat' if 'b' in n[1:] else 'sharp' if '#' in n else None
@@ -934,13 +934,14 @@ def write_cursor(k, measures, out=None, timed=True):
     json.dump(events, open(os.path.join(out, f"{k}.cursor.json"), "w"))
 
 MULTI_LINE = {'m7-chromatic-up-down', 'dom7-chromatic-ascending-descending'} | P4_LINES | P5_LINES  # non-exercise examples laid out like the exercises
-def example_xml(k, measures=None, fifths=0, breaks=True):
-    """The MusicXML the example `k` is engraved from (its `measures` transposed, for a drill; a
-    drill keeps the example's clef changes but not its line `breaks`)."""
+def example_xml(k, measures=None, fifths=0, bass=None, clefs=None):
+    """The MusicXML the example `k` is engraved from (its `measures` transposed, for a drill, with
+    the left-hand clefs that suit them)."""
     t, m = E[k]
     multi = k.startswith('exercise-')
-    xml = build(t, measures or m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=fifths,
-                breaks=BREAKS.get(k) if breaks else None, clefs=CLEF_CHANGES.get(k), straight=k in STRAIGHT)
+    xml = build(t, measures or m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF if bass is None else bass,
+                fifths=fifths, breaks=BREAKS.get(k), clefs=CLEF_CHANGES.get(k) if clefs is None else clefs,
+                straight=k in STRAIGHT)
     return stemless(xml, STEMLESS[k]) if k in STEMLESS else xml
 def render_examples(only):
     for k, (t, m) in E.items():
@@ -973,8 +974,8 @@ def render_examples(only):
         print("rendered", k)
 
 # Drills: an exercise of the course in every key, for the Drills box under its Exercise box.
-# Which exercises, and in which keys, is course data (`exercises[].drill.score` names the example
-# above to transpose; `drills.keys` lists the keys), so a new drill is a data change and a re-run:
+# Which exercises, and in which keys, is course data: every exercise of the catalogue has a drill
+# (`drill_of`), in each of `drills.keys`, so a new one is a data change and a re-run:
 #   python3 scripts/sheet-music/block-chords.py drills     renders only these
 # Writes src/assets/courses/block-chords/drills/<score>/<key>.musicxml, the <key>.svg MuseScore
 # engraves from that very file, and <key>.cursor.json (the x position of each block; a drill has no
@@ -985,7 +986,7 @@ import json
 LETTERS = 'CDEFGAB'
 KEY_FIFTHS = {'C': 0, 'F': -1, 'Bb': -2, 'Eb': -3, 'Ab': -4, 'Db': -5, 'Gb': -6,
               'B': 5, 'E': 4, 'A': 3, 'D': 2, 'G': 1}
-ALTER = {'bb': -2, 'b': -1, '': 0, '#': 1}
+ALTER = {'bb': -2, 'b': -1, '': 0, '#': 1, '##': 2}
 SPELL = {v: a for a, v in ALTER.items()}
 def interval(key):
     """(letter steps, semitones) from C to the key's tonic: up as far as F (a fourth), down from
@@ -995,7 +996,7 @@ def interval(key):
 def transpose(n, key):
     """A note name (`Ab4`) moved to the key, keeping its letter distance so the spelling follows
     the key signature."""
-    letter, alt, octave = re.fullmatch(r'([A-G])(bb|b|#)?(\d)', n).groups()
+    letter, alt, octave = re.fullmatch(r'([A-G])(bb|b|##|#)?(\d)', n).groups()
     steps, semis = interval(key)
     d = int(octave) * 7 + LETTERS.index(letter) + steps
     midi = int(octave) * 12 + STEP[letter] + ALTER[alt or ''] + semis
@@ -1006,36 +1007,87 @@ def transpose_symbol(sym, key):
     """A chord symbol's root (and slash bass) moved to the key: C6 -> Bb6."""
     if not sym: return sym
     return re.sub(r'(^|/)([A-G](?:b|#)?)', lambda m: m[1] + transpose(m[2] + '4', key)[:-1], sym)
-def transposed(measures, key):
-    return [[(c[0], transpose_symbol(c[1], key), [transpose(n, key) for n in c[2]],
-              [transpose(n, key) for n in c[3]], *c[4:]) for c in meas] for meas in measures]
+def tonic_of(key, home):
+    """The major key a drill written in C, with its chord on `home`, moves to when that chord's root
+    is `key`: Dm7 (home D) on F is Fm7, the 2 of E flat. Always one of KEY_FIFTHS, so the chord
+    takes its readable spelling: on Db, C#m7 in B major, not Dbm7 in C flat."""
+    semis = (STEP[key[0]] + ALTER[key[1:]] - STEP[home]) % 12
+    return next(t for t in KEY_FIFTHS if (STEP[t[0]] + ALTER[t[1:]]) % 12 == semis)
+def octaves(n, by): return n[:-1] + str(int(n[-1]) + by)
+def transposed(measures, key, by=0):
+    """The measures moved to the major key `key`, and `by` octaves further."""
+    move = lambda n: octaves(transpose(n, key), by)
+    return [[(c[0], transpose_symbol(c[1], key), [move(n) for n in c[2]],
+              [move(n) for n in c[3]], *c[4:]) for c in meas] for meas in measures]
+# Readability (the owner's rule for the course's scores, sign-off 21-12-2026: the octave without
+# ledger lines, or else a clef change), applied to a drill's other keys. A key keeps the nearer
+# octave and the exercise's own clefs unless the alternative has less than half the ledger lines, so
+# the home key is always the exercise as the lesson prints it.
+CLEF_SPAN = {'G': ('E4', 'F5'), 'F': ('G2', 'A3')}  # the lowest and highest staff line
+def ledger_lines(ns, clef='G'):
+    at = lambda n: int(n[-1]) * 7 + LETTERS.index(n[0])
+    low, high = map(at, CLEF_SPAN[clef])
+    return sum(max(0, (low - at(n)) // 2, (at(n) - high) // 2) for n in ns)
+def drill_measures(k, key, home='C'):
+    """The exercise `k` with its home chord's root moved to `key`, on the octave that reads best."""
+    tonic, m = tonic_of(key, home), E[k][1]
+    near = transposed(m, tonic)
+    semis = interval(tonic)[1]
+    if not semis: return near
+    far = transposed(m, tonic, -1 if semis > 0 else 1)
+    lines = lambda measures: sum(ledger_lines(c[2] + c[3]) for meas in measures for c in meas)
+    return far if lines(far) * 2 < lines(near) else near
+def drill_clefs(k, measures):
+    """The left hand's clef in each bar: one for the whole score, or on a 2 5 1 one for each chord's
+    bar, the closing block keeping the clef of the bar before it."""
+    def best(bars, own):
+        other = 'G' if own == 'F' else 'F'
+        lines = {clef: sum(ledger_lines(c[3], clef) for meas in bars for c in meas) for clef in CLEF_SPAN}
+        return other if lines[other] * 2 < lines[own] else own
+    own = 'F' if k in BASS_CLEF else 'G'
+    if k not in BREAKS: return [best(measures, own)] * len(measures)
+    out = []
+    for i, meas in enumerate(measures, 1):
+        own = CLEF_CHANGES.get(k, {}).get(i, own)
+        out.append(out[-1] if len(meas) == 1 else best([meas], own))
+    return out
 COURSE = os.path.join(os.path.dirname(__file__), "..", "..", "src", "courses", "block-chords", "block-chords.11tydata.json")
 DRILLS_OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "assets", "courses", "block-chords", "drills")
-def drill_xml(k, key):
-    """The MusicXML of the example `k`'s drill in `key`."""
-    return example_xml(k, transposed(E[k][1], key), fifths=KEY_FIFTHS[key], breaks=False)
+def drill_xml(k, key, home='C'):
+    """The MusicXML of the example `k`'s drill in `key`, laid out in lines as the example is."""
+    measures = drill_measures(k, key, home)
+    clefs = drill_clefs(k, measures)
+    changes = {i + 1: c for i, c in enumerate(clefs) if i and c != clefs[i - 1]}
+    return example_xml(k, measures, fifths=KEY_FIFTHS[tonic_of(key, home)], bass=clefs[0] == 'F', clefs=changes)
+def drill_of(course, exercise):
+    """What the generator needs of an exercise's drill: the example it transposes and the key that
+    example is written in. scripts/drills/drill-of.mjs works out the same, and the rest, for the page."""
+    lesson = next((l for l in course["lessons"] if l["slug"] == exercise["lesson"]), {})
+    part = next((p for p in course["parts"] if p["number"] == lesson.get("part")), {})
+    drill = {**part.get("drill", {}), **exercise.get("drill", {})}
+    return {"score": drill.get("score") or exercise["id"].split("/")[-1], "home": drill["home"]}
 def drill_scores(course, only):
     """The drills to render: every one with no selection or with `drills`, else each `drill:<score>`."""
-    scores = [e["drill"]["score"] for e in course.get("exercises", []) if e.get("drill", {}).get("score")]
+    scores = [drill_of(course, e)["score"] for e in course["exercises"]]
     if not only or 'drills' in only: return scores
     return [k for k in scores if f"drill:{k}" in only]
+def drill_homes(course): return {d["score"]: d["home"] for d in (drill_of(course, e) for e in course["exercises"])}
 def render_drills(only):
     course = json.load(open(COURSE))
+    homes = drill_homes(course)
     for k in drill_scores(course, only):
-        t, m = E[k]
         out = os.path.join(DRILLS_OUT, k)
         os.makedirs(out, exist_ok=True)
         multi = k.startswith('exercise-')
         mss = "multi-line.mss" if multi or k in MULTI_LINE else "detail.mss" if k.startswith("detail-") else None
         style = ["-S", os.path.join(os.path.dirname(__file__), mss)] if mss else []
         for key in course["drills"]["keys"]:
-            measures = transposed(m, key)
             src = os.path.join(out, f"{key}.musicxml")
-            open(src, "w").write(drill_xml(k, key))
+            open(src, "w").write(drill_xml(k, key, homes[k]))
             subprocess.run([MSCORE, *style, "-o", os.path.join(out, f"{key}.svg"), "-T", "10", src],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
             os.replace(os.path.join(out, f"{key}-1.svg"), os.path.join(out, f"{key}.svg"))
-            write_cursor(key, measures, out=out, timed=False)
+            write_cursor(key, drill_measures(k, key, homes[k]), out=out, timed=False)
             print("rendered drill", k, key)
 
 # Out of date: what a render would change. An example or drill key is out of date when the
@@ -1050,8 +1102,9 @@ def _current(path, xml, others):
 def stale(out=OUT, drills_out=DRILLS_OUT, course=COURSE):
     examples = [k for k in E if not _current(os.path.join(out, f"{k}.musicxml"), example_xml(k), ("svg", "mp3", "cursor.json"))]
     data = json.load(open(course))
+    homes = drill_homes(data)
     drills = [k for k in drill_scores(data, set())
-              if not all(_current(os.path.join(drills_out, k, f"{key}.musicxml"), drill_xml(k, key), ("svg", "cursor.json"))
+              if not all(_current(os.path.join(drills_out, k, f"{key}.musicxml"), drill_xml(k, key, homes[k]), ("svg", "cursor.json"))
                          for key in data["drills"]["keys"])]
     return {"examples": examples, "drills": drills}
 

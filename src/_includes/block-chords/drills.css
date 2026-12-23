@@ -23,6 +23,7 @@
         display: flex;
         align-items: center;
         gap: 0.6rem;
+        margin-bottom: 1rem;
       }
       .drills-label {
         font-size: 0.75rem;
@@ -42,11 +43,6 @@
           600 1rem/1.3 system-ui,
           sans-serif;
         color: var(--drills-ink);
-      }
-      .drills p.drills-intro {
-        margin: 0.75rem 0 1rem;
-        /* The lesson's own reading face, as in the exercise's instructions. */
-        font-family: "Accidentals", Georgia, "Times New Roman", serif;
       }
       .drills-group-label {
         margin-bottom: 0.3rem;

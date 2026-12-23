@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { drillOf } from "../../scripts/drills/drill-of.mjs";
 
 // Owner's editorial rule (22-12-2026, amypellegrini/jazzjamweb#105): "When describing exercises as
 // descending or ascending, we should use parenthesis." Wrong: "Diatonic passing tones on a 2 5 1,
@@ -28,7 +29,7 @@ test("no lesson, exercise or drill title in the course data ends in a direction 
   const titles = [
     ...course.parts.map((part) => part.title),
     ...course.lessons.map((lesson) => lesson.title),
-    ...course.exercises.flatMap((exercise) => [exercise.title, exercise.drill?.title].filter(Boolean)),
+    ...course.exercises.flatMap((exercise) => [exercise.title, drillOf(exercise, course).title]),
   ];
   assert.ok(titles.length > 0);
   assert.deepEqual(titles.filter(commaDirection), []);

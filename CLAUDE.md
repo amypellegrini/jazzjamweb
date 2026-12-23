@@ -48,10 +48,13 @@ GENERATED — edit the sources, never the outputs:
   `src/assets/articles/<slug>/*.keyboard.svg|keys.json` (compact keyboards from the
   `piano-chord-charts` CLI; `keys.json` lists the keys each chord lights). Re-run it after
   re-rendering the examples; it needs no MuseScore, so it runs anywhere `npm ci` does.
-- Drill scores: an exercise in all twelve keys, for the Drills box under it. The same script
-  transposes the examples named by `exercises[].drill.score` in
-  `src/courses/block-chords/block-chords.11tydata.json` into each of `drills.keys` →
-  `src/assets/courses/block-chords/drills/<score>/<key>.musicxml|svg|cursor.json`
+- Drill scores: every exercise in all twelve keys, for the Drills box under it. An exercise added to
+  `exercises` in `src/courses/block-chords/block-chords.11tydata.json` is drilled with no further
+  data: what its keys mean comes from its part (`parts[].drill`), its title from its lesson
+  (`scripts/drills/drill-of.mjs`), and an exercise's own `drill` overrides either. A key button is
+  the root of the chord it plays, or the major key a 2 5 1 resolves to, and progress is stored under
+  it, so that meaning must not change. The same script transposes each exercise's example into each
+  of `drills.keys` → `src/assets/courses/block-chords/drills/<score>/<key>.musicxml|svg|cursor.json`
   (`python3 scripts/sheet-music/block-chords.py drills` renders only these, `drill:<score>` one). The `.musicxml` is
   published as is: the drills render endpoint fetches it from the site and renders the audio from
   it, so it must stay the exact file the SVG was engraved from — never edit or re-save it.

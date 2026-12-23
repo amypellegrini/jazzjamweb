@@ -14,9 +14,9 @@ const course = {
   ],
   drills: { keys: ["C", "F"] },
   exercises: [
-    { id: "block-chords/ex-one", number: 1, lesson: "one", drill: { score: "ex-one" } },
+    { id: "block-chords/ex-one", number: 1, lesson: "one" },
     { id: "block-chords/ex-two", number: 2, lesson: "two" },
-    { id: "block-chords/ex-three", number: 3, lesson: "three", drill: { score: "ex-three" } },
+    { id: "block-chords/ex-three", number: 3, lesson: "three", drill: { score: "ex-three-drill" } },
   ],
 };
 const figure = (k) => `<figure>
@@ -31,7 +31,7 @@ const pages = {
 const nothingStale = { examples: [], drills: [] };
 const allStale = {
   examples: ["a", "b", "c", "ex-one", "ex-two", "ex-three", "shared", "article-only"],
-  drills: ["ex-one", "ex-three"],
+  drills: ["ex-one", "ex-two", "ex-three-drill"],
 };
 
 function planFor({ changed = [], before = course, after = course, stale = nothingStale, ...rest }) {
@@ -60,7 +60,7 @@ test("editing one lesson renders only that lesson's out-of-date examples", () =>
   const p = planFor({ changed: [LESSON("two")], stale: allStale });
   assert.deepEqual(p.examples, ["b", "ex-two"]);
   assert.deepEqual(p.keyboards, ["b", "ex-two"]);
-  assert.deepEqual(p.drills, []);
+  assert.deepEqual(p.drills, ["ex-two"]);
 });
 
 test("editing a lesson's text alone renders no sheet music", () => {
@@ -107,7 +107,7 @@ test("the course landing page is not a lesson", () => {
 
 test("changing one lesson's course data re-renders that lesson only", () => {
   const after = structuredClone(course);
-  after.exercises[1].drill = { score: "ex-two" };
+  after.exercises[1].drill = { title: "Two in all keys" };
   const p = planFor({ changed: [DATA], after, stale: { examples: [], drills: ["ex-two"] } });
   assert.deepEqual(p.lessons, ["two"]);
   assert.deepEqual(p.narration, ["two"]);
@@ -124,14 +124,14 @@ test("renaming a lesson's title re-narrates only that lesson", () => {
 test("changing the drill keys renders every lesson's out-of-date drills", () => {
   const after = structuredClone(course);
   after.drills.keys.push("Bb");
-  const p = planFor({ changed: [DATA], after, stale: { examples: [], drills: ["ex-one", "ex-three"] } });
-  assert.deepEqual(p.drills, ["ex-one", "ex-three"]);
+  const p = planFor({ changed: [DATA], after, stale: { examples: [], drills: ["ex-one", "ex-three-drill"] } });
+  assert.deepEqual(p.drills, ["ex-one", "ex-three-drill"]);
 });
 
 test("a style sheet change re-renders every lesson's examples", () => {
   const p = planFor({ changed: ["scripts/sheet-music/detail.mss"] });
   assert.deepEqual(p.examples, ["a", "ex-one", "shared", "b", "ex-two", "c", "ex-three"]);
-  assert.deepEqual(p.drills, ["ex-one", "ex-three"]);
+  assert.deepEqual(p.drills, ["ex-one", "ex-two", "ex-three-drill"]);
 });
 
 test("a keyboard script change redraws every lesson's keyboards and nothing else", () => {
@@ -157,13 +157,13 @@ test("a run by hand renders the lessons it names in full", () => {
   assert.deepEqual(p.examples, ["b", "ex-two"]);
   assert.deepEqual(p.keyboards, ["b", "ex-two"]);
   assert.deepEqual(p.narration, ["two"]);
-  assert.deepEqual(p.drills, []);
+  assert.deepEqual(p.drills, ["ex-two"]);
 });
 
 test("a run by hand for every lesson renders every lesson and nothing of the article", () => {
   const p = planFor({ only: ["all"] });
   assert.deepEqual(p.lessons, ["one", "two", "three"]);
-  assert.deepEqual(p.drills, ["ex-one", "ex-three"]);
+  assert.deepEqual(p.drills, ["ex-one", "ex-two", "ex-three-drill"]);
   assert.ok(!p.examples.includes("article-only"));
 });
 

@@ -105,8 +105,18 @@ In order. None of it is in the repository.
    Billing app for the sandbox Paddle account and another for the live one, following
    <https://www.revenuecat.com/docs/web/integrations/paddle>. Each needs a Paddle API
    key that does not expire. Paddle must approve jazzjam.app as a domain for live;
-   sandbox needs no approval. Turn off Paddle's abandoned-cart emails: their recovery
-   link cannot reopen a checkout RevenueCat started.
+   sandbox needs no approval. Turn off Paddle's abandoned-cart emails (**Checkout →
+   Checkout settings → Recovery → Checkout recovery**): their recovery link cannot
+   reopen a checkout RevenueCat started.
+
+   **Set a default payment link in each Paddle account** (**Checkout → Checkout
+   settings → Default payment link**). Paddle creates no transaction without one, so
+   no checkout works until it is set. RevenueCat's own checkouts ignore its value.
+   In live its domain must be approved: jazzjam.app is, `pay.rev.cat` (RevenueCat's
+   suggestion) is not, so live uses `https://jazzjam.app/courses/block-chords/buy/`.
+   Sandbox needs no approval. Paddle also sends subscribers to this link to update
+   their payment details, and expects the page to load Paddle.js, which no
+   jazzjam.app page does yet. That must be settled before subscriptions sell (#138).
 
    > **Two keys start `pdl_`.** The Paddle API key (`pdl_sdbx_apikey_…` or
    > `pdl_live_apikey_…`) is a secret: it goes only into RevenueCat's **Set secret**

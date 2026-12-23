@@ -119,5 +119,15 @@ export function createSupabaseData({ url, anonKey, fetch = globalThis.fetch }) {
         token: accessToken,
         query: { select: PRACTICE_SESSION_COLUMNS, order: "practised_at.asc" },
       }),
+    // Reading a lesson again keeps the row it already has.
+    insertLessonRead: (accessToken, lessonId) =>
+      call("/lesson_reads", {
+        token: accessToken,
+        query: { on_conflict: "user_id,lesson_id" },
+        headers: { prefer: "resolution=ignore-duplicates,return=minimal" },
+        body: { lesson_id: lessonId },
+      }),
+    listLessonReads: (accessToken) =>
+      call("/lesson_reads", { method: "GET", token: accessToken, query: { select: "lesson_id" } }),
   };
 }

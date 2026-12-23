@@ -35,6 +35,13 @@ function practiceSession(body) {
   return { ...session, assessment };
 }
 
+// Names a student to the course's own pages without giving their id or email away: the same for
+// every visit, and of no use anywhere else.
+async function studentKey(user) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`lesson-reads:${user.id}`));
+  return [...new Uint8Array(digest).slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 async function readJson(request) {
   try {
     return await request.json();
@@ -63,18 +70,23 @@ const routes = {
     return json({ sessions: result.data, standing: practiceStanding(result.data) });
   },
 
-  "POST /api/lesson-reads": async ({ request, data, access }) => {
-    const lessonId = (await readJson(request))?.lessonId;
+  // `student`, when sent, is the key of the student who read the lesson. The page may be sending it
+  // late, from a browser someone else has signed in to since: then it is not theirs to store.
+  "POST /api/lesson-reads": async ({ request, data, access, user }) => {
+    const { lessonId, student } = (await readJson(request)) ?? {};
     if (!LESSONS.has(lessonId)) return json({ error: "invalid_lesson" }, { status: 400 });
+    if (student !== undefined && student !== (await studentKey(user))) {
+      return json({ error: "other_student" }, { status: 409 });
+    }
     const result = await data.insertLessonRead(access, lessonId);
     if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
     return json({ lesson: lessonId }, { status: 201 });
   },
 
-  "GET /api/lesson-reads": async ({ data, access }) => {
+  "GET /api/lesson-reads": async ({ data, access, user }) => {
     const result = await data.listLessonReads(access);
     if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
-    return json({ lessons: result.data.map((row) => row.lesson_id) });
+    return json({ student: await studentKey(user), lessons: result.data.map((row) => row.lesson_id) });
   },
 };
 
@@ -92,6 +104,6 @@ export async function handleApi(request, env, { fetch }) {
   // Supabase could not say who this is: an outage, not someone signed out.
   if (unavailable) return withCookies(json({ error: "unavailable" }, { status: 503 }), setCookies);
   if (!user) return withCookies(json({ error: "signed_out" }, { status: 401 }), setCookies);
-  const response = await route({ request, data: createSupabaseData(config), access });
+  const response = await route({ request, data: createSupabaseData(config), access, user });
   return withCookies(response, setCookies);
 }

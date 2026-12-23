@@ -1,0 +1,2024 @@
+[
+ {
+  "id": "R02",
+  "what": "syllabus links all 28",
+  "ok": true,
+  "detail": 28
+ },
+ {
+  "id": "R02",
+  "what": "Ex 1 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 1"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 1 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 1 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Block chords scale in all keys",
+   "Building block chords",
+   [
+    "C"
+   ],
+   "C6"
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 2 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 2"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 2 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 2 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Harmonising the sixth-diminished scale in all keys",
+   "Harmonising the sixth-diminished scale",
+   [
+    "C"
+   ],
+   "C6"
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 4 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 4"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 4 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 4 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diatonic passing tones in all keys",
+   "Diatonic passing tones",
+   [
+    "C"
+   ],
+   "C6"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 1 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/c6-positions.mp3"
+   ],
+   "/assets/courses/block-chords/drills/c6-positions/C.svg"
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 3 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 3"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 3 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 3 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diminished passing tones in all keys",
+   "Diminished passing tones",
+   [
+    "C"
+   ],
+   "C6"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 1 section named by its heading",
+  "ok": true,
+  "detail": "Block chords scale in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 1 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fbuilding-block-chords%2F"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 2 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-scale-chord-tones.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-scale-chord-tones/C.svg"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 4 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-diatonic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-diatonic/C.svg"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 3 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-diminished.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-diminished/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 2 section named by its heading",
+  "ok": true,
+  "detail": "Harmonising the sixth-diminished scale in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 2 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fsixth-diminished-scale%2F"
+ },
+ {
+  "id": "R05",
+  "what": "Ex 4 section named by its heading",
+  "ok": true,
+  "detail": "Diatonic passing tones in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 4 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fdiatonic-passing-tones%2F"
+ },
+ {
+  "id": "R05",
+  "what": "Ex 3 section named by its heading",
+  "ok": true,
+  "detail": "Diminished passing tones in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 3 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fdiminished-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 1 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 2 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 4 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 3 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 3 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 2 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 1 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 4 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 2 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   17,
+   17
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 3 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   17,
+   17
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 1 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   9,
+   9
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 4 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   17,
+   17
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 5 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 5"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 5 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 5 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Chromatic passing tones in all keys",
+   "Chromatic passing tones",
+   [
+    "C"
+   ],
+   "C6"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 5 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-chromatic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-chromatic/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 5 section named by its heading",
+  "ok": true,
+  "detail": "Chromatic passing tones in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 5 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fchromatic-passing-tones%2F"
+ },
+ {
+  "id": "R02",
+  "what": "Ex 8 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 8"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 8 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 8 title/home/chord",
+  "ok": true,
+  "detail": [
+   "The minor 7th group of 7 in all keys",
+   "The minor 7th group of 7",
+   [
+    "D"
+   ],
+   "Dm7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 8 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-m7-group-chord-tones.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-m7-group-chord-tones/D.svg"
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 6 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 6"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 6 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 6 title/home/chord",
+  "ok": true,
+  "detail": [
+   "2 5 1 passing tones in all keys",
+   "2 5 1 passing tones",
+   [
+    "C"
+   ],
+   "C6"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 8 section named by its heading",
+  "ok": true,
+  "detail": "The minor 7th group of 7 in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 8 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fminor-seventh-group-of-7%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 5 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R04",
+  "what": "Ex 6 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-two-five-one.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-two-five-one/C.svg"
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 7 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 7"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 7 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 7 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Building the minor 7th block chords in all keys",
+   "Building the minor 7th block chords",
+   [
+    "D"
+   ],
+   "Dm7"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 6 section named by its heading",
+  "ok": true,
+  "detail": "2 5 1 passing tones in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 6 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 8 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R04",
+  "what": "Ex 7 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/m7-positions.mp3"
+   ],
+   "/assets/courses/block-chords/drills/m7-positions/D.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 7 section named by its heading",
+  "ok": true,
+  "detail": "Building the minor 7th block chords in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 7 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fminor-seventh-block-chords%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 6 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 7 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 5 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 8 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 6 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 7 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 8 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   14,
+   14
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 9 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 9"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 9 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 9 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diminished passing tones for the minor 7th in all keys",
+   "Diminished passing tones for the minor 7th",
+   [
+    "D"
+   ],
+   "Dm7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 9 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-m7-diminished.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-m7-diminished/D.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 9 section named by its heading",
+  "ok": true,
+  "detail": "Diminished passing tones for the minor 7th in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 9 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fminor-seventh-diminished-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 9 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 5 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   17,
+   17
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 6 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   17,
+   17
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 7 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   9,
+   9
+  ]
+ },
+ {
+  "id": "R07",
+  "what": "Ex 9 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 10 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 10"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 10 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 10 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diatonic passing tones for the minor 7th in all keys",
+   "Diatonic passing tones for the minor 7th",
+   [
+    "D"
+   ],
+   "Dm7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 10 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-m7-diatonic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-m7-diatonic/D.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 10 section named by its heading",
+  "ok": true,
+  "detail": "Diatonic passing tones for the minor 7th in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 10 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fminor-seventh-diatonic-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 10 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 11 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 11"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 11 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 11 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Chromatic passing tones for the minor 7th in all keys",
+   "Chromatic passing tones for the minor 7th",
+   [
+    "D"
+   ],
+   "Dm7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 11 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-m7-chromatic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-m7-chromatic/D.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 11 section named by its heading",
+  "ok": true,
+  "detail": "Chromatic passing tones for the minor 7th in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 11 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fminor-seventh-chromatic-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 11 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 12 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 12"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 12 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 12 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Building the dominant block chords in all keys",
+   "Building the dominant block chords",
+   [
+    "G"
+   ],
+   "G7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 12 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/dom7-positions.mp3"
+   ],
+   "/assets/courses/block-chords/drills/dom7-positions/G.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 12 section named by its heading",
+  "ok": true,
+  "detail": "Building the dominant block chords in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 12 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fdominant-seventh-block-chords%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 12 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 10 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 11 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 12 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 9 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   14,
+   14
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 13 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 13"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 13 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 13 title/home/chord",
+  "ok": true,
+  "detail": [
+   "The dominant group of 7 in all keys",
+   "The dominant group of 7",
+   [
+    "G"
+   ],
+   "G7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 13 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-dom7-group-chord-tones.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-dom7-group-chord-tones/G.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 13 section named by its heading",
+  "ok": true,
+  "detail": "The dominant group of 7 in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 13 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fdominant-seventh-group-of-7%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 13 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 10 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   14,
+   14
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 11 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   14,
+   14
+  ]
+ },
+ {
+  "id": "R07",
+  "what": "Ex 13 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 14 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 14"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 14 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 14 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diminished passing tones for the dominant in all keys",
+   "Diminished passing tones for the dominant",
+   [
+    "G"
+   ],
+   "G7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 14 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-dom7-diminished.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-dom7-diminished/G.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 14 section named by its heading",
+  "ok": true,
+  "detail": "Diminished passing tones for the dominant in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 14 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fdominant-seventh-diminished-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 14 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 15 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 15"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 15 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 15 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diatonic passing tones for the dominant in all keys",
+   "Diatonic passing tones for the dominant",
+   [
+    "G"
+   ],
+   "G7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 15 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-dom7-diatonic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-dom7-diatonic/G.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 15 section named by its heading",
+  "ok": true,
+  "detail": "Diatonic passing tones for the dominant in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 15 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fdominant-seventh-diatonic-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 15 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 12 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   9,
+   9
+  ]
+ },
+ {
+  "id": "R07",
+  "what": "Ex 14 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 15 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 16 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 16"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 16 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 16 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Chromatic passing tones for the dominant in all keys",
+   "Chromatic passing tones for the dominant",
+   [
+    "G"
+   ],
+   "G7"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 16 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-dom7-chromatic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-dom7-chromatic/G.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 16 section named by its heading",
+  "ok": true,
+  "detail": "Chromatic passing tones for the dominant in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 16 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fdominant-seventh-chromatic-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 16 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 16 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 13 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   14,
+   14
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 17 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 17"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 17 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 17 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Building the 2 5 1 block chords in all keys",
+   "Building the 2 5 1 block chords",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 17 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-chord-tones.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-chord-tones/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 17 section named by its heading",
+  "ok": true,
+  "detail": "Building the 2 5 1 block chords in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 17 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-block-chords%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 17 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 14 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   14,
+   14
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 15 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   14,
+   14
+  ]
+ },
+ {
+  "id": "R07",
+  "what": "Ex 17 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 18 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 18"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 18 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 18 title/home/chord",
+  "ok": true,
+  "detail": [
+   "The 2 5 1 scales in all keys",
+   "The 2 5 1 scales",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 18 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-scales.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-scales/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 18 section named by its heading",
+  "ok": true,
+  "detail": "The 2 5 1 scales in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 18 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-scales%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 18 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 19 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 19"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 19 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 19 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diminished passing tones on a 2 5 1 in all keys",
+   "Diminished passing tones on a 2 5 1",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 19 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-diminished.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-diminished/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 19 section named by its heading",
+  "ok": true,
+  "detail": "Diminished passing tones on a 2 5 1 in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 19 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-diminished-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 19 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 16 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   14,
+   14
+  ]
+ },
+ {
+  "id": "R07",
+  "what": "Ex 18 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 19 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 20 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 20"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 20 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 20 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diatonic passing tones on a 2 5 1 in all keys",
+   "Diatonic passing tones on a 2 5 1",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 20 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-diatonic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-diatonic/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 20 section named by its heading",
+  "ok": true,
+  "detail": "Diatonic passing tones on a 2 5 1 in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 20 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-diatonic-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 20 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 20 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 17 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   13,
+   13
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 21 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 21"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 21 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 21 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Chromatic passing tones on a 2 5 1 in all keys",
+   "Chromatic passing tones on a 2 5 1",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 21 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-chromatic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-chromatic/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 21 section named by its heading",
+  "ok": true,
+  "detail": "Chromatic passing tones on a 2 5 1 in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 21 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-chromatic-passing-tones%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 21 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 18 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 19 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 22 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 22"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 22 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 22 title/home/chord",
+  "ok": true,
+  "detail": [
+   "The 2 5 1 block chords in all keys (descending)",
+   "The 2 5 1 block chords (descending)",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 22 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-descending-chord-tones.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-descending-chord-tones/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 22 section named by its heading",
+  "ok": true,
+  "detail": "The 2 5 1 block chords in all keys (descending)"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 22 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-block-chords-descending%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 21 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 22 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 23 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 23"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 23 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 23 title/home/chord",
+  "ok": true,
+  "detail": [
+   "The 2 5 1 scales in all keys (descending)",
+   "The 2 5 1 scales (descending)",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 23 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-descending-scales.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-descending-scales/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 23 section named by its heading",
+  "ok": true,
+  "detail": "The 2 5 1 scales in all keys (descending)"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 23 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-scales-descending%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 23 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 20 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R07",
+  "what": "Ex 22 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 23 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 24 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 24"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 24 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 24 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diminished passing tones on a 2 5 1 in all keys (descending)",
+   "Diminished passing tones on a 2 5 1 (descending)",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 24 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-descending-diminished.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-descending-diminished/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 24 section named by its heading",
+  "ok": true,
+  "detail": "Diminished passing tones on a 2 5 1 in all keys (descending)"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 24 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-diminished-passing-tones-descending%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 24 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 24 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 21 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 25 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 25"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 25 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 25 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Diatonic passing tones on a 2 5 1 in all keys (descending)",
+   "Diatonic passing tones on a 2 5 1 (descending)",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 25 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-descending-diatonic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-descending-diatonic/C.svg"
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 22 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   13,
+   13
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 25 section named by its heading",
+  "ok": true,
+  "detail": "Diatonic passing tones on a 2 5 1 in all keys (descending)"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 25 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-diatonic-passing-tones-descending%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 25 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 23 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R02",
+  "what": "Ex 26 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 26"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 26 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 26 title/home/chord",
+  "ok": true,
+  "detail": [
+   "Chromatic passing tones on a 2 5 1 in all keys (descending)",
+   "Chromatic passing tones on a 2 5 1 (descending)",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 26 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-descending-chromatic.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-descending-chromatic/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 26 section named by its heading",
+  "ok": true,
+  "detail": "Chromatic passing tones on a 2 5 1 in all keys (descending)"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 26 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-chromatic-passing-tones-descending%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 25 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 26 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 27 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 27"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 27 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 27 title/home/chord",
+  "ok": true,
+  "detail": [
+   "2 5 1 passing tones on the 1 chord in all keys",
+   "2 5 1 passing tones on the 1 chord",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 27 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-two-five-one.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-two-five-one/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 27 section named by its heading",
+  "ok": true,
+  "detail": "2 5 1 passing tones on the 1 chord in all keys"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 27 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-passing-tones-on-the-one-chord%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 27 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 24 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R07",
+  "what": "Ex 26 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R02",
+  "what": "Ex 28 one box after its Exercise",
+  "ok": true,
+  "detail": [
+   1,
+   "Exercise 28"
+  ]
+ },
+ {
+  "id": "R03",
+  "what": "Ex 28 line absent",
+  "ok": true,
+  "detail": "drills-group-label"
+ },
+ {
+  "id": "R04",
+  "what": "Ex 28 title/home/chord",
+  "ok": true,
+  "detail": [
+   "2 5 1 passing tones on the 1 chord in all keys (descending)",
+   "2 5 1 passing tones on the 1 chord (descending)",
+   [
+    "C"
+   ],
+   "2 5 1 in C"
+  ]
+ },
+ {
+  "id": "R04",
+  "what": "Ex 28 score is the one its Exercise prints",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/articles/block-chords/exercise-progression-descending-two-five-one.mp3"
+   ],
+   "/assets/courses/block-chords/drills/exercise-progression-descending-two-five-one/C.svg"
+  ]
+ },
+ {
+  "id": "R05",
+  "what": "Ex 28 section named by its heading",
+  "ok": true,
+  "detail": "2 5 1 passing tones on the 1 chord in all keys (descending)"
+ },
+ {
+  "id": "R15",
+  "what": "Ex 28 invitation returns here",
+  "ok": true,
+  "detail": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Ftwo-five-one-passing-tones-on-the-one-chord-descending%2F"
+ },
+ {
+  "id": "R07",
+  "what": "Ex 27 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 28 all controls",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R07",
+  "what": "Ex 28 12 keys load score and chord",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R06",
+  "what": "Ex 25 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 26 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 27 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ },
+ {
+  "id": "R06",
+  "what": "Ex 28 plays own score, every block in order on its position",
+  "ok": true,
+  "detail": [
+   23,
+   23
+  ]
+ }
+]

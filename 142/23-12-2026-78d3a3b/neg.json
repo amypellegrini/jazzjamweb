@@ -1,0 +1,290 @@
+[
+ {
+  "id": "R18",
+  "what": "Ex 14 missing score: clear error, idle",
+  "ok": true,
+  "detail": "The drill's audio could not be loaded. Please try again."
+ },
+ {
+  "id": "R18",
+  "what": "Ex 3 missing score: clear error, idle",
+  "ok": true,
+  "detail": "The drill's audio could not be loaded. Please try again."
+ },
+ {
+  "id": "R18",
+  "what": "Ex 11 missing score: clear error, idle",
+  "ok": true,
+  "detail": "The drill's audio could not be loaded. Please try again."
+ },
+ {
+  "id": "R18",
+  "what": "Ex 14 retry works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 3 retry works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 11 retry works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 14 outage: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 3 outage: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 11 outage: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 14 outage: drill plays and answers",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R18",
+  "what": "Ex 11 outage: drill plays and answers",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R18",
+  "what": "Ex 19 missing score: clear error, idle",
+  "ok": true,
+  "detail": "The drill's audio could not be loaded. Please try again."
+ },
+ {
+  "id": "R18",
+  "what": "Ex 28 missing score: clear error, idle",
+  "ok": true,
+  "detail": "The drill's audio could not be loaded. Please try again."
+ },
+ {
+  "id": "R18",
+  "what": "Ex 19 retry works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 28 retry works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 19 outage: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 28 outage: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R18",
+  "what": "Ex 3 outage: drill plays and answers",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R18",
+  "what": "Ex 19 outage: drill plays and answers",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R18",
+  "what": "Ex 28 outage: drill plays and answers",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 1 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 4 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 2 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 3 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 5 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 6 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 7 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 8 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 9 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 10 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 11 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 12 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 13 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 16 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 14 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 15 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 17 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 18 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 19 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 20 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 21 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 22 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 24 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 23 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 25 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 26 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 27 clean",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R19",
+  "what": "Ex 28 clean",
+  "ok": true,
+  "detail": []
+ }
+]

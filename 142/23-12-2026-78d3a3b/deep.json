@@ -1,0 +1,737 @@
+[
+ {
+  "id": "R16",
+  "what": "Ex 14 F signed in: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R16",
+  "what": "Ex 11 Db signed in: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R16",
+  "what": "Ex 3 Gb signed in: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R09",
+  "what": "Ex 14 F steps and limits",
+  "ok": true,
+  "detail": [
+   "65",
+   "40",
+   "240"
+  ]
+ },
+ {
+  "id": "R09",
+  "what": "Ex 3 Gb steps and limits",
+  "ok": true,
+  "detail": [
+   "65",
+   "40",
+   "240"
+  ]
+ },
+ {
+  "id": "R09",
+  "what": "Ex 11 Db steps and limits",
+  "ok": true,
+  "detail": [
+   "65",
+   "40",
+   "240"
+  ]
+ },
+ {
+  "id": "R09",
+  "what": "Ex 11 Db request carries key and tempo 135, count-in follows it",
+  "ok": true,
+  "detail": {
+   "r": {
+    "score": "/assets/courses/block-chords/drills/exercise-m7-chromatic/Db.musicxml",
+    "tempo": 135,
+    "repeats": 1
+   },
+   "b": 3.5555555555555554
+  }
+ },
+ {
+  "id": "R09",
+  "what": "Ex 14 F request carries key and tempo 135, count-in follows it",
+  "ok": true,
+  "detail": {
+   "r": {
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-diminished/F.musicxml",
+    "tempo": 135,
+    "repeats": 1
+   },
+   "b": 3.5555555555555554
+  }
+ },
+ {
+  "id": "R12",
+  "what": "Ex 11 Db key/tempo/repeats locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 14 F key/tempo/repeats locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R09",
+  "what": "Ex 3 Gb request carries key and tempo 135, count-in follows it",
+  "ok": true,
+  "detail": {
+   "r": {
+    "score": "/assets/courses/block-chords/drills/exercise-diminished/Gb.musicxml",
+    "tempo": 135,
+    "repeats": 1
+   },
+   "b": 3.5555555555555554
+  }
+ },
+ {
+  "id": "R12",
+  "what": "Ex 3 Gb key/tempo/repeats locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 11 Db Stop resets",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 14 F Stop resets",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 3 Gb Stop resets",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 11 Db plays again after Stop",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 14 F plays again after Stop",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 3 Gb plays again after Stop",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R13",
+  "what": "Ex 11 Db cursor on every block, both lines",
+  "ok": true,
+  "detail": {
+   "n": 14,
+   "of": 14,
+   "two": true,
+   "off": []
+  }
+ },
+ {
+  "id": "R13",
+  "what": "Ex 14 F cursor on every block, both lines",
+  "ok": true,
+  "detail": {
+   "n": 14,
+   "of": 14,
+   "two": true,
+   "off": []
+  }
+ },
+ {
+  "id": "R14",
+  "what": "Ex 11 Db no question after 1x",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R14",
+  "what": "Ex 14 F no question after 1x",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R10",
+  "what": "Ex 11 Db 1x",
+  "ok": true,
+  "detail": 14
+ },
+ {
+  "id": "R10",
+  "what": "Ex 14 F 1x",
+  "ok": true,
+  "detail": 14
+ },
+ {
+  "id": "R13",
+  "what": "Ex 3 Gb cursor on every block, both lines",
+  "ok": true,
+  "detail": {
+   "n": 17,
+   "of": 17,
+   "two": true,
+   "off": []
+  }
+ },
+ {
+  "id": "R14",
+  "what": "Ex 3 Gb no question after 1x",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R10",
+  "what": "Ex 3 Gb 1x",
+  "ok": true,
+  "detail": 17
+ },
+ {
+  "id": "R11",
+  "what": "Ex 14 F mutes silence only their own sound",
+  "ok": true,
+  "detail": [
+   [
+    0.6494,
+    0.5325
+   ],
+   [
+    0,
+    0.5304
+   ],
+   [
+    0.6494,
+    0
+   ],
+   [
+    0.649,
+    0.4869
+   ],
+   "Piano muted"
+  ]
+ },
+ {
+  "id": "R11",
+  "what": "Ex 11 Db mutes silence only their own sound",
+  "ok": true,
+  "detail": [
+   [
+    0.6497,
+    0.5325
+   ],
+   [
+    0,
+    0.5304
+   ],
+   [
+    0.6497,
+    0
+   ],
+   [
+    0.6495,
+    0.4869
+   ],
+   "Piano muted"
+  ]
+ },
+ {
+  "id": "R11",
+  "what": "Ex 3 Gb mutes silence only their own sound",
+  "ok": true,
+  "detail": [
+   [
+    0.6495,
+    0.5325
+   ],
+   [
+    0,
+    0.5304
+   ],
+   [
+    0.6487,
+    0
+   ],
+   [
+    0.6495,
+    0.4869
+   ],
+   "Piano muted"
+  ]
+ },
+ {
+  "id": "R10",
+  "what": "Ex 14 F 4x",
+  "ok": true,
+  "detail": 56
+ },
+ {
+  "id": "R10",
+  "what": "Ex 11 Db 4x",
+  "ok": true,
+  "detail": 56
+ },
+ {
+  "id": "R14",
+  "what": "Ex 14 F asks after 4x, at 240 bpm",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R14",
+  "what": "Ex 11 Db asks after 4x, at 240 bpm",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R16",
+  "what": "Ex 11 Db stored under exercise and key",
+  "ok": true,
+  "detail": [
+   201,
+   [
+    {
+     "exerciseId": "block-chords/exercise-m7-chromatic",
+     "key": "Db",
+     "tempoBpm": 240,
+     "repeats": 4,
+     "assessment": "attempted"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "R16",
+  "what": "Ex 14 F stored under exercise and key",
+  "ok": true,
+  "detail": [
+   201,
+   [
+    {
+     "exerciseId": "block-chords/exercise-dom7-diminished",
+     "key": "F",
+     "tempoBpm": 240,
+     "repeats": 4,
+     "assessment": "attempted"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "R16",
+  "what": "Ex 11 Db shown after reload",
+  "ok": true,
+  "detail": "C♯m7, attempted at 240 bpm"
+ },
+ {
+  "id": "R16",
+  "what": "Ex 14 F shown after reload",
+  "ok": true,
+  "detail": "F7, attempted at 240 bpm"
+ },
+ {
+  "id": "R10",
+  "what": "Ex 3 Gb 4x",
+  "ok": true,
+  "detail": 68
+ },
+ {
+  "id": "R14",
+  "what": "Ex 3 Gb asks after 4x, at 240 bpm",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R16",
+  "what": "Ex 3 Gb stored under exercise and key",
+  "ok": true,
+  "detail": [
+   201,
+   [
+    {
+     "exerciseId": "block-chords/exercise-diminished",
+     "key": "Gb",
+     "tempoBpm": 240,
+     "repeats": 4,
+     "assessment": "done"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "R16",
+  "what": "Ex 3 Gb shown after reload",
+  "ok": true,
+  "detail": "G♭6, done at 240 bpm"
+ },
+ {
+  "id": "R14",
+  "what": "Ex 11 Db stopped in repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R14",
+  "what": "Ex 14 F stopped in repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R14",
+  "what": "Ex 3 Gb stopped in repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R10",
+  "what": "Ex 11 Db 8x",
+  "ok": true,
+  "detail": 112
+ },
+ {
+  "id": "R10",
+  "what": "Ex 14 F 8x",
+  "ok": true,
+  "detail": 112
+ },
+ {
+  "id": "R17",
+  "what": "Ex 11 Db status on no other exercise",
+  "ok": true,
+  "detail": "27 lessons"
+ },
+ {
+  "id": "R17",
+  "what": "Ex 14 F status on no other exercise",
+  "ok": true,
+  "detail": "27 lessons"
+ },
+ {
+  "id": "R16",
+  "what": "Ex 28 Ab signed in: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R16",
+  "what": "Ex 19 E signed in: no invitation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R09",
+  "what": "Ex 28 Ab steps and limits",
+  "ok": true,
+  "detail": [
+   "65",
+   "40",
+   "240"
+  ]
+ },
+ {
+  "id": "R09",
+  "what": "Ex 19 E steps and limits",
+  "ok": true,
+  "detail": [
+   "65",
+   "40",
+   "240"
+  ]
+ },
+ {
+  "id": "R09",
+  "what": "Ex 28 Ab request carries key and tempo 135, count-in follows it",
+  "ok": true,
+  "detail": {
+   "r": {
+    "score": "/assets/courses/block-chords/drills/exercise-progression-descending-two-five-one/Ab.musicxml",
+    "tempo": 135,
+    "repeats": 1
+   },
+   "b": 3.5555555555555554
+  }
+ },
+ {
+  "id": "R09",
+  "what": "Ex 19 E request carries key and tempo 135, count-in follows it",
+  "ok": true,
+  "detail": {
+   "r": {
+    "score": "/assets/courses/block-chords/drills/exercise-progression-diminished/E.musicxml",
+    "tempo": 135,
+    "repeats": 1
+   },
+   "b": 3.5555555555555554
+  }
+ },
+ {
+  "id": "R12",
+  "what": "Ex 28 Ab key/tempo/repeats locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 19 E key/tempo/repeats locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 28 Ab Stop resets",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 19 E Stop resets",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 28 Ab plays again after Stop",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R12",
+  "what": "Ex 19 E plays again after Stop",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R13",
+  "what": "Ex 19 E cursor on every block, both lines",
+  "ok": true,
+  "detail": {
+   "n": 23,
+   "of": 23,
+   "two": true,
+   "off": []
+  }
+ },
+ {
+  "id": "R13",
+  "what": "Ex 28 Ab cursor on every block, both lines",
+  "ok": true,
+  "detail": {
+   "n": 23,
+   "of": 23,
+   "two": true,
+   "off": []
+  }
+ },
+ {
+  "id": "R14",
+  "what": "Ex 19 E no question after 1x",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R14",
+  "what": "Ex 28 Ab no question after 1x",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R10",
+  "what": "Ex 19 E 1x",
+  "ok": true,
+  "detail": 23
+ },
+ {
+  "id": "R10",
+  "what": "Ex 28 Ab 1x",
+  "ok": true,
+  "detail": 23
+ },
+ {
+  "id": "R10",
+  "what": "Ex 3 Gb 8x",
+  "ok": true,
+  "detail": 136
+ },
+ {
+  "id": "R17",
+  "what": "Ex 3 Gb status on no other exercise",
+  "ok": true,
+  "detail": "27 lessons"
+ },
+ {
+  "id": "R11",
+  "what": "Ex 19 E mutes silence only their own sound",
+  "ok": true,
+  "detail": [
+   [
+    0.6492,
+    0.5325
+   ],
+   [
+    0,
+    0.5304
+   ],
+   [
+    0.6507,
+    0
+   ],
+   [
+    0.6495,
+    0.4869
+   ],
+   "Piano muted"
+  ]
+ },
+ {
+  "id": "R11",
+  "what": "Ex 28 Ab mutes silence only their own sound",
+  "ok": true,
+  "detail": [
+   [
+    0.6491,
+    0.5325
+   ],
+   [
+    0,
+    0.5304
+   ],
+   [
+    0.6493,
+    0
+   ],
+   [
+    0.6491,
+    0.4869
+   ],
+   "Piano muted"
+  ]
+ },
+ {
+  "id": "R10",
+  "what": "Ex 28 Ab 4x",
+  "ok": true,
+  "detail": 92
+ },
+ {
+  "id": "R10",
+  "what": "Ex 19 E 4x",
+  "ok": true,
+  "detail": 92
+ },
+ {
+  "id": "R14",
+  "what": "Ex 28 Ab asks after 4x, at 240 bpm",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R14",
+  "what": "Ex 19 E asks after 4x, at 240 bpm",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R16",
+  "what": "Ex 19 E stored under exercise and key",
+  "ok": true,
+  "detail": [
+   201,
+   [
+    {
+     "exerciseId": "block-chords/exercise-progression-diminished",
+     "key": "E",
+     "tempoBpm": 240,
+     "repeats": 4,
+     "assessment": "progress"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "R16",
+  "what": "Ex 28 Ab stored under exercise and key",
+  "ok": true,
+  "detail": [
+   201,
+   [
+    {
+     "exerciseId": "block-chords/exercise-progression-descending-two-five-one",
+     "key": "Ab",
+     "tempoBpm": 240,
+     "repeats": 4,
+     "assessment": "progress"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "R16",
+  "what": "Ex 19 E shown after reload",
+  "ok": true,
+  "detail": "2 5 1 in E, in progress at 240 bpm"
+ },
+ {
+  "id": "R16",
+  "what": "Ex 28 Ab shown after reload",
+  "ok": true,
+  "detail": "2 5 1 in A♭, in progress at 240 bpm"
+ },
+ {
+  "id": "R14",
+  "what": "Ex 19 E stopped in repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R14",
+  "what": "Ex 28 Ab stopped in repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "R10",
+  "what": "Ex 19 E 8x",
+  "ok": true,
+  "detail": 184
+ },
+ {
+  "id": "R10",
+  "what": "Ex 28 Ab 8x",
+  "ok": true,
+  "detail": 184
+ },
+ {
+  "id": "R17",
+  "what": "Ex 28 Ab status on no other exercise",
+  "ok": true,
+  "detail": "27 lessons"
+ },
+ {
+  "id": "R17",
+  "what": "Ex 19 E status on no other exercise",
+  "ok": true,
+  "detail": "27 lessons"
+ }
+]

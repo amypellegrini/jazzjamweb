@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R20",
+  "what": "box, title, Dm7, no line",
+  "ok": true,
+  "detail": [
+   1,
+   "A lesson QA added in all keys (descending)",
+   "Dm7",
+   false,
+   "exercise"
+  ]
+ },
+ {
+  "id": "R20",
+  "what": "12 keys load",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "id": "R20",
+  "what": "plays own score with cursor",
+  "ok": true,
+  "detail": [
+   [
+    "/assets/courses/block-chords/drills/exercise-qa-added/A.musicxml",
+    10
+   ],
+   10
+  ]
+ },
+ {
+  "id": "R21",
+  "what": "no box, no error",
+  "ok": true,
+  "detail": []
+ }
+]

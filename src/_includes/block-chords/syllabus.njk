@@ -1,8 +1,8 @@
 {# The course outline as a metro line, part by part: each lesson is a stop, the current lesson
-   is marked on the line, and clicking a stop toggles that lesson completed (remembered in this
-   browser only; visiting a lesson never completes it). A part still to be written is a dashed,
+   is marked on the line, and a stop fills once the signed-in student has read its lesson
+   (/assets/js/course-progress.mjs: the course records that, nobody marks it by hand). A part still to be written is a dashed,
    coming-soon stretch of line that links nowhere until its lessons exist; its planned lessons
-   are listed on it by title, with no link and no completion toggle. A written part's heading is
+   are listed on it by title, with no link and no stop to fill. A written part's heading is
    the station of its cover (the page the part starts on): it links there and is marked when you
    are on it. The link and the part's fold are separate controls, since a link inside a
    <summary> would swallow the fold's click: the heading's link sits before the <details>, and
@@ -41,7 +41,7 @@
     <ol class="course-track">
       {% for item in lessons %}{% if item.part == part.number %}
       <li class="track-station{% if item.url == page.url %} is-current{% endif %}" data-lesson="{{ item.slug }}">
-        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “{{ item.title }}” as completed"></button>
+        <span class="track-stop"></span>
         <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
       </li>
       {% endif %}{% endfor %}
@@ -51,41 +51,4 @@
   </li>
   {% endfor %}
 </ol>
-<script>
-  (() => {
-    // Completed lessons live in this browser only. Storage may be blocked (private windows,
-    // blocked site data): the toggles then still work for the page view.
-    const KEY = "jazzjam:block-chords:completed";
-    let saved = [];
-    try {
-      saved = JSON.parse(localStorage.getItem(KEY) || "[]");
-    } catch {}
-    const done = new Set(Array.isArray(saved) ? saved : []);
-    const render = () => {
-      document.querySelectorAll(".track-station").forEach((station) => {
-        const on = done.has(station.dataset.lesson);
-        station.classList.toggle("is-completed", on);
-        station.querySelector(".track-stop").setAttribute("aria-pressed", String(on));
-      });
-      document.querySelectorAll(".course-part:not(.is-coming-soon)").forEach((part) => {
-        const stations = [...part.querySelectorAll(".track-station")];
-        part.classList.toggle(
-          "is-completed",
-          stations.length > 0 && stations.every((s) => done.has(s.dataset.lesson)),
-        );
-      });
-    };
-    document.querySelectorAll(".track-stop").forEach((stop) =>
-      stop.addEventListener("click", () => {
-        const lesson = stop.closest(".track-station").dataset.lesson;
-        if (done.has(lesson)) done.delete(lesson);
-        else done.add(lesson);
-        try {
-          localStorage.setItem(KEY, JSON.stringify([...done]));
-        } catch {}
-        render();
-      }),
-    );
-    render();
-  })();
-</script>
+<script type="module" src="/assets/js/course-progress.mjs"></script>

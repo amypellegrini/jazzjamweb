@@ -105,31 +105,41 @@ async function store(lessonId) {
   const outcome = await record(lessonId, owner);
   if (outcome === "failed" || student !== owner) return;
   forget(lessonId);
-  if (outcome === "stored") read.add(lessonId);
+  if (outcome === "stored") show(lessonId);
+}
+
+function show(lessonId) {
+  read.add(lessonId);
+  render();
 }
 
 async function refresh() {
   const opened = here && here === stations.at(-1) ? idOf(here) : null;
-  const [answer, opening] = await Promise.all([fetchRead(), opened && record(opened)]);
-  student = answer?.student ?? null;
-  read = new Set(answer?.lessons);
-  if (answer) {
-    if (opening === "stored") read.add(opened);
-    if (opening === "failed" && student) wait(opened);
-    // What is stored need not wait, and nobody else's is kept: not signed out, nor for the next student.
-    setWaiting(waiting().filter((entry) => entry.student === student && !read.has(entry.lessonId)));
-    await Promise.all(waiting().map((entry) => store(entry.lessonId)));
-  }
+  const opening = opened && record(opened);
+  const answer = await fetchRead();
+  // Not known: what the page shows stays, be it as served or as last known.
+  if (!answer) return;
+  student = answer.student;
+  read = new Set(answer.lessons);
+  // What is stored need not wait, and nobody else's is kept: not signed out, nor for the next student.
+  setWaiting(waiting().filter((entry) => entry.student === student && !read.has(entry.lessonId)));
   render();
+  // The records may be slow: each lesson shows once it is stored.
+  for (const entry of waiting()) store(entry.lessonId);
+  if (!student || !opened || read.has(opened)) return;
+  const owner = student;
+  const outcome = await opening;
+  if (student !== owner) return;
+  if (outcome === "stored") show(opened);
+  else if (outcome === "failed") wait(opened);
 }
 
 if (here) {
-  const moveOn = async () => {
+  const moveOn = () => {
     // Without a known student the Worker decides: they may have signed in from another tab since.
     // It is then sent once only, as there is nobody to keep it for.
-    if (!student) return record(idOf(here));
-    await store(idOf(here));
-    render();
+    if (student) store(idOf(here));
+    else record(idOf(here));
   };
   const next = document.querySelector('.lesson-nav a[rel="next"]');
   next?.addEventListener("click", moveOn);

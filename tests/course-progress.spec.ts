@@ -309,6 +309,19 @@ test.describe("Recording never gets in the way", () => {
     await expect(page.locator("article h1")).toHaveText(lessons[1].title);
   });
 
+  test("what is known to be read shows without waiting for a slow record", async ({ page, context }) => {
+    await signIn(context);
+    await markRead(context, 1);
+    await page.route(`**${API}`, (route) => (isRecord(route.request()) ? undefined : route.continue()));
+    await open(page, lessons[2].url);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[3].url}`);
+    await expect(station(page, 1)).toHaveClass(/is-completed/);
+
+    await open(page, lessons[last].url);
+    await expect(station(page, 1)).toHaveClass(/is-completed/);
+  });
+
   for (const status of [503, 404]) {
     test(`with ${status} answers, the lessons still lead on and the original button stays`, async ({ page, context }) => {
       await signIn(context);
@@ -366,6 +379,34 @@ test.describe("Continue where you left off", () => {
     await markRead(context, 1);
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
     await expect(cta(page)).toHaveAttribute("href", lessons[2].url);
+  });
+
+  test("keeps the progress shown when it cannot be brought up to date, and clears it once signed out", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await markRead(context, 0);
+    await open(page, BASE);
+    await expect(cta(page)).toHaveText(CONTINUE);
+    const restore = async () => {
+      const answered = page.waitForResponse((r) => isRead(r.request()));
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await (await answered).finished();
+      await page.waitForTimeout(200); // time for the page to act on it
+    };
+
+    await page.route(`**${API}`, unavailable);
+    await restore();
+    await expect(cta(page)).toHaveText(CONTINUE);
+    await expect(cta(page)).toHaveAttribute("href", lessons[1].url);
+    await expect(readStations(page)).toHaveCount(1);
+
+    await page.unroute(`**${API}`);
+    await context.clearCookies();
+    await restore();
+    await expect(cta(page)).toHaveText(START);
+    await expect(readStations(page)).toHaveCount(0);
   });
 
   test("with no lesson read yet there is nothing to continue: the original button starts the course", async ({

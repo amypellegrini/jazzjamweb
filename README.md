@@ -36,9 +36,18 @@ in [docs/billing-setup.md](docs/billing-setup.md).
 
 A lesson's Drills box (the exercise above it in every key, with a piano stem and a drums
 backing to play along with) is built from course data: `exercises` and `drills` in
-`src/courses/block-chords/block-chords.11tydata.json`. An exercise with a `drill` gets a box
-under its Exercise box. `drill.score` names the sheet music example to drill; the Render Assets
-workflow (`scripts/sheet-music/block-chords.py`) writes it in each of `drills.keys` to
+`src/courses/block-chords/block-chords.11tydata.json`. Every exercise gets a box
+under its Exercise box, worked out by `scripts/drills/drill-of.mjs`: the exercise's id names the
+sheet music example to drill, its part (`parts[].drill`) says what a key plays and which key the
+box opens on, and its lesson gives the title. An exercise's own `drill` overrides any of these.
+
+A key button is the root of the chord it plays: D gives Dm7 in Part 2, G gives G7 in Part 3. For a
+2 5 1 it is the major key it resolves to: C gives Dm7 G7 C6. The published files and a student's
+stored progress use the same twelve names (`drills.keys`); only the name shown can differ, where
+the chord is written with sharps (the D♭ and G♭ buttons read C♯ and F♯ on the minor 7th).
+
+The Render Assets
+workflow (`scripts/sheet-music/block-chords.py`) writes each drill in each of `drills.keys` to
 `src/assets/courses/block-chords/drills/<score>/`: `<key>.musicxml`, the `<key>.svg` MuseScore
 engraves from that very file, and `<key>.cursor.json` (where each block sits on the SVG). All
 three are generated; adding a drill is a data change and a re-render.

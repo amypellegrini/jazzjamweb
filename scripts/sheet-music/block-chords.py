@@ -3,8 +3,9 @@
 
 The article's examples (which are also Part 1 of the course), then the course's Part 2 examples
 on the minor 7th chord (keys containing `m7-`), its Part 3 examples on the dominant 7th chord
-(keys containing `dom7-`) and its Part 4 examples on the whole 2 5 1 (keys containing
-`progression-`)."""
+(keys containing `dom7-`), its Part 4 examples on the whole 2 5 1 (keys containing
+`progression-`) and its Part 5 examples, the same runs descending (keys containing
+`progression-descending-`) and the 2 5 1 passing tones on the 1 chord (`progression-two-five-one`)."""
 import re, sys
 STEP={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
 def pitch(n):
@@ -718,13 +719,13 @@ E['exercise-progression-scales'] = ("Exercise: the 2 5 1 scales in the left hand
 # held), the Dm7 and G7 bars ending on a quarter, the C6 bar all eighths. Every block has its
 # symbol here, an inverted block its slash chord (C6/E, Cmaj9/D, G7/F ...); what a score prints of
 # them is decided below: the examples by `p_scale`, the exercises only each bar's first block, a
-# root position.
-def p_line(bars, named=True):
+# root position. `final` replaces the closing top C (Part 5's descending lines close an octave lower).
+def p_line(bars, named=True, final=None):
     out = []
     for table, steps, held in bars:
         out.append([(2 if held and i == len(steps) - 1 else 1, sym if named or i == 0 else None,
                      table[v], [oct_down(table[v][0])], PLAIN) for i, (v, sym) in enumerate(steps)])
-    return out + [p_final(named)]
+    return out + [final or p_final(named)]
 # Chromatic (Parts 1-3's ascending approaches): over Dm7, E and B approach F and C as C#m7/E and
 # C#m7/B, G keeps Am7; over G7, E approaches F as F#7/E, A and C keep Dm7; over C6, as in Part 1,
 # G# (the scale's A-flat, spelled as it approaches A) takes G#m7 approaching Am7, B takes B6
@@ -763,6 +764,70 @@ BREAKS = {k: {3} for k in P4_LINES | {k for k in E if k.startswith('exercise-pro
 # on ledger lines under the treble staff, so the left-hand staff changes to the bass clef for that
 # bar and back to the treble clef for C6. Every Part 4 grand staff whose left hand plays the G7 bar.
 CLEF_CHANGES = {k: {2: 'F', 3: 'G'} for k in (P4_LINES - {'progression-line'}) | {k for k in E if k.startswith('exercise-progression-')}}
+
+# ---- Course Part 5: consolidating the 2 5 1 ---------------------------------------------------
+# Part 4's runs descending (amypellegrini/jazzjamweb#105), with Part 4's voicings in Part 4's
+# registers: no voicing is new here either. Each chord's run descends from its seventh to its root
+# as Parts 2 and 3 descend their groups of 7 (Dm7 from C, G7 from F), the C6 bar descends the
+# sixth-diminished scale from the top C as Part 1 does, and the line closes on C6 with the C an
+# octave below the top one. Plain black unless the lesson text explains a chord. The examples are
+# full-scale figures like Part 4's (`p_scale`): each bar prints its governing chord on the first beat
+# (Dm7, G7, C6, and C6 again on the closing C), then only the coloured blocks. The exercises name
+# each bar's chord on its first block (plain, whichever inversion opens the bar) and nothing else.
+def p_final_low(): return [(8, None, V['C'], [oct_down(V['C'][0])], PLAIN)]
+def bar_named(steps, sym):
+    """The bar's first block named as the bar's chord, without a slash."""
+    return [(steps[0][0], sym)] + list(steps[1:])
+E['exercise-progression-descending-chord-tones'] = ("Exercise: the 2 5 1 on the chord tones, descending", [
+ p_quarters(M, 'CAFD', 'Dm7'), p_quarters(D7, 'FDBG', 'G7'), p_quarters(V, ["C'", 'A', 'G', 'E'], 'C6'), p_final_low()])
+# The line, melody only, on the octaves Part 4's line uses (the readability rule): the D Dorian
+# group of 7 from C5, the G Mixolydian group of 7 from F5, the sixth-diminished scale from C5, then C4.
+E['progression-descending-line'] = ("The 2 5 1 line, descending", p_scale([
+ p_melody_bar(M7_GROUP[::-1], 'Dm7'), p_melody_bar(DOM_GROUP[::-1], 'G7'),
+ p_melody_bar(['C5','B4','A4','Ab4','G4','F4','E4','D4'], 'C6', held=False), [(8, None, ['C4'], [], BLACK)]]))
+E['exercise-progression-descending-scales'] = ("Exercise: the 2 5 1 scales in the left hand, descending", [
+ m_lh_bar(M7_GROUP[::-1], 'Dm7'), dom_lh_bar(DOM_GROUP[::-1], 'G7'),
+ [lh_step(n, i == 0) for i, n in enumerate(["C'",'B','A','Ab','G','F','E','D'])], p_final_low()])
+# Diminished and diatonic: a passing tone takes the same chord in both directions, so each bar is
+# its ascending bar in reverse (the descending halves of Exercises 3-4, 9-10 and 14-15).
+P5_DIM = [(M, M7_DIM[::-1], True), (D7, DOM_DIM[::-1], True), (V, desc(DIM_UP), False)]
+P5_DIA = [(M, M7_DIA[::-1], True), (D7, DOM_DIA[::-1], True), (V, desc(DIA_UP), False)]
+# Chromatic: the approaches now come from a half step above. Dm7 has none (its bar is the diatonic
+# one, as in Part 2); over G7, C approaches B as Ab7/C (Part 3); over C6, A-flat approaches G and
+# F approaches E, each as its target's block a half step higher, and B and D keep the rootless
+# Cmaj9 (Part 1).
+P5_CHR = [(M, M7_CHR_DOWN, True), (D7, bar_named(DOM_CHR_DOWN, 'G7'), True), (V, CHROM_DOWN, False)]
+# Lesson 26's text explains the approaches ("descending, each approach comes from a half step above
+# its chord tone"), so, as Lesson 21's figure, its example lights each approach with the chord it
+# approaches: Ab7/C and G7/B; Bbm7/Ab and Am7/G, Bbm7/F and Am7/E. Lessons 24 and 25 name no chord.
+P5_CHR_PAIRS = [(), {'Ab7/C', 'G7/B'}, {'Bbm7/Ab', 'Am7/G', 'Bbm7/F', 'Am7/E'}, ()]
+for _k, _bars, _lit in [('diminished', P5_DIM, None), ('diatonic', P5_DIA, None), ('chromatic', P5_CHR, P5_CHR_PAIRS)]:
+    E[f'progression-descending-{_k}'] = (f"{_k.capitalize()} passing tones on a 2 5 1, descending", p_scale(p_line(_bars, final=p_final_low()), *([_lit] if _lit else [])))
+    E[f'exercise-progression-descending-{_k}'] = (f"Exercise: {_k}, on a 2 5 1, descending", p_line(_bars, named=False, final=p_final_low()))
+# The harmonisation Part 4 leaves out: Part 1's 2 5 1 passing tones (Lesson 6) on the C6 bar. D, F
+# and B take G7 and the sixth degree, A, takes Dm7 instead of Am7, so the chromatic passing tone
+# approaches Dm7: ascending, G-sharp as C#m7, Dm7's block a half step lower; descending, A-flat as
+# Db6/Ab, a half step above the C6/G it leads to (the owner's names for the pair, Lesson 6). The
+# Dm7 and G7 bars keep their chromatic harmonisation, Part 4's ascending and the one above
+# descending. The example colours and names the approach and its target in the C6 bar, the chords
+# its lesson explains (editorial rule, 21-12-2026), on top of each bar's governing chord; the
+# exercise is plain.
+P5_TFO_UP = [('C','C6'),('D.G7','G7'),('E','C6'),('F.G7','G7'),('G','C6'),('G#.C#m7','C#m7'),('A.Dm7','Dm7'),('B.G7','G7')]
+P5_TFO_DOWN = [("C'",'C6'),('B.G7','G7'),('A.Dm7','Dm7'),('Ab.Bbm7','Db6/Ab'),('G','C6/G'),('F.G7','G7'),('E','C6'),('D.G7','G7')]
+P5_TFO_A = [(M, M7_CHR_UP_NAMED, True), (D7, DOM_CHR_UP, True), (V, P5_TFO_UP, False)]
+P5_TFO_D = P5_CHR[:2] + [(V, P5_TFO_DOWN, False)]
+E['progression-two-five-one'] = ("2 5 1 passing tones on the 1 chord", p_scale(p_line(P5_TFO_A), [(), (), {'C#m7', 'Dm7'}, ()]))
+E['exercise-progression-two-five-one'] = ("Exercise: 2 5 1 passing tones on the 1 chord", p_line(P5_TFO_A, named=False))
+E['progression-descending-two-five-one'] = ("2 5 1 passing tones on the 1 chord, descending", p_scale(p_line(P5_TFO_D, final=p_final_low()), [(), (), {'Db6/Ab', 'C6/G'}, ()]))
+E['exercise-progression-descending-two-five-one'] = ("Exercise: 2 5 1 passing tones on the 1 chord, descending", p_line(P5_TFO_D, named=False, final=p_final_low()))
+# Layout as Part 4: Dm7 and G7 on the first line, C6 and the closing C on the second.
+P5 = {k for k in E if 'progression-descending-' in k or k.endswith('progression-two-five-one')}
+P5_LINES = {k for k in P5 if not k.startswith('exercise-')}
+BREAKS.update({k: {3} for k in P5})
+# Readability: ascending, the left hand's G7 bar changes to the bass clef as in Part 4. Descending,
+# the same bar starts on the treble staff (F4) and keeps the treble clef: the rule's tie-break,
+# since either clef puts three of its seven notes on the staff.
+CLEF_CHANGES.update({k: {2: 'F', 3: 'G'} for k in P5 if k.endswith('progression-two-five-one') and 'descending' not in k})
 
 # Render: MusicXML source -> SVG (notation) + MP3 (playback) with MuseScore 4's CLI.
 import os, subprocess
@@ -847,7 +912,7 @@ def write_cursor(k, measures, out=None, timed=True):
         events = [{f: v for f, v in e.items() if f not in ("t", "end")} for e in events]
     json.dump(events, open(os.path.join(out, f"{k}.cursor.json"), "w"))
 
-MULTI_LINE = {'m7-chromatic-up-down', 'dom7-chromatic-ascending-descending'} | P4_LINES  # non-exercise examples laid out like the exercises
+MULTI_LINE = {'m7-chromatic-up-down', 'dom7-chromatic-ascending-descending'} | P4_LINES | P5_LINES  # non-exercise examples laid out like the exercises
 def example_xml(k, measures=None, fifths=0, breaks=True):
     """The MusicXML the example `k` is engraved from (its `measures` transposed, for a drill; a
     drill keeps the example's clef changes but not its line `breaks`)."""

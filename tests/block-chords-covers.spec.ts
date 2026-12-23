@@ -19,6 +19,7 @@ const summaries: Record<number, string> = {
   2: "We’ll move on to the minor 7th chord, the 2 of a 2 5 1. We’ll build the Dm7 block chord in every position, practise it on the D Dorian group of 7, and harmonise its passing tones with the diminished, diatonic and chromatic techniques.",
   3: "We’ll complete the 2 5 1 with the dominant 7th chord, the 5. We’ll build the G7 block chord in every position, practise it on the G Mixolydian group of 7, and harmonise its passing tones with the diminished, diatonic and chromatic techniques.",
   4: "We’ll put Dm7, G7 and C6 together and play a whole 2 5 1 progression in block chords. We’ll connect the scale of each chord, ascending, starting with the chord tones alone and then adding the diminished, diatonic and chromatic passing tones.",
+  5: "We’ll consolidate the 2 5 1 progression by playing the runs of Part 4 again, this time descending: the chord tones alone, then the diminished, diatonic and chromatic passing tones. Then we’ll add the one combination still missing, the 2 5 1 passing tones on the 1 chord, ascending and descending.",
 };
 
 const coverOf = (number: number) => `${BASE}part-${number}/`;
@@ -190,6 +191,29 @@ test.describe("Block chords course chapter covers", () => {
     await expect(start).toHaveAttribute("href", coverOf(1));
     await start.click();
     await expect(page.locator("main.part-cover .part-cover-number")).toHaveText("Part 1");
+  });
+
+  // Part 5 is the last part of the course (amypellegrini/jazzjamweb#105): every part is written,
+  // each with its cover, and no cover follows the last one.
+  test("gives all five parts a cover, and none after the last", async ({ page, request }) => {
+    expect(written.map((p) => p.number)).toEqual([1, 2, 3, 4, 5]);
+    expect(comingSoon).toEqual([]);
+    expect((await request.get(coverOf(6))).status()).toBe(404);
+    await page.goto(BASE);
+    const index = page.locator("nav.course-index");
+    await expect(index.locator("a.course-part-link")).toHaveCount(5);
+    await expect(index.locator(`a[href="${coverOf(6)}"]`)).toHaveCount(0);
+  });
+
+  // The last lesson of the course steps on to nothing: no cover, and no part announced after it.
+  test("ends the course on the last lesson of the last part", async ({ page }) => {
+    const last = course.lessons.at(-1)!;
+    expect(last.part).toBe(written.at(-1)!.number);
+    await page.goto(last.url);
+    const nav = page.locator("nav.lesson-nav");
+    await expect(nav.locator('a[rel="next"]')).toHaveCount(0);
+    await expect(nav.locator(".lesson-nav-upcoming")).toHaveCount(0);
+    await expect(nav.locator('a[rel="prev"]')).toHaveAttribute("href", course.lessons.at(-2)!.url);
   });
 
   // A part still to come has no lessons to start, so it has no cover either.

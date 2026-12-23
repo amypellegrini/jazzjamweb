@@ -1,0 +1,25 @@
+render	Run the PR checks on the rendered commit	﻿2026-12-23T11:54:14.9710636Z ##[group]Run set -euo pipefail
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9711267Z [36;1mset -euo pipefail[0m
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9711965Z [36;1mbase=$(gh pr list --head "$GITHUB_REF_NAME" --state open --json baseRefName --jq '.[0].baseRefName // "main"')[0m
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9712674Z [36;1mgh workflow run ci.yml --ref "$GITHUB_REF_NAME"[0m
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9713436Z [36;1mgh workflow run registry-guard.yml --ref "$GITHUB_REF_NAME"[0m
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9714054Z [36;1mgh workflow run shared-content.yml --ref "$GITHUB_REF_NAME" -f base="$base"[0m
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9751395Z shell: /usr/bin/bash -e {0}
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9751887Z env:
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9752328Z   MUSESCORE_VERSION: v4.7.6
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9752875Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9753471Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9754110Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9754654Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9755419Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9755967Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9759364Z   GH_TOKEN: ***
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:14.9759776Z ##[endgroup]
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:20.4694265Z https://github.com/amypellegrini/jazzjamweb/actions/runs/51325809904
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:22.1786584Z https://github.com/amypellegrini/jazzjamweb/actions/runs/51325815213
+render	Run the PR checks on the rendered commit	2026-12-23T11:54:23.7920972Z https://github.com/amypellegrini/jazzjamweb/actions/runs/51325819563
+render	Post Cache Kokoro model	﻿2026-12-23T11:54:23.8193665Z Post job cleanup.
+render	Post Cache Kokoro model	2026-12-23T11:54:23.9342840Z Cache hit occurred on the primary key kokoro-82m-v1, not saving cache.
+render	Post Cache Kokoro model	2026-12-23T11:54:23.9344742Z (node:4491) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+render	Post Cache Kokoro model	2026-12-23T11:54:23.9345402Z (Use `node --trace-deprecation ...` to show where the warning was created)
+render	Post Set up Python for Kokoro	﻿2026-12-23T11:54:23.9449655Z Post job cleanup.

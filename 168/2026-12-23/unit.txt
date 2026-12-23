@@ -1,0 +1,25 @@
+✔ ci.yml can be started by workflow_dispatch (1.073334ms)
+✔ registry-guard.yml can be started by workflow_dispatch (0.151167ms)
+✔ shared-content.yml can be started by workflow_dispatch (0.193375ms)
+✔ Render Assets may dispatch workflows and look up the branch's pull request (0.061042ms)
+✔ the bot's commit carries no instruction to skip workflow runs (0.099208ms)
+✔ the commit step says whether it pushed (0.084917ms)
+✔ after its push, Render Assets dispatches CI, Registry guard and Shared Content on its branch (0.06525ms)
+✔ Shared Content is dispatched against the pull request's base branch, main when there is none (0.073833ms)
+✔ a dispatched Shared Content judges the branch head against the base it is given (0.182958ms)
+✔ ci.yml test may post commit statuses and read the repo, nothing more (0.295875ms)
+✔ ci.yml test posts "CI / test (bot commit)" pending first and its result last, on dispatch only (0.075709ms)
+✔ ci.yml migrations may post commit statuses and read the repo, nothing more (0.038625ms)
+✔ ci.yml migrations posts "CI / migrations (bot commit)" pending first and its result last, on dispatch only (0.027542ms)
+✔ registry-guard.yml registry-guard may post commit statuses and read the repo, nothing more (0.025292ms)
+✔ registry-guard.yml registry-guard posts "Registry guard (bot commit)" pending first and its result last, on dispatch only (0.020875ms)
+✔ shared-content.yml no-hand-edits may post commit statuses and read the repo, nothing more (0.021167ms)
+✔ shared-content.yml no-hand-edits posts "Shared Content (bot commit)" pending first and its result last, on dispatch only (0.02425ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.4745

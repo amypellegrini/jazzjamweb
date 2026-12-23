@@ -1,0 +1,216 @@
+no-hand-edits	Set up job	﻿2026-12-23T11:54:31.0859784Z Current runner version: '2.338.2'
+no-hand-edits	Set up job	2026-12-23T11:54:31.0880592Z ##[group]Runner Image Provisioner
+no-hand-edits	Set up job	2026-12-23T11:54:31.0881238Z Hosted Compute Agent
+no-hand-edits	Set up job	2026-12-23T11:54:31.0881604Z Version: 20261207.648
+no-hand-edits	Set up job	2026-12-23T11:54:31.0882098Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+no-hand-edits	Set up job	2026-12-23T11:54:31.0882547Z Build Date: 2026-12-07T12:11:09Z
+no-hand-edits	Set up job	2026-12-23T11:54:31.0883046Z Worker ID: {ba72ec45-12b5-444d-8b44-e6d862f9594f}
+no-hand-edits	Set up job	2026-12-23T11:54:31.0883487Z Region: westcentralus
+no-hand-edits	Set up job	2026-12-23T11:54:31.0883841Z Cloud: Azure
+no-hand-edits	Set up job	2026-12-23T11:54:31.0884227Z ##[endgroup]
+no-hand-edits	Set up job	2026-12-23T11:54:31.0885050Z ##[group]Operating System
+no-hand-edits	Set up job	2026-12-23T11:54:31.0885783Z Ubuntu
+no-hand-edits	Set up job	2026-12-23T11:54:31.0886129Z 26.04.1
+no-hand-edits	Set up job	2026-12-23T11:54:31.0886454Z LTS
+no-hand-edits	Set up job	2026-12-23T11:54:31.0886845Z ##[endgroup]
+no-hand-edits	Set up job	2026-12-23T11:54:31.0887193Z ##[group]Runner Image
+no-hand-edits	Set up job	2026-12-23T11:54:31.0887634Z Image: ubuntu-26.04
+no-hand-edits	Set up job	2026-12-23T11:54:31.0888002Z Version: 20261214.36.1
+no-hand-edits	Set up job	2026-12-23T11:54:31.0888631Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+no-hand-edits	Set up job	2026-12-23T11:54:31.0889711Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+no-hand-edits	Set up job	2026-12-23T11:54:31.0890664Z ##[endgroup]
+no-hand-edits	Set up job	2026-12-23T11:54:31.0891408Z ##[group]GITHUB_TOKEN Permissions
+no-hand-edits	Set up job	2026-12-23T11:54:31.0892923Z Contents: read
+no-hand-edits	Set up job	2026-12-23T11:54:31.0893304Z Metadata: read
+no-hand-edits	Set up job	2026-12-23T11:54:31.0893697Z Statuses: write
+no-hand-edits	Set up job	2026-12-23T11:54:31.0894084Z ##[endgroup]
+no-hand-edits	Set up job	2026-12-23T11:54:31.0895873Z Secret source: Actions
+no-hand-edits	Set up job	2026-12-23T11:54:31.0896541Z Cache mode: write
+no-hand-edits	Set up job	2026-12-23T11:54:31.0896997Z Prepare workflow directory
+no-hand-edits	Set up job	2026-12-23T11:54:31.1129392Z Prepare all required actions
+no-hand-edits	Set up job	2026-12-23T11:54:31.1181475Z Getting action download info
+no-hand-edits	Set up job	2026-12-23T11:54:31.4582265Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+no-hand-edits	Set up job	2026-12-23T11:54:31.6089830Z Complete job name: no-hand-edits
+no-hand-edits	Report the bot-commit check as pending on the PR	﻿2026-12-23T11:54:31.6684238Z ##[group]Run gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT" -f target_url="$TARGET_URL" -f description="$DESCRIPTION"
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6685591Z [36;1mgh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT" -f target_url="$TARGET_URL" -f description="$DESCRIPTION"[0m
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6720039Z shell: /usr/bin/bash -e {0}
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6720486Z env:
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6722668Z   GH_TOKEN: ***
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6722961Z   SHA: 77940b62b95d54076aabd1f866b1a42d2508f984
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6723298Z   STATE: pending
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6723568Z   CONTEXT: Shared Content (bot commit)
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6724006Z   TARGET_URL: https://github.com/amypellegrini/jazzjamweb/actions/runs/51325819563
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6724477Z   DESCRIPTION: Running on the dispatched commit
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:31.6724814Z ##[endgroup]
+no-hand-edits	Report the bot-commit check as pending on the PR	2026-12-23T11:54:32.4024527Z {"url":"https://api.github.com/repos/amypellegrini/jazzjamweb/statuses/77940b62b95d54076aabd1f866b1a42d2508f984","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","id":62381890631,"node_id":"SC_kwDONzfvns8AAAAOhkAcRw","state":"pending","description":"Running on the dispatched commit","target_url":"https://github.com/amypellegrini/jazzjamweb/actions/runs/51325819563","context":"Shared Content (bot commit)","created_at":"2026-12-23T11:54:32Z","updated_at":"2026-12-23T11:54:32Z","creator":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false}}
+no-hand-edits	Run actions/checkout@v4	﻿2026-12-23T11:54:32.4226034Z ##[group]Run actions/checkout@v4
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4226467Z with:
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4226744Z   fetch-depth: 0
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4227046Z   repository: amypellegrini/jazzjamweb
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4229442Z   token: ***
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4229715Z   ssh-strict: true
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4229990Z   ssh-user: git
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4230279Z   persist-credentials: true
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4230587Z   clean: true
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4230875Z   sparse-checkout-cone-mode: true
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4231201Z   fetch-tags: false
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4231480Z   show-progress: true
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4231789Z   lfs: false
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4232079Z   submodules: false
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4232378Z   set-safe-directory: true
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4232697Z   allow-unsafe-pr-checkout: false
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4233020Z ##[endgroup]
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4953435Z Syncing repository: amypellegrini/jazzjamweb
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4955820Z ##[group]Getting Git version info
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4956581Z Working directory is '/home/runner/work/jazzjamweb/jazzjamweb'
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4957758Z [command]/usr/bin/git version
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4958251Z git version 2.56.1
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4961413Z ##[endgroup]
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4973813Z Temporarily overriding HOME='/home/runner/work/_temp/b45ab625-893d-402f-be7d-fbe753d66fb0' before making global git config changes
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4975247Z Adding repository directory to the temporary git global config as a safe directory
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.4978923Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/jazzjamweb/jazzjamweb
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5114752Z Deleting the contents of '/home/runner/work/jazzjamweb/jazzjamweb'
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5118936Z ##[group]Initializing the repository
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5124166Z [command]/usr/bin/git init /home/runner/work/jazzjamweb/jazzjamweb
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5333387Z hint: Using 'master' as the name for the initial branch. This default branch name
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5334952Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5336339Z hint: to use in all of your new repositories, which will suppress this warning,
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5337671Z hint: call:
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5338306Z hint:
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5339133Z hint: 	git config --global init.defaultBranch <name>
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5339969Z hint:
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5340738Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5341934Z hint: 'development'. The just-created branch can be renamed via this command:
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5342841Z hint:
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5343451Z hint: 	git branch -m <name>
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5344119Z hint:
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5344962Z hint: Disable this message with "git config set advice.defaultBranchName false"
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5346921Z Initialized empty Git repository in /home/runner/work/jazzjamweb/jazzjamweb/.git/
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5357255Z [command]/usr/bin/git remote add origin https://github.com/amypellegrini/jazzjamweb
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5416715Z ##[endgroup]
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5418058Z ##[group]Disabling automatic garbage collection
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5418954Z [command]/usr/bin/git config --local gc.auto 0
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5552079Z ##[endgroup]
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5553070Z ##[group]Setting up auth
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5553906Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.5590758Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.6043253Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.6073290Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.6309101Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.6340209Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.6576779Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.6693307Z ##[endgroup]
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.6694516Z ##[group]Fetching the repository
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:32.6702936Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9044507Z From https://github.com/amypellegrini/jazzjamweb
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9045154Z  * [new branch]      chore/174-sync-web-course-price -> origin/chore/174-sync-web-course-price
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9045754Z  * [new branch]      chore/shared-content-ci-gate -> origin/chore/shared-content-ci-gate
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9046133Z  * [new branch]      ci/168-bot-triggers-ci  -> origin/ci/168-bot-triggers-ci
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9046583Z  * [new branch]      ci/cloudflare-workers-deploy -> origin/ci/cloudflare-workers-deploy
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9046996Z  * [new branch]      experiment/block-chords-article -> origin/experiment/block-chords-article
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9047385Z  * [new branch]      experiment/block-chords-course -> origin/experiment/block-chords-course
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9047984Z  * [new branch]      experiment/block-chords-video -> origin/experiment/block-chords-video
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9048492Z  * [new branch]      feat/151-chapter-covers -> origin/feat/151-chapter-covers
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9049100Z  * [new branch]      feat/174-paddle-verification-pages -> origin/feat/174-paddle-verification-pages
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9049786Z  * [new branch]      feat/177-swing-playback -> origin/feat/177-swing-playback
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9050325Z  * [new branch]      feat/178-course-intro-page -> origin/feat/178-course-intro-page
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9050823Z  * [new branch]      feat/all-keys-cycle-benefit -> origin/feat/all-keys-cycle-benefit
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9051275Z  * [new branch]      feat/course-landing     -> origin/feat/course-landing
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9051628Z  * [new branch]      feat/course-parts       -> origin/feat/course-parts
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9052013Z  * [new branch]      feat/course-parts-split -> origin/feat/course-parts-split
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9052359Z  * [new branch]      fix/audit-advisories    -> origin/fix/audit-advisories
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9052676Z  * [new branch]      gh-pages                -> origin/gh-pages
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9052994Z  * [new branch]      main                    -> origin/main
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9053271Z  * [new branch]      qa-evidence             -> origin/qa-evidence
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9053561Z  * [new branch]      qa/168-live             -> origin/qa/168-live
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9053937Z  * [new branch]      wip/103-part-3-uncommitted-20261213 -> origin/wip/103-part-3-uncommitted-20261213
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9054382Z  * [new branch]      wip/20261213-103-part-3-dominant-7th -> origin/wip/20261213-103-part-3-dominant-7th
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9054823Z  * [new branch]      wip/20261213-web-video-part2 -> origin/wip/20261213-web-video-part2
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9055192Z  * [new branch]      wip/video-part2-uncommitted -> origin/wip/video-part2-uncommitted
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9055917Z  * [new branch]      wip/video-part2-uncommitted-20261213 -> origin/wip/video-part2-uncommitted-20261213
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9057433Z [command]/usr/bin/git branch --list --remote origin/qa/168-live
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9083424Z   origin/qa/168-live
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9090228Z [command]/usr/bin/git rev-parse refs/remotes/origin/qa/168-live
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9110685Z 77940b62b95d54076aabd1f866b1a42d2508f984
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9113921Z ##[endgroup]
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9114273Z ##[group]Determining the checkout info
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9114938Z ##[endgroup]
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9118228Z [command]/usr/bin/git sparse-checkout disable
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9159888Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9184913Z ##[group]Checking out the ref
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:35.9187814Z [command]/usr/bin/git checkout --progress --force -B qa/168-live refs/remotes/origin/qa/168-live
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:36.0387466Z Switched to a new branch 'qa/168-live'
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:36.0388560Z branch 'qa/168-live' set up to track 'origin/qa/168-live'.
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:36.0402418Z ##[endgroup]
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:36.0445398Z [command]/usr/bin/git log -1 --format=%H
+no-hand-edits	Run actions/checkout@v4	2026-12-23T11:54:36.0468911Z 77940b62b95d54076aabd1f866b1a42d2508f984
+no-hand-edits	Resolve range	﻿2026-12-23T11:54:36.0588559Z ##[group]Run set -euo pipefail
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0588892Z [36;1mset -euo pipefail[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0589068Z [36;1m[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0589241Z [36;1mif [ "$EVENT" = "workflow_dispatch" ]; then[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0589463Z [36;1m  BASE_REF="$DISPATCH_BASE"[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0589652Z [36;1m  HEAD_SHA="$DISPATCH_HEAD"[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0589830Z [36;1mfi[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0589974Z [36;1m[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0590181Z [36;1mif [ "$EVENT" = "pull_request" ] || [ "$EVENT" = "workflow_dispatch" ]; then[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0590498Z [36;1m  # Resolve the LIVE base branch, not the base.sha recorded in the[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0590811Z [36;1m  # event payload. A branch that has since merged main in would take[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0591115Z [36;1m  # its merge base against that stale sha and drag mainline commits[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0591369Z [36;1m  # into the range.[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0591654Z [36;1m  git fetch --no-tags --quiet origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0592026Z [36;1m  echo "base=origin/${BASE_REF}" >> "$GITHUB_OUTPUT"[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0592278Z [36;1m  echo "head=${HEAD_SHA}" >> "$GITHUB_OUTPUT"[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0592480Z [36;1melse[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0592701Z [36;1m  # Branch creation reports an all-zero 'before'; there is no range to[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0592999Z [36;1m  # judge, so skip rather than fail closed on a non-event.[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0593280Z [36;1m  if [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ]; then[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0593534Z [36;1m    echo "skip=true" >> "$GITHUB_OUTPUT"[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0593733Z [36;1m  fi[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0593917Z [36;1m  echo "base=${PUSH_BEFORE}" >> "$GITHUB_OUTPUT"[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0594175Z [36;1m  echo "head=${PUSH_AFTER}" >> "$GITHUB_OUTPUT"[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0594398Z [36;1mfi[0m
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0627146Z shell: /usr/bin/bash -e {0}
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0627362Z env:
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0627522Z   EVENT: workflow_dispatch
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0627695Z   BASE_REF: 
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0627839Z   HEAD_SHA: 
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0627986Z   PUSH_BEFORE: 
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0628136Z   PUSH_AFTER: 
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0628290Z   DISPATCH_BASE: main
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0628487Z   DISPATCH_HEAD: 77940b62b95d54076aabd1f866b1a42d2508f984
+no-hand-edits	Resolve range	2026-12-23T11:54:36.0628706Z ##[endgroup]
+no-hand-edits	Block hand edits to generated shared content	﻿2026-12-23T11:54:36.3659829Z ##[group]Run node scripts/check-shared-content.js \
+no-hand-edits	Block hand edits to generated shared content	2026-12-23T11:54:36.3660098Z [36;1mnode scripts/check-shared-content.js \[0m
+no-hand-edits	Block hand edits to generated shared content	2026-12-23T11:54:36.3660324Z [36;1m  --base "origin/main" \[0m
+no-hand-edits	Block hand edits to generated shared content	2026-12-23T11:54:36.3660509Z [36;1m  --head "77940b62b95d54076aabd1f866b1a42d2508f984"[0m
+no-hand-edits	Block hand edits to generated shared content	2026-12-23T11:54:36.3692564Z shell: /usr/bin/bash -e {0}
+no-hand-edits	Block hand edits to generated shared content	2026-12-23T11:54:36.3692726Z ##[endgroup]
+no-hand-edits	Block hand edits to generated shared content	2026-12-23T11:54:36.5007102Z No hand edits to generated shared content (0 sync commit(s) inspected).
+no-hand-edits	Report the bot-commit check's result on the PR	﻿2026-12-23T11:54:36.5096191Z ##[group]Run gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT" -f target_url="$TARGET_URL" -f description="$DESCRIPTION"
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5096934Z [36;1mgh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="$CONTEXT" -f target_url="$TARGET_URL" -f description="$DESCRIPTION"[0m
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5130075Z shell: /usr/bin/bash -e {0}
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5130230Z env:
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5131928Z   GH_TOKEN: ***
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5132073Z   SHA: 77940b62b95d54076aabd1f866b1a42d2508f984
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5132238Z   STATE: success
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5132365Z   CONTEXT: Shared Content (bot commit)
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5132612Z   TARGET_URL: https://github.com/amypellegrini/jazzjamweb/actions/runs/51325819563
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5132849Z   DESCRIPTION: Finished: success
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:36.5132993Z ##[endgroup]
+no-hand-edits	Report the bot-commit check's result on the PR	2026-12-23T11:54:37.1305897Z {"url":"https://api.github.com/repos/amypellegrini/jazzjamweb/statuses/77940b62b95d54076aabd1f866b1a42d2508f984","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","id":62381896644,"node_id":"SC_kwDONzfvns8AAAAOhkAzxA","state":"success","description":"Finished: success","target_url":"https://github.com/amypellegrini/jazzjamweb/actions/runs/51325819563","context":"Shared Content (bot commit)","created_at":"2026-12-23T11:54:36Z","updated_at":"2026-12-23T11:54:36Z","creator":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false}}
+no-hand-edits	Post Run actions/checkout@v4	﻿2026-12-23T11:54:37.1389233Z Post job cleanup.
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.1965117Z [command]/usr/bin/git version
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2000582Z git version 2.56.1
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2030396Z Temporarily overriding HOME='/home/runner/work/_temp/e360ea9c-d58e-4f98-8c6c-d5690034bbc6' before making global git config changes
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2031157Z Adding repository directory to the temporary git global config as a safe directory
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2034778Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/jazzjamweb/jazzjamweb
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2077898Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2113842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2394781Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2423051Z http.https://github.com/.extraheader
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2439298Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2474408Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2740961Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+no-hand-edits	Post Run actions/checkout@v4	2026-12-23T11:54:37.2771192Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+no-hand-edits	Complete job	﻿2026-12-23T11:54:37.3152142Z Cleaning up orphan processes
+no-hand-edits	Complete job	2026-12-23T11:54:37.3427619Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

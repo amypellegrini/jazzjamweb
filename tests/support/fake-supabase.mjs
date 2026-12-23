@@ -9,7 +9,7 @@
 //
 // Test-only controls live beside the API under /__control:
 //   GET  /__control/outbox?email=…        the latest email "sent" to that address
-//   POST /__control/expire-access-tokens  every issued access token stops working
+//   POST /__control/expire-access-tokens {email}  that user's access tokens stop working
 //   POST /__control/sessions {email}      a session for a (new or existing) user
 //   POST /__control/users {email,password} a confirmed email-and-password account
 const encoder = new TextEncoder();
@@ -259,8 +259,10 @@ export function createFakeSupabase({
       return new Response(null, { status: 204 });
     },
 
-    "POST /__control/expire-access-tokens": async () => {
-      accessTokens.clear();
+    // One user's only: the Playwright tests share this fake, and run at the same time.
+    "POST /__control/expire-access-tokens": async (request) => {
+      const { email } = await body(request);
+      for (const [token, owner] of accessTokens) if (owner === email) accessTokens.delete(token);
       return new Response(null, { status: 204 });
     },
   };

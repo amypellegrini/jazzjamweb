@@ -33,6 +33,9 @@ module.exports = async function (eleventyConfig) {
     );
   });
 
+  // Where a part of the block chords course opens: its cover, the page before its first lesson.
+  eleventyConfig.addFilter("partCover", (number) => `/courses/block-chords/part-${number}/`);
+
   // Watch for CSS changes
   eleventyConfig.addWatchTarget("./src/css/");
 

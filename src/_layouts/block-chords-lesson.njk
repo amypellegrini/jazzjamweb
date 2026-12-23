@@ -330,15 +330,21 @@
       }
       .lesson-nav-steps {
         display: flex;
-        /* Side by side while both fit. A long word in a title, "(descending)", takes a link past
-           its half on a narrow phone: the links then stack, and the page keeps its width. */
+        /* Side by side while both fit. A long word in a title, "(descending)" or a part's
+           "Consolidating", takes a link past its half on a narrow phone: the links then stack,
+           and the page keeps its width. */
         flex-wrap: wrap;
         gap: 1rem;
         justify-content: space-between;
       }
       .lesson-nav-steps a {
-        flex: 1 1 0;
-        max-width: 50%;
+        /* Half the bar each, less the gap, and never narrower than its longest word: a link that
+           needs more takes a line of its own rather than cut the word. Only a word wider than
+           the whole bar is broken. */
+        flex: 0 1 calc(50% - 0.5rem);
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
         padding: 0.75rem 1rem;
         border: 1px solid #d1d5db;
         border-radius: 8px;
@@ -405,16 +411,31 @@
 {{ body | safe }}      </article>
       <nav class="lesson-nav" aria-label="Previous and next lesson">
         <div class="lesson-nav-steps">
-          {% if lesson > 1 %}{% set prev = lessons[lesson - 2] %}
+          {#- A part opens on its cover: the step back from its first lesson, and the step on
+               from the last lesson of the part before it, lead there. -#}
+          {% set prev = lessons[lesson - 2] if lesson > 1 else null %}
+          {% if prev and prev.part == current.part %}
           <a rel="prev" href="{{ prev.url }}"
             ><span class="lesson-nav-step">← Lesson {{ lesson - 1 }}</span
             ><span class="lesson-nav-title">{{ prev.title }}</span></a
           >
+          {% else %}
+          <a rel="prev" href="{{ current.part | partCover }}"
+            ><span class="lesson-nav-step">← Part {{ current.part }}</span
+            ><span class="lesson-nav-title">{{ parts[current.part - 1].title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</span></a
+          >
           {% endif %}{% if lesson < lessons.length %}{% set next = lessons[lesson] %}
+          {% if next.part == current.part %}
           <a rel="next" href="{{ next.url }}"
             ><span class="lesson-nav-step">Lesson {{ lesson + 1 }} →</span
             ><span class="lesson-nav-title">{{ next.title }}</span></a
           >
+          {% else %}
+          <a rel="next" href="{{ next.part | partCover }}"
+            ><span class="lesson-nav-step">Part {{ next.part }} →</span
+            ><span class="lesson-nav-title">{{ parts[next.part - 1].title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</span></a
+          >
+          {% endif %}
           {% else %}{% set upcoming = parts[current.part] %}{% if upcoming %}
           <div class="lesson-nav-upcoming"
             ><span class="lesson-nav-step">Part {{ upcoming.number }} · Coming soon</span

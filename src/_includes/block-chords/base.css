@@ -194,7 +194,47 @@ html {
         text-transform: uppercase;
         color: var(--ink-muted);
       }
-      .course-part-number::after {
+      /* A written part's heading is a link to its cover, the part's station on the line. Room
+         is kept on its right for the fold's chevron, which sits beside it. */
+      .course-part-head {
+        padding-right: 1.75rem;
+      }
+      .course-part-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+      .course-part-link:hover .course-part-number,
+      .course-part-link:hover .course-part-title {
+        color: var(--link);
+      }
+      .course-part-link:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .course-part-head.is-current .course-part-title::before {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
+      }
+      /* The fold: a chevron of its own, beside the part's label. */
+      .course-part > details.course-part-fold > summary {
+        position: absolute;
+        top: -0.35rem;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 4px;
+        color: var(--ink-muted);
+      }
+      .course-part > details.course-part-fold > summary:hover {
+        color: var(--ink);
+      }
+      .course-part > details > summary .course-part-number::after,
+      .course-part-fold > summary::after {
         /* folds open and closed */
         content: "";
         display: inline-block;
@@ -206,8 +246,24 @@ html {
         transform: translateY(-0.15rem) rotate(45deg);
         transition: transform 0.15s;
       }
-      .course-part > details:not([open]) .course-part-number::after {
+      .course-part > details:not([open]) .course-part-number::after,
+      .course-part-fold:not([open]) > summary::after {
         transform: translateY(-0.05rem) rotate(-45deg);
+      }
+      .course-part-fold > summary::after {
+        margin-left: 0;
+      }
+      /* A part still to come folds from its whole heading; its chevron sits where a written
+         part's fold does, so the chevrons line up down the line. */
+      .is-coming-soon > details > summary {
+        position: relative;
+        padding-right: 1.75rem;
+      }
+      .is-coming-soon > details > summary .course-part-number::after {
+        position: absolute;
+        right: calc(0.75rem - 0.175rem);
+        top: 0.4rem;
+        margin-left: 0;
       }
       .course-part > details > summary:hover .course-part-number {
         color: var(--ink);

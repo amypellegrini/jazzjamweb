@@ -14,7 +14,7 @@ const course = JSON.parse(
 );
 const exercise = course.exercises[0];
 // What scripts/drills/drill-of.mjs makes of it (unit/drills/drill-of.test.mjs).
-const drill = { title: "Block chords scale in all keys", intro: course.drills.intro, score: "c6-positions" };
+const drill = { title: "Block chords scale in all keys", score: "c6-positions" };
 const LESSON = "/courses/block-chords/building-block-chords/";
 const flat = (key: string) => key.replace("b", "♭");
 
@@ -43,7 +43,9 @@ test.describe("Drills box on the lesson page", () => {
     expect(previous).toBe("exercise");
     await expect(box(page).locator(".drills-label")).toHaveText("Drills");
     await expect(box(page).getByRole("heading")).toHaveText(drill.title);
-    await expect(box(page).locator(".drills-intro")).toHaveText(drill.intro);
+    // No instructions: the same line on every lesson told the student nothing (owner, 23-12-2026).
+    await expect(box(page).locator(".drills-intro")).toHaveCount(0);
+    await expect(box(page)).not.toContainText("Pick a key, set a tempo");
     const colours = await box(page).evaluate((el) => {
       const style = getComputedStyle(el);
       const label = getComputedStyle(el.querySelector(".drills-label")!);

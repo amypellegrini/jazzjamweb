@@ -7,7 +7,6 @@
 //   chord   what a key plays, `{key}` standing for the key's name
 //   names   each of `drills.keys` as this chord writes it: C♯m7 and F♯m7, never D♭m7 or G♭m7
 //   title   the lesson's title in `drills.title`, a direction in parentheses kept last
-//   intro   the course-wide `drills.intro`
 //
 // home, chord and names come from the exercise's part (`parts[].drill`). An exercise's own `drill`
 // overrides any of these. A key button is the root of the chord it plays (D gives Dm7, G gives G7);
@@ -32,7 +31,6 @@ export function drillOf(exercise, { lessons, parts, drills }) {
   const [, title, direction = ""] = lesson.title.match(/^(.*?)(\s*\([^()]*\))?$/);
   return {
     title: drills.title.replace("{lesson}", title) + direction,
-    intro: drills.intro,
     ...drill,
     score: drillScore(exercise),
     names: Object.fromEntries(drills.keys.map((key) => [key, glyphs(drill.names?.[key] ?? key)])),

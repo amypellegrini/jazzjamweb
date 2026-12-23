@@ -23,7 +23,6 @@
     <span class="drills-label">Drills</span>
     <h2 class="drills-title" id="drills-title-{{ exercise.number }}">{{ drill.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</h2>
   </div>
-  <p class="drills-intro">{{ drill.intro }}</p>
   <div class="drills-group-label" id="drills-keys-{{ exercise.number }}">Key</div>
   <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ exercise.number }}">
     {%- for key in drills.keys %}

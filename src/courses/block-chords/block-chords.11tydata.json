@@ -290,7 +290,6 @@
   },
   "drills": {
     "title": "{lesson} in all keys",
-    "intro": "The same exercise in every key. Pick a key, set a tempo and play along.",
     "keys": [
       "C",
       "F",

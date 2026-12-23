@@ -89,6 +89,40 @@ test("refuses anything that is not a lesson of the course", async () => {
   assert.deepEqual(restCalls(context.supabase), []);
 });
 
+// The course may send a lesson again after the browser has changed hands. `student` says whose
+// reading it is, so it can only ever be stored for them.
+test("names the student by a key that stays the same, differs between students and gives nothing away", async () => {
+  const ann = setup();
+  await signIn(ann, "ann@example.com");
+  const studentOf = async (context) => (await (await context.request(API)).json()).student;
+  const key = await studentOf(ann);
+
+  assert.match(key, /^[0-9a-f]{32}$/);
+  ann.supabase.expireAccessTokens(); // a new access token, the same student
+  assert.equal(await studentOf(ann), key);
+  const { id } = ann.supabase.users.get("ann@example.com");
+  assert.ok(!key.includes(id));
+
+  const bob = setup({}, ann.supabase);
+  await signIn(bob, "bob@example.com");
+  assert.notEqual(await studentOf(bob), key);
+});
+
+test("stores a lesson sent for a student only while that student is signed in", async () => {
+  const ann = setup();
+  await signIn(ann, "ann@example.com");
+  const { student } = await (await ann.request(API)).json();
+  const bob = setup({}, ann.supabase);
+  await signIn(bob, "bob@example.com");
+
+  const refused = await post(bob, { lessonId: FIRST, student });
+  assert.equal(refused.status, 409);
+  assert.deepEqual(await refused.json(), { error: "other_student" });
+  assert.deepEqual(await read(bob), []);
+  assert.equal((await post(ann, { lessonId: FIRST, student })).status, 201);
+  assert.deepEqual(await read(ann), [FIRST]);
+});
+
 test("refuses a post from another site", async () => {
   const context = setup();
   await signIn(context, "student@example.com");

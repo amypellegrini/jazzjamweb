@@ -71,10 +71,11 @@ def number(opts, xml):
     return xml.replace('</note>', f'<lyric number="1"><syllabic>single</syllabic><text>{opts["num"]}</text></lyric></note>', 1)
 def one_staff(measures): return all(not c[3] for meas in measures for c in meas)
 CLEF = {'G': '<sign>G</sign><line>2</line>', 'F': '<sign>F</sign><line>4</line>'}
-def build(title, measures, lines=False, bass=False, fifths=0, breaks=None, clefs=None):
+def build(title, measures, lines=False, bass=False, fifths=0, breaks=None, clefs=None, straight=False):
     # measures: list of list of (dur, symbol, rh_notes(top first), lh_notes[, overrides])
     # overrides: {'rh': colour or per-note colours, 'lh': colour, 'text': (words, colour)}
     # clefs: {measure number: 'F' or 'G'}, a clef change on the left-hand staff from that measure.
+    # straight: marks the score to be played in even eighths (see STRAIGHT below).
     # Right hand only (no left-hand note anywhere): one treble staff instead of the grand staff.
     single = one_staff(measures)
     staves = '<clef><sign>G</sign><line>2</line></clef>' if single else '<staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef>' + ('<clef number="2"><sign>F</sign><line>4</line></clef>' if bass else '<clef number="2"><sign>G</sign><line>2</line></clef>')
@@ -91,7 +92,7 @@ def build(title, measures, lines=False, bass=False, fifths=0, breaks=None, clefs
         brk='<print new-system="yes"/>' if (mi in breaks if breaks is not None else lines and mi == 2) else ''
         bar='<barline location="right"><bar-style>light-heavy</bar-style></barline>' if mi==len(measures) else ''
         hands = rh if single else f'{rh}<backup><duration>{tot}</duration></backup>{lh}'
-        body.append(f'<measure number="{mi}">{brk}{attrs}{tempo if mi==1 else ""}{hands}{bar}</measure>')
+        body.append(f'<measure number="{mi}">{brk}{attrs}{(straight_tempo if straight else tempo) if mi==1 else ""}{hands}{bar}</measure>')
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
@@ -99,6 +100,24 @@ def build(title, measures, lines=False, bass=False, fifths=0, breaks=None, clefs
 <part id="P1">{''.join(body)}</part></score-partwise>'''
 BPM = 92
 tempo = f"<direction placement=\"above\"><direction-type><words/></direction-type><sound tempo=\"{BPM}\"/></direction>"
+# Swing: the scores are written in even eighths and played swung, the eighth on the offbeat two
+# thirds of the way into its beat (2:1, the triplet feel, as the JazzJam engine that renders the
+# drills swings). Playback only, the notation never shows it: SWING sets both the audio MuseScore
+# renders (swing_style) and the cursor timings (swung), so they move together.
+SWING = 2 / 3
+# Scores played in even (straight) eighths instead, because their lesson says so: add the
+# example's key. The published MusicXML then carries the standard <swing><straight/></swing>, which
+# is how whatever renders audio from that file (the drills) can tell. MuseScore ignores the mark.
+STRAIGHT = set()
+straight_tempo = tempo.replace(f'<sound tempo="{BPM}"/>', f'<sound tempo="{BPM}"><swing><straight/></swing></sound>')
+def swung(eighths):
+    """When a moment of the score, counted in eighths from its start, sounds. Every bar is a whole
+    number of beats, and nothing in the scores is shorter than an eighth, so only odd ones move."""
+    return eighths - 1 + 2 * SWING if eighths % 2 else eighths
+def swing_style():
+    """The MuseScore style that swings a score's playback (it ignores <swing> in MusicXML)."""
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n<museScore version="4.40"><Style><swingUnit>eighth</swingUnit>'
+            f'<swingRatio>{round(SWING * 100)}</swingRatio></Style></museScore>\n')
 def oct_down(n): return n[:-1]+str(int(n[-1])-1)
 def blk(d,sym,rh): return (d,sym,rh,[oct_down(rh[0])])
 E={}
@@ -865,10 +884,11 @@ def add_brackets(k, pairs):
                           f'stroke-linejoin="miter" points="{x0:.3f},{top:.3f} {x0:.3f},{line:.3f} {x1:.3f},{line:.3f} {x1:.3f},{top:.3f}" />\n</svg>')
     open(path, 'w').write(svg)
 def write_cursor(k, measures, out=None, timed=True):
-    """Chord timings (from the score durations) + x positions (from the SVG's right-hand
-    noteheads: every chord has a right hand, while the left hand may rest). The heads, in
-    reading order, are dealt out to the chords by each chord's note count; a chord with a
-    second displaces one head sideways, so the cursor sits at the centre of the chord's heads."""
+    """Chord timings (from the score durations, swung unless the score is STRAIGHT) + x positions
+    (from the SVG's right-hand noteheads: every chord has a right hand, while the left hand may
+    rest). The heads, in reading order, are dealt out to the chords by each chord's note count; a
+    chord with a second displaces one head sideways, so the cursor sits at the centre of the
+    chord's heads."""
     import json
     out = out or OUT
     svg = open(os.path.join(out, f"{k}.svg")).read()
@@ -899,15 +919,16 @@ def write_cursor(k, measures, out=None, timed=True):
         xs.append((group[0][0], (group[0][1] + group[-1][1]) / 2))
     assert len(xs) == len(chords), (k, len(xs), len(chords))
     eighth = 60 / BPM / 2
-    t, events = 0.0, []
+    at, events = 0, []  # in eighths, as written
+    seconds = lambda n: round((n if k in STRAIGHT else swung(n)) * eighth, 3)
     pad = 2 * (systems[0][1] - systems[0][0]) / 4  # two staff spaces above and below
     for (d, *_rest), (i, x) in zip(chords, xs):
-        e = {"t": round(t, 3), "end": round(t + d * eighth, 3), "x": round(x / width * 100, 2)}
+        e = {"t": seconds(at), "end": seconds(at + d), "x": round(x / width * 100, 2)}
         if len(systems) > 1:  # vertical extent of the chord's own line
             e["top"] = round(max(0, systems[i][0] - pad) / height * 100, 2)
             e["bottom"] = round(min(height, systems[i][3] + pad) / height * 100, 2)
         events.append(e)
-        t += d * eighth
+        at += d
     if not timed:  # a drill's timing comes from the render it is played with: positions only
         events = [{f: v for f, v in e.items() if f not in ("t", "end")} for e in events]
     json.dump(events, open(os.path.join(out, f"{k}.cursor.json"), "w"))
@@ -919,7 +940,7 @@ def example_xml(k, measures=None, fifths=0, breaks=True):
     t, m = E[k]
     multi = k.startswith('exercise-')
     xml = build(t, measures or m, lines=multi or k in MULTI_LINE, bass=k in BASS_CLEF, fifths=fifths,
-                breaks=BREAKS.get(k) if breaks else None, clefs=CLEF_CHANGES.get(k))
+                breaks=BREAKS.get(k) if breaks else None, clefs=CLEF_CHANGES.get(k), straight=k in STRAIGHT)
     return stemless(xml, STEMLESS[k]) if k in STEMLESS else xml
 def render_examples(only):
     for k, (t, m) in E.items():
@@ -939,7 +960,11 @@ def render_examples(only):
         with tempfile.TemporaryDirectory() as tmp:
             silent = os.path.join(tmp, f"{k}.musicxml")
             open(silent, "w").write(re.sub(r"<harmony>.*?</harmony>", "", open(src).read(), flags=re.S))
-            subprocess.run([MSCORE, *style, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
+            swing = []
+            if k not in STRAIGHT:
+                swing = ["-S", os.path.join(tmp, "swing.mss")]
+                open(swing[1], "w").write(swing_style())
+            subprocess.run([MSCORE, *swing, "-o", os.path.join(OUT, f"{k}.mp3"), silent],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
         # MuseScore suffixes page numbers on SVG output; examples are one page each.
         os.replace(os.path.join(OUT, f"{k}-1.svg"), os.path.join(OUT, f"{k}.svg"))

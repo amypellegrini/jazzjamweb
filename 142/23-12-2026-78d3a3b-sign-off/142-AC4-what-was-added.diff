@@ -1,0 +1,55 @@
+diff --git a/src/courses/block-chords/block-chords.11tydata.json b/src/courses/block-chords/block-chords.11tydata.json
+index 1eb0a5d..f7f53b0 100644
+--- a/src/courses/block-chords/block-chords.11tydata.json
++++ b/src/courses/block-chords/block-chords.11tydata.json
+@@ -224,6 +224,14 @@
+       "exampleStart": 72,
+       "exerciseStart": 27,
+       "part": 5
++    },
++    {
++      "url": "/courses/block-chords/sign-off-demo-lesson/",
++      "slug": "sign-off-demo-lesson",
++      "title": "Sign-off demo lesson",
++      "exampleStart": 73,
++      "exerciseStart": 28,
++      "part": 2
+     }
+   ],
+   "parts": [
+@@ -478,6 +486,12 @@
+       "number": 28,
+       "title": "2 5 1 passing tones on the 1 chord (descending)",
+       "lesson": "two-five-one-passing-tones-on-the-one-chord-descending"
++    },
++    {
++      "id": "block-chords/m7-chromatic-up-down",
++      "number": 29,
++      "title": "A made-up exercise",
++      "lesson": "sign-off-demo-lesson"
+     }
+   ]
+ }
+diff --git a/src/courses/block-chords/sign-off-demo-lesson.html b/src/courses/block-chords/sign-off-demo-lesson.html
+new file mode 100644
+index 0000000..55a142a
+--- /dev/null
++++ b/src/courses/block-chords/sign-off-demo-lesson.html
+@@ -0,0 +1,17 @@
++---
++lesson: 29
++description: A made-up lesson for the sign-off demo.
++---
++  <h1>Sign-off demo lesson</h1>
++  <p>This lesson only exists in a throwaway copy.</p>
++  <details class="exercise">
++    <summary>
++      <span class="exercise-label">Exercise</span> A made-up exercise
++    </summary>
++    <div class="exercise-body">
++      <figure>
++        <img src="/assets/articles/block-chords/m7-chromatic-up-down.svg" alt="The made-up exercise" />
++        <figcaption>The made-up exercise.</figcaption>
++      </figure>
++    </div>
++  </details>

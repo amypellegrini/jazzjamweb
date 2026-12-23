@@ -5,7 +5,7 @@ title: Privacy Policy
 
 # Privacy Policy for Jazz Jam Studio
 
-Last Updated: December 22, 2026
+Last Updated: December 23, 2026
 
 ## Introduction
 
@@ -24,6 +24,7 @@ Welcome to Jazz Jam Studio. We respect your privacy and are committed to protect
 - **Contact Information**: Email address when you sign up for our beta program or newsletter
 - **Account Information**: If you create a jazzjam.app account, we collect the details described in "Accounts and Google Sign-In" below
 - **Practice Sessions**: If you are signed in, the drills you practise on the website are recorded against your account, as described in "Practice Sessions" below
+- **Lessons Read**: If you are signed in, the course lessons you have read on the website are recorded against your account, as described in "Lessons Read" below
 - **Purchases**: If you buy something on the Website, the purchase is handled as described in "Purchases on the Website" below
 - **Website Analytics via Plausible Analytics**: The website uses Plausible Analytics, a privacy-friendly analytics service. Plausible does not use cookies and no personally identifiable information is collected. It collects only aggregate data such as page views, referral sources, and browser/device type.
 
@@ -44,6 +45,10 @@ Your account data is stored with Supabase (Supabase Auth), our authentication pr
 
 When you are signed in and finish a drill on the website, we record that practice session against your account: when you practised, which exercise, the key, the tempo, and how many repeats, and, when you answer it, how you rated your playing in the question asked after a drill of four or more repeats. We use these records only to show you your own progress through the course. Other students cannot see your practice sessions. Only we, as the operator of this site, and Supabase, which stores them for us, can access them. They are stored with Supabase in the same project as your account, and they are deleted together with your account. Nothing is recorded when you are not signed in.
 
+### Lessons Read
+
+When you are signed in and move on from a course lesson to the next one, or open the last lesson, we record against your account that you have read it: which lesson, and when. We use these records only to show you your own progress and to let you continue the course where you left off. Other students cannot see which lessons you have read. Only we, as the operator of this site, and Supabase, which stores these records for us, can access them. They are stored with Supabase in the same project as your account, and they are deleted together with your account. No lesson is recorded when you are not signed in.
+
 ### Cookies
 
 When you sign in, jazzjam.app sets session cookies to keep you signed in. These cookies are HttpOnly and last up to 30 days from your most recent visit (they renew each time you return). While you complete "Continue with Google", a short-lived cookie (about 10 minutes) is also set, used only to finish that sign-in securely. All of these cookies are strictly necessary for sign-in to work. They are not used for tracking or advertising.
@@ -55,7 +60,7 @@ We use your account data only to:
 - Create and secure your account
 - Sign you in and keep you signed in
 - Send you account emails, such as sign-up confirmation and password reset, from accounts@jazzjam.app
-- Keep a record of your practice sessions and show you your progress through the course
+- Keep a record of your practice sessions and the lessons you have read, and show you your progress through the course
 - Link your account to purchases you make on the Website, as described in "Purchases on the Website" below
 
 We do not sell your account data or share it for advertising. We do not use Google user data for anything other than providing your account and sign-in.
@@ -64,7 +69,7 @@ Our use of information received from Google APIs adheres to the [Google API Serv
 
 ### Keeping and Deleting Your Account Data
 
-We keep your account data for as long as your account exists, and your practice sessions with it. You can ask us to delete your account and the data associated with it by emailing support@jazzjam.app.
+We keep your account data for as long as your account exists, and your practice sessions and the record of the lessons you have read with it. You can ask us to delete your account and the data associated with it by emailing support@jazzjam.app.
 
 ## Purchases on the Website
 
@@ -112,7 +117,7 @@ We use your email address for:
 
 ### Account Data
 
-If you have a jazzjam.app account, we use your account data only to provide your account and sign-in, and to record your practice sessions and show you your progress, as described in "Accounts and Google Sign-In" above.
+If you have a jazzjam.app account, we use your account data only to provide your account and sign-in, and to record your practice sessions and the lessons you have read and show you your progress, as described in "Accounts and Google Sign-In" above.
 
 ## Third-Party Services
 
@@ -120,7 +125,7 @@ We use the following third-party services:
 
 - **MailerLite**: Manages our email communications. When you provide your email, it will be processed according to MailerLite's privacy policy.
 - **Google Play Store**: Handles beta testing distribution and manages app downloads. Your interaction with the Play Store is governed by Google's privacy policy.
-- **Supabase**: Our authentication provider and database. Supabase Auth stores your jazzjam.app account data: your email address, your hashed password if you signed up with one, and, if you use Continue with Google, the name, profile picture, and Google account identifier we receive from Google. Supabase also stores your practice sessions, described in "Practice Sessions" above. For more details, see [Supabase's Privacy Policy](https://supabase.com/privacy).
+- **Supabase**: Our authentication provider and database. Supabase Auth stores your jazzjam.app account data: your email address, your hashed password if you signed up with one, and, if you use Continue with Google, the name, profile picture, and Google account identifier we receive from Google. Supabase also stores your practice sessions and the lessons you have read, described in "Practice Sessions" and "Lessons Read" above. For more details, see [Supabase's Privacy Policy](https://supabase.com/privacy).
 - **Google Sign-In**: If you choose "Continue with Google", Google acts as the sign-in provider and shares with us only the basic account information described in "Accounts and Google Sign-In" above. Your use of your Google account is governed by [Google's Privacy Policy](https://policies.google.com/privacy).
 - **Sentry**: Provides crash reporting and error tracking for the app. Sentry collects crash reports, device information (device model, OS version), and app state at the time of an error. This data is used to identify and fix bugs and improve app stability. No personally identifiable information is intentionally collected. For more details, see [Sentry's Privacy Policy](https://sentry.io/privacy/).
 - **RevenueCat**: Manages in-app purchases and subscriptions for the app. RevenueCat collects purchase receipts, an anonymous app user ID, and device data used to validate purchases and restore entitlements. This data is used solely to deliver and restore the features you have purchased. RevenueCat also keeps track of purchases on the Website, for which it receives your jazzjam.app account identifier, your account's email address, and the record of the purchase, as described in "Purchases on the Website" above. For more details, see [RevenueCat's Privacy Policy](https://www.revenuecat.com/privacy/).
@@ -131,7 +136,7 @@ We use the following third-party services:
 
 - App data is stored locally on your device
 - Website data (email addresses) is stored securely by our third-party providers (MailerLite and Google)
-- Account data and practice sessions for jazzjam.app accounts are stored by Supabase, our authentication provider and database. Passwords are stored only in hashed form
+- Account data and practice sessions for jazzjam.app accounts, and the lessons you have read, are stored by Supabase, our authentication provider and database. Passwords are stored only in hashed form
 - Payment details for purchases on the Website are held by Paddle, not by us. Records of those purchases are held by Paddle and RevenueCat
 
 ## Your Rights
@@ -154,7 +159,7 @@ If you are located in the European Union or European Economic Area, the General 
 - **Right to restrict or object to processing**: request that we limit or stop processing your personal data
 - **Right to data portability**: request a copy of your data in a portable format
 
-Because most app data is stored locally on your device, the personal data we can act on is limited to your email address (for website/beta communications), your jazzjam.app account data and practice sessions held with our authentication provider (if you have created an account), and purchase records held by our purchase providers (RevenueCat and, for purchases on the Website, Paddle). To exercise any of these rights, contact us at support@jazzjam.app and we will respond within the timeframes required by law.
+Because most app data is stored locally on your device, the personal data we can act on is limited to your email address (for website/beta communications), your jazzjam.app account data, practice sessions and the lessons you have read held with our authentication provider (if you have created an account), and purchase records held by our purchase providers (RevenueCat and, for purchases on the Website, Paddle). To exercise any of these rights, contact us at support@jazzjam.app and we will respond within the timeframes required by law.
 
 ## Children's Privacy
 

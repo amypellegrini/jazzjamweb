@@ -123,9 +123,7 @@ Each command prompts for the value, so it never lands in shell history or the re
 Secrets persist across deploys. **The deploy workflow needs no change and no new GitHub
 secrets**: `.github/workflows/deploy.yml` already deploys with `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID`, and `wrangler deploy` now picks up `main` (`worker/index.mjs`)
-from `wrangler.jsonc` alongside the static assets. The GitHub Pages deploy can't serve
-accounts (it has no Worker); accounts work on the Cloudflare deployment, which is what
-jazzjam.app serves.
+from `wrangler.jsonc` alongside the static assets.
 
 ## 7. Local development
 
@@ -211,8 +209,6 @@ Merging a migration to `main` is the only step needed to get it into production 
    is not deployed, and the previous Worker keeps serving. Nothing is rolled back: fix the
    migration in a new PR (a failed migration is not recorded, so the fixed one applies on the
    next deploy).
-
-The GitHub Pages job does not wait on `migrate`; it serves only static files.
 
 Every pull request also runs the **migrations** job (`.github/workflows/ci.yml`):
 `supabase db start` applies every migration, in order, to a throwaway local Supabase

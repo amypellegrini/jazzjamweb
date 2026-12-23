@@ -194,6 +194,18 @@ await fetch("/api/practice-sessions", {
 }).then((r) => r.json());
 ```
 
+### Lessons read (issue #140)
+
+`20261223180000_lesson_reads.sql` creates `public.lesson_reads`: one row per course lesson a
+signed-in student has read, with when. A lesson with no row is not started. The row-level
+security is the practice sessions': a student reads and adds only their own rows, and they
+are deleted with the account. The Worker reaches the table at `/api/lesson-reads`. Until the
+table exists it answers 503, and the course works as it does for someone signed out: the
+original button, no lesson shown as read, and every link still leading on.
+
+To check it, sign in, move through two or three lessons with the link to the next one, and
+see a row for each in **Table Editor → lesson_reads**. `GET /api/lesson-reads` lists them.
+
 ### Migrations reach production with the deploy
 
 Merging a migration to `main` is the only step needed to get it into production (issue

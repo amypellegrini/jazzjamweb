@@ -123,7 +123,7 @@ test.describe("Privacy Policy", () => {
 
   test("shows when the policy was last updated", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 16, 2026"
+      "Last Updated: December 22, 2026"
     );
   });
 
@@ -323,5 +323,76 @@ test.describe("Privacy Policy", () => {
     await expect(
       services.filter({ hasText: /^Supabase:/ })
     ).toContainText("practice sessions");
+  });
+
+  // Purchases on jazzjam.app go through Paddle, with RevenueCat keeping track of what was
+  // bought (amypellegrini/jazzjamweb#174). Paddle takes the payment as merchant of record, so
+  // card details never reach us.
+  test("discloses that Paddle processes payment data for website purchases", async ({
+    page,
+  }) => {
+    const body = page.locator("body");
+    await expect(
+      page.getByRole("heading", { name: "Purchases on the Website" })
+    ).toBeVisible();
+    await expect(body).toContainText("merchant of record");
+    await expect(body).toContainText(
+      "Paddle collects and processes your payment details"
+    );
+    await expect(body).toContainText(
+      "We never receive or store your card details"
+    );
+  });
+
+  test("discloses what we and RevenueCat hold about a website purchase", async ({
+    page,
+  }) => {
+    const body = page.locator("body");
+    await expect(body).toContainText(
+      "your jazzjam.app account identifier and your account's email address"
+    );
+    await expect(body).toContainText(
+      "what you bought, when, whether a subscription renewed, and whether it was refunded or cancelled"
+    );
+  });
+
+  // The monthly subscription (decided 22-12-2026) is charged again at each renewal, so Paddle
+  // keeps the payment method, and access ends with the subscription as well as on a refund.
+  test("discloses that Paddle keeps the payment method to charge subscription renewals", async ({
+    page,
+  }) => {
+    const body = page.locator("body");
+    await expect(body).toContainText(
+      "If you buy a subscription, Paddle keeps your payment method so that it can charge each renewal until you cancel"
+    );
+    await expect(body).toContainText(
+      "take that access away after a refund or when a subscription ends"
+    );
+  });
+
+  test("lists Paddle in third-party services with privacy policy link", async ({
+    page,
+  }) => {
+    const services = page.locator("li").filter({
+      has: page.locator("strong"),
+    });
+    const paddle = services.filter({ hasText: /^Paddle:/ });
+    await expect(paddle).toContainText("merchant of record");
+    const paddleLink = paddle.getByRole("link", {
+      name: "Paddle's Privacy Policy",
+    });
+    await expect(paddleLink).toHaveAttribute(
+      "href",
+      "https://www.paddle.com/legal/privacy"
+    );
+  });
+
+  test("says RevenueCat also manages website purchases", async ({ page }) => {
+    const services = page.locator("li").filter({
+      has: page.locator("strong"),
+    });
+    await expect(
+      services.filter({ hasText: /^RevenueCat:/ })
+    ).toContainText("purchases on the Website");
   });
 });

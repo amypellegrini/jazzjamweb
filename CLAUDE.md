@@ -4,8 +4,10 @@
 
 `src/_data/shared.json` is GENERATED from the private jazzjam-workbench repo — never
 edit it by hand. See [SHARED_CONTENT_SPEC.md](SHARED_CONTENT_SPEC.md) before touching
-the Pro Unlock section or other app-shared content. Never add pricing to the site —
-a Playwright guardrail enforces this.
+the Pro Unlock section or other app-shared content. Never type a price into the site.
+The only prices it shows are the web course plans, `shared.web.plans`, rendered only on
+the course's buy page (`src/courses/block-chords/buy.njk`, `/courses/block-chords/buy/`);
+Playwright guardrails enforce both halves.
 
 ## Supabase migrations
 

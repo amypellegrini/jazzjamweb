@@ -1,0 +1,460 @@
+---
+layout: false
+permalink: /courses/block-chords/buy/
+description: >-
+  Get the Piano Block Chords course on jazzjam.app: lessons with playable notated examples and
+  drills in all twelve keys. See the plans, or start the course for free.
+---
+{# The buy page of the Piano Block Chords course (amypellegrini/jazzjamweb#174): where buying
+   the course starts, next to the course itself, which stays open to start for free at
+   /courses/block-chords/.
+
+   The plans are the web plans from the generated shared data: they are set in the workbench's
+   content/shared.json and arrive here through `npm run sync`. Never type a price, a plan name
+   or a plan's terms into this template; this is also the only page that may show a price
+   (tests/block-chords-buy.spec.ts).
+
+   Each plan's button is a placeholder. Nothing here starts a purchase, loads the RevenueCat
+   SDK or asks the Worker for /billing/config: the working purchase is
+   amypellegrini/jazzjamweb#98. The buttons are aria-disabled rather than disabled so that
+   they stay in the tab order and a screen reader reads the note that explains them.
+
+   The page has no <article>, so the Render Assets workflow records no narration for it. #}
+<!doctype html>
+<html lang="en">
+  <head>
+    {% set pageTitle = "Get the Piano Block Chords course - Jazz Jam Studio" %}
+    {% include "block-chords/head.njk" %}
+    <style>
+{% include "block-chords/base.css" %}
+      /* The page keeps the course's reading column and type; the hero is the home page's dark
+         band (src/index.html), run out to the window's edges under the header. */
+      .buy {
+        margin-bottom: 4rem; /* the footer's own top margin is auto */
+      }
+      .buy-hero {
+        width: 100vw;
+        margin: -2.5rem 0 0 calc(50% - 50vw); /* up against the header's 2.5rem bottom margin */
+        padding: 3.5rem 0 4rem;
+        background:
+          radial-gradient(ellipse at 80% 0%, rgba(74, 144, 196, 0.22), transparent 60%),
+          linear-gradient(180deg, #0a1420, #101e30);
+        color: #ffffff;
+      }
+      .buy-hero-inner {
+        box-sizing: border-box;
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      .buy-eyebrow {
+        margin: 0 0 0.75rem;
+        font:
+          600 0.8rem "Outfit",
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8eafc8;
+      }
+      .buy-hero h1 {
+        margin: 0 0 1rem;
+        font:
+          700 2.75rem/1.15 "Outfit",
+          system-ui,
+          sans-serif;
+        text-wrap: balance;
+      }
+      .buy-tagline {
+        margin: 0 0 1rem;
+        font:
+          italic 600 1.45rem/1.35 "Source Serif 4",
+          Georgia,
+          serif;
+        color: #c4d8ea;
+        text-wrap: balance;
+      }
+      .buy-hero-text {
+        margin: 0;
+        max-width: 38rem;
+        color: #c4d8ea;
+      }
+      .buy-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.5rem;
+        margin-top: 2rem;
+      }
+      .buy-primary,
+      .buy-secondary {
+        font:
+          600 1rem "Outfit",
+          system-ui,
+          sans-serif;
+      }
+      .buy-primary {
+        display: inline-block;
+        padding: 0.85rem 2rem;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #4a90c4, #3670a0);
+        color: #ffffff;
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .buy-primary:hover {
+        filter: brightness(1.1);
+      }
+      .buy-secondary {
+        color: #c4d8ea;
+        text-underline-offset: 0.25em;
+      }
+      .buy-secondary:hover {
+        color: #ffffff;
+      }
+      .buy-primary:focus-visible,
+      .buy-secondary:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .buy h2 {
+        margin-top: 3.5rem;
+        font-size: 1.6rem;
+      }
+      .buy-intro {
+        margin: 0 0 1.5rem;
+      }
+
+      /* What you get: three plain tiles. */
+      .buy-features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .buy-features li {
+        padding: 1.1rem 1.1rem 1.2rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #f7f9fb;
+        font-size: 0.975rem;
+        line-height: 1.5;
+      }
+      .buy-features strong {
+        display: block;
+        margin-bottom: 0.35rem;
+        font:
+          600 1.05rem/1.3 "Outfit",
+          system-ui,
+          sans-serif;
+        color: #1e5a8a;
+      }
+
+      /* The course outline, part by part, from the course's own data. */
+      .buy-parts {
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid #e5e7eb;
+      }
+      .buy-parts li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 0.75rem;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .buy-part-number {
+        flex: none;
+        width: 3.75rem;
+        font:
+          600 0.8rem system-ui,
+          -apple-system,
+          sans-serif;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #6b7280;
+      }
+      .buy-part-title {
+        flex: 1 1 14rem;
+      }
+      .buy-part-soon {
+        padding: 0.1rem 0.6rem;
+        border-radius: 999px;
+        background: #eef1f5;
+        color: #4b5563;
+        font:
+          600 0.75rem system-ui,
+          -apple-system,
+          sans-serif;
+        letter-spacing: 0.04em;
+      }
+      .buy-highlights {
+        margin: 1.25rem 0 0;
+        padding-left: 1.25rem;
+        line-height: 1.5;
+      }
+      .buy-highlights li + li {
+        margin-top: 0.35rem;
+      }
+      .buy-small {
+        margin: 1rem 0 0;
+        font-size: 0.95rem;
+        color: #4b5563;
+      }
+
+      /* The plans: one card each, side by side when there is room. */
+      .buy-plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+      }
+      .buy-plan {
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem 1.5rem 1.5rem;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #101e30, #0a1420);
+        border: 1px solid rgba(74, 144, 196, 0.35);
+        box-shadow: 0 12px 30px rgba(10, 20, 32, 0.18);
+        color: #ffffff;
+        font-family:
+          "Outfit",
+          system-ui,
+          sans-serif;
+      }
+      .buy-plan h3 {
+        margin: 0;
+        font:
+          600 1.1rem/1.3 "Outfit",
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.02em;
+        color: #c4d8ea;
+      }
+      .buy-plan-price {
+        margin: 0.75rem 0 0;
+        font-size: 2.75rem;
+        font-weight: 700;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+      }
+      .buy-plan-period {
+        margin: 0.25rem 0 0;
+        font-size: 0.95rem;
+        color: #8eafc8;
+      }
+      .buy-plan-includes {
+        flex: 1 0 auto; /* the buttons line up along the cards' bottom edge */
+        margin: 1.25rem 0 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(74, 144, 196, 0.25);
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #c4d8ea;
+      }
+      /* A placeholder, and it looks like one: flat and dashed where a live button would be
+         filled, but at full contrast so it still reads. */
+      .buy-cta {
+        width: 100%;
+        min-height: 48px;
+        padding: 0.85rem 1rem;
+        border: 2px dashed #8eafc8;
+        border-radius: 6px;
+        background: rgba(74, 144, 196, 0.08);
+        color: #ffffff;
+        font:
+          600 0.95rem "Outfit",
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.08rem;
+        text-transform: uppercase;
+        cursor: not-allowed;
+      }
+      .buy-cta:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 3px;
+      }
+      .buy-checkout-note {
+        margin: 1.25rem 0 0;
+        padding: 0.9rem 1.1rem;
+        border-left: 4px solid #4a90c4;
+        border-radius: 0 6px 6px 0;
+        background: #f1f6fb;
+        font-size: 0.975rem;
+        color: #333;
+      }
+      .buy-free {
+        margin: 3.5rem 0 0;
+        padding: 1.5rem;
+        border-radius: 12px;
+        background: #f7f9fb;
+        border: 1px solid #e5e7eb;
+        text-align: center;
+      }
+      .buy-free p {
+        margin: 0 0 0.75rem;
+      }
+      .buy-free a {
+        font:
+          600 1.05rem "Outfit",
+          system-ui,
+          sans-serif;
+        color: #2563eb;
+      }
+      .buy-free a:hover {
+        color: #1d4ed8;
+      }
+      .buy-details {
+        padding-left: 1.2rem;
+      }
+      .buy-details li {
+        margin-bottom: 0.6rem;
+      }
+      .buy-free a:focus-visible,
+      .buy-details a:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media (max-width: 40rem) {
+        .buy-hero {
+          padding: 2.5rem 0 3rem;
+        }
+        .buy-hero h1 {
+          font-size: 2.1rem;
+        }
+        .buy-tagline {
+          font-size: 1.25rem;
+        }
+        .buy-features {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    {% include "block-chords/header.njk" %}
+    <main class="buy">
+      <section class="buy-hero" aria-labelledby="buy-heading">
+        <div class="buy-hero-inner">
+          <p class="buy-eyebrow">Online piano course · Jazz Jam Studio</p>
+          <h1 id="buy-heading">Get the Piano Block Chords course</h1>
+          <p class="buy-tagline" data-buy-tagline>Make a melody sound like a full horn section at the piano.</p>
+          <p class="buy-hero-text">
+            Block chords, also called locked hands, harmonise a melody so that every note gets
+            its own chord, moving in parallel with the melody. It is the sound closely
+            associated with George Shearing, Red Garland and Oscar Peterson, and this course
+            teaches it one technique at a time, in your browser.
+          </p>
+          <div class="buy-actions">
+            <a class="buy-primary" href="#plans">See the plans</a>
+            <a class="buy-secondary" href="/courses/block-chords/">Start the course for free</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="buy-what-you-get">
+        <h2 id="buy-what-you-get">What you get</h2>
+        <ul class="buy-features">
+          <li>
+            <strong>Lessons you can hear</strong>
+            Step-by-step lessons with notated examples you can play back.
+          </li>
+          <li>
+            <strong>Drills in every key</strong>
+            Exercises with drills in all twelve keys, so each technique gets under your fingers.
+          </li>
+          <li>
+            <strong>Progress tracking</strong>
+            Keep track of completed lessons and practised drills, saved in your account.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="buy-course-outline">
+        {% include "block-chords/buy-outline.njk" %}
+      </section>
+
+      <section id="plans" aria-labelledby="buy-plans-heading">
+        <h2 id="buy-plans-heading">Choose your plan</h2>
+        <div class="buy-plans">
+          {% for plan in shared.web.plans %}
+          <section class="buy-plan" data-plan="{{ plan.id }}" aria-labelledby="buy-plan-{{ plan.id }}">
+            <h3 id="buy-plan-{{ plan.id }}">{{ plan.name }}</h3>
+            <p class="buy-plan-price" data-plan-price>{{ plan.price }}</p>
+            <p class="buy-plan-period" data-plan-period>{{ plan.period }}</p>
+            <p class="buy-plan-includes" data-plan-includes>{{ plan.includes }}</p>
+            <button
+              type="button"
+              class="buy-cta"
+              aria-disabled="true"
+              aria-describedby="buy-checkout-note"
+            ><span class="visually-hidden">{{ plan.name }}: </span>Coming soon</button>
+          </section>
+          {% endfor %}
+        </div>
+        <p class="buy-checkout-note" id="buy-checkout-note">
+          Online checkout is not open yet, so you cannot buy the course today. When it opens,
+          payment will be taken by Paddle, our reseller and merchant of record, and any sales
+          tax or VAT that applies where you live will be shown at checkout before you pay.
+        </p>
+      </section>
+
+      <aside class="buy-free" aria-label="Start for free">
+        <p>Not ready to choose? The course is open to start today.</p>
+        <a href="/courses/block-chords/">Start the course for free</a>
+      </aside>
+
+      <section aria-labelledby="buy-good-to-know">
+        <h2 id="buy-good-to-know">Good to know</h2>
+        <ul class="buy-details">
+          <li>
+            <strong>Subscriptions.</strong> A subscription renews automatically each month
+            until you cancel. You can cancel at any time, and you keep access until the end
+            of the period you have paid for. The
+            <a href="/terms-of-service/">Terms of Service</a> explain how.
+          </li>
+          <li>
+            <strong>Refunds.</strong> You can ask for a full refund within 14 days of a
+            one-off purchase, or of the first payment of a subscription. Renewal payments
+            are not refunded. See the <a href="/refund-policy/">Refund Policy</a>.
+          </li>
+          <li>
+            <strong>The small print.</strong> Purchases on jazzjam.app are covered by our
+            <a href="/terms-of-service/">Terms of Service</a> and our
+            <a href="/privacy-policy/">Privacy Policy</a>.
+          </li>
+          <li>
+            <strong>The Jazz Jam Studio app is separate.</strong> The mobile app and its Pro
+            Unlock are sold through the app store, which shows that price. They are not part
+            of the course.
+          </li>
+          <li>
+            <strong>Questions?</strong> Email us at
+            <a href="mailto:support@jazzjam.app">support@jazzjam.app</a>.
+          </li>
+        </ul>
+      </section>
+    </main>
+    {% include "block-chords/footer.njk" %}
+  </body>
+</html>

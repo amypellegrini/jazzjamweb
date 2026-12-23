@@ -4,6 +4,9 @@ test.describe("Analytics tracking", () => {
   const pages = [
     { name: "home page", path: "/" },
     { name: "privacy policy", path: "/privacy-policy/" },
+    { name: "terms of service", path: "/terms-of-service/" },
+    { name: "refund policy", path: "/refund-policy/" },
+    { name: "block chords buy page", path: "/courses/block-chords/buy/" },
     { name: "license", path: "/license/" },
     { name: "block chords course", path: "/courses/block-chords/" },
   ];

@@ -147,6 +147,25 @@
         color: var(--text-color);
         text-decoration: none;
       }
+      /* Footer: the course's prices and the policy pages, linked from every page. */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.5rem;
+        max-width: 800px;
+        margin: 2rem auto 0;
+        padding: 1.5rem;
+        border-top: 1px solid #e5e7eb;
+        font-size: 0.9rem;
+      }
+      .site-footer a {
+        color: #4b5563;
+        text-decoration: none;
+      }
+      .site-footer a:hover {
+        text-decoration: underline;
+      }
     </style>
   </head>
   <body>
@@ -157,5 +176,8 @@
     <main class="markdown-content">
       {{ content | safe }}
     </main>
+    <footer class="site-footer">
+      {% include "footer-links.njk" %}
+    </footer>
   </body>
 </html>

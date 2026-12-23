@@ -40,6 +40,8 @@ GENERATED — edit the sources, never the outputs:
   (MuseScore 4, version pinned in `.github/workflows/render-assets.yml`). The notation is written
   in even eighths and the audio and cursor timings are swung 2:1 (`SWING` in the script). To play a
   score in even eighths, because its lesson says so, add its key to `STRAIGHT` there and re-render.
+  Changing `SWING` re-renders nothing on push, since no MusicXML changes with it: run the
+  **Render Assets** workflow by hand with `lessons` set to `all` (`narration` off).
 - Keyboard charts: those MusicXML + cursor timings → `scripts/keyboards/keyboard.js <slug>` →
   `src/assets/articles/<slug>/*.keyboard.svg|keys.json` (compact keyboards from the
   `piano-chord-charts` CLI; `keys.json` lists the keys each chord lights). Re-run it after

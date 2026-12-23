@@ -1,0 +1,92 @@
+[
+ {
+  "id": "S18",
+  "what": "one box, home key, title",
+  "ok": true,
+  "detail": "A lesson QA added in all keys (descending)"
+ },
+ {
+  "id": "S18",
+  "what": "plays its own score in A7 with the cursor",
+  "ok": true,
+  "detail": "[14,14]"
+ },
+ {
+  "id": "S19",
+  "what": "no box, no page error",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 1 C6 progress bar grows",
+  "ok": true,
+  "detail": "[6.3,12.6,18.8,25.2]"
+ },
+ {
+  "id": "S24",
+  "what": "Ex 1 C6",
+  "ok": true,
+  "detail": "{\"run\":36,\"cur\":9,\"lv\":[[0.0644,0.0158],[0.064,0.0165],[0.0611,0.0163],[0.0157,0.0167]],\"reqs\":[\"http://localhost:8184/drills/render?score=%2Fassets%2Fcourses%2Fblock-chords%2Fdrills%2Fc6-positions%2FC.musicxml&tempo=200&repeats=4\"]}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 3 G♭6 progress bar grows",
+  "ok": true,
+  "detail": "[6.3,12.6,18.8,25.2]"
+ },
+ {
+  "id": "S24",
+  "what": "Ex 3 G♭6",
+  "ok": true,
+  "detail": "{\"run\":68,\"cur\":17,\"lv\":[[0.0755,0.0158],[0.0887,0.0166],[0.0655,0.0163],[0.0156,0.0167]],\"reqs\":[\"http://localhost:8184/drills/render?score=%2Fassets%2Fcourses%2Fblock-chords%2Fdrills%2Fexercise-diminished%2FGb.musicxml&tempo=200&repeats=4\"]}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 11 C♯m7 progress bar grows",
+  "ok": true,
+  "detail": "[9.5,18.8,28.2,37.8]"
+ },
+ {
+  "id": "S24",
+  "what": "Ex 11 C♯m7",
+  "ok": true,
+  "detail": "{\"run\":56,\"cur\":14,\"lv\":[[0.0872,0.0155],[0.0804,0.0164],[0.0782,0.0161],[0.0829,0.0166]],\"reqs\":[\"http://localhost:8184/drills/render?score=%2Fassets%2Fcourses%2Fblock-chords%2Fdrills%2Fexercise-m7-chromatic%2FDb.musicxml&tempo=200&repeats=4\"]}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 14 F7 progress bar grows",
+  "ok": true,
+  "detail": "[9.5,18.9,28.3,37.8]"
+ },
+ {
+  "id": "S24",
+  "what": "Ex 14 F7",
+  "ok": true,
+  "detail": "{\"run\":56,\"cur\":14,\"lv\":[[0.0701,0.0158],[0.0809,0.0165],[0.0604,0.0163],[0.0799,0.0167]],\"reqs\":[\"http://localhost:8184/drills/render?score=%2Fassets%2Fcourses%2Fblock-chords%2Fdrills%2Fexercise-dom7-diminished%2FF.musicxml&tempo=200&repeats=4\"]}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 19 2 5 1 in E progress bar grows",
+  "ok": true,
+  "detail": "[4.8,9.4,14.1,18.9]"
+ },
+ {
+  "id": "S24",
+  "what": "Ex 19 2 5 1 in E",
+  "ok": true,
+  "detail": "{\"run\":92,\"cur\":23,\"lv\":[[0.0797,0.0158],[0.0775,0.0166],[0.0752,0.0163],[0.0787,0.0167]],\"reqs\":[\"http://localhost:8184/drills/render?score=%2Fassets%2Fcourses%2Fblock-chords%2Fdrills%2Fexercise-progression-diminished%2FE.musicxml&tempo=200&repeats=4\"]}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 28 2 5 1 in E♭ progress bar grows",
+  "ok": true,
+  "detail": "[4.7,9.4,14.2,18.8]"
+ },
+ {
+  "id": "S24",
+  "what": "Ex 28 2 5 1 in E♭",
+  "ok": true,
+  "detail": "{\"run\":92,\"cur\":23,\"lv\":[[0.0849,0.0152],[0.0792,0.0164],[0.07,0.0161],[0.0863,0.0166]],\"reqs\":[\"http://localhost:8184/drills/render?score=%2Fassets%2Fcourses%2Fblock-chords%2Fdrills%2Fexercise-progression-descending-two-five-one%2FEb.musicxml&tempo=200&repeats=4\"]}"
+ }
+]

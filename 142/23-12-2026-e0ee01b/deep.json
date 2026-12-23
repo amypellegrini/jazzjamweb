@@ -1,0 +1,896 @@
+[
+ {
+  "id": "S06",
+  "what": "Ex 3 G♭6 steps and limits",
+  "ok": true,
+  "detail": "{\"t0\":60,\"t1\":65,\"lo\":true,\"hi\":true}"
+ },
+ {
+  "id": "S06",
+  "what": "Ex 11 C♯m7 steps and limits",
+  "ok": true,
+  "detail": "{\"t0\":60,\"t1\":65,\"lo\":true,\"hi\":true}"
+ },
+ {
+  "id": "S06",
+  "what": "Ex 14 F7 steps and limits",
+  "ok": true,
+  "detail": "{\"t0\":60,\"t1\":65,\"lo\":true,\"hi\":true}"
+ },
+ {
+  "id": "S06",
+  "what": "Ex 11 C♯m7 request carries the tempo; block times follow it",
+  "ok": true,
+  "detail": "{\"score\":\"/assets/courses/block-chords/drills/exercise-m7-chromatic/Db.musicxml\",\"tempo\":135,\"repeats\":1}"
+ },
+ {
+  "id": "S09",
+  "what": "Ex 11 C♯m7 locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S06",
+  "what": "Ex 14 F7 request carries the tempo; block times follow it",
+  "ok": true,
+  "detail": "{\"score\":\"/assets/courses/block-chords/drills/exercise-dom7-diminished/F.musicxml\",\"tempo\":135,\"repeats\":1}"
+ },
+ {
+  "id": "S06",
+  "what": "Ex 3 G♭6 request carries the tempo; block times follow it",
+  "ok": true,
+  "detail": "{\"score\":\"/assets/courses/block-chords/drills/exercise-diminished/Gb.musicxml\",\"tempo\":135,\"repeats\":1}"
+ },
+ {
+  "id": "S09",
+  "what": "Ex 14 F7 locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S09",
+  "what": "Ex 3 G♭6 locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S09",
+  "what": "Ex 3 G♭6 Stop resets",
+  "ok": true,
+  "detail": "{\"s\":\"idle\",\"h\":true,\"w\":\"0px\",\"t\":\"\"}"
+ },
+ {
+  "id": "S09",
+  "what": "Ex 14 F7 Stop resets",
+  "ok": true,
+  "detail": "{\"s\":\"idle\",\"h\":true,\"w\":\"0px\",\"t\":\"\"}"
+ },
+ {
+  "id": "S09",
+  "what": "Ex 11 C♯m7 Stop resets",
+  "ok": true,
+  "detail": "{\"s\":\"idle\",\"h\":true,\"w\":\"0px\",\"t\":\"\"}"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 14 F7 1×",
+  "ok": true,
+  "detail": "{\"got\":14,\"want\":14,\"last\":\"Repeat 1 of 1\"}"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 11 C♯m7 1×",
+  "ok": true,
+  "detail": "{\"got\":14,\"want\":14,\"last\":\"Repeat 1 of 1\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 14 F7 1×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002129314535732618,\"dy\":0.0018544658067689568,\"lag\":0.033140589569160994,\"lines\":2}"
+ },
+ {
+  "id": "S12",
+  "what": "Ex 14 F7 1×: no question",
+  "ok": true,
+  "detail": "idle"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 11 C♯m7 1×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.0022314049586782403,\"dy\":0.0008054917211737234,\"lag\":0.030045351473923176,\"lines\":2}"
+ },
+ {
+  "id": "S12",
+  "what": "Ex 11 C♯m7 1×: no question",
+  "ok": true,
+  "detail": "idle"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 3 G♭6 1×",
+  "ok": true,
+  "detail": "{\"got\":17,\"want\":17,\"last\":\"Repeat 1 of 1\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 3 G♭6 1×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002421001458429828,\"dy\":0.0017732807408705753,\"lag\":0.033140589569160994,\"lines\":2}"
+ },
+ {
+  "id": "S12",
+  "what": "Ex 3 G♭6 1×: no question",
+  "ok": true,
+  "detail": "idle"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 14 F7 4×",
+  "ok": true,
+  "detail": "{\"got\":56,\"want\":56,\"last\":\"Repeat 4 of 4\"}"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 11 C♯m7 4×",
+  "ok": true,
+  "detail": "{\"got\":56,\"want\":56,\"last\":\"Repeat 4 of 4\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 14 F7 4×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002129314535732618,\"dy\":0.0018544658067689568,\"lag\":0.03277777777777757,\"lines\":2}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 14 F7 progress bar grows",
+  "ok": false,
+  "detail": "[0,0,0.1,8.8]"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 11 C♯m7 4×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.0022314049586782403,\"dy\":0.0008054917211737234,\"lag\":0.034727891156462576,\"lines\":2}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 11 C♯m7 progress bar grows",
+  "ok": false,
+  "detail": "[0,0,0.1,8.9]"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 14 F7 4×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 11 C♯m7 4×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 14 F7 answer progress",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S11",
+  "what": "Ex 11 C♯m7 answer progress",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S07",
+  "what": "Ex 3 G♭6 4×",
+  "ok": true,
+  "detail": "{\"got\":68,\"want\":68,\"last\":\"Repeat 4 of 4\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 3 G♭6 4×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002421001458429828,\"dy\":0.0017732807408705753,\"lag\":0.03471655328798029,\"lines\":2}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 3 G♭6 progress bar grows",
+  "ok": false,
+  "detail": "[0,0,0,5.8]"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 3 G♭6 4×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 3 G♭6 answer progress",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S07",
+  "what": "Ex 14 F7 8×",
+  "ok": true,
+  "detail": "{\"got\":112,\"want\":112,\"last\":\"Repeat 8 of 8\"}"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 11 C♯m7 8×",
+  "ok": true,
+  "detail": "{\"got\":112,\"want\":112,\"last\":\"Repeat 8 of 8\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 14 F7 8×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002129314535732618,\"dy\":0.0018544658067689568,\"lag\":0.03476190476190055,\"lines\":2}"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 14 F7 8×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 11 C♯m7 8×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.0022314049586782403,\"dy\":0.0008054917211737234,\"lag\":0.03315192743763973,\"lines\":2}"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 11 C♯m7 8×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 14 F7 answer attempted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S11",
+  "what": "Ex 11 C♯m7 answer attempted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S12",
+  "what": "Ex 14 F7 stopped at repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S12",
+  "what": "Ex 11 C♯m7 stopped at repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S07",
+  "what": "Ex 3 G♭6 8×",
+  "ok": true,
+  "detail": "{\"got\":136,\"want\":136,\"last\":\"Repeat 8 of 8\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 3 G♭6 8×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002421001458429828,\"dy\":0.0017732807408705753,\"lag\":0.03431972789115534,\"lines\":2}"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 3 G♭6 8×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 3 G♭6 answer attempted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S08",
+  "what": "Ex 11 C♯m7",
+  "ok": true,
+  "detail": "{\"both\":[{\"gain\":1,\"rms\":0.24412303227509657},{\"gain\":1,\"rms\":0.028670641851736112}],\"noP\":[{\"gain\":0,\"rms\":0},{\"gain\":1,\"rms\":0.014615950900137379}],\"noB\":[{\"gain\":1,\"rms\":0.27901772318576934},{\"gain\":0,\"rms\":0}],\"back\":[{\"gain\":1,\"rms\":0.2788734199867382},{\"gain\":1,\"rms\":0.014545597789658374}]}"
+ },
+ {
+  "id": "S08",
+  "what": "Ex 14 F7",
+  "ok": true,
+  "detail": "{\"both\":[{\"gain\":1,\"rms\":0.24412951540914174},{\"gain\":1,\"rms\":0.028670641851736112}],\"noP\":[{\"gain\":0,\"rms\":0},{\"gain\":1,\"rms\":0.014615950900137379}],\"noB\":[{\"gain\":1,\"rms\":0.27900740582807293},{\"gain\":0,\"rms\":0}],\"back\":[{\"gain\":1,\"rms\":0.27892758879964474},{\"gain\":1,\"rms\":0.014545597789658374}]}"
+ },
+ {
+  "id": "S06",
+  "what": "Ex 19 2 5 1 in E steps and limits",
+  "ok": true,
+  "detail": "{\"t0\":60,\"t1\":65,\"lo\":true,\"hi\":true}"
+ },
+ {
+  "id": "S06",
+  "what": "Ex 28 2 5 1 in E♭ steps and limits",
+  "ok": true,
+  "detail": "{\"t0\":60,\"t1\":65,\"lo\":true,\"hi\":true}"
+ },
+ {
+  "id": "S12",
+  "what": "Ex 3 G♭6 stopped at repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S06",
+  "what": "Ex 19 2 5 1 in E request carries the tempo; block times follow it",
+  "ok": true,
+  "detail": "{\"score\":\"/assets/courses/block-chords/drills/exercise-progression-diminished/E.musicxml\",\"tempo\":135,\"repeats\":1}"
+ },
+ {
+  "id": "S09",
+  "what": "Ex 19 2 5 1 in E locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S06",
+  "what": "Ex 28 2 5 1 in E♭ request carries the tempo; block times follow it",
+  "ok": true,
+  "detail": "{\"score\":\"/assets/courses/block-chords/drills/exercise-progression-descending-two-five-one/Eb.musicxml\",\"tempo\":135,\"repeats\":1}"
+ },
+ {
+  "id": "S09",
+  "what": "Ex 28 2 5 1 in E♭ locked while playing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S09",
+  "what": "Ex 19 2 5 1 in E Stop resets",
+  "ok": true,
+  "detail": "{\"s\":\"idle\",\"h\":true,\"w\":\"0px\",\"t\":\"\"}"
+ },
+ {
+  "id": "S09",
+  "what": "Ex 28 2 5 1 in E♭ Stop resets",
+  "ok": true,
+  "detail": "{\"s\":\"idle\",\"h\":true,\"w\":\"0px\",\"t\":\"\"}"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 19 2 5 1 in E 1×",
+  "ok": true,
+  "detail": "{\"got\":23,\"want\":23,\"last\":\"Repeat 1 of 1\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 19 2 5 1 in E 1×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002241127856095204,\"dy\":0.0008054917211737234,\"lag\":0.033140589569160994,\"lines\":2}"
+ },
+ {
+  "id": "S12",
+  "what": "Ex 19 2 5 1 in E 1×: no question",
+  "ok": true,
+  "detail": "idle"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 28 2 5 1 in E♭ 1×",
+  "ok": true,
+  "detail": "{\"got\":23,\"want\":23,\"last\":\"Repeat 1 of 1\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 28 2 5 1 in E♭ 1×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002075838599900237,\"dy\":0.000638170292944551,\"lag\":0.033140589569160994,\"lines\":2}"
+ },
+ {
+  "id": "S12",
+  "what": "Ex 28 2 5 1 in E♭ 1×: no question",
+  "ok": true,
+  "detail": "idle"
+ },
+ {
+  "id": "S08",
+  "what": "Ex 3 G♭6",
+  "ok": true,
+  "detail": "{\"both\":[{\"gain\":1,\"rms\":0.27897353770867733},{\"gain\":1,\"rms\":0.028670641851736112}],\"noP\":[{\"gain\":0,\"rms\":0},{\"gain\":1,\"rms\":0.014615950900137379}],\"noB\":[{\"gain\":1,\"rms\":0.016446650966476167},{\"gain\":0,\"rms\":0}],\"back\":[{\"gain\":1,\"rms\":0.2789514623356769},{\"gain\":1,\"rms\":0.014545597789658374}]}"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 19 2 5 1 in E 4×",
+  "ok": true,
+  "detail": "{\"got\":92,\"want\":92,\"last\":\"Repeat 4 of 4\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 19 2 5 1 in E 4×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002241127856095204,\"dy\":0.0008054917211737234,\"lag\":0.03476190476190588,\"lines\":2}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 19 2 5 1 in E progress bar grows",
+  "ok": false,
+  "detail": "[0,0,0.1,4.5]"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 19 2 5 1 in E 4×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 28 2 5 1 in E♭ 4×",
+  "ok": true,
+  "detail": "{\"got\":92,\"want\":92,\"last\":\"Repeat 4 of 4\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 28 2 5 1 in E♭ 4×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002075838599900237,\"dy\":0.000638170292944551,\"lag\":0.03476190476190588,\"lines\":2}"
+ },
+ {
+  "id": "S05",
+  "what": "Ex 28 2 5 1 in E♭ progress bar grows",
+  "ok": false,
+  "detail": "[0,0,0,4.4]"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 28 2 5 1 in E♭ 4×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 19 2 5 1 in E answer progress",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S11",
+  "what": "Ex 28 2 5 1 in E♭ answer progress",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S07",
+  "what": "Ex 19 2 5 1 in E 8×",
+  "ok": true,
+  "detail": "{\"got\":184,\"want\":184,\"last\":\"Repeat 8 of 8\"}"
+ },
+ {
+  "id": "S07",
+  "what": "Ex 28 2 5 1 in E♭ 8×",
+  "ok": true,
+  "detail": "{\"got\":184,\"want\":184,\"last\":\"Repeat 8 of 8\"}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 19 2 5 1 in E 8×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002241127856095204,\"dy\":0.0008054917211737234,\"lag\":0.034761904761904105,\"lines\":2}"
+ },
+ {
+  "id": "S10",
+  "what": "Ex 28 2 5 1 in E♭ 8×: cursor at published positions, 2 line(s)",
+  "ok": true,
+  "detail": "{\"dx\":0.002075838599900237,\"dy\":0.000638170292944551,\"lag\":0.03478458049886868,\"lines\":2}"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 19 2 5 1 in E 8×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 28 2 5 1 in E♭ 8×: asks",
+  "ok": true,
+  "detail": "assess"
+ },
+ {
+  "id": "S11",
+  "what": "Ex 19 2 5 1 in E answer attempted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S11",
+  "what": "Ex 28 2 5 1 in E♭ answer attempted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S12",
+  "what": "Ex 19 2 5 1 in E stopped at repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S12",
+  "what": "Ex 28 2 5 1 in E♭ stopped at repeat 3: no question",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S08",
+  "what": "Ex 19 2 5 1 in E",
+  "ok": true,
+  "detail": "{\"both\":[{\"gain\":1,\"rms\":0.24397569011388948},{\"gain\":1,\"rms\":0.028670641851735464}],\"noP\":[{\"gain\":0,\"rms\":0},{\"gain\":1,\"rms\":0.01461595090013741}],\"noB\":[{\"gain\":1,\"rms\":0.2790294240544583},{\"gain\":0,\"rms\":0}],\"back\":[{\"gain\":1,\"rms\":0.031839906154804004},{\"gain\":1,\"rms\":0.014545597789658481}]}"
+ },
+ {
+  "id": "S08",
+  "what": "Ex 28 2 5 1 in E♭",
+  "ok": true,
+  "detail": "{\"both\":[{\"gain\":1,\"rms\":0.24411506910970157},{\"gain\":1,\"rms\":0.028670641851735464}],\"noP\":[{\"gain\":0,\"rms\":0},{\"gain\":1,\"rms\":0.01461595090013741}],\"noB\":[{\"gain\":1,\"rms\":0.27898762419078726},{\"gain\":0,\"rms\":0}],\"back\":[{\"gain\":1,\"rms\":0.031827700783823416},{\"gain\":1,\"rms\":0.014545597789658481}]}"
+ },
+ {
+  "id": "S15",
+  "what": "Ex 3: no status carried over from other exercises",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S14",
+  "what": "Ex 3 stored",
+  "ok": true,
+  "detail": "{\"exerciseId\":\"block-chords/exercise-diminished\",\"key\":\"Gb\",\"tempoBpm\":240,\"repeats\":4,\"assessment\":\"done\"}"
+ },
+ {
+  "id": "S14",
+  "what": "Ex 3 shown after reload",
+  "ok": true,
+  "detail": "G♭6, done at 240 bpm"
+ },
+ {
+  "id": "S21",
+  "what": "Ex 3 signed in, played and reloaded",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S15",
+  "what": "Ex 11: no status carried over from other exercises",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S14",
+  "what": "Ex 11 stored",
+  "ok": true,
+  "detail": "{\"exerciseId\":\"block-chords/exercise-m7-chromatic\",\"key\":\"Db\",\"tempoBpm\":240,\"repeats\":4,\"assessment\":\"done\"}"
+ },
+ {
+  "id": "S14",
+  "what": "Ex 11 shown after reload",
+  "ok": true,
+  "detail": "C♯m7, done at 240 bpm"
+ },
+ {
+  "id": "S21",
+  "what": "Ex 11 signed in, played and reloaded",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S15",
+  "what": "Ex 14: no status carried over from other exercises",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S14",
+  "what": "Ex 14 stored",
+  "ok": true,
+  "detail": "{\"exerciseId\":\"block-chords/exercise-dom7-diminished\",\"key\":\"F\",\"tempoBpm\":240,\"repeats\":4,\"assessment\":\"done\"}"
+ },
+ {
+  "id": "S14",
+  "what": "Ex 14 shown after reload",
+  "ok": true,
+  "detail": "F7, done at 240 bpm"
+ },
+ {
+  "id": "S21",
+  "what": "Ex 14 signed in, played and reloaded",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S15",
+  "what": "Ex 19: no status carried over from other exercises",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S14",
+  "what": "Ex 19 stored",
+  "ok": true,
+  "detail": "{\"exerciseId\":\"block-chords/exercise-progression-diminished\",\"key\":\"E\",\"tempoBpm\":240,\"repeats\":4,\"assessment\":\"done\"}"
+ },
+ {
+  "id": "S14",
+  "what": "Ex 19 shown after reload",
+  "ok": true,
+  "detail": "2 5 1 in E, done at 240 bpm"
+ },
+ {
+  "id": "S21",
+  "what": "Ex 19 signed in, played and reloaded",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S15",
+  "what": "Ex 28: no status carried over from other exercises",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S14",
+  "what": "Ex 28 stored",
+  "ok": true,
+  "detail": "{\"exerciseId\":\"block-chords/exercise-progression-descending-two-five-one\",\"key\":\"Eb\",\"tempoBpm\":240,\"repeats\":4,\"assessment\":\"done\"}"
+ },
+ {
+  "id": "S14",
+  "what": "Ex 28 shown after reload",
+  "ok": true,
+  "detail": "2 5 1 in E♭, done at 240 bpm"
+ },
+ {
+  "id": "S21",
+  "what": "Ex 28 signed in, played and reloaded",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "building-block-chords signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "sixth-diminished-scale signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "diminished-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "diatonic-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "chromatic-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "minor-seventh-block-chords signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "minor-seventh-group-of-7 signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "minor-seventh-diminished-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "minor-seventh-diatonic-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "minor-seventh-chromatic-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "dominant-seventh-block-chords signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "dominant-seventh-group-of-7 signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "dominant-seventh-diminished-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "dominant-seventh-diatonic-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "dominant-seventh-chromatic-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-block-chords signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-scales signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-diminished-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-diatonic-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-chromatic-passing-tones signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-block-chords-descending signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-scales-descending signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-diminished-passing-tones-descending signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-diatonic-passing-tones-descending signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-chromatic-passing-tones-descending signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-passing-tones-on-the-one-chord signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S21",
+  "what": "two-five-one-passing-tones-on-the-one-chord-descending signed in, behind the Worker",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "S16",
+  "what": "Ex 9: score missing",
+  "ok": true,
+  "detail": "The drill's audio could not be loaded. Please try again."
+ },
+ {
+  "id": "S16",
+  "what": "Ex 9: retry",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S16",
+  "what": "Ex 22: score missing",
+  "ok": true,
+  "detail": "The drill's audio could not be loaded. Please try again."
+ },
+ {
+  "id": "S16",
+  "what": "Ex 22: retry",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "S17",
+  "what": "Ex 13",
+  "ok": true,
+  "detail": "[\"503: http://localhost:8182/api/practice-sessions\",\"error: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8182/api/practice-sessions\"]"
+ },
+ {
+  "id": "S17",
+  "what": "Ex 25",
+  "ok": true,
+  "detail": "[\"503: http://localhost:8182/api/practice-sessions\",\"error: Failed to load resource: the server responded with a status of 503 (Service Unavailable) http://localhost:8182/api/practice-sessions\"]"
+ },
+ {
+  "id": "S23",
+  "what": "Ex 1",
+  "ok": true,
+  "detail": "{\"a1\":0,\"d1\":\"idle\",\"a2\":1,\"has\":true,\"a3\":0,\"lt\":\"▶ Listen\",\"d2\":\"idle\",\"a4\":1}"
+ },
+ {
+  "id": "S23",
+  "what": "Ex 8",
+  "ok": true,
+  "detail": "{\"a1\":0,\"d1\":\"idle\",\"a2\":1,\"has\":true,\"a3\":0,\"lt\":\"▶ Listen\",\"d2\":\"idle\",\"a4\":1}"
+ },
+ {
+  "id": "S23",
+  "what": "Ex 13",
+  "ok": true,
+  "detail": "{\"a1\":0,\"d1\":\"idle\",\"a2\":1,\"has\":true,\"a3\":0,\"lt\":\"▶ Listen\",\"d2\":\"idle\",\"a4\":1}"
+ },
+ {
+  "id": "S23",
+  "what": "Ex 18",
+  "ok": true,
+  "detail": "{\"a1\":0,\"d1\":\"idle\",\"a2\":1,\"has\":true,\"a3\":0,\"lt\":\"▶ Listen\",\"d2\":\"idle\",\"a4\":1}"
+ },
+ {
+  "id": "S23",
+  "what": "Ex 23",
+  "ok": true,
+  "detail": "{\"a1\":0,\"d1\":\"idle\",\"a2\":1,\"has\":true,\"a3\":0,\"lt\":\"▶ Listen\",\"d2\":\"idle\",\"a4\":1}"
+ }
+]

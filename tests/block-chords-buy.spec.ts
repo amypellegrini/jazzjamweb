@@ -57,11 +57,26 @@ const settledParts: Part[] = [
   { number: 5, title: "Consolidating the 2 5 1" },
 ];
 
-function expectedIntro(parts: Part[]): string {
-  return `The course runs in ${parts.length} parts, from “${parts[0].title}” to “${
-    parts[parts.length - 1].title
-  }”.`;
+// The outline's own wording: an intro sentence and a short list of what the course holds,
+// set beside `parts` in the course data (sign-off of 23-12-2026). The first item names the
+// number of published lessons through a `{lessons}` placeholder, so the number is counted
+// from the lessons at build time and never typed into the data or the templates.
+type BuyOutline = { intro: string; highlights: string[] };
+const buyOutline: BuyOutline = courseData.buyOutline;
+const LESSON_COUNT = "{lessons}";
+
+function expectedHighlights(lessonCount: number): string[] {
+  return buyOutline.highlights.map((item) =>
+    item.split(LESSON_COUNT).join(String(lessonCount))
+  );
 }
+
+// The same outline with a part still to be written, to show the "Coming soon" badge and its
+// note appear only then. No part of today's course data is marked that way.
+const partsWithOneToCome: Part[] = [
+  ...settledParts,
+  { number: 6, title: "A part still being written", comingSoon: true },
+];
 
 // Renders the outline include the way Eleventy does (Nunjucks, autoescaped, from
 // src/_includes) and returns its text with whitespace collapsed, as a reader sees it.
@@ -72,6 +87,7 @@ function renderOutline(parts: Part[], lessonCount: number) {
   );
   const html = env.render(outlineInclude, {
     parts,
+    buyOutline,
     lessons: Array.from({ length: lessonCount }),
   });
   const text = (pattern: RegExp) => {
@@ -82,6 +98,12 @@ function renderOutline(parts: Part[], lessonCount: number) {
     html,
     intro: text(/<p[^>]*data-buy-outline-intro[^>]*>([\s\S]*?)<\/p>/),
     note: text(/<p[^>]*data-buy-coming-soon-note[^>]*>([\s\S]*?)<\/p>/),
+    heading: text(/<h2[^>]*id="buy-course-outline"[^>]*>([\s\S]*?)<\/h2>/),
+    highlights: [
+      ...(html.match(/<ul[^>]*data-buy-highlights[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? "").matchAll(
+        /<li[^>]*>([\s\S]*?)<\/li>/g
+      ),
+    ].map((match) => match[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()),
     badges: (html.match(/class="buy-part-soon"/g) ?? []).length,
   };
 }
@@ -101,22 +123,49 @@ test.describe("The course outline on the buy page comes from the course data", (
         expect(source).not.toContain(part.title);
       }
       expect(source).not.toMatch(/\b(five|six|seven|\d+) parts\b/i);
+      expect(source).not.toContain(buyOutline.intro);
+      for (const item of buyOutline.highlights) {
+        expect(source).not.toContain(item);
+        expect(source).not.toContain(item.replace(LESSON_COUNT, "").trim());
+      }
+      expect(source).not.toMatch(/\d+ lessons/);
+    }
+  });
+
+  test("the outline's wording sits beside the parts in the course data", () => {
+    expect(buyOutline.intro).toBe(
+      "Learn diminished, diatonic and chromatic block chord harmonisation techniques and apply them to a 2 5 1 progression."
+    );
+    expect(buyOutline.highlights).toEqual([
+      "{lessons} lessons with interactive sheet music, exercises and drills",
+      "Drills covering all exercises in all keys at different tempos",
+      "Detailed examples and each technique applied to minor seventh, dominant, and major sixth chords",
+    ]);
+    // The lesson count is counted, never typed: no digit anywhere in the outline wording.
+    for (const item of [buyOutline.intro, ...buyOutline.highlights]) {
+      expect(item.replace(/2 5 1/g, "")).not.toMatch(/\d/);
     }
   });
 
   for (const [name, parts] of [
     ["today's course data", courseParts],
     ["the settled five-part outline of #181", settledParts],
+    ["an outline with a part still to come", partsWithOneToCome],
   ] as const) {
     test(`reads right with ${name}`, () => {
       const rendered = renderOutline([...parts], 21);
-      expect(rendered.intro).toBe(expectedIntro([...parts]));
+      expect(rendered.heading).toBe("Course contents");
+      expect(rendered.intro).toBe(buyOutline.intro);
+      expect(rendered.highlights).toEqual(expectedHighlights(21));
+      expect(rendered.highlights[0]).toBe(
+        "21 lessons with interactive sheet music, exercises and drills"
+      );
       expect(rendered.badges).toBe(parts.filter((part) => part.comingSoon).length);
       for (const part of parts) {
         expect(rendered.html).toContain(`Part ${part.number}`);
         expect(rendered.html).toContain(part.title);
       }
-      expect(rendered.html).toContain("21 lessons are published today.");
+      expect(rendered.html).not.toContain("published today");
       if (parts.some((part) => part.comingSoon)) {
         expect(rendered.note).toBe("The parts marked “Coming soon” are still being written.");
       } else {
@@ -150,6 +199,12 @@ test.describe("Buying the Block Chords course", () => {
     );
     await expect(main).toContainText("notated examples you can play back");
     await expect(main).toContainText("drills in all twelve keys");
+    const tracking = main.locator(".buy-features li").filter({ hasText: "Progress tracking" });
+    await expect(tracking.locator("strong")).toHaveText("Progress tracking");
+    await expect(tracking).toContainText(
+      "Keep track of completed lessons and practised drills, saved in your account."
+    );
+    await expect(main).not.toContainText("Your practice, on record");
   });
 
   // The outline is the course's own: the parts in the course data, with the ones still to
@@ -168,12 +223,21 @@ test.describe("Buying the Block Chords course", () => {
     }
   });
 
-  test("introduces the outline with the number of parts and its first and last part", async ({
-    page,
-  }) => {
-    await expect(page.locator("[data-buy-outline-intro]")).toHaveText(
-      expectedIntro(courseParts)
+  test("introduces the outline with the course's own sentence", async ({ page }) => {
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Course contents", exact: true })
+    ).toBeVisible();
+    await expect(page.locator("[data-buy-outline-intro]")).toHaveText(buyOutline.intro);
+  });
+
+  // The lesson count is the number of lessons published today, counted at build time.
+  test("lists what the course holds, counting the published lessons", async ({ page }) => {
+    const items = page.locator("[data-buy-highlights] > li");
+    await expect(items).toHaveText(expectedHighlights(courseData.lessons.length));
+    await expect(items.first()).toHaveText(
+      `${courseData.lessons.length} lessons with interactive sheet music, exercises and drills`
     );
+    await expect(page.locator("main")).not.toContainText("published today");
   });
 
   test("explains the Coming soon badge only when a part carries one", async ({ page }) => {

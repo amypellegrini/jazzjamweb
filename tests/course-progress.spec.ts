@@ -1,4 +1,4 @@
-import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+import { test, expect, type Page, type BrowserContext, type Route } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 // "Continue the course where you left off" (amypellegrini/jazzjamweb#140). The course records a
@@ -53,6 +53,9 @@ async function open(page: Page, path: string) {
   await page.goto(`${AUTH_ORIGIN}${path}`);
   await answered;
 }
+
+const unavailable = (route: Route) =>
+  route.fulfill({ status: 503, contentType: "application/json", body: '{"error":"unavailable"}' });
 
 const station = (page: Page, i: number) => page.locator("nav.course-index .track-station").nth(i);
 const readStations = (page: Page) => page.locator("nav.course-index .track-station.is-completed");
@@ -155,6 +158,69 @@ test.describe("Lessons read, in the outline", () => {
   });
 });
 
+test.describe("Whose lesson it is", () => {
+  // Someone else signs in to the same browser, in the tab the first student used.
+  const handOver = async (context: BrowserContext) => {
+    await context.clearCookies();
+    await signIn(context);
+  };
+
+  test("a lesson opened in a new tab is not credited to the next student to sign in", async ({ page, context }) => {
+    await signIn(context);
+    await open(page, lessons[0].url);
+    const tab = context.waitForEvent("page");
+    await next(page).click({ button: "middle" });
+    await (await tab).close();
+    await expect.poll(() => stored(context)).toEqual([idOf(0)]);
+
+    await handOver(context);
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+
+  test("a lesson still waiting to be stored is not credited to the next student to sign in", async ({ page, context }) => {
+    await signIn(context);
+    await open(page, lessons[0].url);
+    await page.route(`**${API}`, unavailable);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await page.goto(`${AUTH_ORIGIN}/`);
+    await page.unroute(`**${API}`);
+
+    await handOver(context);
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+
+  test("a lesson is recorded for a student who signed in from another tab after opening it", async ({ page, context }) => {
+    await open(page, lessons[0].url);
+    await signIn(context);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect.poll(() => stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("a lesson left after signing out in another tab is not recorded, then or later", async ({ page, context }) => {
+    const email = uniqueEmail();
+    await signIn(context, email);
+    await open(page, lessons[0].url);
+    await context.clearCookies();
+    const answered = page.waitForResponse((r) => isRead(r.request()));
+    await next(page).click();
+    expect((await answered).status()).toBe(401);
+
+    await signIn(context, email);
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+});
+
 test.describe("Recording never gets in the way", () => {
   test("a lost record does not hold the student back, and is stored from the next page", async ({ page, context }) => {
     await signIn(context);
@@ -168,6 +234,55 @@ test.describe("Recording never gets in the way", () => {
     await expect(station(page, 0)).toHaveClass(/is-completed/);
     expect(attempts).toBe(2);
     expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("lessons left during an outage are stored once it is over, however long it lasted", async ({ page, context }) => {
+    await signIn(context);
+    await open(page, lessons[0].url);
+    const { student } = await (await context.request.get(`${AUTH_ORIGIN}${API}`)).json();
+    await page.route(`**${API}`, unavailable);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await page.waitForLoadState("networkidle");
+    expect(await stored(context)).toEqual([]);
+
+    await page.unroute(`**${API}`);
+    await page.clock.setSystemTime(Date.now() + 60 * 60 * 1000);
+    const sentAgain = page.waitForRequest(isRecord);
+    await open(page, BASE);
+    // Sent as that student's, so the Worker can turn it down if somebody else is signed in by then.
+    expect((await sentAgain).postDataJSON()).toEqual({ lessonId: idOf(0), student });
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    await expect(cta(page)).toHaveAttribute("href", lessons[1].url);
+    expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("two lessons left while nothing can be stored are both stored afterwards", async ({ page, context }) => {
+    await signIn(context);
+    await page.route(`**${API}`, (route) => (isRecord(route.request()) ? unavailable(route) : route.continue()));
+    await open(page, lessons[0].url);
+    for (const i of [1, 2]) {
+      const answered = page.waitForResponse((r) => isRead(r.request()));
+      await next(page).click();
+      await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[i].url}`);
+      await answered;
+      await page.waitForLoadState("networkidle");
+    }
+    await page.unroute(`**${API}`);
+    await open(page, BASE);
+    await expect(readStations(page)).toHaveCount(2);
+    expect((await stored(context)).sort()).toEqual([idOf(0), idOf(1)].sort());
+  });
+
+  test("the last lesson, opened while nothing can be stored, is stored afterwards", async ({ page, context }) => {
+    await signIn(context);
+    await page.route(`**${API}`, (route) => (isRecord(route.request()) ? unavailable(route) : route.continue()));
+    await open(page, lessons[last].url);
+    await page.waitForLoadState("networkidle");
+    await page.unroute(`**${API}`);
+    await open(page, BASE);
+    await expect(station(page, last)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(last)]);
   });
 
   test("a browser that blocks storage still records the lesson", async ({ page, context }) => {

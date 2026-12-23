@@ -8,10 +8,10 @@
 // then stays as it was served, with the original button, and every link works as a plain link.
 
 const API = "/api/lesson-reads";
-// The lesson just left, handed to the next page: its record may still be on its way when that page
-// asks what has been read, or may have been lost. Kept only for the moment the move takes.
-const LEFT = "jazzjam:block-chords:just-left";
-const LEFT_FOR_MS = 60_000;
+// The lessons read but not yet known to be stored: the record may still be on its way when the next
+// page asks what has been read, or may have failed. Each keeps the key the API gives the student who
+// read it, and is only ever sent again, by any page of this tab, as that student's.
+const WAITING = "jazzjam:block-chords:waiting";
 
 const stations = [...document.querySelectorAll(".track-station")];
 const idOf = (station) => `block-chords/${station.dataset.lesson}`;
@@ -20,7 +20,7 @@ const button = document.querySelector("a.course-start");
 const original = button && { href: button.getAttribute("href"), label: button.textContent };
 
 let read = new Set();
-let signedOut = false;
+let student = null; // the signed-in student's key, or null when nobody is or it cannot be known
 
 function render() {
   for (const station of stations) {
@@ -47,69 +47,89 @@ function render() {
   button.textContent = going ? "Continue where you left off" : original.label;
 }
 
-// The lessons read, or null when that cannot be known.
+// Who is signed in and what they have read; a null student when nobody is; null when it cannot be known.
 async function fetchRead() {
   try {
     const response = await fetch(API, { headers: { accept: "application/json" } });
-    signedOut = response.status === 401;
     // Read whatever the answer: an unread body keeps the request open.
     const body = await response.json();
-    return response.ok && Array.isArray(body?.lessons) ? new Set(body.lessons) : null;
+    if (response.status === 401) return { student: null, lessons: [] };
+    return response.ok && Array.isArray(body?.lessons) ? body : null;
   } catch {
     return null;
   }
 }
 
-// Whether the lesson was stored. keepalive lets the request outlive the page being left.
-async function record(lessonId) {
+// "stored", "refused" for good (signed out, or someone else is signed in), or "failed" for now.
+// keepalive lets the request outlive the page being left.
+async function record(lessonId, owner) {
   try {
     const response = await fetch(API, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ lessonId }),
+      body: JSON.stringify({ lessonId, student: owner ?? undefined }),
       keepalive: true,
     });
     await response.text(); // an unread body keeps the request open
-    return response.ok;
+    if (response.ok) return "stored";
+    return [400, 401, 403, 409].includes(response.status) ? "refused" : "failed";
   } catch {
-    return false;
+    return "failed";
   }
 }
 
 // Storage may be blocked (private windows, blocked site data): the first record is then the only one.
-function leave(lessonId) {
+function waiting() {
   try {
-    sessionStorage.setItem(LEFT, JSON.stringify({ lessonId, at: Date.now() }));
-  } catch {}
-}
-
-function takeLeft() {
-  try {
-    const left = JSON.parse(sessionStorage.getItem(LEFT));
-    sessionStorage.removeItem(LEFT);
-    return left && Date.now() - left.at < LEFT_FOR_MS ? left.lessonId : null;
+    const list = JSON.parse(sessionStorage.getItem(WAITING));
+    return Array.isArray(list) ? list : [];
   } catch {
-    return null;
+    return [];
   }
 }
 
+function setWaiting(list) {
+  try {
+    if (list.length) sessionStorage.setItem(WAITING, JSON.stringify(list));
+    else sessionStorage.removeItem(WAITING);
+  } catch {}
+}
+
+const forget = (lessonId) => setWaiting(waiting().filter((entry) => entry.lessonId !== lessonId));
+const wait = (lessonId) => setWaiting([...waiting().filter((entry) => entry.lessonId !== lessonId), { lessonId, student }]);
+
+// Records a lesson the signed-in student has read, and keeps it waiting until it is settled.
+async function store(lessonId) {
+  const owner = student;
+  wait(lessonId);
+  const outcome = await record(lessonId, owner);
+  if (outcome === "failed" || student !== owner) return;
+  forget(lessonId);
+  if (outcome === "stored") read.add(lessonId);
+}
+
 async function refresh() {
-  const left = takeLeft();
   const opened = here && here === stations.at(-1) ? idOf(here) : null;
-  const [answer, openedStored] = await Promise.all([fetchRead(), opened && record(opened)]);
-  read = answer ?? new Set();
+  const [answer, opening] = await Promise.all([fetchRead(), opened && record(opened)]);
+  student = answer?.student ?? null;
+  read = new Set(answer?.lessons);
   if (answer) {
-    if (openedStored) read.add(opened);
-    if (left && !read.has(left) && (await record(left))) read.add(left);
+    if (opening === "stored") read.add(opened);
+    if (opening === "failed" && student) wait(opened);
+    // What is stored need not wait, and nobody else's is kept: not signed out, nor for the next student.
+    setWaiting(waiting().filter((entry) => entry.student === student && !read.has(entry.lessonId)));
+    await Promise.all(waiting().map((entry) => store(entry.lessonId)));
   }
   render();
 }
 
 if (here) {
-  const moveOn = () => {
-    if (signedOut) return;
-    leave(idOf(here));
-    record(idOf(here));
+  const moveOn = async () => {
+    // Without a known student the Worker decides: they may have signed in from another tab since.
+    // It is then sent once only, as there is nobody to keep it for.
+    if (!student) return record(idOf(here));
+    await store(idOf(here));
+    render();
   };
   const next = document.querySelector('.lesson-nav a[rel="next"]');
   next?.addEventListener("click", moveOn);

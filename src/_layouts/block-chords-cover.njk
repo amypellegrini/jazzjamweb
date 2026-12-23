@@ -3,7 +3,8 @@
   <head>
     {# A part's cover: its number, title and summary on a page of their own. The lessons start
        only from its Start button, at the part's first lesson. `current` opens the part in the
-       sidebar, where the cover is the first stop of the part's track. #}
+       sidebar, where the part's own heading is the cover's station: it links here and is marked
+       current, and the track under it holds only the lessons. #}
     {% set current = { part: coverPart.number } %}
     {% set pageTitle = "Part " + coverPart.number + ": " + coverPart.title + " - Piano Block Chords - Jazz Jam Studio" %}
     {% set description = coverPart.summary %}

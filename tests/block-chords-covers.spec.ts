@@ -15,11 +15,11 @@ const course = JSON.parse(
 
 // The summaries, as the owner reads them on the covers. A Part published without one fails here.
 const summaries: Record<number, string> = {
-  1: "We’ll build the C6 block chord in every position and harmonise the sixth-diminished scale with it. Then we’ll learn four ways to harmonise the passing tones: as diminished chords, as diatonic chords, as chromatic approaches, and with the chords of a 2 5 1.",
-  2: "We’ll move on to the minor 7th chord, the 2 of a 2 5 1. We’ll build the Dm7 block chord in every position, practise it on the D Dorian group of 7, and harmonise its passing tones with the diminished, diatonic and chromatic techniques.",
-  3: "We’ll complete the 2 5 1 with the dominant 7th chord, the 5. We’ll build the G7 block chord in every position, practise it on the G Mixolydian group of 7, and harmonise its passing tones with the diminished, diatonic and chromatic techniques.",
-  4: "We’ll put Dm7, G7 and C6 together and play a whole 2 5 1 progression in block chords. We’ll connect the scale of each chord, ascending, starting with the chord tones alone and then adding the diminished, diatonic and chromatic passing tones.",
-  5: "We’ll consolidate the 2 5 1 progression by playing the runs of Part 4 again, this time descending: the chord tones alone, then the diminished, diatonic and chromatic passing tones. Then we’ll add the one combination still missing, the 2 5 1 passing tones on the 1 chord, ascending and descending.",
+  1: "We’ll learn four different block chord harmonisation techniques (diminished, diatonic, chromatic and 2 5 1) to play over a major sixth chord, using Barry Harris sixth-diminished scale (also known as Bebop scale).",
+  2: "We’ll apply three of the block chord harmonisation techniques (diminished, diatonic and chromatic) over a minor seventh chord in the context of a 2 5 1 progression, using a scale practice pattern called group of 7.",
+  3: "We’ll apply three of the block chord harmonisation techniques (diminished, diatonic and chromatic) over a dominant chord in the context of a 2 5 1 progression, using a group of 7.",
+  4: "We’ll put Dm7, G7 and C6 together and play a whole 2 5 1 progression in block chords with ascending scales. We’ll connect the scale of each chord applying the diminished, diatonic and chromatic techniques.",
+  5: "Now that we know how to play block chords over a 2 5 1 progression with ascending scales, we’ll cover every other scenario not covered in Part 4 (ascending and descending scale variants).",
 };
 
 const coverOf = (number: number) => `${BASE}part-${number}/`;

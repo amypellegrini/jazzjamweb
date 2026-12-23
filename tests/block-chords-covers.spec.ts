@@ -185,6 +185,53 @@ test.describe("Block chords course chapter covers", () => {
     });
   }
 
+  // A part's title in the steps between parts is never cut inside a word ("Consolidatin-g"): on
+  // a narrow phone the two steps stack instead, each as wide as its longest word. Wider type
+  // stands in for the wider system fonts of Linux and Android.
+  for (const spacing of ["normal", "0.08em"]) {
+    test(`keeps every word of a part's title whole in the steps of a 320px phone (letter-spacing ${spacing})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 844 });
+      const edges = written.flatMap((p) => [lessonsOf(p.number)[0], lessonsOf(p.number).at(-1)!]);
+      for (const lesson of edges) {
+        await page.goto(lesson.url);
+        await page.addStyleTag({
+          content: `.lesson-nav * { letter-spacing: ${spacing} !important }`,
+        });
+        const report = await page.evaluate(() => {
+          const cut: string[] = [];
+          for (const title of document.querySelectorAll("nav.lesson-nav a .lesson-nav-title")) {
+            const node = title.firstChild!;
+            const text = node.textContent ?? "";
+            // A hyphen is a fair place to turn the line ("sixth-diminished"); inside a word is not.
+            for (const word of text.matchAll(/[^\s\u00a0-]+-?/g)) {
+              const range = document.createRange();
+              range.setStart(node, word.index!);
+              range.setEnd(node, word.index! + word[0].length);
+              if (range.getClientRects().length > 1) cut.push(word[0]);
+            }
+          }
+          const links = [...document.querySelectorAll("nav.lesson-nav a")].map((a) => {
+            const box = a.getBoundingClientRect();
+            return { left: box.left, right: box.right };
+          });
+          return {
+            cut,
+            links,
+            overflows: document.documentElement.scrollWidth > window.innerWidth,
+          };
+        });
+        expect(report.cut, lesson.url).toEqual([]);
+        expect(report.overflows, lesson.url).toBe(false);
+        for (const link of report.links) {
+          expect(link.left, lesson.url).toBeGreaterThanOrEqual(0);
+          expect(link.right, lesson.url).toBeLessThanOrEqual(320);
+        }
+      }
+    });
+  }
+
   test("starts the course on Part 1's cover", async ({ page }) => {
     await page.goto(BASE);
     const start = page.getByRole("link", { name: "Start the course" });

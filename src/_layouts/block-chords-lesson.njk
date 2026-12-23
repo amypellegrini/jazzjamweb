@@ -330,17 +330,21 @@
       }
       .lesson-nav-steps {
         display: flex;
-        /* Side by side while both fit. A long word in a title, "(descending)", takes a link past
-           its half on a narrow phone: the links then stack, and the page keeps its width. */
+        /* Side by side while both fit. A long word in a title, "(descending)" or a part's
+           "Consolidating", takes a link past its half on a narrow phone: the links then stack,
+           and the page keeps its width. */
         flex-wrap: wrap;
         gap: 1rem;
         justify-content: space-between;
       }
       .lesson-nav-steps a {
-        flex: 1 1 0;
-        min-width: 0;
-        max-width: 50%;
-        overflow-wrap: anywhere; /* a long word (a part's title) breaks rather than widen a phone's page */
+        /* Half the bar each, less the gap, and never narrower than its longest word: a link that
+           needs more takes a line of its own rather than cut the word. Only a word wider than
+           the whole bar is broken. */
+        flex: 0 1 calc(50% - 0.5rem);
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
         padding: 0.75rem 1rem;
         border: 1px solid #d1d5db;
         border-radius: 8px;

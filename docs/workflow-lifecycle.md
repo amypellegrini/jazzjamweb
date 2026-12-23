@@ -10,6 +10,14 @@ or `docs/board-columns.md` in its local checkout. The procedures below implement
 its handoffs; they do not define another column set. When that contract changes,
 update this procedure in both children in the same coordinated change.
 
+## Main sync carries evidence forward
+
+A PR head reached from a recorded SHA only through `Main sync — <date> — <old-sha> →
+<new-sha>` issue records (the workbench `sync-main` skill: a rebase onto `origin/main`,
+chained record to record) counts as that recorded SHA everywhere below: "unchanged
+head", "the same SHA" and "current head" accept it. Green CI is still required on the
+actual current head. Any commit not covered by such a record is a changed head.
+
 ## Review handoff (the caller coordinates)
 
 1. Run `.agents/skills/code-review/SKILL.md` against the captured full PR head SHA.
@@ -17,7 +25,10 @@ update this procedure in both children in the same coordinated change.
    worker stays read-only; its caller owns the following handoff.
 2. Require verdict `approve`, no blockers or unresolved questions, an unambiguous
    linked issue, unchanged PR head, and green CI for that head. Otherwise report
-   the missing gate and leave the board unchanged. A formal GitHub approval alone
+   the missing gate and leave the board unchanged. Development does not wait for CI,
+   so CI is judged here: a failing run is a blocking finding. A pending run leaves
+   the item in In Review; re-check CI later and, if the head is unchanged and now
+   green, complete the handoff from the same review without reviewing again. A formal GitHub approval alone
    is neither this complete handoff nor product acceptance.
 3. Discover the issue's existing project item and live project/Status/option IDs.
    Require exact In Review and In Testing options. Missing membership or columns

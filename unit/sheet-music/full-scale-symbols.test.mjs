@@ -60,6 +60,14 @@ const governing = {
   "progression-diminished": TWO_FIVE_ONE,
   "progression-diatonic": TWO_FIVE_ONE,
   "progression-chromatic": TWO_FIVE_ONE,
+  // Part 5 (amypellegrini/jazzjamweb#105): the same scales descending, and the 2 5 1 passing tones
+  // on the 1 chord, over the same progression; C6 governs the closing C an octave below the top one.
+  "progression-descending-line": TWO_FIVE_ONE,
+  "progression-descending-diminished": TWO_FIVE_ONE,
+  "progression-descending-diatonic": TWO_FIVE_ONE,
+  "progression-descending-chromatic": TWO_FIVE_ONE,
+  "progression-two-five-one": TWO_FIVE_ONE,
+  "progression-descending-two-five-one": TWO_FIVE_ONE,
 };
 const governs = (key, bar) => (Array.isArray(governing[key]) ? governing[key][bar] : governing[key]);
 // Of those, the scales harmonised in block chords on every note: each colours at least one block.
@@ -69,14 +77,19 @@ const inBlockChords = [
   "m7-diminished", "m7-group-am7", "m7-group-g7", "m7-chromatic-ascending", "m7-chromatic-up-down",
   "dom7-diminished", "dom7-group-dm7", "dom7-group-c6",
   "dom7-chromatic-ascending", "dom7-chromatic-descending", "dom7-chromatic-ascending-descending",
-  "progression-chromatic",
+  "progression-chromatic", "progression-two-five-one", "progression-descending-two-five-one",
+  "progression-descending-chromatic",
 ];
 // Part 4's diminished and diatonic lines are in block chords on every note too, and colour
 // nothing: their lessons name no chord ("We'll now play fully harmonised scales for each chord in a
 // 2 5 1 progression, using diminished chords as passing tones"), because Parts 1 to 3 explained
 // each one (owner decision 18-12-2026 on amypellegrini/jazzjamweb#104: "Lessons 19 to 21 stay
 // short and don't explain each passing chord"). So they print each bar's chord and nothing else.
-const plainInBlockChords = ["progression-diminished", "progression-diatonic"];
+// Part 5's descending diminished and diatonic lines are plain for the same reason.
+const plainInBlockChords = [
+  "progression-diminished", "progression-diatonic",
+  "progression-descending-diminished", "progression-descending-diatonic",
+];
 
 // Not full-scale figures, each kind with its reason.
 // The chords a paragraph spells out or compares, side by side, each one named.
@@ -195,6 +208,11 @@ const pairs = {
   "progression-chromatic": [
     ["C#m7/E", "Dm7/F"], ["C#m7/B", "Dm7/C"], ["F#7/E", "G7/F"], ["G#m7", "Am7"], ["B6", "C6"],
   ],
+  // Part 5, Lesson 26: every descending approach, a half step above its target.
+  "progression-descending-chromatic": [["Ab7/C", "G7/B"], ["Bbm7/Ab", "Am7/G"], ["Bbm7/F", "Am7/E"]],
+  // Part 5, Lessons 27 and 28: the approach to the sixth degree's Dm7, and the approach to C6/G.
+  "progression-two-five-one": [["C#m7", "Dm7"]],
+  "progression-descending-two-five-one": [["Db6/Ab", "C6/G"]],
 };
 
 test("colours and names the target of every chromatic approach a full-scale figure colours", needsPython, () => {
@@ -247,7 +265,7 @@ test("names only the opening chord of the one-chord figures and the exercises", 
 test("names each bar's chord, and nothing else, on the exercises of the whole 2 5 1", needsPython, () => {
   const examples = allExamples();
   const keys = Object.keys(examples).filter(isProgressionExercise);
-  assert.equal(keys.length, 5);
+  assert.equal(keys.length, 12); // Part 4's five, and Part 5's seven
   for (const key of keys) {
     const { first, rest } = firstBeats(examples[key]);
     assert.deepEqual(first.map(([, symbol]) => symbol), PROGRESSION, `${key} names each bar's chord`);

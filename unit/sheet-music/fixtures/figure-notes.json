@@ -83,5 +83,18 @@
   "progression-diatonic": "0e51f3f03533b3afd0db78570496e34b965f516b711b810f5af3f1777ec38fc9",
   "exercise-progression-diatonic": "0e51f3f03533b3afd0db78570496e34b965f516b711b810f5af3f1777ec38fc9",
   "progression-diminished": "a7c2e4fccda5b284d91603274fba531d32dfd76abc7395ec333c904c6a2683e4",
-  "exercise-progression-diminished": "a7c2e4fccda5b284d91603274fba531d32dfd76abc7395ec333c904c6a2683e4"
+  "exercise-progression-diminished": "a7c2e4fccda5b284d91603274fba531d32dfd76abc7395ec333c904c6a2683e4",
+  "exercise-progression-descending-chord-tones": "ad79cba3fffdf28b5b1881f6c2210cf2d377424341b4ee1f20325ee5dadbb1fa",
+  "progression-descending-line": "1a6269d84b175b9ecdce29b9f5bcddf7c053cb7f3e5147e9c8b243630339a1a6",
+  "exercise-progression-descending-scales": "f6044e9216239c85bef367998da884184a31cf09ac033fe933f0feef2f940c37",
+  "progression-descending-diminished": "acf936d587f25fa88e547732559b5db8f52bd310c6c9e7b12ff9765efbeec079",
+  "exercise-progression-descending-diminished": "acf936d587f25fa88e547732559b5db8f52bd310c6c9e7b12ff9765efbeec079",
+  "progression-descending-diatonic": "c62841c02591cf9349e56e11c04df83f4a772f7efc35f4e0d3bbe85553bb9a7a",
+  "exercise-progression-descending-diatonic": "c62841c02591cf9349e56e11c04df83f4a772f7efc35f4e0d3bbe85553bb9a7a",
+  "progression-descending-chromatic": "9f56d2dee58058172d1e64372b16631244c4a0664a4642834f0bb3d2ebe4fcf5",
+  "exercise-progression-descending-chromatic": "9f56d2dee58058172d1e64372b16631244c4a0664a4642834f0bb3d2ebe4fcf5",
+  "progression-two-five-one": "85adc8f3fc0c5366191f8debbeacde35c75af69b8003b0a4428b9505b5abaedc",
+  "exercise-progression-two-five-one": "85adc8f3fc0c5366191f8debbeacde35c75af69b8003b0a4428b9505b5abaedc",
+  "progression-descending-two-five-one": "343a27ef3d1901a7921202636d81c31afac54892f8db14c459df7e6f918edb64",
+  "exercise-progression-descending-two-five-one": "343a27ef3d1901a7921202636d81c31afac54892f8db14c459df7e6f918edb64"
 }

@@ -3,6 +3,9 @@
 // who is signed in. The answer names the buyer: appUserId is the student's Supabase
 // user id, read here from their session, so the browser never chooses whose
 // purchase it is and a signed-out visitor is given nothing to buy with.
+//
+// GET /billing/payment-config: what the payment page (src/account/payment.njk) needs to
+// load Paddle.js, for anyone, because Paddle's emails bring people there signed out.
 // docs/billing-setup.md has the reasoning and the settings.
 import { currentUser, supabaseFor } from "./auth.mjs";
 import { parseCookies } from "./cookies.mjs";
@@ -49,6 +52,27 @@ export function revenueCatKey(env) {
   return { environment, key };
 }
 
+// Paddle's client-side tokens, for Paddle.js. They are public, and unlike the keys above
+// they say which environment they belong to, so each setting takes only its own kind.
+// Paddle API keys, RevenueCat keys, the other environment's token and one cut short in a
+// paste all fail the match, which is the format Paddle documents:
+// https://developer.paddle.com/paddlejs/client-side-tokens
+const TOKEN_SETTING = { production: "PADDLE_CLIENT_TOKEN_LIVE", sandbox: "PADDLE_CLIENT_TOKEN_SANDBOX" };
+const CLIENT_TOKEN = { production: /^live_[a-zA-Z0-9]{27}$/, sandbox: /^test_[a-zA-Z0-9]{27}$/ };
+
+// { token } for the environment's own token, or { error }, as revenueCatKey does.
+export function paddleClientToken(env) {
+  const environment = billingEnvironment(env);
+  const setting = TOKEN_SETTING[environment];
+  const token = env[setting];
+  if (!token) return { environment, error: "unavailable" };
+  if (!CLIENT_TOKEN[environment].test(token)) {
+    console.error(`billing: ${setting} is not a ${environment} Paddle client-side token; the payment page is off until it is corrected`);
+    return { environment, error: "misconfigured" };
+  }
+  return { environment, token };
+}
+
 function json(body, status = 200, cookies = []) {
   const response = new Response(JSON.stringify(body), {
     status,
@@ -60,6 +84,10 @@ function json(body, status = 200, cookies = []) {
 
 export async function handleBilling(request, env, { fetch }) {
   const { pathname } = new URL(request.url);
+  if (request.method === "GET" && pathname === "/billing/payment-config") {
+    const { environment, token, error } = paddleClientToken(env);
+    return error ? json({ error }, 503) : json({ token, environment });
+  }
   if (request.method !== "GET" || pathname !== "/billing/config") return new Response("Not found", { status: 404 });
 
   const supabase = supabaseFor(env, fetch);

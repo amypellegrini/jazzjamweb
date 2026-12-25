@@ -1,0 +1,20 @@
+---
+layout: account.njk
+title: Payment details
+description: Complete a payment or update the payment details for your JazzJam subscription.
+permalink: /account/payment/
+---
+{#- Paddle's default payment link (docs/billing-setup.md): its emails send people here with
+    ?_ptxn=<transaction id>, often signed out. Nothing on the site links to it. #}
+      <p class="account-message" data-payment-status role="status"></p>
+      <noscript><p class="account-message">This page needs JavaScript to open the checkout. Turn it on and reload the page.</p></noscript>
+      <p>
+        Payments on JazzJam are handled by Paddle, our reseller. The link in an email from Paddle
+        opens its secure checkout here, so you can complete a payment or update your payment
+        details. You don't need to sign in.
+      </p>
+      <p>
+        If the checkout doesn't open, or you need help with a payment, email
+        <a href="mailto:support@jazzjam.app">support@jazzjam.app</a>.
+      </p>
+      <script type="module" src="/assets/js/billing/payment-page.mjs"></script>

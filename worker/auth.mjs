@@ -7,10 +7,14 @@ import { clearCookie, decode, parseCookies, serializeCookie } from "./cookies.mj
 import { createPkcePair } from "./pkce.mjs";
 import { createSupabaseAuth } from "./supabase.mjs";
 
-export const COOKIES = { access: "jj_at", refresh: "jj_rt", pkce: "jj_pkce" };
+export const COOKIES = { access: "jj_at", refresh: "jj_rt", pkce: "jj_pkce", next: "jj_next" };
 
 // Long enough to get through Google's consent screen.
 const PKCE_MAX_AGE = 600;
+
+// How long a browser that signed up remembers the page it came from, while the student
+// goes to find the confirmation email.
+const NEXT_MAX_AGE = 60 * 60 * 24;
 
 // How long a signed-in browser stays signed in without coming back. Every visit
 // that refreshes the session starts the clock again.
@@ -213,8 +217,14 @@ const routes = {
     const result = await supabase.signUp({ email, password, redirectTo: `${url.origin}/auth/confirm` });
     if (!result.ok) return redirect(withQuery(PAGES.signUp, { error: result.error, next }));
     // With "Confirm email" on (Supabase's default) there is no session until the
-    // emailed link comes back to /auth/confirm.
-    if (!result.data?.access_token) return redirect(withQuery(PAGES.signUp, { notice: "check_email" }));
+    // emailed link comes back to /auth/confirm. The link cannot say where the student
+    // was (its address has to match Supabase's redirect allow-list), so a cookie does.
+    if (!result.data?.access_token) {
+      const back = safeNext(next, "");
+      return redirect(withQuery(PAGES.signUp, { notice: "check_email", next: back }), [
+        back ? serializeCookie(COOKIES.next, back, { maxAge: NEXT_MAX_AGE }) : clearCookie(COOKIES.next),
+      ]);
+    }
     return redirect(safeNext(next), sessionCookies(result.data));
   },
 
@@ -245,13 +255,13 @@ const routes = {
     const clearPkce = clearCookie(COOKIES.pkce);
     const [verifier, encodedNext] = (cookies[COOKIES.pkce] ?? "").split("|");
     const code = url.searchParams.get("code");
+    const next = safeNext(decode(encodedNext ?? ""), "");
     if (!supabase || !code || !verifier) {
-      return redirect(withQuery(PAGES.signIn, { error: supabase ? "oauth_failed" : "unavailable" }), [clearPkce]);
+      return redirect(withQuery(PAGES.signIn, { error: supabase ? "oauth_failed" : "unavailable", next }), [clearPkce]);
     }
     const result = await supabase.exchangeCode({ code, verifier });
-    if (!result.ok) return redirect(withQuery(PAGES.signIn, { error: "oauth_failed" }), [clearPkce]);
-    const next = safeNext(decode(encodedNext ?? ""));
-    return redirect(next, [clearPkce, ...sessionCookies(result.data)]);
+    if (!result.ok) return redirect(withQuery(PAGES.signIn, { error: "oauth_failed", next }), [clearPkce]);
+    return redirect(next || PAGES.account, [clearPkce, ...sessionCookies(result.data)]);
   },
 
   // Opening the link only shows a button: mail scanners (Outlook Safe Links and the
@@ -266,14 +276,17 @@ const routes = {
     return confirmPage({ tokenHash, type });
   },
 
-  "POST /auth/confirm": async ({ request, supabase }) => {
+  "POST /auth/confirm": async ({ request, supabase, cookies }) => {
     const { token_hash: tokenHash, type } = await form(request);
     if (!supabase) return redirect(withQuery(PAGES.signIn, { error: "unavailable" }));
-    const expired = redirect(withQuery(PAGES.signIn, { error: "link_expired" }));
+    // Back to the page the student signed up from; a password reset has a page of its own.
+    const next = type === "recovery" ? "" : safeNext(cookies[COOKIES.next], "");
+    const expired = redirect(withQuery(PAGES.signIn, { error: "link_expired", next }));
     if (!tokenHash || !Object.hasOwn(EMAIL_LINK_LANDING, type)) return expired;
     const result = await supabase.verifyEmailLink({ tokenHash, type });
     if (!result.ok) return expired;
-    return redirect(EMAIL_LINK_LANDING[type], sessionCookies(result.data));
+    if (!next) return redirect(EMAIL_LINK_LANDING[type], sessionCookies(result.data));
+    return redirect(next, [clearCookie(COOKIES.next), ...sessionCookies(result.data)]);
   },
 
   "POST /auth/sign-out": async ({ request, supabase, cookies }) => {

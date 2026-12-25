@@ -5,7 +5,7 @@ title: Privacy Policy
 
 # Privacy Policy for Jazz Jam Studio
 
-Last Updated: December 22, 2026
+Last Updated: December 25, 2026
 
 ## Introduction
 
@@ -46,7 +46,7 @@ When you are signed in and finish a drill on the website, we record that practic
 
 ### Cookies
 
-When you sign in, jazzjam.app sets session cookies to keep you signed in. These cookies are HttpOnly and last up to 30 days from your most recent visit (they renew each time you return). While you complete "Continue with Google", a short-lived cookie (about 10 minutes) is also set, used only to finish that sign-in securely. All of these cookies are strictly necessary for sign-in to work. They are not used for tracking or advertising.
+When you sign in, jazzjam.app sets session cookies to keep you signed in. These cookies are HttpOnly and last up to 30 days from your most recent visit (they renew each time you return). While you complete "Continue with Google", a short-lived cookie (about 10 minutes) is also set, used only to finish that sign-in securely. When you create an account with your email from a page of the website, a cookie that lasts up to a day remembers that page, used only to bring you back to it once you confirm your email. All of these cookies are strictly necessary for sign-in to work. They are not used for tracking or advertising.
 
 ### How We Use Account Data
 

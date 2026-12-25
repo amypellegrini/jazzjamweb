@@ -5,6 +5,7 @@
 <nav class="account-status" aria-label="Account" data-account-status data-state="loading">
   <a class="account-sign-in" href="/account/sign-in/" data-signed-out>Sign in</a>
   <span class="account-signed-in" data-signed-in>
+    <a class="account-dashboard" href="/dashboard/"{% if page.url == "/dashboard/" %} aria-current="page"{% endif %}>Dashboard</a>
     <a class="account-email" href="/account/" data-account-email></a>
     <form method="post" action="/auth/sign-out">
       <input type="hidden" name="next" value="/" data-return-here />
@@ -16,6 +17,7 @@
   .account-status {
     display: flex;
     align-items: center;
+    min-width: 0;
     font:
       500 0.95rem "Outfit",
       system-ui,
@@ -43,7 +45,16 @@
     max-width: 14rem;
     text-decoration: none;
   }
+  .account-status .account-dashboard {
+    text-decoration: none;
+  }
+  .account-status .account-dashboard:hover,
+  .account-status .account-dashboard[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
   .account-status form {
+    flex-shrink: 0;
     margin: 0;
   }
   .account-status button,
@@ -55,6 +66,21 @@
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
+  }
+  /* On a phone the email has a line of its own, so the links beside the logo keep their room. */
+  @media (max-width: 40rem) {
+    .account-signed-in {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.4rem 0.75rem;
+    }
+    .account-status .account-email {
+      order: -1;
+      flex: 0 0 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      text-align: right;
+    }
   }
 </style>
 <script src="/assets/js/account-status.js" defer></script>

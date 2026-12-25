@@ -50,7 +50,8 @@
         font-weight: 600;
         color: var(--drills-muted);
       }
-      .drills button {
+      .drills button,
+      .drills-keys a {
         font: inherit;
         color: var(--drills-ink);
         cursor: pointer;
@@ -59,7 +60,8 @@
         border-radius: 10px;
         background: #fff;
       }
-      .drills button:focus-visible {
+      .drills button:focus-visible,
+      .drills-keys a:focus-visible {
         outline: 2px solid var(--drills-primary);
         outline-offset: 2px;
       }
@@ -73,7 +75,12 @@
         grid-template-columns: repeat(12, minmax(0, 1fr));
         gap: 6px;
       }
-      .drills-keys button {
+      /* A link where a click opens the drill in that key, on the dashboard; the same look. */
+      .drills-keys a {
+        box-sizing: border-box;
+        text-decoration: none;
+      }
+      .drills-keys :is(button, a) {
         min-height: 52px;
         padding: 6px 2px;
         text-align: center;
@@ -98,13 +105,13 @@
         --drills-status-border: #d9a441;
         --drills-status-text: #3d2a05;
       }
-      .drills-keys button[data-status] {
+      .drills-keys :is(button, a)[data-status] {
         border-style: solid;
         border-color: var(--drills-status-border);
         background: var(--drills-status-fill);
         color: var(--drills-status-text);
       }
-      .drills-keys button[data-status] .drills-key-tempo {
+      .drills-keys :is(button, a)[data-status] .drills-key-tempo {
         color: inherit;
       }
       .drills-legend {

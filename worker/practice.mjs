@@ -42,6 +42,13 @@ async function studentKey(user) {
   return [...new Uint8Array(digest).slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+// How long ago the student last signed in, in milliseconds, or null when Supabase does not say.
+// Renewing a session is not a sign-in and does not change it.
+function signedInFor(user) {
+  const at = Date.parse(user.last_sign_in_at);
+  return Number.isNaN(at) ? null : Date.now() - at;
+}
+
 async function readJson(request) {
   try {
     return await request.json();
@@ -86,7 +93,11 @@ const routes = {
   "GET /api/lesson-reads": async ({ data, access, user }) => {
     const result = await data.listLessonReads(access);
     if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
-    return json({ student: await studentKey(user), lessons: result.data.map((row) => row.lesson_id) });
+    return json({
+      student: await studentKey(user),
+      signedInFor: signedInFor(user),
+      lessons: result.data.map((row) => row.lesson_id),
+    });
   },
 };
 

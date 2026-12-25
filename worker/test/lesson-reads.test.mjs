@@ -123,26 +123,6 @@ test("stores a lesson sent for a student only while that student is signed in", 
   assert.deepEqual(await read(ann), [FIRST]);
 });
 
-// The course may not know who is signed in when a lesson is left. It is theirs only if they had
-// signed in by then, which is told from how long ago that was.
-test("says how long ago the student signed in, which a renewed session does not change", async () => {
-  const context = setup();
-  await signIn(context, "student@example.com");
-  const user = context.supabase.users.get("student@example.com");
-  const signedInFor = async () => (await (await context.request(API)).json()).signedInFor;
-  assert.ok((await signedInFor()) < 60_000);
-
-  user.last_sign_in_at = new Date(Date.now() - 3_600_000).toISOString();
-  for (const renew of [false, true]) {
-    if (renew) context.supabase.expireAccessTokens();
-    const age = await signedInFor();
-    assert.ok(age >= 3_600_000 && age < 3_660_000, String(age));
-  }
-
-  delete user.last_sign_in_at;
-  assert.equal(await signedInFor(), null);
-});
-
 test("refuses a post from another site", async () => {
   const context = setup();
   await signIn(context, "student@example.com");

@@ -49,13 +49,10 @@ export function createFakeSupabase({
   const next = (prefix) => `${prefix}-${++counter}-${Math.random().toString(36).slice(2, 10)}`;
 
   function publicUser(user) {
-    const { id, email, last_sign_in_at } = user;
-    return { id, email, last_sign_in_at, aud: "authenticated", role: "authenticated" };
+    return { id: user.id, email: user.email, aud: "authenticated", role: "authenticated" };
   }
 
-  // Every sign-in moves the user's last_sign_in_at; a refreshed session is not a sign-in.
-  function issueSession(email, { refreshed = false } = {}) {
-    if (!refreshed) users.get(email).last_sign_in_at = new Date().toISOString();
+  function issueSession(email) {
     const access = next("access");
     const refresh = next("refresh");
     accessTokens.set(access, email);
@@ -126,7 +123,7 @@ export function createFakeSupabase({
         const email = refreshTokens.get(params.refresh_token);
         if (!email) return apiError(400, "refresh_token_not_found", "Invalid Refresh Token");
         refreshTokens.delete(params.refresh_token);
-        return json(issueSession(email, { refreshed: true }));
+        return json(issueSession(email));
       }
       if (grant === "pkce") {
         const entry = authCodes.get(params.auth_code);

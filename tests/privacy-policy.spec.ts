@@ -123,7 +123,7 @@ test.describe("Privacy Policy", () => {
 
   test("shows when the policy was last updated", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 23, 2026"
+      "Last Updated: December 25, 2026"
     );
   });
 
@@ -192,7 +192,22 @@ test.describe("Privacy Policy", () => {
     );
     await expect(body).toContainText("renew each time you return");
     await expect(body).toContainText(
-      "not used for tracking or advertising"
+      "None of these cookies are used for tracking or advertising"
+    );
+  });
+
+  test("discloses the cookie that names the student to the course pages", async ({
+    page,
+  }) => {
+    const body = page.locator("body");
+    await expect(body).toContainText(
+      "a cookie that holds a scrambled identifier for your account"
+    );
+    await expect(body).toContainText(
+      "so that the lessons you read are recorded for the right account, so it is not HttpOnly"
+    );
+    await expect(body).toContainText(
+      "lasts as long as the session cookies and is removed when you sign out"
     );
   });
 

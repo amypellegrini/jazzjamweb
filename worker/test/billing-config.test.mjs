@@ -250,7 +250,7 @@ test("a misconfigured key is not reported to someone who is signed out", async (
   assert.deepEqual(errors, []);
 });
 
-test("only GET /billing/config exists under /billing/", async () => {
+test("/billing/config answers only GET, and unknown /billing/ paths are not found", async () => {
   const { request } = await context();
   assert.equal((await request("/billing/config", { method: "POST", form: {} })).status, 404);
   assert.equal((await request("/billing/other")).status, 404);

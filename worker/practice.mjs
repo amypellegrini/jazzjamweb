@@ -6,7 +6,7 @@
 // carries the student's own access token, so row-level security keeps each student to
 // their own rows. Nothing is stored or read for a visitor who is not signed in.
 import course from "../src/courses/block-chords/block-chords.11tydata.json" with { type: "json" };
-import { crossSite, currentUser, json } from "./auth.mjs";
+import { crossSite, currentUser, json, studentKey } from "./auth.mjs";
 import { parseCookies } from "./cookies.mjs";
 import { practiceStanding } from "./practice-standing.mjs";
 import { createSupabaseAuth, createSupabaseData } from "./supabase.mjs";
@@ -33,13 +33,6 @@ function practiceSession(body) {
   if (assessment === undefined) return session;
   if (!ASSESSMENTS.has(assessment) || repeats < ASSESSED_REPEATS) return null;
   return { ...session, assessment };
-}
-
-// Names a student to the course's own pages without giving their id or email away: the same for
-// every visit, and of no use anywhere else.
-async function studentKey(user) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`lesson-reads:${user.id}`));
-  return [...new Uint8Array(digest).slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 // How long ago the student last signed in, in milliseconds, or null when Supabase does not say.

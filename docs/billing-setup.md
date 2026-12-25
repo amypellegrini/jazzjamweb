@@ -60,7 +60,7 @@ RevenueCat posts every purchase, renewal, cancellation, refund and expiry to
   A refund is a `CANCELLATION` whose `cancelReason` is `CUSTOMER_SUPPORT`. Event types
   the Worker has never heard of are logged and acknowledged like any other.
 - **Nothing is stored.** That is #89. It plugs in as `onBillingEvent` in
-  `worker/index.mjs`, in place of the logging default, and must: handle each event `id`
+  `worker/main.mjs`, in place of the logging default, and must: handle each event `id`
   once (RevenueCat can deliver twice); never let an event whose `environment` is
   `SANDBOX` unlock anything on the live site (sandbox events reach this same
   endpoint); and match the student on `appUserId`, which is the Supabase user id.

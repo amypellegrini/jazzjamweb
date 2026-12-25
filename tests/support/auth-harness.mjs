@@ -8,7 +8,9 @@
 //                                            the Eleventy dev server on :8080
 //
 // The fake asks for email confirmation on sign-up, as a new Supabase project does.
+import { readFileSync } from "node:fs";
 import http from "node:http";
+import course from "../../src/courses/block-chords/block-chords.11tydata.json" with { type: "json" };
 import { handleRequest } from "../../worker/index.mjs";
 import { createFakeSupabase, FAKE_ANON_KEY } from "./fake-supabase.mjs";
 
@@ -37,6 +39,15 @@ const env = {
     },
   },
 };
+
+// The lessons that need a login, whole, as the Eleventy build left them (worker/main.mjs has
+// them built in). Read when asked for: Eleventy rebuilds them as their source changes.
+const gatedLessons = {};
+for (const { url, access } of course.lessons)
+  if (access === "login")
+    Object.defineProperty(gatedLessons, url, {
+      get: () => readFileSync(new URL(`../../_gated${url}index.html`, import.meta.url), "utf8"),
+    });
 
 // The Worker's own calls to the fake stay in-process.
 const workerFetch = (input, init) => {
@@ -79,7 +90,7 @@ http
       const request = await toRequest(incoming);
       const response = new URL(request.url).pathname.startsWith(FAKE_BASE)
         ? await supabase.handle(request)
-        : await handleRequest(request, env, { fetch: workerFetch });
+        : await handleRequest(request, env, { fetch: workerFetch, gatedLessons });
       await send(outgoing, response);
     } catch (error) {
       outgoing.writeHead(500, { "content-type": "text/plain" });

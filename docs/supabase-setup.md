@@ -16,7 +16,8 @@ committed:
 
 No service-role (secret) key is needed: every call the Worker makes is one a browser
 could make. Until both are set, the site still deploys and works; the header shows
-everyone as signed out and the account forms say accounts are unavailable.
+everyone as signed out, the account forms say accounts are unavailable, and the lesson that
+needs a login (issue #198) shows everyone only its opening.
 
 The same Supabase project is meant to be reused later by the app and the MCP server
 (amypellegrini/musicpracticepro#824), so name it for JazzJam rather than for the website.
@@ -78,7 +79,9 @@ Templates**:
 
 `{{ .RedirectTo }}` is the `…/auth/confirm` address the Worker sent with the request.
 Unlike the default `{{ .ConfirmationURL }}`, these links work even when the student
-opens the email on another device or browser.
+opens the email on another device or browser. The page a student signed up from is
+remembered in a cookie, not in the link, so confirming in the same browser returns there
+and confirming in another one lands on the account page.
 
 **Before launch:** Supabase's built-in email sender is for testing only and sends just
 a few emails an hour. Under **Authentication → Emails → SMTP Settings**, set up a
@@ -122,7 +125,7 @@ Each command prompts for the value, so it never lands in shell history or the re
 
 Secrets persist across deploys. **The deploy workflow needs no change and no new GitHub
 secrets**: `.github/workflows/deploy.yml` already deploys with `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID`, and `wrangler deploy` now picks up `main` (`worker/index.mjs`)
+`CLOUDFLARE_ACCOUNT_ID`, and `wrangler deploy` now picks up `main` (`worker/main.mjs`)
 from `wrangler.jsonc` alongside the static assets.
 
 ## 7. Local development

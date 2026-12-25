@@ -32,6 +32,19 @@ Purchases use the RevenueCat Web SDK
 with Paddle: how a purchase is tied to an account, the webhook, and the manual setup are
 in [docs/billing-setup.md](docs/billing-setup.md).
 
+## Lessons that need a login
+
+A lesson marked `"access": "login"` in `src/courses/block-chords/block-chords.11tydata.json`
+is published only as its title, first paragraph and sign-in prompt. The build writes the whole
+page to `_gated/`, outside the published `_site/`, and `worker/main.mjs` builds it into the
+Worker, which gives it to signed-in students only (`worker/gated-lesson.mjs`). The Worker has to
+run before the static assets at that address, so it is listed in `run_worker_first` in
+`wrangler.jsonc`; `unit/courses/login-gate.test.mjs` fails if these lists disagree. The lesson's
+images, audio and scores stay public files.
+
+`npm start` has no Worker, so it shows the teaser. To preview the whole lesson, run
+`LESSON_GATE=off npm start`; a build ignores that variable.
+
 ## Drills
 
 A lesson's Drills box (the exercise above it in every key, with a piano stem and a drums

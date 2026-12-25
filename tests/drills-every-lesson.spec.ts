@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { openWholeLessons } from "./support/whole-lessons";
 
 // A Drills box on every exercise of the course (amypellegrini/jazzjamweb#142), each of its own
 // exercise, with every feature Exercise 1's has. tests/drills-*.spec.ts cover the features in depth
@@ -21,6 +22,7 @@ const PARTS: Record<number, { home: string; opens: string; dFlat: string; gFlat:
   5: { home: "C", opens: "2 5 1 in C", dFlat: "2 5 1 in D♭", gFlat: "2 5 1 in G♭" },
 };
 
+test.beforeEach(({ page }) => openWholeLessons(page));
 const box = (page: Page) => page.locator("article section.drills");
 const key = (page: Page, name: string) => box(page).locator(`.drills-keys button[data-key="${name}"]`);
 const overflows = (page: Page) =>

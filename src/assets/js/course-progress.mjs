@@ -124,7 +124,10 @@ function show(lessonId) {
 
 async function refresh() {
   const opened = here && here === stations.at(-1) ? idOf(here) : null;
-  const opening = opened && record(opened);
+  // Kept waiting from the start, in case neither answer comes, or the student leaves before one does.
+  const opener = opened && reader();
+  if (opener) wait(opened, opener);
+  const opening = opened && record(opened, opener);
   const answer = await fetchRead();
   // Not known: what the page shows stays, be it as served or as last known.
   if (!answer) return;
@@ -135,13 +138,15 @@ async function refresh() {
   setWaiting(waiting().filter((entry) => entry.student === student && !read.has(entry.lessonId)));
   render();
   // The records may be slow: each lesson shows once it is stored.
-  for (const entry of waiting()) store(entry.lessonId, student);
-  if (!student || !opened || read.has(opened)) return;
+  for (const entry of waiting()) if (entry.lessonId !== opened) store(entry.lessonId, student);
+  if (!student || !opened || read.has(opened) || (opener && opener !== student)) return;
   const owner = student;
   const outcome = await opening;
   if (student !== owner) return;
-  if (outcome === "stored") show(opened);
-  else if (outcome === "failed") wait(opened, owner);
+  if (outcome === "stored") {
+    forget(opened);
+    show(opened);
+  } else if (outcome === "failed") wait(opened, owner);
 }
 
 if (here) {

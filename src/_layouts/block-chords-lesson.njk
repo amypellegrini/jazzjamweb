@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
-    {% set current = lessons[lesson - 1] %}
+    {#- Lesson 0 is the course's introduction: laid out as a lesson, but outside the parts and the
+         course-wide numbering of lessons, examples and exercises. -#}
+    {% set current = lessons[lesson - 1] if lesson else { title: title, slug: page.fileSlug } %}
     {% set pageTitle = current.title + " - Piano Block Chords - Jazz Jam Studio" %}
     {% include "block-chords/head.njk" %}
     <style>
@@ -247,6 +249,41 @@
 
 {% include "block-chords/drills.css" %}
 
+      /* "Try it": prompts that lead to the controls of the box below (/assets/js/try-it.mjs). */
+      .try-it {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1.25rem 0;
+        padding: 0;
+        list-style: none;
+      }
+      .try-it button {
+        min-height: 44px;
+        padding: 0.4rem 0.9rem;
+        border: 1px solid #2563eb;
+        border-radius: 8px;
+        background: #fff;
+        color: #2563eb;
+        font:
+          600 0.95rem system-ui,
+          -apple-system,
+          sans-serif;
+        cursor: pointer;
+      }
+      .try-it button:hover {
+        background: #eff6ff;
+      }
+      .try-it button:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      article .is-pointed {
+        outline: 3px solid #2563eb;
+        outline-offset: 4px;
+        border-radius: 8px;
+      }
+
       /* Read-along mode */
       .score {
         position: relative;
@@ -387,13 +424,15 @@
 {% include "block-chords/course-index.njk" %}
       <div class="course-main">
       <p class="course-eyebrow">
-        <a href="/courses/block-chords/">Piano Block Chords</a> · Part
-        {{ current.part }} · Lesson {{ lesson }}
+        <a href="/courses/block-chords/">Piano Block Chords</a> ·
+        {% if lesson %}Part {{ current.part }} · Lesson {{ lesson }}{% else %}Intro{% endif %}
       </p>
       <article
         data-narration="/assets/courses/block-chords/narration/{{ current.slug }}/"
+        {%- if lesson %}
         data-example-start="{{ current.exampleStart }}"
         data-exercise-start="{{ current.exerciseStart }}"
+        {%- endif %}
       >
 {#- A Drills box follows each exercise of the lesson (block-chords.11tydata.json: `exercises`,
      numbered course-wide like the Exercise badges). The sign-in alert sits between
@@ -420,7 +459,7 @@
             ><span class="lesson-nav-step">← Lesson {{ lesson - 1 }}</span
             ><span class="lesson-nav-title">{{ prev.title }}</span></a
           >
-          {% else %}
+          {% elif lesson %}
           <a rel="prev" href="{{ current.part | partCover }}"
             ><span class="lesson-nav-step">← Part {{ current.part }}</span
             ><span class="lesson-nav-title">{{ parts[current.part - 1].title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</span></a
@@ -450,6 +489,7 @@
     {% include "block-chords/footer.njk" %}
     <button id="listen" type="button" hidden>▶ Listen</button>
     <script type="module" src="/assets/js/drills/drills-box.mjs"></script>
+    {% if not lesson %}<script type="module" src="/assets/js/try-it.mjs"></script>{% endif %}
 
     <script>
       // Read-along: narrates the lesson (pre-recorded with Kokoro TTS per lesson, see
@@ -482,7 +522,9 @@
 
         // Number the examples in page order so each one can be referred to as "Example N".
         // Exercises are not examples: they keep their own count, "Exercise N", on their label.
-        [...article.querySelectorAll("figure")]
+        // The course's introduction has no place in either count: what it shows goes unnumbered.
+        const numbered = "exampleStart" in article.dataset;
+        if (numbered) [...article.querySelectorAll("figure")]
           .filter((fig) => !fig.closest(".exercise"))
           .forEach((fig, i) => {
             const title = document.createElement("div");
@@ -490,7 +532,7 @@
             title.textContent = `Example ${exampleStart + i + 1}`;
             fig.prepend(title);
           });
-        article.querySelectorAll(".exercise-label").forEach((label, i) => {
+        if (numbered) article.querySelectorAll(".exercise-label").forEach((label, i) => {
           label.textContent = `Exercise ${exerciseStart + i + 1}`;
         });
 

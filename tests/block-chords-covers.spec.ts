@@ -22,6 +22,8 @@ const summaries: Record<number, string> = {
   5: "Now that we know how to play block chords over a 2 5 1 progression with ascending scales, we’ll cover every other scenario not covered in Part 4 (ascending and descending scale variants).",
 };
 
+// The outline's parts, without the Intro container before them (tests/block-chords-intro.spec.ts).
+const PART = ".course-part:not(.course-intro)";
 const coverOf = (number: number) => `${BASE}part-${number}/`;
 const written = course.parts.filter((p) => !p.comingSoon);
 const comingSoon = course.parts.filter((p) => p.comingSoon);
@@ -77,7 +79,7 @@ test.describe("Block chords course chapter covers", () => {
       test("is the part's own station on the index's line, with no separate stop", async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(coverOf(part.number));
-        const item = page.locator("nav.course-index .course-part").nth(part.number - 1);
+        const item = page.locator(`nav.course-index ${PART}`).nth(part.number - 1);
         // The part the cover belongs to is the open one, and the cover names it as the index does.
         await expect(item.locator("details")).toHaveAttribute("open", "");
         const cover = page.locator("main.part-cover");
@@ -116,7 +118,7 @@ test.describe("Block chords course chapter covers", () => {
       test("still folds from its own control, apart from the link to the cover", async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(coverOf(part.number));
-        const item = page.locator("nav.course-index .course-part").nth(part.number - 1);
+        const item = page.locator(`nav.course-index ${PART}`).nth(part.number - 1);
         const details = item.locator("details");
         const fold = details.locator("summary");
         // The fold control is not the link and does not hold it, and it is named for the part.
@@ -139,7 +141,7 @@ test.describe("Block chords course chapter covers", () => {
       test("opens from the index of any other page", async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(BASE);
-        const item = page.locator("nav.course-index .course-part").nth(part.number - 1);
+        const item = page.locator(`nav.course-index ${PART}`).nth(part.number - 1);
         // Folded or not, the part's heading leads to its cover.
         const station = item.locator(".course-part-head");
         await expect(station).not.toHaveClass(/is-current/);
@@ -232,11 +234,14 @@ test.describe("Block chords course chapter covers", () => {
     });
   }
 
-  test("starts the course on Part 1's cover", async ({ page }) => {
+  // The course starts at its introduction (amypellegrini/jazzjamweb#178), which has no cover of its
+  // own: covers are for the parts.
+  test("opens Part 1's cover after the introduction", async ({ page }) => {
     await page.goto(BASE);
-    const start = page.getByRole("link", { name: "Start the course" });
-    await expect(start).toHaveAttribute("href", coverOf(1));
-    await start.click();
+    await page.getByRole("link", { name: "Start the course" }).click();
+    const next = page.locator('nav.lesson-nav a[rel="next"]');
+    await expect(next).toHaveAttribute("href", coverOf(1));
+    await next.click();
     await expect(page.locator("main.part-cover .part-cover-number")).toHaveText("Part 1");
   });
 
@@ -268,7 +273,7 @@ test.describe("Block chords course chapter covers", () => {
     test(`gives Part ${part.number}, still to come, no cover`, async ({ page, request }) => {
       expect((await request.get(coverOf(part.number))).status()).toBe(404);
       await page.goto(BASE);
-      const item = page.locator("nav.course-index .course-part").nth(part.number - 1);
+      const item = page.locator(`nav.course-index ${PART}`).nth(part.number - 1);
       await expect(item.locator(".track-cover")).toHaveCount(0);
       await expect(item.locator(".course-part-link")).toHaveCount(0);
       await expect(item.locator("a")).toHaveCount(0);

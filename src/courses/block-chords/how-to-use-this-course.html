@@ -1,0 +1,148 @@
+---
+# The course's introduction: first in the outline and before lesson 1, but not a lesson itself, so
+# the lessons keep their numbers. The outline and the links to it read its title and URL from here.
+lesson: 0
+title: How to use this course
+tags: blockChordsIntro
+description: >-
+  How to use the Piano Block Chords course: the playable scores and keyboards, swing feel, the exercises, the drills in all twelve keys and the notes.
+---
+  <h1>How to use this course</h1>
+  <p>
+    Each lesson explains one step of playing block chords, shows it in
+    examples you can play and hear, and ends with an exercise. This page
+    shows you what you'll find in the lessons and how to use it.
+  </p>
+  <h2>The interactive score and keyboard</h2>
+  <p>
+    Every example comes as a score with a piano keyboard beneath it. Try this
+    one: press play on the player below the keyboard.
+  </p>
+  <figure>
+    <img
+      src="/assets/articles/block-chords/scale-chord-tones.svg"
+      alt="The sixth-diminished scale ascending in eighth notes in the left hand, with the right hand adding C6 blocks on C, E, G and A and resting on the passing tones, ending on C6"
+    />
+    <audio
+      controls
+      preload="none"
+      src="/assets/articles/block-chords/scale-chord-tones.mp3"
+    ></audio>
+    <figcaption>
+      A scale in the left hand, with C6 block chords in the right hand. You'll
+      learn to play it in lesson 2.
+    </figcaption>
+  </figure>
+  <p>
+    While it plays, the notes you hear turn orange on the score, and their
+    keys turn blue on the keyboard. Follow the score to see the rhythm and
+    which hand plays each note, and the keyboard to find the notes under your
+    fingers.
+  </p>
+  <p>
+    Move the player back to hear a passage again, as many times as you need.
+    Then play it yourself.
+  </p>
+  <h2>Swing feel</h2>
+  <p>
+    Unless otherwise stated, all exercises are played with swing feel.
+  </p>
+  <p>
+    The eighth notes look even on the score, but they're played long and
+    short: the one on the beat lasts longer than the one after it. Listen to
+    the left hand in the example above, and play your exercises the same way.
+  </p>
+  <h2>Exercises</h2>
+  <p>
+    Every lesson ends with an exercise, in a yellow box with its number. It
+    tells you what to play, with its own score and keyboard. Here is the one
+    from lesson 1.
+  </p>
+  <p>
+    Listen to it first. Then play it slowly, without the audio, until you can
+    get from start to finish without stopping.
+  </p>
+  <!-- Prompts, exercise and drills are not read aloud, as in the lessons. Each prompt leads to the
+       control its data-try selects (/assets/js/try-it.mjs). -->
+  <ul class="try-it" aria-label="Try the exercise">
+    <li><button type="button" data-try=".exercise summary">Open the exercise</button></li>
+    <li><button type="button" data-try=".exercise audio">Play the exercise</button></li>
+  </ul>
+  <details class="exercise">
+    <summary>
+      <span class="exercise-label">Exercise</span> Preparation for block
+      chords scale in C6
+    </summary>
+    <div class="exercise-body">
+      <p>
+        Play the C6 block chord in every position, ascending and then
+        descending, one block per beat. The left hand doubles the melody an
+        octave lower.
+      </p>
+      <figure>
+        <img
+          src="/assets/articles/block-chords/c6-positions.svg"
+          alt="The C6 block chord with the melody ascending through C, E, G, A and the top C, then descending to C, one per beat"
+        />
+        <audio
+          controls
+          preload="none"
+          src="/assets/articles/block-chords/c6-positions.mp3"
+        ></audio>
+        <figcaption>
+          The C6 block in every position (ascending and descending).
+        </figcaption>
+      </figure>
+    </div>
+  </details>
+  <h2>Drills</h2>
+  <p>
+    Drills take an exercise through all twelve keys, with a piano and drums to
+    play along with. When an exercise has drills, they're in a box right below
+    it. These are the drills for the exercise above.
+  </p>
+  <p>
+    Choose a key, a tempo and the number of repeats, then press Play. After
+    the count-in, play along, following the cursor on the score. The first
+    time you play a new key or tempo, the audio can take half a minute to get
+    ready.
+  </p>
+  <p>
+    Turn off Piano to play the part yourself over the drums, or turn off
+    Backing to hear the piano alone.
+  </p>
+  <p>
+    After a run of four repeats or more, the box asks you how it went. Your
+    answer marks the key as Done, In progress or Attempted. Log in to save
+    your progress: it counts for lesson 1 too.
+  </p>
+  <ul class="try-it" aria-label="Try the drills">
+    <li><button type="button" data-try=".drills-keys">Choose a key</button></li>
+    <li><button type="button" data-try=".drills-tempo">Change the tempo</button></li>
+    <li><button type="button" data-try=".drills-repeats">Choose the repeats</button></li>
+    <li><button type="button" data-try=".drills-play">Play along</button></li>
+    <li><button type="button" data-try=".drills [data-stem=piano]">Turn off the piano</button></li>
+    <li><button type="button" data-try=".drills [data-stem=backing]">Turn off the drums</button></li>
+    <li><button type="button" data-try=".drills-assess, .drills-play">Say how it went</button></li>
+  </ul>
+  {% set exercise = exercises[0] %}
+  {% set drill = exercise | drillOf({ lessons: lessons, parts: parts, drills: drills }) %}
+  {% include "block-chords/signin-alert.njk" %}
+  {% include "block-chords/drills-box.njk" %}
+  <h2>Notes</h2>
+  <p>
+    Notes are the blue boxes set apart from the main explanation, like this
+    one:
+  </p>
+  <aside class="note">
+    A note adds a detail or answers a question you may have along the way.
+    If it's too much on a first read, carry on with the lesson and come back
+    to it later.
+  </aside>
+  <h2>Listening to a lesson</h2>
+  <p>
+    Press Listen, in the corner of the page, to have the lesson read to you.
+    Each word is marked as it's spoken, and the examples play when the reading
+    gets to them. Once it has started, click any paragraph or example to jump
+    to it.
+  </p>

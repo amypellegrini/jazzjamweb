@@ -205,6 +205,9 @@ const lessons = [
     examples: 1,
   },
 ];
+// The introduction opens the outline and leads to Part 1 without being a lesson itself
+// (tests/block-chords-intro.spec.ts).
+const intro = { path: `${BASE}how-to-use-this-course/`, h1: "How to use this course" };
 // Each written part opens on a cover of its own before its first lesson (tests/block-chords-covers.spec.ts).
 const coverOf = (part: number) => `${BASE}part-${part}/`;
 const covers = [...new Set(lessons.map((l) => l.part))].map(coverOf);
@@ -222,6 +225,8 @@ const lastOfPart4 = lessons.findLastIndex((l) => l.part === 4);
 // Lessons planned for parts still to come: listed on the line by title, unlinked, with no
 // completion toggle, until they are written. No part still to come has its lessons planned yet.
 const planned: Record<string, string[]> = {};
+// The outline's parts, without the Intro container before them (tests/block-chords-intro.spec.ts).
+const PART = ".course-part:not(.course-intro)";
 const parts = [
   {
     number: "Part 1",
@@ -251,7 +256,7 @@ const parts = [
 ];
 
 async function expectSyllabus(contents: import("@playwright/test").Locator) {
-  const items = contents.locator(".course-part");
+  const items = contents.locator(PART);
   // "Part N" is a small label of its own above the part's title, not run into it.
   await expect(items.locator(".course-part-number")).toHaveText(parts.map((p) => p.number));
   await expect(items.locator(".course-part-title")).toHaveText(parts.map((p) => p.title));
@@ -644,7 +649,7 @@ test.describe("Block chords course Part 2", () => {
   test("is five published lessons, reachable from the outline", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE);
-    const item = page.locator("nav.course-index .course-part").nth(1);
+    const item = page.locator(`nav.course-index ${PART}`).nth(1);
     await expect(item.locator(".course-part-title")).toHaveText("Harmonising a minor 7th chord");
     await expect(item.locator(".coming-soon")).toHaveCount(0);
     await expect(item.locator(".track-station a")).toHaveText([
@@ -807,7 +812,7 @@ test.describe("Block chords course Part 3", () => {
   test("is five published lessons, reachable from the outline", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE);
-    const item = page.locator("nav.course-index .course-part").nth(2);
+    const item = page.locator(`nav.course-index ${PART}`).nth(2);
     await expect(item.locator(".course-part-title")).toHaveText("Harmonising a dominant 7th chord");
     await expect(item.locator(".coming-soon")).toHaveCount(0);
     await expect(item.locator(".planned-lesson")).toHaveCount(0);
@@ -986,7 +991,7 @@ test.describe("Block chords course Part 4", () => {
   test("is five published lessons, reachable from the outline", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE);
-    const item = page.locator("nav.course-index .course-part").nth(3);
+    const item = page.locator(`nav.course-index ${PART}`).nth(3);
     await expect(item.locator(".course-part-title")).toHaveText("Harmonising a 2 5 1 progression");
     await expect(item.locator(".coming-soon")).toHaveCount(0);
     await expect(item.locator(".planned-lesson")).toHaveCount(0);
@@ -1300,7 +1305,7 @@ test.describe("Block chords course Part 5", () => {
   test("is seven published lessons, reachable from the outline", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE);
-    const item = page.locator("nav.course-index .course-part").nth(4);
+    const item = page.locator(`nav.course-index ${PART}`).nth(4);
     await expect(item.locator(".course-part-number")).toHaveText("Part 5");
     await expect(item.locator(".course-part-title")).toHaveText("Consolidating the 2 5 1");
     await expect(item.locator(".coming-soon")).toHaveCount(0);
@@ -1389,7 +1394,7 @@ test.describe("Block chords course Part 5", () => {
     for (const path of [BASE, lessons[0].path, part5.at(-1)!.path]) {
       await page.goto(path);
       const index = page.locator("nav.course-index");
-      await expect(index.locator(".course-part")).toHaveCount(5);
+      await expect(index.locator(PART)).toHaveCount(5);
       await expect(index.locator(".course-part-number").last()).toHaveText("Part 5");
       await expect(index).not.toContainText("Part 6");
       await expect(page.locator("body")).not.toContainText("Coming soon");
@@ -1873,7 +1878,7 @@ test.describe("Block chords course lesson 6", () => {
 });
 
 test.describe("Block chords course landing page", () => {
-  test("introduces the course and starts it at Part 1, on its cover", async ({
+  test("introduces the course and starts it at the introduction, before Part 1's cover", async ({
     page,
   }) => {
     const response = await page.goto(BASE);
@@ -1895,11 +1900,15 @@ test.describe("Block chords course landing page", () => {
       "Block chords, also called locked hands, harmonise a melody so that every note gets its own chord, moving in parallel with the melody. The sound is closely associated with George Shearing, Red Garland and Oscar Peterson, and it's one of the quickest ways to make a melody sound like a full horn section at the piano.",
     ]);
     await expect(summary.locator("p").first()).toHaveClass(/lede/);
-    // The call to action leads to Part 1's cover, which starts lesson 1.
+    // The call to action leads to the introduction, the first entry of the outline, which steps on
+    // to Part 1's cover, which starts lesson 1.
     const start = page.getByRole("link", { name: "Start the course" });
     await expect(start).toBeVisible();
-    await expect(start).toHaveAttribute("href", coverOf(1));
+    await expect(start).toHaveAttribute("href", intro.path);
     await start.click();
+    await expect(page.locator("article h1")).toHaveText(intro.h1);
+    await page.locator('nav.lesson-nav a[rel="next"]').click();
+    await expect(page).toHaveURL(new RegExp(`${coverOf(1)}$`));
     await page.getByRole("link", { name: "Start", exact: true }).click();
     await expect(page.locator("article h1")).toHaveText(lessons[0].h1);
   });
@@ -1946,7 +1955,7 @@ test.describe("Block chords course landing page", () => {
   });
 
   test("links only to pages that exist", async ({ page, request }) => {
-    for (const path of [BASE, ...covers, ...lessons.map((l) => l.path)]) {
+    for (const path of [BASE, intro.path, ...covers, ...lessons.map((l) => l.path)]) {
       await page.goto(path);
       const hrefs = await page.$$eval("a[href^='/']", (as) =>
         as.map((a) => a.getAttribute("href")!),
@@ -2120,7 +2129,7 @@ test.describe("Block chords course sidebar", () => {
   ] as const) {
     test(`opens only the part you are in on ${name}`, async ({ page }) => {
       await page.goto(path);
-      const toggles = page.locator("nav.course-index .course-part > details");
+      const toggles = page.locator(`nav.course-index ${PART} > details`);
       await expect(toggles).toHaveCount(parts.length);
       for (let i = 0; i < parts.length; i++) {
         if (i === open) await expect(toggles.nth(i)).toHaveAttribute("open", "");
@@ -2138,7 +2147,7 @@ test.describe("Block chords course sidebar", () => {
     await page.goto(lessons[0].path);
     // The last part is written too: folded it shows no lesson, unfolded all of them, and nothing
     // in the outline is announced as coming soon.
-    const part5 = page.locator("nav.course-index .course-part").nth(4);
+    const part5 = page.locator(`nav.course-index ${PART}`).nth(4);
     await expect(page.locator("nav.course-index .coming-soon")).toHaveCount(0);
     await expect(part5.locator("details")).not.toHaveAttribute("open");
     await expect(part5.locator(".track-stop").first()).toBeHidden();
@@ -2150,20 +2159,20 @@ test.describe("Block chords course sidebar", () => {
     await expect(part5.locator("details")).not.toHaveAttribute("open");
 
     // A written part unfolds to its lessons, each a link with its own stop.
-    const part2 = page.locator("nav.course-index .course-part").nth(1);
+    const part2 = page.locator(`nav.course-index ${PART}`).nth(1);
     await expect(part2.locator(".track-stop").first()).toBeHidden();
     await part2.locator("summary").click();
     await expect(part2.locator(".track-station a").first()).toBeVisible();
     await expect(part2.locator(".track-stop")).toHaveCount(parts[1].lessons.length);
 
-    const part1 = page.locator("nav.course-index .course-part").nth(0);
+    const part1 = page.locator(`nav.course-index ${PART}`).nth(0);
     await part1.locator("summary").click();
     await expect(part1.locator(".track-stop").first()).toBeHidden();
   });
 
   test("keeps a folded written part on the line, filled once all its lessons are done", async ({ page }) => {
     await page.goto(lessons[lastOfPart1 + 1].path);
-    const part1 = page.locator("nav.course-index .course-part").nth(0);
+    const part1 = page.locator(`nav.course-index ${PART}`).nth(0);
     await expect(part1.locator("details")).not.toHaveAttribute("open");
     const station = () =>
       part1
@@ -2211,7 +2220,7 @@ test.describe("Block chords course sidebar", () => {
   test("lines the sidebar's heading up with its contents", async ({ page }) => {
     await page.goto(lessons[0].path);
     const heading = (await page.locator("nav.course-index > details > summary .course-index-heading").boundingBox())!;
-    const label = (await page.locator("nav.course-index .course-part-number").first().boundingBox())!;
+    const label = (await page.locator(`nav.course-index ${PART} .course-part-number`).first().boundingBox())!;
     expect(Math.abs(heading.x - label.x)).toBeLessThanOrEqual(1);
   });
 });

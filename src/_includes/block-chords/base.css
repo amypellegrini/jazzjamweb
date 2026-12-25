@@ -234,6 +234,7 @@ html {
         color: var(--ink);
       }
       .course-part > details > summary .course-part-number::after,
+      .course-intro > details > summary::after,
       .course-part-fold > summary::after {
         /* folds open and closed */
         content: "";
@@ -247,18 +248,22 @@ html {
         transition: transform 0.15s;
       }
       .course-part > details:not([open]) .course-part-number::after,
+      .course-intro > details:not([open]) > summary::after,
       .course-part-fold:not([open]) > summary::after {
         transform: translateY(-0.05rem) rotate(-45deg);
       }
       .course-part-fold > summary::after {
         margin-left: 0;
       }
-      /* A part still to come folds from its whole heading; its chevron sits where a written
-         part's fold does, so the chevrons line up down the line. */
+      /* The Intro and a part still to come have no cover to link to, so they fold from their whole
+         heading; the chevron sits where a written part's fold does, so the chevrons line up down
+         the line. */
+      .course-intro > details > summary,
       .is-coming-soon > details > summary {
         position: relative;
         padding-right: 1.75rem;
       }
+      .course-intro > details > summary::after,
       .is-coming-soon > details > summary .course-part-number::after {
         position: absolute;
         right: calc(0.75rem - 0.175rem);
@@ -364,6 +369,26 @@ html {
         border-color: var(--ink);
         box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
       }
+      /* The course's introduction, in its own container before Part 1: on the line, but no lesson
+         to complete, so a solid dot takes the place of a stop. */
+      .track-page {
+        position: relative;
+      }
+      .track-page::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: calc(var(--track-x) - var(--gutter) - 6px);
+        top: calc(0.7em - 6px);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+      .track-page.is-current::before {
+        background: var(--ink);
+        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
+      }
       .is-completed > .track-stop {
         border-color: var(--line-strong);
         background: var(--line-strong);
@@ -393,7 +418,7 @@ html {
         background: var(--line);
       }
       .course-part:not(.is-coming-soon):first-child::before {
-        top: 1.5rem; /* starts at the first title's station */
+        top: 0.5rem; /* starts at the first station, the Intro's: a title with no "Part N" above it */
       }
       .course-part:not(.is-coming-soon) .course-part-title {
         position: relative;

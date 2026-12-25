@@ -6,10 +6,24 @@
    the station of its cover (the page the part starts on): it links there and is marked when you
    are on it. The link and the part's fold are separate controls, since a link inside a
    <summary> would swallow the fold's click: the heading's link sits before the <details>, and
-   the <summary> is only the fold's chevron, set beside it. #}
-{# The part holding the current lesson opens; on the landing page, Part 1. The rest stay folded. #}
+   the <summary> is only the fold's chevron, set beside it. The Intro container before Part 1
+   holds the course's introduction, which is no lesson and so has no toggle; it has no cover
+   either, so its whole heading is its fold. #}
+{# The part holding the current page opens; on the landing page, the Intro and Part 1. The rest
+   stay folded. #}
 {% set openPart = current.part if current else 1 %}
+{% set intro = collections.blockChordsIntro[0] %}
 <ol class="course-parts">
+  <li class="course-part course-intro">
+    <details{% if not current or intro.url == page.url %} open{% endif %}>
+    <summary><span class="course-part-title">Intro</span></summary>
+    <ol class="course-track">
+      <li class="track-page{% if intro.url == page.url %} is-current{% endif %}">
+        <a href="{{ intro.url }}"{% if intro.url == page.url %} aria-current="page"{% endif %}>{{ intro.data.title }}</a>
+      </li>
+    </ol>
+    </details>
+  </li>
   {% for part in parts %}
   <li class="course-part{% if part.comingSoon %} is-coming-soon{% endif %}">
     {% set partTitle = part.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe %}

@@ -99,6 +99,69 @@ test.describe("Payment page", () => {
     await expect(status(page)).toContainText("all done");
   });
 
+  test.describe("when the checkout is slow to appear", () => {
+    const WAIT = 20_000;
+
+    // The page's clock stands still and moves only when a test moves it.
+    test.beforeEach(async ({ page }) => {
+      await page.clock.install({ time: 0 });
+      await page.clock.pauseAt(1000);
+    });
+
+    test("it says so after 20 seconds, with the support address, and recovers when it opens", async ({ page }) => {
+      await page.goto(LINK);
+      await expect.poll(() => calls(page)).toHaveLength(2);
+      await page.clock.runFor(WAIT - 1);
+      await expect(status(page)).toContainText("Opening");
+      await page.clock.runFor(1);
+      await expect(status(page)).toContainText("longer than usual");
+      await expect(status(page)).toContainText("support@jazzjam.app");
+      await emit(page, "checkout.loaded");
+      await expect(status(page)).toHaveText("Paddle's secure checkout is open.");
+      await emit(page, "checkout.completed");
+      await expect(status(page)).toContainText("all done");
+    });
+
+    test("a payment config that never answers is reported too, and a late answer still opens it", async ({ page }) => {
+      let answer = () => {};
+      const held = new Promise<void>((resolve) => (answer = resolve));
+      await page.route("**/billing/payment-config", async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.goto(LINK);
+      await expect(status(page)).toContainText("Opening");
+      await page.clock.runFor(WAIT);
+      await expect(status(page)).toContainText("longer than usual");
+      answer();
+      await expect.poll(() => calls(page)).toHaveLength(2);
+      await emit(page, "checkout.loaded");
+      await expect(status(page)).toContainText("is open");
+    });
+
+    for (const [event, message] of [
+      ["checkout.loaded", "is open"],
+      ["checkout.closed", "closed before it was finished"],
+      ["checkout.error", "couldn't open"],
+      ["checkout.completed", "all done"],
+    ]) {
+      test(`the wait changes nothing once ${event} has arrived`, async ({ page }) => {
+        await page.goto(LINK);
+        await expect.poll(() => calls(page)).toHaveLength(2);
+        await emit(page, event);
+        await page.clock.runFor(WAIT * 2);
+        await expect(status(page)).toContainText(message);
+      });
+    }
+
+    test("nor on a page opened without a transaction", async ({ page }) => {
+      await page.goto(PAGE);
+      await expect(status(page)).toContainText("link in the email");
+      await page.clock.runFor(WAIT * 2);
+      await expect(status(page)).toContainText("link in the email");
+    });
+  });
+
   test("opened without a transaction, it explains itself and never loads Paddle.js", async ({ page }) => {
     for (const path of [PAGE, `${PAGE}?_ptxn=`]) {
       await page.goto(path);

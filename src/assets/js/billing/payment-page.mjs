@@ -8,9 +8,16 @@
 const PADDLE_JS = "https://cdn.paddle.com/paddle/v2/paddle.js";
 const CONFIG_URL = "/billing/payment-config";
 
+// How long "Opening…" may stand before the page says something is wrong. Paddle.js sends
+// nothing at all when its checkout is blocked or down, so only time can tell. Twenty seconds
+// lets the script and the checkout arrive over a slow phone connection; a slower one loses
+// nothing, because the page keeps listening and the checkout can still open.
+const SLOW_AFTER_MS = 20_000;
+
 const MESSAGES = {
   no_transaction: "There's no payment to open here. To get to your checkout, use the link in the email from Paddle.",
   opening: "Opening Paddle's secure checkout…",
+  slow: "The checkout is taking longer than usual to open. It may still appear. If it doesn't, turn off any ad blocker and reload this page, or email support@jazzjam.app for help.",
   open: "Paddle's secure checkout is open.",
   closed: "The checkout was closed before it was finished. Reload this page to open it again.",
   completed: "That's all done, thank you. You can close this page.",
@@ -56,6 +63,9 @@ function loadPaddle() {
 async function open() {
   if (!new URLSearchParams(location.search).get("_ptxn")) return show("no_transaction");
   show("opening");
+  setTimeout(() => {
+    if (shown === "opening") show("slow");
+  }, SLOW_AFTER_MS);
   try {
     const { token, environment } = await config();
     const Paddle = await loadPaddle();

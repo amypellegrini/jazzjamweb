@@ -1,0 +1,132 @@
+---
+layout: false
+permalink: /dashboard/
+description: Every drill of the Piano Block Chords course in all twelve keys, and how far you are with each.
+---
+{# The Practice Grid (amypellegrini/jazzjamweb#117), the first version of the student's dashboard.
+   It lives with the course for the course's data and is published at /dashboard/.
+
+   Every drill is served in both lists, hidden; /assets/js/dashboard.mjs asks the Worker for the
+   signed-in student's standing and shows each drill in the one it belongs to. A started drill is
+   the drill's own keys row (block-chords/drills-keys.njk) with links for buttons. -#}
+<!doctype html>
+<html lang="en">
+  <head>
+    {% set pageTitle = "Dashboard - Jazz Jam Studio" %}
+    {% include "block-chords/head.njk" %}
+    <meta name="robots" content="noindex" />
+    <style>
+{% include "block-chords/base.css" %}
+{% include "block-chords/drills.css" %}
+      .dashboard {
+        margin-bottom: 4rem; /* the footer's own top margin is auto */
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .dashboard [hidden] {
+        display: none !important;
+      }
+      .dashboard h1 {
+        margin-top: 0;
+      }
+      .dashboard ul {
+        list-style: none;
+        padding: 0;
+      }
+      .dashboard-started,
+      .dashboard-names {
+        margin: 0;
+      }
+      .dashboard .drills {
+        margin: 1rem 0;
+      }
+      .dashboard-started > li {
+        margin-top: 1.4rem;
+      }
+      .dashboard-started h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+        line-height: 1.3;
+        color: var(--drills-ink);
+      }
+      .dashboard .drills-legend {
+        margin: 0;
+      }
+      .dashboard-names a {
+        display: block;
+        padding: 0.6rem 0;
+        color: #2563eb;
+        text-decoration: none;
+      }
+      .dashboard-names a:hover {
+        text-decoration: underline;
+      }
+      .dashboard-names li + li {
+        border-top: 1px solid #e5e7eb;
+      }
+      .dashboard-sign-in {
+        display: inline-block;
+        padding: 0.8rem 1.6rem;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .dashboard-sign-in:hover {
+        background: #1d4ed8;
+      }
+    </style>
+  </head>
+  <body>
+    {% include "block-chords/header.njk" %}
+    <main class="dashboard">
+      <h1>Dashboard</h1>
+      <p data-view="loading">Loading your practice…</p>
+      <noscript><p>Turn on JavaScript to see your practice.</p></noscript>
+      <div data-view="signed-out" hidden>
+        <p>To see your practice across the course you need to be signed in.</p>
+        <p><a class="dashboard-sign-in" href="/account/sign-in/?next={{ page.url | urlencode }}">Sign in</a></p>
+      </div>
+      <p data-view="unknown" role="alert" hidden>Your practice could not be loaded. Please try again later.</p>
+      <div data-view="signed-in" hidden>
+        <section aria-labelledby="dashboard-started">
+          <h2 id="dashboard-started">Started</h2>
+          <p data-none-started>You haven't started any drills yet. Pick one below.</p>
+          <div class="drills" data-some-started hidden>
+{% include "block-chords/drills-legend.njk" %}
+            <ul class="dashboard-started">
+              {%- for exercise in exercises %}
+              {%- set drill = exercise | drillOf({ lessons: lessons, parts: parts, drills: drills }) %}
+              {%- for lesson in lessons %}{% if lesson.slug == exercise.lesson %}
+              {%- set keysLink = lesson.url %}
+              <li data-exercise="{{ exercise.id }}" data-chord="{{ drill.chord }}" hidden>
+                <h3 id="dashboard-drill-{{ exercise.number }}">{{ drill.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</h3>
+                <div class="drills-keys" role="group" aria-labelledby="dashboard-drill-{{ exercise.number }}">
+{% include "block-chords/drills-keys.njk" %}
+                </div>
+              </li>
+              {%- endif %}{% endfor %}
+              {%- endfor %}
+            </ul>
+          </div>
+        </section>
+        <section aria-labelledby="dashboard-not-started" data-some-not-started>
+          <h2 id="dashboard-not-started">Not started</h2>
+          <ul class="dashboard-names">
+            {%- for exercise in exercises %}
+            {%- set drill = exercise | drillOf({ lessons: lessons, parts: parts, drills: drills }) %}
+            {%- for lesson in lessons %}{% if lesson.slug == exercise.lesson %}
+            <li data-exercise="{{ exercise.id }}"><a href="{{ lesson.url }}#drill-{{ drill.score }}">{{ drill.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</a></li>
+            {%- endif %}{% endfor %}
+            {%- endfor %}
+          </ul>
+        </section>
+      </div>
+    </main>
+    {% include "block-chords/footer.njk" %}
+    <script type="module" src="/assets/js/dashboard.mjs"></script>
+  </body>
+</html>

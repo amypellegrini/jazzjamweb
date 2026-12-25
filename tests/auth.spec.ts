@@ -18,6 +18,7 @@ const PAGES = [
   "/refund-policy/",
   "/courses/block-chords/buy/",
   "/license/",
+  "/dashboard/",
 ];
 
 let counter = 0;

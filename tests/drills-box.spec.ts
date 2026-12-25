@@ -13,6 +13,8 @@ const course = JSON.parse(
   ),
 );
 const exercise = course.exercises[0];
+// What scripts/drills/drill-of.mjs makes of it (unit/drills/drill-of.test.mjs).
+const drill = { title: "Block chords scale in all keys", score: "c6-positions" };
 const LESSON = "/courses/block-chords/building-block-chords/";
 const flat = (key: string) => key.replace("b", "♭");
 
@@ -22,9 +24,11 @@ test.describe("Drills box on the lesson page", () => {
   test("leaves the Exercise box exactly as it was", async ({ request }) => {
     const html = await (await request.get(LESSON)).text();
     const exerciseBox = html.match(/<details class="exercise">[\s\S]*?<\/details>/)![0];
-    // The markup of the box as it is on main, before the Drills box existed.
+    // The markup of the box as it was before the Drills box existed, with only its direction
+    // wording since changed to "ascending" and "descending" (amypellegrini/jazzjamweb#92), then put
+    // in parentheses (amypellegrini/jazzjamweb#105).
     expect(createHash("sha1").update(exerciseBox).digest("hex")).toBe(
-      "ba126a92f5627caba510748600c37e4205ffd3a2",
+      "0fa432ebdaf805d1e8ed426ea1ef3f769e9c20c0",
     );
   });
 
@@ -38,8 +42,10 @@ test.describe("Drills box on the lesson page", () => {
     });
     expect(previous).toBe("exercise");
     await expect(box(page).locator(".drills-label")).toHaveText("Drills");
-    await expect(box(page).getByRole("heading")).toHaveText(exercise.drill.title);
-    await expect(box(page).locator(".drills-intro")).toHaveText(exercise.drill.intro);
+    await expect(box(page).getByRole("heading")).toHaveText(drill.title);
+    // No instructions: the same line on every lesson told the student nothing (owner, 23-12-2026).
+    await expect(box(page).locator(".drills-intro")).toHaveCount(0);
+    await expect(box(page)).not.toContainText("Pick a key, set a tempo");
     const colours = await box(page).evaluate((el) => {
       const style = getComputedStyle(el);
       const label = getComputedStyle(el.querySelector(".drills-label")!);
@@ -54,12 +60,6 @@ test.describe("Drills box on the lesson page", () => {
     );
   });
 
-  test("appears only under an exercise the course data gives a drill", async ({ page }) => {
-    await page.goto("/courses/block-chords/sixth-diminished-scale/");
-    await expect(page.locator("article details.exercise")).toHaveCount(1);
-    await expect(page.locator(".drills")).toHaveCount(0);
-  });
-
   test("names the drill by its score, with nothing the render endpoint has to know", async ({
     page,
   }) => {
@@ -68,8 +68,8 @@ test.describe("Drills box on the lesson page", () => {
     expect(exercise.id).toBe("block-chords/c6-positions");
     // Contract v2 (amypellegrini/musicpracticepro#859): the endpoint renders the score the site
     // publishes, so the course data names no engine exercise.
-    expect(Object.keys(exercise.drill).sort()).toEqual(["chord", "intro", "score", "title"]);
-    expect(config.scores).toBe(`/assets/courses/block-chords/drills/${exercise.drill.score}/`);
+    expect(Object.keys(exercise.drill)).toEqual(["title"]);
+    expect(config.scores).toBe(`/assets/courses/block-chords/drills/${drill.score}/`);
     expect(config).not.toHaveProperty("exercise");
   });
 
@@ -99,7 +99,7 @@ test.describe("Drills box on the lesson page", () => {
       await expect(chord).toHaveText(`${flat(key)}6`);
       await expect(score).toHaveAttribute(
         "src",
-        `/assets/courses/block-chords/drills/${exercise.drill.score}/${key}.svg`,
+        `/assets/courses/block-chords/drills/${drill.score}/${key}.svg`,
       );
       await expect(score).toHaveAttribute("alt", new RegExp(`${flat(key)}6`));
       // A real engraving of that key: it loads, and names the key's chord above the staff.
@@ -107,12 +107,12 @@ test.describe("Drills box on the lesson page", () => {
       const svg = await (await request.get((await score.getAttribute("src"))!)).text();
       expect(svg).toContain('class="Harmony"');
       const blocks = await (
-        await request.get(`/assets/courses/block-chords/drills/${exercise.drill.score}/${key}.cursor.json`)
+        await request.get(`/assets/courses/block-chords/drills/${drill.score}/${key}.cursor.json`)
       ).json();
       expect(blocks).toHaveLength(9);
       // The MusicXML that SVG was engraved from is published beside it: the render endpoint
       // fetches it from the site and renders the audio from the same file.
-      const xml = await request.get(`/assets/courses/block-chords/drills/${exercise.drill.score}/${key}.musicxml`);
+      const xml = await request.get(`/assets/courses/block-chords/drills/${drill.score}/${key}.musicxml`);
       expect(xml.status()).toBe(200);
       expect(await xml.text()).toContain("<score-partwise");
     }

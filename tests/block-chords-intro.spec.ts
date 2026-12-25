@@ -73,6 +73,15 @@ test.describe("Block chords course introduction", () => {
         };
       });
     expect(await look(0)).toEqual(await look(1));
+    // Its fold's chevron lines up with the parts'.
+    const chevron = (i: number) =>
+      outline(page).nth(i).locator("summary").evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const after = getComputedStyle(el, "::after");
+        const free = after.position === "absolute" ? parseFloat(after.right) : (box.width - parseFloat(after.width) - parseFloat(after.borderRightWidth)) / 2;
+        return Math.round(box.right - free);
+      });
+    expect(await chevron(0)).toBe(await chevron(1));
   });
 
   test("is in the folded outline on a phone", async ({ page }) => {
@@ -96,20 +105,18 @@ test.describe("Block chords course introduction", () => {
     await expect(index.locator('[aria-current="page"]')).toHaveText("Building block chords");
   });
 
-  test("steps on to lesson 1, and lesson 1 steps back to it", async ({ page }) => {
+  // Part 1 opens on its cover, as every part does (tests/block-chords-covers.spec.ts).
+  test("steps on to Part 1's cover, which starts lesson 1", async ({ page }) => {
     await page.goto(INTRO);
     const nav = page.locator("nav.lesson-nav");
     await expect(nav.locator('a[rel="prev"]')).toHaveCount(0);
     const next = nav.locator('a[rel="next"]');
-    await expect(next.locator(".lesson-nav-step")).toHaveText("Lesson 1 →");
-    await expect(next.locator(".lesson-nav-title")).toHaveText("Building block chords");
+    await expect(next.locator(".lesson-nav-step")).toHaveText("Part 1 →");
+    await expect(next.locator(".lesson-nav-title")).toHaveText("Harmonisation techniques");
     await next.click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}part-1/$`));
+    await page.locator("main.part-cover").getByRole("link", { name: "Start", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${LESSON_1}$`));
-    const prev = nav.locator('a[rel="prev"]');
-    await expect(prev.locator(".lesson-nav-step")).toHaveText("← Intro");
-    await expect(prev.locator(".lesson-nav-title")).toHaveText(TITLE);
-    await prev.click();
-    await expect(page).toHaveURL(new RegExp(`${INTRO}$`));
   });
 
   test("states that exercises are played with swing feel unless otherwise stated", async ({ page }) => {
@@ -245,6 +252,19 @@ test.describe("Block chords course introduction", () => {
     await fig.locator("audio").evaluate((a: HTMLAudioElement) => a.pause());
     await expect(note).toHaveCount(0);
     await expect(key).toHaveCount(0);
+  });
+
+  // The example it asks the student to listen to for swing has eighth notes, sounding long and short
+  // as the page says: two thirds of the beat, then one (amypellegrini/jazzjamweb#177).
+  test("plays its example with the swing feel it describes", async ({ page, request }) => {
+    await page.goto(INTRO);
+    const src = (await page.locator("article > figure audio").getAttribute("src"))!;
+    const steps: { t: number; end: number }[] = await (
+      await request.get(src.replace(/\.mp3$/, ".cursor.json"))
+    ).json();
+    const eighths = steps.slice(0, -1).map(({ t, end }) => end - t);
+    expect(eighths.length).toBeGreaterThanOrEqual(8);
+    for (let i = 0; i < eighths.length; i += 2) expect(eighths[i] / eighths[i + 1]).toBeCloseTo(2, 1);
   });
 
   test("leaves the course's example and exercise numbers to the lessons", async ({ page }) => {

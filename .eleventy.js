@@ -1,4 +1,14 @@
-module.exports = function (eleventyConfig) {
+module.exports = async function (eleventyConfig) {
+  // The block chords article is retired in favour of the course: its source is kept (narration
+  // and the video pipeline read it) but not built, and its URL redirects to the course.
+  eleventyConfig.ignores.add("src/articles/block-chords/**");
+  const { REDIRECTS, redirectFor } = await import("./worker/redirects.mjs");
+  eleventyConfig.setServerOptions({
+    onRequest: Object.fromEntries(
+      Object.keys(REDIRECTS).map((path) => [path, ({ url }) => redirectFor(url)]),
+    ),
+  });
+
   // Copy static assets directly to output
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/css");
@@ -22,6 +32,13 @@ module.exports = function (eleventyConfig) {
       (exercise) => (++seen === ordinal ? exercise + block : exercise),
     );
   });
+
+  // Where a part of the block chords course opens: its cover, the page before its first lesson.
+  eleventyConfig.addFilter("partCover", (number) => `/courses/block-chords/part-${number}/`);
+
+  // What an exercise's Drills box plays, shows and is called, from the course data alone.
+  const { drillOf } = await import("./scripts/drills/drill-of.mjs");
+  eleventyConfig.addFilter("drillOf", drillOf);
 
   // Watch for CSS changes
   eleventyConfig.addWatchTarget("./src/css/");

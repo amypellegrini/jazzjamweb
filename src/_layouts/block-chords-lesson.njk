@@ -93,7 +93,8 @@
         margin-top: -0.35rem;
         text-wrap: balance;
       }
-      .passing {
+      /* In a caption, the chord the lesson text explains: the colour its sheet music lights it in. */
+      .explained {
         color: #2563eb;
         font-weight: 600;
       }
@@ -366,12 +367,21 @@
       }
       .lesson-nav-steps {
         display: flex;
+        /* Side by side while both fit. A long word in a title, "(descending)" or a part's
+           "Consolidating", takes a link past its half on a narrow phone: the links then stack,
+           and the page keeps its width. */
+        flex-wrap: wrap;
         gap: 1rem;
         justify-content: space-between;
       }
       .lesson-nav-steps a {
-        flex: 1 1 0;
-        max-width: 50%;
+        /* Half the bar each, less the gap, and never narrower than its longest word: a link that
+           needs more takes a line of its own rather than cut the word. Only a word wider than
+           the whole bar is broken. */
+        flex: 0 1 calc(50% - 0.5rem);
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
         padding: 0.75rem 1rem;
         border: 1px solid #d1d5db;
         border-radius: 8px;
@@ -424,13 +434,14 @@
         data-exercise-start="{{ current.exerciseStart }}"
         {%- endif %}
       >
-{#- A Drills box follows each exercise the course data gives a drill (block-chords.11tydata.json:
-     `exercises`, numbered course-wide like the Exercise badges). The sign-in alert sits between
+{#- A Drills box follows each exercise of the lesson (block-chords.11tydata.json: `exercises`,
+     numbered course-wide like the Exercise badges). The sign-in alert sits between
      the exercise and its Drills box, once a lesson: before its first Drills box. -#}
 {%- set body = content -%}
 {%- set alerted = false -%}
 {%- for exercise in exercises -%}
-  {%- if exercise.drill -%}
+  {%- if exercise.lesson == current.slug -%}
+    {%- set drill = exercise | drillOf({ lessons: lessons, parts: parts, drills: drills }) -%}
     {%- set drillsBox %}{% if not alerted %}{% include "block-chords/signin-alert.njk" %}{% endif %}{% include "block-chords/drills-box.njk" %}{% endset -%}
     {%- set before = body -%}
     {%- set body = body | afterExercise(exercise.number - current.exerciseStart, drillsBox) -%}
@@ -440,21 +451,31 @@
 {{ body | safe }}      </article>
       <nav class="lesson-nav" aria-label="Previous and next lesson">
         <div class="lesson-nav-steps">
-          {% if lesson > 1 %}{% set prev = lessons[lesson - 2] %}
+          {#- A part opens on its cover: the step back from its first lesson, and the step on
+               from the last lesson of the part before it, lead there. -#}
+          {% set prev = lessons[lesson - 2] if lesson > 1 else null %}
+          {% if prev and prev.part == current.part %}
           <a rel="prev" href="{{ prev.url }}"
             ><span class="lesson-nav-step">← Lesson {{ lesson - 1 }}</span
             ><span class="lesson-nav-title">{{ prev.title }}</span></a
           >
-          {% elif lesson == 1 %}{% set intro = collections.blockChordsIntro[0] %}
-          <a rel="prev" href="{{ intro.url }}"
-            ><span class="lesson-nav-step">← Intro</span
-            ><span class="lesson-nav-title">{{ intro.data.title }}</span></a
+          {% elif lesson %}
+          <a rel="prev" href="{{ current.part | partCover }}"
+            ><span class="lesson-nav-step">← Part {{ current.part }}</span
+            ><span class="lesson-nav-title">{{ parts[current.part - 1].title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</span></a
           >
           {% endif %}{% if lesson < lessons.length %}{% set next = lessons[lesson] %}
+          {% if next.part == current.part %}
           <a rel="next" href="{{ next.url }}"
             ><span class="lesson-nav-step">Lesson {{ lesson + 1 }} →</span
             ><span class="lesson-nav-title">{{ next.title }}</span></a
           >
+          {% else %}
+          <a rel="next" href="{{ next.part | partCover }}"
+            ><span class="lesson-nav-step">Part {{ next.part }} →</span
+            ><span class="lesson-nav-title">{{ parts[next.part - 1].title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</span></a
+          >
+          {% endif %}
           {% else %}{% set upcoming = parts[current.part] %}{% if upcoming %}
           <div class="lesson-nav-upcoming"
             ><span class="lesson-nav-step">Part {{ upcoming.number }} · Coming soon</span

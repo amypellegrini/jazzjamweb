@@ -70,3 +70,8 @@ export function passBeats(xml) {
   const { divisions, end } = walk(xml);
   return end / divisions;
 }
+
+/** Whether the score says it is played in even (straight) eighths instead of swung. */
+export function isStraight(xml) {
+  return /<swing>\s*<straight\s*\/>\s*<\/swing>/.test(xml);
+}

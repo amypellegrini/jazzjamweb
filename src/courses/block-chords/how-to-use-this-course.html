@@ -90,7 +90,7 @@ description: >-
           src="/assets/articles/block-chords/c6-positions.mp3"
         ></audio>
         <figcaption>
-          The C6 block in every position, ascending and descending.
+          The C6 block in every position (ascending and descending).
         </figcaption>
       </figure>
     </div>
@@ -126,6 +126,7 @@ description: >-
     <li><button type="button" data-try=".drills-assess, .drills-play">Say how it went</button></li>
   </ul>
   {% set exercise = exercises[0] %}
+  {% set drill = exercise | drillOf({ lessons: lessons, parts: parts, drills: drills }) %}
   {% include "block-chords/signin-alert.njk" %}
   {% include "block-chords/drills-box.njk" %}
   <h2>Notes</h2>

@@ -120,7 +120,7 @@ test.describe("Log in to save your progress", () => {
   });
 
   test("leaves the lesson notes as they were, and keeps the box out of the narration", async ({ page }) => {
-    // A lesson with notes and no Drills box.
+    // A lesson with notes of its own.
     await page.goto("/courses/block-chords/diminished-passing-tones/");
     const note = page.locator("article aside.note").first();
     await expect(note).toBeVisible();

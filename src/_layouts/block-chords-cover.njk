@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {# A part's cover: its number, title and summary on a page of their own. The lessons start
+       only from its Start button, at the part's first lesson. `current` opens the part in the
+       sidebar, where the part's own heading is the cover's station: it links here and is marked
+       current, and the track under it holds only the lessons. #}
+    {% set current = { part: coverPart.number } %}
+    {% set pageTitle = "Part " + coverPart.number + ": " + coverPart.title + " - Piano Block Chords - Jazz Jam Studio" %}
+    {% set description = coverPart.summary %}
+    {% include "block-chords/head.njk" %}
+    <style>
+{% include "block-chords/base.css" %}
+      .course-eyebrow {
+        margin: 0;
+        font:
+          600 0.8rem system-ui,
+          -apple-system,
+          sans-serif;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #6b7280;
+      }
+      .course-eyebrow a {
+        color: inherit;
+      }
+      /* The cover has the screen to itself: set a little way down it, with room around it. */
+      .part-cover {
+        margin: 4rem 0;
+      }
+      .part-cover-number {
+        margin: 3rem 0 0;
+        font:
+          700 1.1rem system-ui,
+          -apple-system,
+          sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #2563eb;
+      }
+      .part-cover h1 {
+        /* smaller on a phone, where a long first word would otherwise run past the screen */
+        font-size: clamp(1.9rem, 9vw, 2.75rem);
+        overflow-wrap: break-word;
+        line-height: 1.15;
+        margin: 0.5rem 0 1.5rem;
+      }
+      .part-cover-summary {
+        margin: 0 0 1.5rem;
+        font-size: 1.15rem;
+      }
+      .part-cover-start {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.8rem 2rem;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font:
+          600 1.05rem system-ui,
+          -apple-system,
+          sans-serif;
+        text-decoration: none;
+      }
+      .part-cover-start:hover,
+      .part-cover-start:focus-visible {
+        background: #1d4ed8;
+      }
+    </style>
+  </head>
+  <body>
+    {% include "block-chords/header.njk" %}
+    <div class="course-layout">
+{% include "block-chords/course-index.njk" %}
+    <main class="part-cover">
+      <p class="course-eyebrow"><a href="/courses/block-chords/">Piano Block Chords</a> · Overview</p>
+      <p class="part-cover-number">Part {{ coverPart.number }}</p>
+      <h1>{{ coverPart.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</h1>
+      <p class="part-cover-summary">{{ coverPart.summary | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</p>
+      {% for item in lessons %}{% if item.part == coverPart.number and not started %}{% set started = true %}
+      <a class="part-cover-start" href="{{ item.url }}">Start</a>
+      {% endif %}{% endfor %}
+    </main>
+    </div>
+    {% include "block-chords/footer.njk" %}
+  </body>
+</html>

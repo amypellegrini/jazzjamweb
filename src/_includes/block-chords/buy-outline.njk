@@ -1,0 +1,30 @@
+{# The course outline on the buy page (amypellegrini/jazzjamweb#174). Everything here comes
+   from src/courses/block-chords/block-chords.11tydata.json: the parts from `parts`, the same
+   list the syllabus, the landing page and the lesson pages read, and the intro sentence and
+   the list of what the course holds from `buyOutline`, beside it. A change to the outline is
+   made there once and never here. Do not type a part title, a number of parts, a number of
+   lessons or any other outline wording into this file (tests/block-chords-buy.spec.ts).
+   `{lessons}` in a `buyOutline.highlights` item stands for the number of published lessons,
+   counted here from `lessons`. #}
+{% set comingSoonParts = parts | selectattr("comingSoon") %}
+<h2 id="buy-course-outline">Course contents</h2>
+<p class="buy-intro" data-buy-outline-intro>{{ buyOutline.intro }}</p>
+<ol class="buy-parts" data-buy-parts>
+  {% for part in parts %}
+  <li>
+    <span class="buy-part-number">Part {{ part.number }}</span>
+    <span class="buy-part-title">{{ part.title }}</span>
+    {% if part.comingSoon %}<span class="buy-part-soon">Coming soon</span>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+<ul class="buy-highlights" data-buy-highlights>
+  {% for item in buyOutline.highlights %}
+  <li>{{ item | replace("{lessons}", lessons.length) }}</li>
+  {% endfor %}
+</ul>
+{% if comingSoonParts | length %}
+<p class="buy-small" data-buy-coming-soon-note>
+  The parts marked “Coming soon” are still being written.
+</p>
+{% endif %}

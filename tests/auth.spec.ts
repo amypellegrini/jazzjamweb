@@ -11,11 +11,12 @@ test.use({ baseURL: AUTH_ORIGIN });
 
 const PAGES = [
   "/",
-  "/articles/block-chords/",
   "/courses/block-chords/",
   "/courses/block-chords/building-block-chords/",
   "/privacy-policy/",
   "/terms-of-service/",
+  "/refund-policy/",
+  "/courses/block-chords/buy/",
   "/license/",
 ];
 
@@ -225,11 +226,11 @@ test.describe("Account flows", () => {
     const email = uniqueEmail("signout");
     await createPasswordAccount(page, email, "correct horse battery");
     await signInWithEmail(page, email, "correct horse battery");
-    await page.goto("/articles/block-chords/");
+    await page.goto("/courses/block-chords/building-block-chords/");
     await expectSignedIn(page, email);
 
     await accountNav(page).getByRole("button", { name: "Sign out" }).click();
-    await expect(page).toHaveURL(/\/articles\/block-chords\/$/);
+    await expect(page).toHaveURL(/\/courses\/block-chords\/building-block-chords\/$/);
     await expectSignedOut(page);
     await page.reload();
     await expectSignedOut(page);

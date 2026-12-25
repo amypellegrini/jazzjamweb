@@ -24,7 +24,11 @@ npm run build
 The site is served by a Cloudflare Worker (`wrangler.jsonc`): the Eleventy build as static
 assets, plus the account routes under `/auth/` in `worker/`. Accounts use Supabase; the
 one-time project, Google sign-in and Worker secret setup is in
-[docs/supabase-setup.md](docs/supabase-setup.md). Purchases use the RevenueCat Web SDK
+[docs/supabase-setup.md](docs/supabase-setup.md). The deploy applies new migrations in
+`supabase/migrations/` to production before the Worker deploys, and skips the Worker deploy if
+one fails; migrations must stay additive (see
+[Migrations reach production with the deploy](docs/supabase-setup.md#migrations-reach-production-with-the-deploy)).
+Purchases use the RevenueCat Web SDK
 with Paddle: how a purchase is tied to an account, the webhook, and the manual setup are
 in [docs/billing-setup.md](docs/billing-setup.md).
 
@@ -32,9 +36,18 @@ in [docs/billing-setup.md](docs/billing-setup.md).
 
 A lesson's Drills box (the exercise above it in every key, with a piano stem and a drums
 backing to play along with) is built from course data: `exercises` and `drills` in
-`src/courses/block-chords/block-chords.11tydata.json`. An exercise with a `drill` gets a box
-under its Exercise box. `drill.score` names the sheet music example to drill; the Render Assets
-workflow (`scripts/sheet-music/block-chords.py`) writes it in each of `drills.keys` to
+`src/courses/block-chords/block-chords.11tydata.json`. Every exercise gets a box
+under its Exercise box, worked out by `scripts/drills/drill-of.mjs`: the exercise's id names the
+sheet music example to drill, its part (`parts[].drill`) says what a key plays and which key the
+box opens on, and its lesson gives the title. An exercise's own `drill` overrides any of these.
+
+A key button is the root of the chord it plays: D gives Dm7 in Part 2, G gives G7 in Part 3. For a
+2 5 1 it is the major key it resolves to: C gives Dm7 G7 C6. The published files and a student's
+stored progress use the same twelve names (`drills.keys`); only the name shown can differ, where
+the chord is written with sharps (the D♭ and G♭ buttons read C♯ and F♯ on the minor 7th).
+
+The Render Assets
+workflow (`scripts/sheet-music/block-chords.py`) writes each drill in each of `drills.keys` to
 `src/assets/courses/block-chords/drills/<score>/`: `<key>.musicxml`, the `<key>.svg` MuseScore
 engraves from that very file, and `<key>.cursor.json` (where each block sits on the SVG). All
 three are generated; adding a drill is a data change and a re-render.
@@ -52,8 +65,9 @@ construction (a unit test checks the onset count of every published key against 
 `src/assets/js/drills/render-api.mjs` is the only code that knows its contract. Built without
 that variable, as local, test and preview builds are, the box plays a stand-in instead
 (`src/assets/js/drills/standin.mjs`: it reads the same published MusicXML and plays a tone and a
-click on the contract's timing) and says so on the page. No deploy sets the variable yet, so the
-live site plays the stand-in until it does.
+click on the contract's timing, swung 2:1 as the endpoint swings) and says so on the page. The
+Deploy workflow passes it from the repository variable of the same name, so the live site plays
+the endpoint's audio.
 
 ## Tests
 

@@ -40,7 +40,10 @@ Verify suspected findings against surrounding code and prior behavior. For each 
 give severity, a tight file/line reference, the triggering condition, consequence and
 why this change causes it. Separate pre-existing issues. Avoid speculative findings.
 
-Read CI status and failing-run links, but do not rerun jobs or wait indefinitely. Green
+Read CI status and failing-run links, but do not rerun jobs or wait for pending runs.
+CI is part of this review: a failing check on the reviewed head is a blocking finding
+(cite the failing run), so the verdict is request-changes. A pending check does not
+change the verdict; report `CI: pending` and the caller's handoff waits for green. Green
 CI is not proof of correctness. This is static review: do not install dependencies,
 execute repository scripts, or modify files. Record verification limits for QA.
 
@@ -63,7 +66,8 @@ Use request-changes for supported blockers, comment for unresolved review questi
 and unreviewed when essential evidence or the target could not be inspected. Approve
 means the review completed without blockers or unresolved questions; it is a
 recommendation, never a formal approval on the user's behalf. Say explicitly when no
-actionable findings were found. Recheck the PR head; a changed head makes this review
+actionable findings were found. Recheck the PR head; a changed head (other than through `Main sync` records, see
+`docs/workflow-lifecycle.md`) makes this review
 stale and ineligible for a passing board handoff.
 
 Do not post comments, approve PRs, merge, commit, push, or change board status. The

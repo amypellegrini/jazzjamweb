@@ -17,7 +17,7 @@
   endpoint: drillsRender.endpoint
 } -%}
 {%- set firstChord = drill.chord | replace("{key}", drill.names[drill.home]) -%}
-<section class="drills" data-state="idle" aria-labelledby="drills-title-{{ exercise.number }}">
+<section class="drills" id="drill-{{ drill.score }}" data-state="idle" aria-labelledby="drills-title-{{ exercise.number }}">
   <script type="application/json" class="drills-config">{{ drillsConfig | dump | safe }}</script>
   <div class="drills-head">
     <span class="drills-label">Drills</span>
@@ -25,18 +25,9 @@
   </div>
   <div class="drills-group-label" id="drills-keys-{{ exercise.number }}">Key</div>
   <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ exercise.number }}">
-    {%- for key in drills.keys %}
-    {%- set name = drill.names[key] %}
-    <button type="button" data-key="{{ key }}" aria-pressed="{{ 'true' if key == drill.home else 'false' }}" aria-label="{{ drill.chord | replace('{key}', name) }}, not started"><span class="drills-key-name">{{ name }}</span><span class="drills-key-tempo" aria-hidden="true">–</span></button>
-    {%- endfor %}
+{% include "block-chords/drills-keys.njk" %}
   </div>
-  {#- What a key's colour says: its latest self-assessment, or none yet. -#}
-  <ul class="drills-legend" aria-label="Key status">
-    <li><span class="drills-swatch" data-status="done" aria-hidden="true"></span>Done</li>
-    <li><span class="drills-swatch" data-status="progress" aria-hidden="true"></span>In progress</li>
-    <li><span class="drills-swatch" data-status="attempted" aria-hidden="true"></span>Attempted</li>
-    <li><span class="drills-swatch" aria-hidden="true"></span>Not started</li>
-  </ul>
+{% include "block-chords/drills-legend.njk" %}
   <div class="drills-panel">
     <div class="drills-panel-head">
       <div class="drills-chord">{{ firstChord }}</div>

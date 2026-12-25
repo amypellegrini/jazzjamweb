@@ -10,8 +10,7 @@
 const API = "/api/lesson-reads";
 // The lessons read but not yet known to be stored: the record may still be on its way when the next
 // page asks what has been read, or may have failed. Each keeps the key the API gives the student who
-// read it, and is only ever sent again, by any page of this tab, as that student's. One left before
-// the page knew who that was keeps the time instead (see isTheirs).
+// read it, and is only ever sent again, by any page of this tab, as that student's.
 const WAITING = "jazzjam:block-chords:waiting";
 
 const stations = [...document.querySelectorAll(".track-station")];
@@ -21,7 +20,15 @@ const button = document.querySelector("a.course-start");
 const original = button && { href: button.getAttribute("href"), label: button.textContent };
 
 let read = new Set();
-let student; // the signed-in student's key, null when nobody is signed in, undefined while not known
+let student = null; // whose progress the page shows: a student's key, or null while there is none
+let keyless = null; // that student, when their session has no key for the page to read (see reader)
+
+// The key of the student signed in right now, or null. The Worker keeps it in a cookie beside the
+// session's own (worker/auth.mjs), so it is known before any answer, and follows a sign-in or
+// sign-out in another tab. A session from before it did so has none until it is renewed, within the
+// hour: then it is whoever the last answer named.
+const key = () => document.cookie.match(/(?:^|; )jj_student=([0-9a-f]+)/)?.[1] ?? null;
+const reader = () => key() ?? keyless;
 
 function render() {
   for (const station of stations) {
@@ -48,8 +55,7 @@ function render() {
   button.textContent = going ? "Continue where you left off" : original.label;
 }
 
-// Who is signed in, for how long, and what they have read; a null student when nobody is; null when it
-// cannot be known.
+// Who is signed in and what they have read; a null student when nobody is; null when it cannot be known.
 async function fetchRead() {
   try {
     const response = await fetch(API, { headers: { accept: "application/json" } });
@@ -98,22 +104,13 @@ function setWaiting(list) {
 }
 
 const forget = (lessonId) => setWaiting(waiting().filter((entry) => entry.lessonId !== lessonId));
-const wait = (lessonId) =>
-  setWaiting([...waiting().filter((entry) => entry.lessonId !== lessonId), { lessonId, student, leftAt: Date.now() }]);
+const wait = (lessonId, owner) =>
+  setWaiting([...waiting().filter((entry) => entry.lessonId !== lessonId), { lessonId, student: owner }]);
 
-// Whether a waiting lesson was read by the student in this answer. With no key kept, it was if they
-// had already signed in when it was left: a browser holds one session, so anyone else's would have
-// had to replace it since, with a later sign-in. Durations are compared, never the two clocks.
-function isTheirs(entry, answer) {
-  if (entry.student) return entry.student === answer.student;
-  const since = Date.now() - entry.leftAt;
-  return Boolean(answer.student) && since >= 0 && since < answer.signedInFor;
-}
-
-// Records a lesson the signed-in student has read, and keeps it waiting until it is settled.
-async function store(lessonId) {
-  const owner = student;
-  wait(lessonId);
+// Records a lesson its owner has read, and keeps it waiting until it is settled. That takes an answer
+// on what they have read: until then it stays, for that answer may be from before it was stored.
+async function store(lessonId, owner) {
+  wait(lessonId, owner);
   const outcome = await record(lessonId, owner);
   if (outcome === "failed" || student !== owner) return;
   forget(lessonId);
@@ -132,29 +129,28 @@ async function refresh() {
   // Not known: what the page shows stays, be it as served or as last known.
   if (!answer) return;
   student = answer.student;
+  keyless = key() ? null : student;
   read = new Set(answer.lessons);
   // What is stored need not wait, and nobody else's is kept: not signed out, nor for the next student.
-  setWaiting(waiting().filter((entry) => isTheirs(entry, answer) && !read.has(entry.lessonId)));
+  setWaiting(waiting().filter((entry) => entry.student === student && !read.has(entry.lessonId)));
   render();
   // The records may be slow: each lesson shows once it is stored.
-  for (const entry of waiting()) store(entry.lessonId);
+  for (const entry of waiting()) store(entry.lessonId, student);
   if (!student || !opened || read.has(opened)) return;
   const owner = student;
   const outcome = await opening;
   if (student !== owner) return;
   if (outcome === "stored") show(opened);
-  else if (outcome === "failed") wait(opened);
+  else if (outcome === "failed") wait(opened, owner);
 }
 
 if (here) {
-  const moveOn = async () => {
-    const lessonId = idOf(here);
-    if (student) return store(lessonId);
-    // Without a known student the Worker decides whose it is. Where nobody was signed in, they may
-    // have signed in from another tab since: it is sent once only. Where the page has not heard yet,
-    // it also waits, for the next answer to tell whether it is that student's.
-    if (student === undefined) wait(lessonId);
-    if ((await record(lessonId)) === "refused") forget(lessonId);
+  const moveOn = () => {
+    const owner = reader();
+    // With nobody known to be signed in the Worker decides. It is then sent once only, as there is
+    // nobody to keep it for.
+    if (owner) store(idOf(here), owner);
+    else record(idOf(here));
   };
   const next = document.querySelector('.lesson-nav a[rel="next"]');
   next?.addEventListener("click", moveOn);

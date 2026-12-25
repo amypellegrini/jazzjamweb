@@ -344,6 +344,93 @@ test.describe("Recording never gets in the way", () => {
   }
 });
 
+// The student clicks before the page has heard who is signed in, on the first page of the tab.
+test.describe("Moving on before the first answer on what has been read", () => {
+  // Opens the first lesson with its answer held back for good, and clicks next. The record that
+  // sends is given to `onRecord`; later requests go through, unless `then` handles them.
+  async function moveOnAtOnce(
+    page: Page,
+    onRecord: (route: Route) => unknown,
+    then: (route: Route) => unknown = (route) => route.continue(),
+  ) {
+    let reads = 0;
+    let records = 0;
+    await page.route(`**${API}`, (route) => {
+      if (isRecord(route.request())) return ++records === 1 ? onRecord(route) : then(route);
+      return ++reads === 1 ? undefined : then(route);
+    });
+    const asked = page.waitForRequest(isRead);
+    await page.goto(`${AUTH_ORIGIN}${lessons[0].url}`);
+    await asked;
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+  }
+  const waitingInTab = (page: Page) => page.evaluate(() => JSON.stringify({ ...sessionStorage, ...localStorage }));
+
+  const troubles: [string, (route: Route) => unknown][] = [
+    ["is slow", () => undefined],
+    ["fails once", unavailable],
+  ];
+  for (const [trouble, onRecord] of troubles) {
+    test(`the lesson just left shows as read, and is stored, when its record ${trouble}`, async ({ page, context }) => {
+      await signIn(context);
+      await moveOnAtOnce(page, onRecord);
+      await expect(station(page, 0)).toHaveClass(/is-completed/);
+      await expect(readStations(page)).toHaveCount(1);
+      expect(await stored(context)).toEqual([idOf(0)]);
+    });
+  }
+
+  test("lessons left during an outage, before anyone could be known, are stored once it is over", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await moveOnAtOnce(page, unavailable, unavailable);
+    await page.waitForLoadState("networkidle");
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[2].url}`);
+    await page.waitForLoadState("networkidle");
+    expect(await stored(context)).toEqual([]);
+
+    await page.unroute(`**${API}`);
+    await open(page, BASE);
+    await expect(readStations(page)).toHaveCount(2);
+    expect((await stored(context)).sort()).toEqual([idOf(0), idOf(1)].sort());
+  });
+
+  test("the lesson is not credited to the next student to sign in", async ({ page, context }) => {
+    await signIn(context);
+    await moveOnAtOnce(page, unavailable, unavailable);
+    await page.waitForLoadState("networkidle");
+    expect(await waitingInTab(page)).toContain(idOf(0));
+    await page.goto(`${AUTH_ORIGIN}/`);
+    await page.unroute(`**${API}`);
+
+    await context.clearCookies();
+    await signIn(context);
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+    expect(await waitingInTab(page)).not.toContain(idOf(0));
+  });
+
+  test("a signed-out visitor leaves nothing behind", async ({ page, context }) => {
+    const answered = page.waitForResponse((r) => isRead(r.request()));
+    await moveOnAtOnce(page, (route) => route.continue());
+    expect((await answered).status()).toBe(401);
+    await page.waitForLoadState("networkidle");
+    expect(await waitingInTab(page)).not.toContain("block-chords");
+
+    await signIn(context);
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+});
+
 test.describe("Continue where you left off", () => {
   test("opens the first lesson not yet read, even with later ones read", async ({ page, context }) => {
     await signIn(context);

@@ -10,7 +10,8 @@
 const API = "/api/lesson-reads";
 // The lessons read but not yet known to be stored: the record may still be on its way when the next
 // page asks what has been read, or may have failed. Each keeps the key the API gives the student who
-// read it, and is only ever sent again, by any page of this tab, as that student's.
+// read it, and is only ever sent again, by any page of this tab, as that student's. One left before
+// the page knew who that was keeps the time instead (see isTheirs).
 const WAITING = "jazzjam:block-chords:waiting";
 
 const stations = [...document.querySelectorAll(".track-station")];
@@ -20,7 +21,7 @@ const button = document.querySelector("a.course-start");
 const original = button && { href: button.getAttribute("href"), label: button.textContent };
 
 let read = new Set();
-let student = null; // the signed-in student's key, or null when nobody is or it cannot be known
+let student; // the signed-in student's key, null when nobody is signed in, undefined while not known
 
 function render() {
   for (const station of stations) {
@@ -47,7 +48,8 @@ function render() {
   button.textContent = going ? "Continue where you left off" : original.label;
 }
 
-// Who is signed in and what they have read; a null student when nobody is; null when it cannot be known.
+// Who is signed in, for how long, and what they have read; a null student when nobody is; null when it
+// cannot be known.
 async function fetchRead() {
   try {
     const response = await fetch(API, { headers: { accept: "application/json" } });
@@ -96,7 +98,17 @@ function setWaiting(list) {
 }
 
 const forget = (lessonId) => setWaiting(waiting().filter((entry) => entry.lessonId !== lessonId));
-const wait = (lessonId) => setWaiting([...waiting().filter((entry) => entry.lessonId !== lessonId), { lessonId, student }]);
+const wait = (lessonId) =>
+  setWaiting([...waiting().filter((entry) => entry.lessonId !== lessonId), { lessonId, student, leftAt: Date.now() }]);
+
+// Whether a waiting lesson was read by the student in this answer. With no key kept, it was if they
+// had already signed in when it was left: a browser holds one session, so anyone else's would have
+// had to replace it since, with a later sign-in. Durations are compared, never the two clocks.
+function isTheirs(entry, answer) {
+  if (entry.student) return entry.student === answer.student;
+  const since = Date.now() - entry.leftAt;
+  return Boolean(answer.student) && since >= 0 && since < answer.signedInFor;
+}
 
 // Records a lesson the signed-in student has read, and keeps it waiting until it is settled.
 async function store(lessonId) {
@@ -122,7 +134,7 @@ async function refresh() {
   student = answer.student;
   read = new Set(answer.lessons);
   // What is stored need not wait, and nobody else's is kept: not signed out, nor for the next student.
-  setWaiting(waiting().filter((entry) => entry.student === student && !read.has(entry.lessonId)));
+  setWaiting(waiting().filter((entry) => isTheirs(entry, answer) && !read.has(entry.lessonId)));
   render();
   // The records may be slow: each lesson shows once it is stored.
   for (const entry of waiting()) store(entry.lessonId);
@@ -135,11 +147,14 @@ async function refresh() {
 }
 
 if (here) {
-  const moveOn = () => {
-    // Without a known student the Worker decides: they may have signed in from another tab since.
-    // It is then sent once only, as there is nobody to keep it for.
-    if (student) store(idOf(here));
-    else record(idOf(here));
+  const moveOn = async () => {
+    const lessonId = idOf(here);
+    if (student) return store(lessonId);
+    // Without a known student the Worker decides whose it is. Where nobody was signed in, they may
+    // have signed in from another tab since: it is sent once only. Where the page has not heard yet,
+    // it also waits, for the next answer to tell whether it is that student's.
+    if (student === undefined) wait(lessonId);
+    if ((await record(lessonId)) === "refused") forget(lessonId);
   };
   const next = document.querySelector('.lesson-nav a[rel="next"]');
   next?.addEventListener("click", moveOn);

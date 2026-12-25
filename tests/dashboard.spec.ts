@@ -166,7 +166,7 @@ test.describe("Practice Grid", () => {
     }
   });
 
-  test("every drill name leads to its own drill in the course", async ({ page, context, request }) => {
+  test("every drill name leads to its own drill in the course", async ({ page, context }) => {
     await seedSession(context);
     await page.goto("/dashboard/");
     await expect(notStarted(page).getByRole("link")).toHaveCount(TOTAL);
@@ -178,7 +178,8 @@ test.describe("Practice Grid", () => {
       const lesson = course.lessons.find((l: { slug: string }) => l.slug === course.exercises[i].lesson);
       const [url, id] = href.split("#");
       expect(url).toBe(lesson.url);
-      const html = await (await request.get(url)).text();
+      // As the signed-in student: a lesson may be served in full only to them.
+      const html = await page.evaluate(async (url) => (await fetch(url)).text(), url);
       expect(html, href).toContain(`<section class="drills" id="${id}"`);
       expect(plain(html.match(/class="drills-title"[^>]*>([^<]*)</)![1])).toBe(plain(name));
     }
@@ -246,7 +247,7 @@ test.describe("Practice Grid", () => {
 
     await signIn(page).click();
     // The sign-in page's script has put the way back into its form.
-    await expect(page.locator('form input[name="next"]').first()).toHaveValue("/dashboard/");
+    await expect(page.locator('main form input[name="next"]')).toHaveValue("/dashboard/");
     await page.getByLabel("Email").fill(email);
     await page.getByLabel("Password").fill("correct horse battery");
     await page.getByRole("button", { name: "Sign in" }).click();

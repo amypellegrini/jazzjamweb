@@ -18,23 +18,23 @@ const MESSAGES = {
 };
 
 const box = document.querySelector("[data-payment-status]");
-let finished = false;
+// The message on the page, by its name in MESSAGES.
+let shown = null;
 
 function show(name) {
+  shown = name;
   box.textContent = MESSAGES[name];
   box.dataset.kind = name === "failed" ? "error" : "notice";
 }
 
 function onPaddleEvent({ name }) {
   // Closing the checkout after paying is not giving up on it.
-  if (finished) return;
+  if (shown === "completed") return;
   if (name === "checkout.loaded") show("open");
-  else if (name === "checkout.closed") show("closed");
+  // Nor is closing the box Paddle shows its error in: the error is still the news.
+  else if (name === "checkout.closed" && shown !== "failed") show("closed");
   else if (name === "checkout.error") show("failed");
-  else if (name === "checkout.completed") {
-    finished = true;
-    show("completed");
-  }
+  else if (name === "checkout.completed") show("completed");
 }
 
 async function config() {

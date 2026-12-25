@@ -83,6 +83,22 @@ test.describe("Payment page", () => {
     await expect(support(page)).toHaveAttribute("href", "mailto:support@jazzjam.app");
   });
 
+  test("closing Paddle's error box leaves the error on the page, until the checkout works", async ({ page }) => {
+    await page.goto(LINK);
+    await expect.poll(() => calls(page)).toHaveLength(2);
+    await emit(page, "checkout.error");
+    await emit(page, "checkout.closed");
+    await expect(status(page)).toContainText("couldn't open");
+    await expect(status(page)).toHaveAttribute("data-kind", "error");
+    // A checkout that opens after all is an ordinary one again, closing it included.
+    await emit(page, "checkout.loaded");
+    await emit(page, "checkout.closed");
+    await expect(status(page)).toContainText("closed before it was finished");
+    await emit(page, "checkout.error");
+    await emit(page, "checkout.completed");
+    await expect(status(page)).toContainText("all done");
+  });
+
   test("opened without a transaction, it explains itself and never loads Paddle.js", async ({ page }) => {
     for (const path of [PAGE, `${PAGE}?_ptxn=`]) {
       await page.goto(path);

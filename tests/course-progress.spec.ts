@@ -25,8 +25,25 @@ const START = "Start the course";
 let counter = 0;
 const uniqueEmail = () => `course-progress-${Date.now()}-${process.pid}-${++counter}@example.com`;
 
-// Signs the browser in the way a finished sign-in leaves it: the Worker's two cookies.
+// Signs the browser in through the Worker, with whatever cookies it sets.
 async function signIn(context: BrowserContext, email = uniqueEmail()) {
+  // Makes the account, with the fake's own password, if there is none yet.
+  await context.request.post(`${FAKE}/__control/sessions`, { data: { email } });
+  const response = await context.request.post(`${AUTH_ORIGIN}/auth/sign-in`, {
+    form: { email, password: "password" },
+    maxRedirects: 0,
+  });
+  const lines = response.headersArray().filter(({ name }) => name.toLowerCase() === "set-cookie");
+  await context.addCookies(
+    lines.map(({ value: line }) => {
+      const [, name, value] = line.match(/^([^=]+)=([^;]*)/)!;
+      return { name, value, url: AUTH_ORIGIN, httpOnly: /; HttpOnly/i.test(line), secure: true, sameSite: "Lax" as const };
+    }),
+  );
+}
+
+// A session from before the Worker gave the page the student's key: its two session cookies alone.
+async function signInWithoutKey(context: BrowserContext, email = uniqueEmail()) {
   const response = await context.request.post(`${FAKE}/__control/sessions`, { data: { email } });
   const session = await response.json();
   await context.addCookies([
@@ -202,6 +219,60 @@ test.describe("Whose lesson it is", () => {
     await next(page).click();
     await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
     await expect.poll(() => stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("a lesson left after someone else signed in from another tab is theirs", async ({ page, context }) => {
+    const first = uniqueEmail();
+    await signIn(context, first);
+    await open(page, lessons[0].url);
+    await handOver(context);
+    await page.route(`**${API}`, unavailable);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await page.waitForLoadState("networkidle");
+    await page.unroute(`**${API}`);
+
+    await open(page, BASE);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(0)]);
+
+    await context.clearCookies();
+    await signIn(context, first);
+    expect(await stored(context)).toEqual([]);
+  });
+
+  test("a session with no key for the page still records, and keeps what it can", async ({ page, context }) => {
+    await signInWithoutKey(context);
+    let records = 0;
+    await page.route(`**${API}`, (route) =>
+      isRecord(route.request()) && ++records === 1 ? unavailable(route) : route.continue(),
+    );
+    await open(page, lessons[0].url);
+    await page.waitForLoadState("networkidle");
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    await open(page, lessons[last].url);
+    await expect(station(page, last)).toHaveClass(/is-completed/);
+    expect((await stored(context)).sort()).toEqual([idOf(0), idOf(last)].sort());
+  });
+
+  test("a session with no key is still known after Back restores the page twice", async ({ page, context }) => {
+    await signInWithoutKey(context);
+    await open(page, lessons[0].url);
+    for (let i = 0; i < 2; i++) {
+      const answered = page.waitForResponse((r) => isRead(r.request()));
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await (await answered).finished();
+      await page.waitForTimeout(200); // time for the page to act on it
+    }
+    let records = 0;
+    await page.route(`**${API}`, (route) =>
+      isRecord(route.request()) && ++records === 1 ? unavailable(route) : route.continue(),
+    );
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
   });
 
   test("a lesson left after signing out in another tab is not recorded, then or later", async ({ page, context }) => {
@@ -414,6 +485,83 @@ test.describe("Moving on before the first answer on what has been read", () => {
     await expect(readStations(page)).toHaveCount(0);
     expect(await stored(context)).toEqual([]);
     expect(await waitingInTab(page)).not.toContain(idOf(0));
+  });
+
+  test("the lesson is not credited to the next student, even with the computer's clock set back", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await moveOnAtOnce(page, unavailable, unavailable);
+    const left = await page.evaluate(() => Date.now());
+    await page.waitForLoadState("networkidle");
+    await page.goto(`${AUTH_ORIGIN}/`);
+    await page.unroute(`**${API}`);
+
+    await context.clearCookies();
+    await signIn(context);
+    await page.waitForTimeout(500);
+    await page.clock.setFixedTime(left + 1); // as if no time had gone by since the lesson was left
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+
+  test("a lesson left just after signing in is stored, however slow the next answer", async ({ page, context }) => {
+    await signIn(context);
+    await moveOnAtOnce(page, unavailable, async (route) => {
+      if (isRecord(route.request())) return route.continue();
+      const response = await route.fetch();
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      await route.fulfill({ response });
+    });
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("leaving a lesson again does not lose the one already waiting, even after signing in again", async ({
+    page,
+    context,
+  }) => {
+    const email = uniqueEmail();
+    await signIn(context, email);
+    await open(page, lessons[0].url);
+    await page.route(`**${API}`, unavailable);
+    for (const again of [false, true]) {
+      if (again) await page.goto(`${AUTH_ORIGIN}${lessons[0].url}`);
+      await next(page).click();
+      await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+      await page.waitForLoadState("networkidle");
+    }
+    await page.goto(`${AUTH_ORIGIN}/`);
+    await context.clearCookies();
+    await signIn(context, email);
+    await page.unroute(`**${API}`);
+
+    await open(page, BASE);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
+  // Playwright's browser keeps no page for Back, so the event that brings one back is sent by hand.
+  test("a lesson the browser kept from before signing in is stored when left at once", async ({ page, context }) => {
+    await open(page, lessons[0].url);
+    await page.waitForLoadState("networkidle");
+    await signIn(context);
+    let records = 0;
+    let reads = 0;
+    await page.route(`**${API}`, (route) => {
+      if (isRecord(route.request())) return ++records === 1 ? unavailable(route) : route.continue();
+      return ++reads === 1 ? undefined : route.continue();
+    });
+    const asked = page.waitForRequest(isRead);
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    await asked;
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(0)]);
   });
 
   test("a signed-out visitor leaves nothing behind", async ({ page, context }) => {

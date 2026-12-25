@@ -45,7 +45,7 @@ test.describe("Payment page", () => {
     await page.goto(LINK);
     await expect.poll(() => calls(page)).toEqual([
       ["environment", "sandbox"],
-      ["initialize", "test_PlaywrightSandboxToken"],
+      ["initialize", "test_PlaywrightSandboxToken00001"],
     ]);
     await expect(page).toHaveURL(`${AUTH_ORIGIN}${LINK}`);
     expect(paddleRequests).toEqual([PADDLE_JS]);
@@ -53,10 +53,10 @@ test.describe("Payment page", () => {
 
   test("in production Paddle.js is left on its live default", async ({ page }) => {
     await page.route("**/billing/payment-config", (route) =>
-      route.fulfill({ json: { token: "live_Playwright", environment: "production" } }),
+      route.fulfill({ json: { token: "live_PlaywrightLiveToken00000001", environment: "production" } }),
     );
     await page.goto(LINK);
-    await expect.poll(() => calls(page)).toEqual([["initialize", "live_Playwright"]]);
+    await expect.poll(() => calls(page)).toEqual([["initialize", "live_PlaywrightLiveToken00000001"]]);
   });
 
   test("the page follows the checkout: open, closed, finished", async ({ page }) => {

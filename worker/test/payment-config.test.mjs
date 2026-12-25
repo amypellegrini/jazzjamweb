@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { setup } from "./helpers.mjs";
 
-// Shaped like Paddle's client-side tokens (test_ in sandbox, live_ in live), made up.
+// Shaped like Paddle's client-side tokens (test_ in sandbox, live_ in live, then 27 letters
+// and digits), made up.
 const LIVE_TOKEN = "live_FAKEliveTokenNotReal0000001";
 const SANDBOX_TOKEN = "test_FAKEtestTokenNotReal0000002";
 
@@ -69,6 +70,24 @@ for (const [BILLING_ENVIRONMENT, setting, other] of [
       assert.equal(errors.length, 1, value);
       assert.ok(errors[0].includes(setting), errors[0]);
       assert.equal(errors[0].includes(value.slice(-12)), false, errors[0]);
+    }
+  });
+}
+
+// A token cut short in a paste would only fail later, in front of a visitor.
+for (const [BILLING_ENVIRONMENT, setting, token] of [
+  ["production", "PADDLE_CLIENT_TOKEN_LIVE", LIVE_TOKEN],
+  ["sandbox", "PADDLE_CLIENT_TOKEN_SANDBOX", SANDBOX_TOKEN],
+]) {
+  test(`${BILLING_ENVIRONMENT} refuses a token in ${setting} that is not exactly as long as Paddle's, and never repeats it`, async () => {
+    for (const value of [token.slice(0, 9), token.slice(0, -1), `${token}0`, `${token}\n`, `${token.slice(0, -1)}-`]) {
+      const { config, errors } = context({ BILLING_ENVIRONMENT, [setting]: value });
+      const response = await config();
+      assert.equal(response.status, 503, value);
+      assert.deepEqual(await response.json(), { error: "misconfigured" });
+      assert.equal(errors.length, 1, value);
+      assert.ok(errors[0].includes(setting), errors[0]);
+      assert.equal(errors[0].includes(value.trim()), false, errors[0]);
     }
   });
 }

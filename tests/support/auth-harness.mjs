@@ -27,7 +27,7 @@ const env = {
   BILLING_ENVIRONMENT: "sandbox",
   REVENUECAT_API_KEY_SANDBOX: "pdl_PlaywrightSandboxKey",
   // Likewise made up, for the payment page (tests/payment-page.spec.ts).
-  PADDLE_CLIENT_TOKEN_SANDBOX: "test_PlaywrightSandboxToken",
+  PADDLE_CLIENT_TOKEN_SANDBOX: "test_PlaywrightSandboxToken00001",
   ASSETS: {
     fetch: async (request) => {
       const { pathname, search } = new URL(request.url);

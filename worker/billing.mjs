@@ -54,9 +54,11 @@ export function revenueCatKey(env) {
 
 // Paddle's client-side tokens, for Paddle.js. They are public, and unlike the keys above
 // they say which environment they belong to, so each setting takes only its own kind.
-// Paddle API keys, RevenueCat keys and the other environment's token all fail the match.
+// Paddle API keys, RevenueCat keys, the other environment's token and one cut short in a
+// paste all fail the match, which is the format Paddle documents:
+// https://developer.paddle.com/paddlejs/client-side-tokens
 const TOKEN_SETTING = { production: "PADDLE_CLIENT_TOKEN_LIVE", sandbox: "PADDLE_CLIENT_TOKEN_SANDBOX" };
-const CLIENT_TOKEN = { production: /^live_[a-zA-Z0-9]+$/, sandbox: /^test_[a-zA-Z0-9]+$/ };
+const CLIENT_TOKEN = { production: /^live_[a-zA-Z0-9]{27}$/, sandbox: /^test_[a-zA-Z0-9]{27}$/ };
 
 // { token } for the environment's own token, or { error }, as revenueCatKey does.
 export function paddleClientToken(env) {

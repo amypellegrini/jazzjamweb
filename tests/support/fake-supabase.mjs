@@ -1,5 +1,6 @@
 // An in-memory stand-in for the slice of the Supabase Auth (GoTrue) HTTP API the
-// Worker calls, and of the Data (PostgREST) API for public.practice_sessions. CI can't reach a real Supabase project, so both the Worker's unit
+// Worker calls, and of the Data (PostgREST) API for public.practice_sessions and
+// public.lesson_reads. CI can't reach a real Supabase project, so both the Worker's unit
 // tests (worker/test/) and the Playwright auth harness (tests/support/auth-harness.mjs)
 // run against this. It mirrors the request and response shapes of the real API
 // closely enough to pin them, not its every rule. The table's own rules (row-level
@@ -8,7 +9,7 @@
 //
 // Test-only controls live beside the API under /__control:
 //   GET  /__control/outbox?email=…        the latest email "sent" to that address
-//   POST /__control/expire-access-tokens  every issued access token stops working
+//   POST /__control/expire-access-tokens {email}  that user's access tokens stop working
 //   POST /__control/sessions {email}      a session for a (new or existing) user
 //   POST /__control/users {email,password} a confirmed email-and-password account
 const encoder = new TextEncoder();
@@ -32,6 +33,7 @@ export function createFakeSupabase({
   basePath = "",
   confirmEmail = false,
   googleEmail = "google.student@example.com",
+  missingTables = [], // tables the database does not have yet, as before a migration
 } = {}) {
   const users = new Map(); // email -> { id, email, password, confirmed }
   const accessTokens = new Map(); // token -> email
@@ -42,6 +44,7 @@ export function createFakeSupabase({
   const calls = [];
   const practiceSessions = []; // rows of public.practice_sessions
   let practiceSessionId = 0;
+  const lessonReads = []; // rows of public.lesson_reads
   let counter = 0;
   const next = (prefix) => `${prefix}-${++counter}-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -218,6 +221,27 @@ export function createFakeSupabase({
       return json(practiceSessions.filter((row) => row.user_id === id));
     },
 
+    "POST /rest/v1/lesson_reads": async (request) => {
+      const email = accessTokens.get(bearer(request));
+      if (!email) return json({ code: "PGRST301", message: "JWT expired" }, 401);
+      const { lesson_id } = await body(request);
+      const user_id = users.get(email).id;
+      if (lessonReads.some((row) => row.user_id === user_id && row.lesson_id === lesson_id)) {
+        return request.headers.get("prefer")?.includes("resolution=ignore-duplicates")
+          ? new Response(null, { status: 201 })
+          : json({ code: "23505", message: "duplicate key value violates unique constraint" }, 409);
+      }
+      lessonReads.push({ user_id, lesson_id, read_at: new Date().toISOString() });
+      return new Response(null, { status: 201 });
+    },
+
+    "GET /rest/v1/lesson_reads": async (request) => {
+      const email = accessTokens.get(bearer(request));
+      if (!email) return json({ code: "PGRST301", message: "JWT expired" }, 401);
+      const id = users.get(email).id;
+      return json(lessonReads.filter((row) => row.user_id === id).map(({ lesson_id }) => ({ lesson_id })));
+    },
+
     "GET /__control/outbox": async (_request, url) => {
       const message = latestEmail(url.searchParams.get("email"));
       return message ? json(message) : json({ error: "no email sent" }, 404);
@@ -235,8 +259,10 @@ export function createFakeSupabase({
       return new Response(null, { status: 204 });
     },
 
-    "POST /__control/expire-access-tokens": async () => {
-      accessTokens.clear();
+    // One user's only: the Playwright tests share this fake, and run at the same time.
+    "POST /__control/expire-access-tokens": async (request) => {
+      const { email } = await body(request);
+      for (const [token, owner] of accessTokens) if (owner === email) accessTokens.delete(token);
       return new Response(null, { status: 204 });
     },
   };
@@ -255,6 +281,9 @@ export function createFakeSupabase({
     const needsKey = (path.startsWith("/auth/v1/") && path !== "/auth/v1/authorize") || path.startsWith("/rest/v1/");
     if (needsKey && request.headers.get("apikey") !== FAKE_ANON_KEY) {
       return json({ message: "No API key found in request" }, 401);
+    }
+    if (missingTables.some((table) => path === `/rest/v1/${table}`)) {
+      return json({ code: "PGRST205", message: "Could not find the table in the schema cache" }, 404);
     }
     return route(request, url);
   }

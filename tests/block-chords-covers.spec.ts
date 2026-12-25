@@ -106,7 +106,7 @@ test.describe("Block chords course chapter covers", () => {
           .evaluate((el) => getComputedStyle(el, "::before").boxShadow);
         expect(halo).not.toBe("none");
         await expect(cover.locator(".course-eyebrow")).toContainText("Overview");
-        // A cover is not a lesson: the lessons' stops are unchanged and nothing else is a toggle.
+        // A cover is not a lesson: the lessons' stops are unchanged and nothing else is a stop.
         await expect(item.locator(".track-stop")).toHaveCount(lessonsOf(part.number).length);
         await expect(item.locator(".track-station a")).toHaveText(
           lessonsOf(part.number).map((l) => l.title),

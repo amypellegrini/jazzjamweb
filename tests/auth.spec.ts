@@ -215,7 +215,7 @@ test.describe("Account flows", () => {
 
     // Coming back after the hour an access token lasts: the refresh token carries it.
     const reopened = await browser.newContext({ storageState: saved });
-    await reopened.request.post(`${FAKE}/__control/expire-access-tokens`);
+    await reopened.request.post(`${FAKE}/__control/expire-access-tokens`, { data: { email } });
     const again = await reopened.newPage();
     await again.route("https://plausible.io/**", (route) => route.fulfill({ body: "" }));
     await again.goto(`${AUTH_ORIGIN}/`);

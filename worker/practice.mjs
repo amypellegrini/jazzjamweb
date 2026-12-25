@@ -1,15 +1,19 @@
-// The practice-session API (amypellegrini/jazzjamweb#116). A finished drill run is
-// posted here as JSON and stored in public.practice_sessions; GET returns the signed-in
-// student's sessions and their standing in each exercise and key. Every Supabase call
+// The signed-in student's progress. The practice-session API (amypellegrini/jazzjamweb#116):
+// a finished drill run is posted here as JSON and stored in public.practice_sessions; GET
+// returns the signed-in student's sessions and their standing in each exercise and key. The
+// lesson-read API (#140): a lesson the student has read is posted here and stored in
+// public.lesson_reads; GET returns the lessons they have read. Every Supabase call
 // carries the student's own access token, so row-level security keeps each student to
 // their own rows. Nothing is stored or read for a visitor who is not signed in.
 import course from "../src/courses/block-chords/block-chords.11tydata.json" with { type: "json" };
-import { crossSite, currentUser, json } from "./auth.mjs";
+import { crossSite, currentUser, json, studentKey } from "./auth.mjs";
 import { parseCookies } from "./cookies.mjs";
 import { practiceStanding } from "./practice-standing.mjs";
 import { createSupabaseAuth, createSupabaseData } from "./supabase.mjs";
 
 const EXERCISES = new Set(course.exercises.map((exercise) => exercise.id));
+// A lesson's id is its course and slug, like an exercise's.
+const LESSONS = new Set(course.lessons.map((lesson) => `block-chords/${lesson.slug}`));
 const KEYS = new Set(course.drills.keys);
 const TEMPO = course.drills.tempo;
 // The student's answer to "Were you able to play at least 4 reps at {tempo} bpm without
@@ -58,6 +62,25 @@ const routes = {
     if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
     return json({ sessions: result.data, standing: practiceStanding(result.data) });
   },
+
+  // `student`, when sent, is the key of the student who read the lesson. The page may be sending it
+  // late, from a browser someone else has signed in to since: then it is not theirs to store.
+  "POST /api/lesson-reads": async ({ request, data, access, user }) => {
+    const { lessonId, student } = (await readJson(request)) ?? {};
+    if (!LESSONS.has(lessonId)) return json({ error: "invalid_lesson" }, { status: 400 });
+    if (student !== undefined && student !== (await studentKey(user))) {
+      return json({ error: "other_student" }, { status: 409 });
+    }
+    const result = await data.insertLessonRead(access, lessonId);
+    if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
+    return json({ lesson: lessonId }, { status: 201 });
+  },
+
+  "GET /api/lesson-reads": async ({ data, access, user }) => {
+    const result = await data.listLessonReads(access);
+    if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
+    return json({ student: await studentKey(user), lessons: result.data.map((row) => row.lesson_id) });
+  },
 };
 
 export async function handleApi(request, env, { fetch }) {
@@ -74,6 +97,6 @@ export async function handleApi(request, env, { fetch }) {
   // Supabase could not say who this is: an outage, not someone signed out.
   if (unavailable) return withCookies(json({ error: "unavailable" }, { status: 503 }), setCookies);
   if (!user) return withCookies(json({ error: "signed_out" }, { status: 401 }), setCookies);
-  const response = await route({ request, data: createSupabaseData(config), access });
+  const response = await route({ request, data: createSupabaseData(config), access, user });
   return withCookies(response, setCookies);
 }

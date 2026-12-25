@@ -1,16 +1,23 @@
 // The jazzjam.app Worker: the auth routes under /auth/, the signed-in student's
 // data under /api/, what their browser needs to buy something under /billing/, the
-// webhooks other services call under /webhooks/, and the Eleventy build (the static
-// assets binding) for everything else.
+// webhooks other services call under /webhooks/, the lessons that need a login, and the
+// Eleventy build (the static assets binding) for everything else. worker/main.mjs is what
+// is deployed: this, with those lessons handed to it.
 import { handleAuth } from "./auth.mjs";
 import { handleBilling } from "./billing.mjs";
+import { handleGatedLesson } from "./gated-lesson.mjs";
 import { handleApi } from "./practice.mjs";
 import { redirectFor } from "./redirects.mjs";
 import { handleRevenueCatWebhook } from "./revenuecat-webhook.mjs";
 
 // onBillingEvent is what happens to a verified RevenueCat event; left out, it is
-// logged (worker/revenuecat-webhook.mjs).
-export async function handleRequest(request, env, { fetch = globalThis.fetch, onBillingEvent } = {}) {
+// logged (worker/revenuecat-webhook.mjs). gatedLessons is the whole page of each lesson
+// that needs a login, by its address; without it such a lesson is only its teaser.
+export async function handleRequest(
+  request,
+  env,
+  { fetch = globalThis.fetch, onBillingEvent, gatedLessons = {} } = {},
+) {
   const url = new URL(request.url);
   const { pathname } = url;
   const redirect = redirectFor(url);
@@ -20,9 +27,7 @@ export async function handleRequest(request, env, { fetch = globalThis.fetch, on
   if (pathname.startsWith("/billing/")) return handleBilling(request, env, { fetch });
   if (pathname === "/webhooks/revenuecat") return handleRevenueCatWebhook(request, env, { onEvent: onBillingEvent });
   if (pathname.startsWith("/webhooks/")) return new Response("Not found", { status: 404 });
+  if (Object.hasOwn(gatedLessons, pathname) && ["GET", "HEAD"].includes(request.method))
+    return handleGatedLesson(request, env, { fetch, html: gatedLessons[pathname] });
   return env.ASSETS.fetch(request);
 }
-
-export default {
-  fetch: (request, env) => handleRequest(request, env),
-};

@@ -409,6 +409,10 @@
     {%- if body != before %}{% set alerted = true %}{% endif -%}
   {%- endif -%}
 {%- endfor %}
+{%- if current.access == "login" -%}
+  {%- set prompt %}{% include "block-chords/login-prompt.njk" %}{% endset -%}
+  {%- set body = body | gateLesson(prompt) -%}
+{%- endif %}
 {{ body | safe }}      </article>
       <nav class="lesson-nav" aria-label="Previous and next lesson">
         <div class="lesson-nav-steps">

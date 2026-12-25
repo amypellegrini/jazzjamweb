@@ -168,11 +168,14 @@ jobs:
           set -euo pipefail
           pip install -q -r scripts/narration/requirements.txt
           # Each lesson narrates its built page (the layout supplies the <article>); unchanged
-          # blocks keep their recording, so only new or edited text is recorded.
+          # blocks keep their recording, so only new or edited text is recorded. A lesson that needs
+          # a login is only a teaser in _site/: its whole page is in _gated/.
           npm ci --no-audit --no-fund
           npx eleventy
           for slug in $LESSONS; do
-            python scripts/narration/narrate.py "_site/courses/block-chords/$slug/index.html" \
+            page="_gated/courses/block-chords/$slug/index.html"
+            [ -f "$page" ] || page="_site/courses/block-chords/$slug/index.html"
+            python scripts/narration/narrate.py "$page" \
               "src/assets/courses/block-chords/narration/$slug"
           done
 

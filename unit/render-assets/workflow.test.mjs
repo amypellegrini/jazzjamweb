@@ -14,8 +14,10 @@ test("the article's page does not trigger a render", () => {
 });
 
 test("no step narrates the article", () => {
-  for (const line of workflow.split("\n").filter((l) => l.includes("narrate.py")))
-    assert.match(line, /_site\/courses\/block-chords\//, line);
+  const pages = [...workflow.matchAll(/page="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(pages, ["_gated", "_site"].map((dir) => `${dir}/courses/block-chords/$slug/index.html`));
+  for (const line of workflow.split("\n").filter((l) => l.includes("narrate.py ")))
+    assert.match(line, /narrate\.py "\$page"/, line);
   assert.doesNotMatch(workflow, /src\/articles\/block-chords\/index\.html/);
 });
 

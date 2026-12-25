@@ -129,8 +129,10 @@ test.describe("Account flows", () => {
 
     await page.goto(await emailLink(page, email, "email"));
     await page.getByRole("button", { name: "Confirm my email" }).click();
-    await expect(page).toHaveURL(/\/account\/$/);
+    // Back on the page they set out from, as signing in does.
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}/`);
     await expectSignedIn(page, email);
+    await page.goto("/account/");
     await expect(page.locator("main")).toContainText(`You're signed in as ${email}`);
   });
 

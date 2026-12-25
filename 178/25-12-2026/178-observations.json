@@ -1,0 +1,816 @@
+{
+ "out": [
+  {
+   "id": "S1",
+   "ok": true,
+   "obs": {
+    "o": [
+     "INTRO How to use this course [open]",
+     "PART 1 HARMONISATION TECHNIQUES Building block chords Harmonising the sixth-diminished sca [open]",
+     "PART 2 HARMONISING A MINOR 7TH CHORD",
+     "PART 3 HARMONISING A DOMINANT 7TH CHORD",
+     "PART 4 HARMONISING A 2 5 1 PROGRESSION",
+     "PART 5 CONSOLIDATING THE 2 5 1"
+    ],
+    "url": "http://localhost:8091/courses/block-chords/how-to-use-this-course/"
+   }
+  },
+  {
+   "id": "S2",
+   "ok": true,
+   "obs": [
+    "/courses/block-chords/how-to-use-this-course/",
+    "/courses/block-chords/part-1/",
+    "/courses/block-chords/building-block-chords/",
+    "/courses/block-chords/part-1/",
+    "/courses/block-chords/how-to-use-this-course/",
+    "/courses/block-chords/part-1/"
+   ]
+  },
+  {
+   "id": "S3",
+   "ok": true,
+   "obs": {
+    "landing": {
+     "v0": true,
+     "v1": false,
+     "current": [],
+     "look": [
+      "course-parts|52|12.8px|700|rgb(249, 250, 251)",
+      "course-parts|52|12.8px|700|rgb(249, 250, 251)"
+     ]
+    },
+    "intro": {
+     "v0": true,
+     "v1": false,
+     "current": [
+      "How to use this course"
+     ],
+     "look": [
+      "course-parts|52|12.8px|700|rgb(249, 250, 251)",
+      "course-parts|52|12.8px|700|rgb(249, 250, 251)"
+     ]
+    },
+    "cover": {
+     "v0": false,
+     "v1": true,
+     "current": [
+      "PART 1\nHARMONISATION TECHNIQUES"
+     ],
+     "look": [
+      "course-parts|52|12.8px|700|rgb(249, 250, 251)",
+      "course-parts|52|12.8px|700|rgb(249, 250, 251)"
+     ]
+    },
+    "lesson": {
+     "v0": false,
+     "v1": true,
+     "current": [
+      "Building block chords"
+     ],
+     "look": [
+      "course-parts|52|12.8px|700|rgb(249, 250, 251)",
+      "course-parts|52|12.8px|700|rgb(249, 250, 251)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "S5",
+   "ok": true,
+   "obs": [
+    "The interactive score and keyboard",
+    "Swing feel",
+    "Exercises",
+    "Drills",
+    "Notes",
+    "Listening to a lesson"
+   ]
+  },
+  {
+   "id": "S7",
+   "ok": true,
+   "obs": "visible: true"
+  },
+  {
+   "id": "S18",
+   "ok": true,
+   "obs": "absent from page text"
+  },
+  {
+   "id": "S6",
+   "ok": true,
+   "obs": {
+    "ex": "rgb(253, 246, 231)",
+    "note": "rgb(241, 246, 251)",
+    "listen": "▶ Listen",
+    "listenHidden": false,
+    "drillBtns": [
+     "Play",
+     "−",
+     "+",
+     "1×",
+     "4×",
+     "8×",
+     "Piano",
+     "Backing"
+    ],
+    "silentParas": []
+   }
+  },
+  {
+   "id": "S6-listen",
+   "ok": true,
+   "obs": {
+    "label": "❚❚ Pause",
+    "marked": [
+     "w on:explains"
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "ok": true,
+   "obs": [
+    0.435,
+    0.217,
+    0.435,
+    0.217,
+    0.435,
+    0.218,
+    0.434,
+    0.218,
+    2.608
+   ]
+  },
+  {
+   "id": "S9",
+   "ok": true,
+   "obs": {
+    "before": {
+     "t": 0,
+     "paused": true,
+     "dur": null,
+     "notes": [],
+     "keys": [],
+     "nc": null,
+     "kc": null
+    },
+    "s": [
+     {
+      "t": 0.39,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       10,
+       11,
+       12,
+       13,
+       26
+      ],
+      "keys": [
+       1,
+       3,
+       5,
+       6,
+       8
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 0.86,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       9,
+       15,
+       16,
+       17,
+       28
+      ],
+      "keys": [
+       3,
+       5,
+       6,
+       8,
+       10
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 1.32,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       5,
+       14,
+       18,
+       19,
+       27
+      ],
+      "keys": [
+       5,
+       6,
+       8,
+       10,
+       12
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 1.83,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       22
+      ],
+      "keys": [
+       21
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 2.3,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       1,
+       2,
+       3,
+       4,
+       24
+      ],
+      "keys": [
+       6,
+       8,
+       10,
+       12,
+       13
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 2.77,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       0,
+       6,
+       7,
+       8,
+       21
+      ],
+      "keys": [
+       8,
+       10,
+       12,
+       13,
+       15
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "ok": true,
+   "obs": {
+    "pa": {
+     "t": 2.77,
+     "paused": true,
+     "dur": 8.28,
+     "notes": [],
+     "keys": [],
+     "nc": null,
+     "kc": null
+    },
+    "back": {
+     "t": 0.5,
+     "paused": true,
+     "dur": 8.28,
+     "notes": [],
+     "keys": [],
+     "nc": null,
+     "kc": null
+    },
+    "re": {
+     "t": 1.16,
+     "paused": false,
+     "dur": 8.28,
+     "notes": [
+      20
+     ],
+     "keys": [
+      4
+     ],
+     "nc": "rgb(232, 89, 12)",
+     "kc": "rgb(160, 198, 232)"
+    },
+    "end": {
+     "t": 8.28,
+     "paused": true,
+     "dur": 8.28,
+     "notes": [],
+     "keys": [],
+     "nc": null,
+     "kc": null
+    },
+    "again": {
+     "t": 0.84,
+     "paused": false,
+     "dur": 8.28,
+     "notes": [
+      9,
+      15,
+      16,
+      17,
+      28
+     ],
+     "keys": [
+      3,
+      5,
+      6,
+      8,
+      10
+     ],
+     "nc": "rgb(232, 89, 12)",
+     "kc": "rgb(160, 198, 232)"
+    }
+   }
+  },
+  {
+   "id": "S11",
+   "ok": true,
+   "obs": {
+    "before": {
+     "t": 0,
+     "paused": true,
+     "dur": null,
+     "notes": [],
+     "keys": [],
+     "nc": null,
+     "kc": null
+    },
+    "s": [
+     {
+      "t": 0.32,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       10,
+       11,
+       12,
+       13,
+       26
+      ],
+      "keys": [
+       1,
+       3,
+       5,
+       6,
+       8
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 0.77,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       9,
+       15,
+       16,
+       17,
+       28
+      ],
+      "keys": [
+       3,
+       5,
+       6,
+       8,
+       10
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 1.24,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       20
+      ],
+      "keys": [
+       4
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 1.74,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       5,
+       14,
+       18,
+       19,
+       27
+      ],
+      "keys": [
+       5,
+       6,
+       8,
+       10,
+       12
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 2.19,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       1,
+       2,
+       3,
+       4,
+       24
+      ],
+      "keys": [
+       6,
+       8,
+       10,
+       12,
+       13
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     },
+     {
+      "t": 2.65,
+      "paused": false,
+      "dur": 8.28,
+      "notes": [
+       0,
+       6,
+       7,
+       8,
+       21
+      ],
+      "keys": [
+       8,
+       10,
+       12,
+       13,
+       15
+      ],
+      "nc": "rgb(232, 89, 12)",
+      "kc": "rgb(160, 198, 232)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S12-desktop",
+   "ok": true,
+   "obs": {
+    "o1": true,
+    "st": {
+     "inView": true,
+     "pointed": "is-pointed",
+     "focused": true,
+     "paused": true
+    },
+    "l": {
+     "t": 1.1,
+     "paused": false,
+     "dur": 10.89,
+     "notes": [
+      18,
+      19,
+      23,
+      25,
+      40
+     ],
+     "keys": [
+      3,
+      5,
+      6,
+      8,
+      10
+     ],
+     "nc": "rgb(232, 89, 12)",
+     "kc": "rgb(160, 198, 232)"
+    }
+   }
+  },
+  {
+   "id": "S13-desktop",
+   "ok": true,
+   "obs": {
+    "Choose a key": {
+     "target": "drills-keys is-pointed",
+     "inView": true,
+     "focus": "C\n–",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Change the tempo": {
+     "target": "drills-tempo is-pointed",
+     "inView": true,
+     "focus": "−",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Choose the repeats": {
+     "target": "drills-repeats is-pointed",
+     "inView": true,
+     "focus": "1×",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Play along": {
+     "target": "drills-play is-pointed",
+     "inView": true,
+     "focus": "Play",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Turn off the piano": {
+     "target": "is-pointed",
+     "inView": true,
+     "focus": "Piano",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Turn off the drums": {
+     "target": "is-pointed",
+     "inView": true,
+     "focus": "Backing",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Say how it went": {
+     "target": "drills-play is-pointed",
+     "inView": true,
+     "focus": "Play",
+     "state": "idle",
+     "piano": "true"
+    }
+   }
+  },
+  {
+   "id": "S12-phone",
+   "ok": true,
+   "obs": {
+    "o1": true,
+    "st": {
+     "inView": true,
+     "pointed": "is-pointed",
+     "focused": true,
+     "paused": true
+    },
+    "l": {
+     "t": 1.12,
+     "paused": false,
+     "dur": 10.89,
+     "notes": [
+      18,
+      19,
+      23,
+      25,
+      40
+     ],
+     "keys": [
+      3,
+      5,
+      6,
+      8,
+      10
+     ],
+     "nc": "rgb(232, 89, 12)",
+     "kc": "rgb(160, 198, 232)"
+    }
+   }
+  },
+  {
+   "id": "S13-phone",
+   "ok": true,
+   "obs": {
+    "Choose a key": {
+     "target": "drills-keys is-pointed",
+     "inView": true,
+     "focus": "C\n–",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Change the tempo": {
+     "target": "drills-tempo is-pointed",
+     "inView": true,
+     "focus": "−",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Choose the repeats": {
+     "target": "drills-repeats is-pointed",
+     "inView": true,
+     "focus": "1×",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Play along": {
+     "target": "drills-play is-pointed",
+     "inView": true,
+     "focus": "Play",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Turn off the piano": {
+     "target": "is-pointed",
+     "inView": true,
+     "focus": "Piano",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Turn off the drums": {
+     "target": "is-pointed",
+     "inView": true,
+     "focus": "Backing",
+     "state": "idle",
+     "piano": "true"
+    },
+    "Say how it went": {
+     "target": "drills-play is-pointed",
+     "inView": true,
+     "focus": "Play",
+     "state": "idle",
+     "piano": "true"
+    }
+   }
+  },
+  {
+   "id": "S4",
+   "ok": true,
+   "obs": [
+    "INTRO How to use this course [open]",
+    "PART 1 HARMONISATION TECHNIQUES Building block chords Harmonising the sixth-diminished sca [open]"
+   ]
+  },
+  {
+   "id": "S19",
+   "ok": true,
+   "obs": {
+    "320/courses/block-chords/how-to-use-this-course/": 0,
+    "320/courses/block-chords/building-block-chords/": 0,
+    "320/courses/block-chords/": 0,
+    "320/courses/block-chords/part-1/": 0,
+    "390/courses/block-chords/how-to-use-this-course/": 0,
+    "390/courses/block-chords/building-block-chords/": 0,
+    "390/courses/block-chords/": 0,
+    "390/courses/block-chords/part-1/": 0,
+    "1440/courses/block-chords/how-to-use-this-course/": 0,
+    "1440/courses/block-chords/building-block-chords/": 0,
+    "1440/courses/block-chords/": 0,
+    "1440/courses/block-chords/part-1/": 0
+   }
+  },
+  {
+   "id": "S20",
+   "ok": false,
+   "obs": {
+    "l1": {
+     "eyebrow": "PIANO BLOCK CHORDS · PART 1 · LESSON 1",
+     "ex": [
+      "Example 1",
+      "Example 2"
+     ],
+     "exl": [
+      "EXERCISE 1"
+     ],
+     "drills": 1,
+     "tryit": 0,
+     "prev": "← Part 1\nHarmonisation techniques",
+     "next": "Lesson 2 →\nHarmonising the sixth-diminished scale"
+    },
+    "l1play": 5,
+    "toggle": "true",
+    "covers": [
+     [
+      "Harmonisation techniques",
+      "PART 1 HARMONISATION TECHNIQUES",
+      "PIANO BLOCK CHORDS→/courses/block-chords/ ; Start→/courses/block-chords/building-block-chords/",
+      "INTRO,HARMONISATION TECHNIQUES,HARMONISING A MINOR 7TH CHORD,HARMONISING A DOMINANT 7TH CHORD,HARMONISING A 2 5 1 PROGRESSION,CONSOLIDATING THE 2 5 1"
+     ],
+     [
+      "Harmonising a minor 7th chord",
+      "PART 2 HARMONISING A MINOR 7TH CHORD",
+      "PIANO BLOCK CHORDS→/courses/block-chords/ ; Start→/courses/block-chords/minor-seventh-block-chords/",
+      "INTRO,HARMONISATION TECHNIQUES,HARMONISING A MINOR 7TH CHORD,HARMONISING A DOMINANT 7TH CHORD,HARMONISING A 2 5 1 PROGRESSION,CONSOLIDATING THE 2 5 1"
+     ],
+     [
+      "Harmonising a dominant 7th chord",
+      "PART 3 HARMONISING A DOMINANT 7TH CHORD",
+      "PIANO BLOCK CHORDS→/courses/block-chords/ ; Start→/courses/block-chords/dominant-seventh-block-chords/",
+      "INTRO,HARMONISATION TECHNIQUES,HARMONISING A MINOR 7TH CHORD,HARMONISING A DOMINANT 7TH CHORD,HARMONISING A 2 5 1 PROGRESSION,CONSOLIDATING THE 2 5 1"
+     ],
+     [
+      "Harmonising a 2 5 1 progression",
+      "PART 4 HARMONISING A 2 5 1 PROGRESSION",
+      "PIANO BLOCK CHORDS→/courses/block-chords/ ; Start→/courses/block-chords/two-five-one-block-chords/",
+      "INTRO,HARMONISATION TECHNIQUES,HARMONISING A MINOR 7TH CHORD,HARMONISING A DOMINANT 7TH CHORD,HARMONISING A 2 5 1 PROGRESSION,CONSOLIDATING THE 2 5 1"
+     ],
+     [
+      "Consolidating the 2 5 1",
+      "PART 5 CONSOLIDATING THE 2 5 1",
+      "PIANO BLOCK CHORDS→/courses/block-chords/ ; Start→/courses/block-chords/two-five-one-block-chords-descending/",
+      "INTRO,HARMONISATION TECHNIQUES,HARMONISING A MINOR 7TH CHORD,HARMONISING A DOMINANT 7TH CHORD,HARMONISING A 2 5 1 PROGRESSION,CONSOLIDATING THE 2 5 1"
+     ],
+     "6:404",
+     "7:404",
+     "8:404"
+    ]
+   }
+  }
+ ],
+ "errs": [
+  "http://localhost:8091/courses/block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/how-to-use-this-course/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/part-2/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/part-3/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/part-4/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/part-5/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/part-6/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/courses/block-chords/part-6/",
+  "http://localhost:8091/courses/block-chords/part-7/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/courses/block-chords/part-7/",
+  "http://localhost:8091/courses/block-chords/part-8/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/courses/block-chords/part-8/",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session",
+  "http://localhost:8091/courses/block-chords/building-block-chords/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/api/practice-sessions",
+  "http://localhost:8091/courses/block-chords/part-1/ Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8091/auth/session"
+ ]
+}

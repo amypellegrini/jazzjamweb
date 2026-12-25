@@ -7,7 +7,7 @@ import { clearCookie, decode, parseCookies, serializeCookie } from "./cookies.mj
 import { createPkcePair } from "./pkce.mjs";
 import { createSupabaseAuth } from "./supabase.mjs";
 
-export const COOKIES = { access: "jj_at", refresh: "jj_rt", pkce: "jj_pkce" };
+export const COOKIES = { access: "jj_at", refresh: "jj_rt", pkce: "jj_pkce", student: "jj_student" };
 
 // Long enough to get through Google's consent screen.
 const PKCE_MAX_AGE = 600;
@@ -125,8 +125,20 @@ export function safeNext(value, fallback = PAGES.account) {
   return resolved.pathname + resolved.search + resolved.hash;
 }
 
-function sessionCookies(session) {
+// Names a student to the course's own pages without giving their id or email away: the same for
+// every visit, and of no use anywhere else.
+export async function studentKey(user) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`lesson-reads:${user.id}`));
+  return [...new Uint8Array(digest).slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// The session's two tokens and, for the page to read, the key of the student they belong to
+// (src/assets/js/course-progress.mjs). The three are only ever set, and cleared, together.
+async function sessionCookies(session) {
   return [
+    session.user?.id
+      ? serializeCookie(COOKIES.student, await studentKey(session.user), { maxAge: SESSION_MAX_AGE, httpOnly: false })
+      : clearCookie(COOKIES.student),
     serializeCookie(COOKIES.access, session.access_token, { maxAge: SESSION_MAX_AGE }),
     serializeCookie(COOKIES.refresh, session.refresh_token, { maxAge: SESSION_MAX_AGE }),
   ];
@@ -150,7 +162,7 @@ async function form(request) {
 }
 
 function clearSessionCookies() {
-  return [clearCookie(COOKIES.access), clearCookie(COOKIES.refresh)];
+  return [clearCookie(COOKIES.access), clearCookie(COOKIES.refresh), clearCookie(COOKIES.student)];
 }
 
 // The signed-in user behind the request's cookies (user null when there is none),
@@ -171,17 +183,27 @@ export async function currentUser(supabase, cookies) {
   let failure = null;
   if (access) {
     const result = await supabase.getUser(access);
-    if (result.ok) return { user: result.data, access, setCookies: [], unavailable: false };
+    if (result.ok) {
+      // A key that is not this student's goes. A missing one waits for the session's renewal: set on
+      // its own it could arrive after someone else has signed in, and name the wrong student.
+      const key = cookies[COOKIES.student];
+      const stray = key && key !== (await studentKey(result.data));
+      return { user: result.data, access, setCookies: stray ? [clearCookie(COOKIES.student)] : [], unavailable: false };
+    }
     failure = result;
   }
   let rejected = Boolean(access) && !refresh;
+  // With no session, a key left behind is nobody's.
+  if (!access && !refresh && cookies[COOKIES.student]) {
+    return { user: null, access: null, setCookies: [clearCookie(COOKIES.student)], unavailable: false };
+  }
   if (refresh) {
     const result = await supabase.refreshSession(refresh);
     if (result.ok) {
       return {
         user: result.data.user,
         access: result.data.access_token,
-        setCookies: sessionCookies(result.data),
+        setCookies: await sessionCookies(result.data),
         unavailable: false,
       };
     }
@@ -215,7 +237,7 @@ const routes = {
     // With "Confirm email" on (Supabase's default) there is no session until the
     // emailed link comes back to /auth/confirm.
     if (!result.data?.access_token) return redirect(withQuery(PAGES.signUp, { notice: "check_email" }));
-    return redirect(safeNext(next), sessionCookies(result.data));
+    return redirect(safeNext(next), await sessionCookies(result.data));
   },
 
   "POST /auth/sign-in": async ({ request, supabase }) => {
@@ -223,7 +245,7 @@ const routes = {
     if (!supabase) return redirect(withQuery(PAGES.signIn, { error: "unavailable" }));
     const result = await supabase.signInWithPassword({ email, password });
     if (!result.ok) return redirect(withQuery(PAGES.signIn, { error: result.error, next }));
-    return redirect(safeNext(next), sessionCookies(result.data));
+    return redirect(safeNext(next), await sessionCookies(result.data));
   },
 
   "GET /auth/google": async ({ url, supabase }) => {
@@ -251,7 +273,7 @@ const routes = {
     const result = await supabase.exchangeCode({ code, verifier });
     if (!result.ok) return redirect(withQuery(PAGES.signIn, { error: "oauth_failed" }), [clearPkce]);
     const next = safeNext(decode(encodedNext ?? ""));
-    return redirect(next, [clearPkce, ...sessionCookies(result.data)]);
+    return redirect(next, [clearPkce, ...(await sessionCookies(result.data))]);
   },
 
   // Opening the link only shows a button: mail scanners (Outlook Safe Links and the
@@ -273,7 +295,7 @@ const routes = {
     if (!tokenHash || !Object.hasOwn(EMAIL_LINK_LANDING, type)) return expired;
     const result = await supabase.verifyEmailLink({ tokenHash, type });
     if (!result.ok) return expired;
-    return redirect(EMAIL_LINK_LANDING[type], sessionCookies(result.data));
+    return redirect(EMAIL_LINK_LANDING[type], await sessionCookies(result.data));
   },
 
   "POST /auth/sign-out": async ({ request, supabase, cookies }) => {

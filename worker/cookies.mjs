@@ -20,11 +20,13 @@ export function parseCookies(header) {
   return cookies;
 }
 
-// HttpOnly keeps the tokens away from page scripts; Secure and SameSite=Lax keep
-// them off plain HTTP and off cross-site POSTs. Browsers treat localhost as secure,
-// so local development works over http too.
-export function serializeCookie(name, value, { maxAge, path = "/" } = {}) {
-  const parts = [`${name}=${encodeURIComponent(value)}`, `Path=${path}`, "HttpOnly", "Secure", "SameSite=Lax"];
+// HttpOnly keeps the tokens away from page scripts, and is left off only what those
+// scripts are meant to read; Secure and SameSite=Lax keep cookies off plain HTTP and
+// off cross-site POSTs. Browsers treat localhost as secure, so local development works
+// over http too.
+export function serializeCookie(name, value, { maxAge, path = "/", httpOnly = true } = {}) {
+  const parts = [`${name}=${encodeURIComponent(value)}`, `Path=${path}`, "Secure", "SameSite=Lax"];
+  if (httpOnly) parts.push("HttpOnly");
   if (maxAge !== undefined) parts.push(`Max-Age=${maxAge}`);
   return parts.join("; ");
 }

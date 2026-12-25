@@ -356,6 +356,78 @@ test.describe("Recording never gets in the way", () => {
     expect(await stored(context)).toEqual([idOf(last)]);
   });
 
+  test("the last lesson, opened in an outage, is stored afterwards", async ({ page, context }) => {
+    await signIn(context);
+    await page.route(`**${API}`, unavailable);
+    await open(page, lessons[last].url);
+    await page.waitForLoadState("networkidle");
+    await page.unroute(`**${API}`);
+    await open(page, BASE);
+    await expect(station(page, last)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(last)]);
+  });
+
+  test("the last lesson, left before any answer, is stored afterwards", async ({ page, context }) => {
+    await signIn(context);
+    await page.route(`**${API}`, (route) => (isRecord(route.request()) ? unavailable(route) : undefined));
+    const asked = page.waitForRequest(isRead);
+    await page.goto(`${AUTH_ORIGIN}${lessons[last].url}`);
+    await asked;
+    await page.goto(`${AUTH_ORIGIN}/`);
+    await page.unroute(`**${API}`);
+    await open(page, BASE);
+    await expect(station(page, last)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(last)]);
+  });
+
+  test("the last lesson, opened in an outage, is not credited to the next student to sign in", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await page.route(`**${API}`, unavailable);
+    await open(page, lessons[last].url);
+    await page.waitForLoadState("networkidle");
+    await page.goto(`${AUTH_ORIGIN}/`);
+    await page.unroute(`**${API}`);
+    await context.clearCookies();
+    await signIn(context);
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+
+  test("the last lesson is not credited to someone who signs in while its page is still asking", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    let ask = () => {};
+    const held = new Promise<void>((resolve) => (ask = resolve));
+    await page.route(`**${API}`, async (route) => {
+      if (isRecord(route.request())) return unavailable(route);
+      await held;
+      // Asked again with the cookies of whoever is signed in by now.
+      await route.fulfill({ response: await context.request.get(`${AUTH_ORIGIN}${API}`) });
+    });
+    const asked = page.waitForRequest(isRead);
+    await page.goto(`${AUTH_ORIGIN}${lessons[last].url}`);
+    await asked;
+    await context.clearCookies();
+    await signIn(context);
+    const answered = page.waitForResponse((r) => isRead(r.request()));
+    ask();
+    await (await answered).finished();
+    await page.waitForTimeout(200); // time for the page to act on it
+    await page.unroute(`**${API}`);
+
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+
   test("a browser that blocks storage still records the lesson", async ({ page, context }) => {
     await page.addInitScript(() => {
       Object.defineProperty(window, "sessionStorage", {

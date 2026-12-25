@@ -5,8 +5,9 @@ the payment provider and merchant of record. This page records how a purchase is
 to an account, how the site hears about it afterwards, how sandbox and live are kept
 apart, and the one-time manual setup, none of which can be done from the repository.
 
-What #159 leaves to others: the products and entitlements (#97, #138), storing what a
-student owns on their account (#89), and anything a student sees (#98, #99). No page
+What #159 leaves to others: the lifetime Block Chords product (#97), storing what a
+student owns on their account (#89), and anything a student sees (#98, #99). The
+all-access subscription (#138) is set up [below](#the-all-access-subscription). No page
 loads the purchase code yet.
 
 ## Decision: the RevenueCat app user id is the Supabase user id
@@ -67,18 +68,40 @@ RevenueCat posts every purchase, renewal, cancellation, refund and expiry to
 
 To watch events arrive: `npx wrangler@4.158.0 tail jazzjamweb`, then make the purchase.
 
+## The payment page: Paddle's default payment link
+
+`https://jazzjam.app/account/payment/` (`src/account/payment.njk`) is where Paddle's
+default payment link points. Paddle's "update your payment details" emails open it with
+`?_ptxn=<transaction id>`, and Paddle.js, once initialised, opens the checkout for that
+transaction by itself
+(<https://developer.paddle.com/build/transactions/default-payment-link>).
+
+- **It works signed out**, since people arrive from an email. It is the only page that
+  loads Paddle.js, always from Paddle's CDN, and only when the link has a `_ptxn`.
+- **The token.** `GET /billing/payment-config` (`worker/billing.mjs`) answers anyone with
+  the environment's Paddle **client-side token**, which is public by design: it can open
+  checkouts and preview prices, nothing more. `/billing/config`, which names the buyer,
+  still needs a sign-in.
+- **When it cannot open a checkout** (no `_ptxn`, no token, Paddle.js blocked), it says so
+  and gives the support address. It is `noindex`, and nothing on the site links to it.
+
+A subscriber manages or cancels their subscription with Paddle, not in RevenueCat's
+Customer Portal, which is not used with Paddle.
+
 ## Sandbox and live
 
 Paddle's sandbox and live are separate Paddle accounts, and each is connected to
 RevenueCat as its own app with its own public API key. Both keys start `pdl_`: nothing
 about a key says which one it is. So the Worker goes by which setting a key is in:
 
-| Setting                      | Kind   | What it is                                                        |
-| ---------------------------- | ------ | ----------------------------------------------------------------- |
-| `BILLING_ENVIRONMENT`        | var    | `production` in `wrangler.jsonc`; `sandbox` only in `.dev.vars`   |
-| `REVENUECAT_API_KEY_LIVE`    | secret | Public API key of the RevenueCat app connected to **live** Paddle |
-| `REVENUECAT_API_KEY_SANDBOX` | secret | Public API key of the app connected to **sandbox** Paddle         |
-| `REVENUECAT_WEBHOOK_SECRET`  | secret | The webhook's Authorization header value                          |
+| Setting                       | Kind   | What it is                                                        |
+| ----------------------------- | ------ | ----------------------------------------------------------------- |
+| `BILLING_ENVIRONMENT`         | var    | `production` in `wrangler.jsonc`; `sandbox` only in `.dev.vars`   |
+| `REVENUECAT_API_KEY_LIVE`     | secret | Public API key of the RevenueCat app connected to **live** Paddle |
+| `REVENUECAT_API_KEY_SANDBOX`  | secret | Public API key of the app connected to **sandbox** Paddle         |
+| `REVENUECAT_WEBHOOK_SECRET`   | secret | The webhook's Authorization header value                          |
+| `PADDLE_CLIENT_TOKEN_LIVE`    | secret | Client-side token (`live_…`) of the **live** Paddle account       |
+| `PADDLE_CLIENT_TOKEN_SANDBOX` | secret | Client-side token (`test_…`) of the **sandbox** Paddle account    |
 
 - The deployed Worker is production. It reads `REVENUECAT_API_KEY_LIVE` and never
   `REVENUECAT_API_KEY_SANDBOX`, so a sandbox key cannot be served by jazzjam.app even
@@ -90,6 +113,11 @@ about a key says which one it is. So the Worker goes by which setting a key is i
   RevenueCat secret key (`sk_`), so neither can be handed to a browser.
   It answers 503 `misconfigured` and logs which setting is at fault, never the key.
 - The sandbox environment is the mirror image: it reads only the sandbox setting.
+- Paddle's client-side tokens do say which environment they are for. Production reads only
+  `PADDLE_CLIENT_TOKEN_LIVE` and serves only a `live_` token; sandbox reads only
+  `PADDLE_CLIENT_TOKEN_SANDBOX` and serves only a `test_` one. Anything else in either
+  setting, a Paddle API key or a RevenueCat key included, is refused and logged the same
+  way.
 - **What no test can catch:** the sandbox `pdl_` key pasted into
   `REVENUECAT_API_KEY_LIVE` while the sandbox setting is empty. That is the "check
   production uses the live keys" step below.
@@ -113,10 +141,15 @@ In order. None of it is in the repository.
    settings → Default payment link**). Paddle creates no transaction without one, so
    no checkout works until it is set. RevenueCat's own checkouts ignore its value.
    In live its domain must be approved: jazzjam.app is, `pay.rev.cat` (RevenueCat's
-   suggestion) is not, so live uses `https://jazzjam.app/courses/block-chords/buy/`.
-   Sandbox needs no approval. Paddle also sends subscribers to this link to update
-   their payment details, and expects the page to load Paddle.js, which no
-   jazzjam.app page does yet. That must be settled before subscriptions sell (#138).
+   suggestion) is not. Sandbox needs no approval. Both accounts use
+   `https://jazzjam.app/account/payment/`, [the payment
+   page](#the-payment-page-paddles-default-payment-link), because Paddle sends
+   subscribers to this link to update their payment details.
+
+   **Switch the live link only once the page is deployed and `PADDLE_CLIENT_TOKEN_LIVE`
+   is set** (step 4): open the page on jazzjam.app first. Until then live stays on
+   `https://jazzjam.app/courses/block-chords/buy/`, which loads no Paddle.js, so the
+   switch must be made before subscriptions sell.
 
    > **Two keys start `pdl_`.** The Paddle API key (`pdl_sdbx_apikey_…` or
    > `pdl_live_apikey_…`) is a secret: it goes only into RevenueCat's **Set secret**
@@ -125,8 +158,11 @@ In order. None of it is in the repository.
    > RevenueCat **public** API key of that Paddle app.
 2. **Create the sandbox test product.** In sandbox Paddle only: one subscription
    product. In RevenueCat, add it to the sandbox app, attach it to a throwaway
-   entitlement, and put it in an offering marked current, so `startPurchase()` finds
-   it.
+   entitlement, and put it in an offering of its own, `sandbox-test`, which
+   `startPurchase({ offeringId: "sandbox-test" })` names. An earlier version of this page
+   said to mark that offering current. In a RevenueCat project shared with the mobile app
+   that is unsafe: the app's paywall shows whichever offering is current. Check that the
+   app's own offering is the current one.
 3. **Create the webhook.** In RevenueCat, **Integrations → Webhooks**: URL
    `https://jazzjam.app/webhooks/revenuecat`, events for both sandbox and production,
    and an Authorization header value of your own making (a long random string, for
@@ -137,13 +173,53 @@ In order. None of it is in the repository.
    ```sh
    npx wrangler@4.158.0 secret put REVENUECAT_WEBHOOK_SECRET
    npx wrangler@4.158.0 secret put REVENUECAT_API_KEY_LIVE
+   npx wrangler@4.158.0 secret put PADDLE_CLIENT_TOKEN_LIVE
    ```
 
    `REVENUECAT_WEBHOOK_SECRET` is the header value from step 3, exactly.
-   `REVENUECAT_API_KEY_LIVE` is the public API key of the **live** Paddle app. Do not
-   set `REVENUECAT_API_KEY_SANDBOX` on the deployed Worker: it has no use there.
+   `REVENUECAT_API_KEY_LIVE` is the public API key of the **live** Paddle app.
+   `PADDLE_CLIENT_TOKEN_LIVE` is a client-side token created in the **live** Paddle
+   account (**My account → Settings → Authentication → Client-side tokens**), never an
+   API key. Do not set `REVENUECAT_API_KEY_SANDBOX` or `PADDLE_CLIENT_TOKEN_SANDBOX` on
+   the deployed Worker: they have no use there.
 5. **Send a test event** from the webhook's page in RevenueCat and see it logged
    (`wrangler tail`) with `"type":"TEST"`.
+
+## The all-access subscription
+
+One subscription that unlocks everything on jazzjam.app, current and future (#138). Set it
+up in sandbox, [check it](#check-the-all-access-subscription), then repeat in live. The
+names are the same in both:
+
+| Where      | What        | Name                                                        |
+| ---------- | ----------- | ----------------------------------------------------------- |
+| Paddle     | Product     | `JazzJam All Access`, one monthly recurring price, no trial |
+| RevenueCat | Entitlement | `all_access`, one for sandbox and live together             |
+| RevenueCat | Offering    | `all-access`, **not** marked current                        |
+| RevenueCat | Package     | `$rc_monthly`, holding the sandbox product and the live one |
+
+1. **Paddle (sandbox).** Create the product and its price. The amount is that of the
+   `monthly` plan under `web.plans` in the workbench's `content/shared.json`, the one the
+   buy page shows; it is not repeated here.
+2. **RevenueCat product.** Import the price into the Paddle app of the same environment. A
+   Paddle *price* is what RevenueCat calls a product.
+3. **Entitlement.** Create `all_access` in the RevenueCat project the mobile app is in, and
+   attach the product. Being in that project is what lets the app's own products be
+   attached to it later without recreating it.
+4. **Offering.** Create `all-access` with the package `$rc_monthly` and add the product to
+   it. Do not mark it current: the current offering is what the mobile app's paywall
+   shows. The site asks for this one by name:
+   `startPurchase({ offeringId: "all-access" })`.
+5. **Client-side token and default payment link.** Sandbox and live are separate Paddle
+   accounts, so each needs its own of both ([Manual setup](#manual-setup), steps 1 and 4;
+   the sandbox token goes in `.dev.vars`).
+6. **Live.** Repeat 1 and 2 in live Paddle and the live RevenueCat app. Attach the live
+   product to the **same** `all_access` entitlement and the **same** `$rc_monthly` package:
+   do not create a second of either.
+
+**All-access and the lifetime Block Chords unlock are separate entitlements.** The lifetime
+one (`block_chords`, #97) unlocks that course only. Never attach the all-access product to
+it, nor the lifetime product to `all_access`.
 
 ## Sandbox purchases, locally
 
@@ -158,6 +234,7 @@ still goes to jazzjam.app, where the event is logged with `"environment":"SANDBO
    ```sh
    BILLING_ENVIRONMENT=sandbox
    REVENUECAT_API_KEY_SANDBOX=pdl_…
+   PADDLE_CLIENT_TOKEN_SANDBOX=test_…
    ```
 
 2. `npm run build && npx wrangler@4.158.0 dev`, open <http://localhost:8787> and sign
@@ -166,7 +243,7 @@ still goes to jazzjam.app, where the event is logged with `"environment":"SANDBO
 
    ```js
    const { startPurchase } = await import("/assets/js/billing/purchases.mjs");
-   await startPurchase();
+   await startPurchase({ offeringId: "sandbox-test" }); // or "all-access"
    ```
 
    and pay with one of the test cards from Paddle's developer documentation.
@@ -190,3 +267,23 @@ The issue's manual verification:
    <https://jazzjam.app/billing/config>: `environment` is `production`, and `apiKey`
    is the public key of the RevenueCat app connected to **live** Paddle, compared
    against the RevenueCat dashboard.
+
+### Check the all-access subscription
+
+Issue #138's manual verification, in sandbox, and the payment page with it:
+
+1. See `JazzJam All Access` in sandbox Paddle, and in RevenueCat its imported product
+   attached to `all_access` and to no other entitlement. The lifetime entitlement,
+   `block_chords`, is beside it, without the all-access product.
+2. As a sandbox test student (a jazzjam.app account that has bought nothing), signed in
+   locally as above, run `await startPurchase({ offeringId: "all-access" })` and pay with
+   a Paddle test card.
+3. In RevenueCat (sandbox data on), find the customer by their Supabase user id:
+   `all_access` is active, and `block_chords` is not.
+4. Get an update-payment-method link for that subscription from sandbox Paddle. It opens
+   jazzjam.app, which only has the live token, so change its
+   `https://jazzjam.app` to `http://localhost:8787` and keep the `?_ptxn=…`. Signed out,
+   see the checkout open.
+5. In live, before switching the default payment link, open
+   <https://jazzjam.app/billing/payment-config>: `environment` is `production` and `token`
+   starts `live_`. <https://jazzjam.app/account/payment/> says there is no payment to open.

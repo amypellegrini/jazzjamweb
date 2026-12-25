@@ -1,0 +1,2136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    
+    
+    
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harmonising the sixth-diminished scale - Piano Block Chords - Jazz Jam Studio</title>
+<meta
+  name="description"
+  content="Barry Harris&#39;s sixth-diminished scale: the scale every block chord technique in this course is built and practised on."
+/>
+<link rel="canonical" href="https://jazzjam.app/courses/block-chords/sixth-diminished-scale/" />
+
+<!-- Privacy-friendly analytics by Plausible -->
+<script
+  async
+  src="https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js"
+></script>
+<script>
+  ((window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    }),
+    (plausible.init =
+      plausible.init ||
+      function (i) {
+        plausible.o = i || {};
+      }));
+  plausible.init();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,600&display=swap"
+  rel="stylesheet"
+/>
+
+    <style>
+/* Shared by every block chords course page: type, header and footer. */
+@font-face {
+  /* Serif fonts lack ♭ ♯ ♮, and the browser's fallback glyph is a full em wide ("A ♭").
+     Route just those three characters to a symbol font with sensible metrics. */
+  font-family: "Accidentals";
+  src:
+    local("Apple Symbols"), local("Arial Unicode MS"),
+    local("Segoe UI Symbol");
+  unicode-range: U+266D-266F;
+}
+/* At least a full window tall, as a column, so the footer (margin-top: auto) sits at the
+   bottom of the window when the page is shorter than it. */
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  font:
+    1.0625rem/1.65 "Accidentals",
+    Georgia,
+    "Times New Roman",
+    serif;
+  color: #1d1d1f;
+  background: #fff;
+}
+h1,
+h2,
+h3 {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.25;
+}
+h1 {
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+h2 {
+  margin-top: 2.5rem;
+}
+h3 {
+  margin-top: 1.75rem;
+  color: #444;
+}
+
+/* Header: a minimal bar in the footer's colours, linking home. */
+.site-header {
+  background: #0a1420;
+  border-bottom: 1px solid rgba(74, 144, 196, 0.1);
+  width: 100vw;
+  margin: -2rem 0 2.5rem calc(50% - 50vw);
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #ffffff;
+  /* The logo lines up with the page's column (with the sidebar's heading when there is one). */
+  padding: 1rem 1rem 1rem max(1rem, calc(50vw - 22rem));
+}
+.site-header .site-logo {
+  font:
+    600 1.25rem "Outfit",
+    sans-serif;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.site-header .site-logo:hover {
+  color: #c4d8ea;
+}
+
+/* Footer: same as the home page (src/index.html), stretched to the full viewport
+   width since this page's body is a narrow reading column. */
+footer {
+  background: #0a1420;
+  border-top: 1px solid rgba(74, 144, 196, 0.1);
+  padding: 2rem 0;
+  text-align: center;
+  width: 100vw;
+  margin: auto 0 -4rem calc(50% - 50vw);
+}
+
+footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+footer a {
+  font-family: "Outfit", sans-serif;
+  color: #6a8faa;
+  text-decoration: none;
+  margin: 0 1rem;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+footer a:hover {
+  color: #c4d8ea;
+  text-decoration: underline;
+}
+html {
+  overflow-x: hidden;
+}
+
+/* Course or lesson goal: set apart with a target icon (drawn in CSS so the narration text is unchanged). */
+.lede {
+  font-size: 1.2rem;
+  color: #6b7280;
+  font-style: italic;
+  font-weight: 600;
+  /* Georgia has only regular and bold; Source Serif 4 has a true semibold italic. */
+  font-family: "Accidentals", "Source Serif 4", Georgia, serif;
+  position: relative;
+  padding-left: 2.4rem;
+}
+.lede::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 1.8rem;
+  height: 1.8rem;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2255c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='13' r='9'/><circle cx='11' cy='13' r='5'/><circle cx='11' cy='13' r='1' fill='%23c2255c'/><path d='M11 13 20 4'/><path d='M17 2v5h5'/></svg>")
+    no-repeat center / contain;
+}
+      /* Course outline, in the sidebar: a dark panel beside the light page, drawn as a metro
+         line down a gutter left of the titles. Each part folds open and closed. */
+      .course-index {
+        --panel: #111827;
+        --panel-raised: #1f2937;
+        --ink: #f9fafb;
+        --ink-soft: #d1d5db;
+        --ink-muted: #9ca3af;
+        --link: #93c5fd;
+        --line: #60a5fa;
+        --line-strong: #3b82f6;
+        --unbuilt: #4b5563;
+        --gutter: 1.75rem;
+        --track-x: 0.8125rem; /* the line's centre, from the gutter's left edge: clear of the sidebar's edge for the 22px part stops */
+        margin: 0 0 1.5rem;
+        color: var(--ink-soft);
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .course-index > details {
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        background: var(--panel);
+      }
+      .course-index > details > summary {
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+      ol.course-parts {
+        list-style: none;
+        margin: 1rem 0 0;
+        padding-left: 0;
+      }
+      .course-part {
+        position: relative;
+        padding-left: var(--gutter);
+      }
+      .course-part + .course-part {
+        margin-top: 1.1rem;
+      }
+      .course-part > details > summary {
+        display: block;
+        cursor: pointer;
+        list-style: none;
+      }
+      .course-part > details > summary::-webkit-details-marker {
+        display: none;
+      }
+      .course-part-number {
+        display: block;
+        margin-bottom: 0.15rem;
+        font:
+          600 0.7rem system-ui,
+          -apple-system,
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+      /* A written part's heading is a link to its cover, the part's station on the line. Room
+         is kept on its right for the fold's chevron, which sits beside it. */
+      .course-part-head {
+        padding-right: 1.75rem;
+      }
+      .course-part-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+      .course-part-link:hover .course-part-number,
+      .course-part-link:hover .course-part-title {
+        color: var(--link);
+      }
+      .course-part-link:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .course-part-head.is-current .course-part-title::before {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
+      }
+      /* The fold: a chevron of its own, beside the part's label. */
+      .course-part > details.course-part-fold > summary {
+        position: absolute;
+        top: -0.35rem;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 4px;
+        color: var(--ink-muted);
+      }
+      .course-part > details.course-part-fold > summary:hover {
+        color: var(--ink);
+      }
+      .course-part > details > summary .course-part-number::after,
+      .course-part-fold > summary::after {
+        /* folds open and closed */
+        content: "";
+        display: inline-block;
+        margin-left: 0.45rem;
+        width: 0.35rem;
+        height: 0.35rem;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: translateY(-0.15rem) rotate(45deg);
+        transition: transform 0.15s;
+      }
+      .course-part > details:not([open]) .course-part-number::after,
+      .course-part-fold:not([open]) > summary::after {
+        transform: translateY(-0.05rem) rotate(-45deg);
+      }
+      .course-part-fold > summary::after {
+        margin-left: 0;
+      }
+      /* A part still to come folds from its whole heading; its chevron sits where a written
+         part's fold does, so the chevrons line up down the line. */
+      .is-coming-soon > details > summary {
+        position: relative;
+        padding-right: 1.75rem;
+      }
+      .is-coming-soon > details > summary .course-part-number::after {
+        position: absolute;
+        right: calc(0.75rem - 0.175rem);
+        top: 0.4rem;
+        margin-left: 0;
+      }
+      .course-part > details > summary:hover .course-part-number {
+        color: var(--ink);
+      }
+      .course-part > details > summary:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .course-part-title {
+        display: block;
+        font:
+          700 0.8rem/1.35 system-ui,
+          -apple-system,
+          sans-serif;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-decoration: underline 1.5px var(--unbuilt);
+        text-underline-offset: 0.35em;
+        color: var(--ink);
+      }
+      .coming-soon {
+        display: inline-block;
+        margin-top: 0.55rem; /* clear of the title's underline */
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        background: var(--panel-raised);
+        color: var(--ink-muted);
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      ol.course-track,
+      ol.planned-track {
+        position: relative;
+        list-style: none;
+        margin: 0.75rem 0 0.25rem;
+        padding: 0;
+        font-size: 0.95rem;
+        line-height: 1.4;
+      }
+      .course-track::before {
+        content: "";
+        position: absolute;
+        left: calc(var(--track-x) - var(--gutter) - 1.5px);
+        top: 0.7em;
+        bottom: 0.7em;
+        width: 3px;
+        background: var(--line);
+      }
+      .track-station,
+      .planned-station {
+        position: relative;
+      }
+      .track-station + .track-station,
+      .planned-station + .planned-station {
+        margin-top: 0.55rem;
+      }
+      .course-track a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      .course-track a:hover {
+        text-decoration: underline;
+      }
+      .course-track a[aria-current="page"] {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .track-stop {
+        position: absolute;
+        z-index: 1;
+        left: calc(var(--track-x) - var(--gutter) - 8px);
+        top: calc(0.7em - 8px);
+        width: 16px;
+        height: 16px;
+        box-sizing: border-box;
+        padding: 0;
+        font: inherit; /* so 0.7em matches the title's first line */
+        border: 3px solid var(--line);
+        border-radius: 50%;
+        background: var(--panel);
+        cursor: pointer;
+      }
+      .track-stop:hover {
+        border-color: var(--ink);
+      }
+      .track-stop:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      .is-current > .track-stop {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
+      }
+      .is-completed > .track-stop {
+        border-color: var(--line-strong);
+        background: var(--line-strong);
+      }
+      .is-completed > .track-stop::after {
+        /* a check mark */
+        content: "";
+        position: absolute;
+        left: 3px;
+        top: 0;
+        width: 3px;
+        height: 6px;
+        border: solid #fff;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      /* A written part: the line runs solid from the part before, through a station at its
+         title, so a folded part still shows on the line. The station fills once all its
+         lessons are completed. */
+      .course-part:not(.is-coming-soon)::before {
+        content: "";
+        position: absolute;
+        left: calc(var(--track-x) - 1.5px);
+        top: -2rem;
+        bottom: 0;
+        width: 3px;
+        background: var(--line);
+      }
+      .course-part:not(.is-coming-soon):first-child::before {
+        top: 1.5rem; /* starts at the first title's station */
+      }
+      .course-part:not(.is-coming-soon) .course-part-title {
+        position: relative;
+      }
+      .course-part:not(.is-coming-soon) .course-part-title::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        box-sizing: border-box;
+        left: calc(var(--track-x) - var(--gutter) - 11px);
+        top: calc(0.65em - 11px);
+        width: 22px;
+        height: 22px;
+        border: 4px solid var(--line);
+        border-radius: 50%;
+        /* a part is a hub: a ring around a dot, larger than its lessons' stops */
+        background: radial-gradient(circle, var(--line) 0 3.5px, var(--panel) 4px);
+      }
+      .course-part.is-completed .course-part-title::before {
+        border-color: var(--line-strong);
+        background: var(--line-strong);
+      }
+      /* A part still to come: the line carries on dashed, with an unbuilt station at its title
+         and at each planned lesson. */
+      .is-coming-soon::before {
+        content: "";
+        position: absolute;
+        left: calc(var(--track-x) - 1.5px);
+        top: -2rem;
+        bottom: 0;
+        border-left: 3px dashed var(--unbuilt);
+      }
+      .is-coming-soon:last-child::before {
+        /* the line ends at the last station rather than trailing past it */
+        bottom: auto;
+        height: calc(2rem + 1.45rem);
+      }
+      .is-coming-soon .course-part-title {
+        position: relative;
+      }
+      .is-coming-soon .course-part-title::before,
+      .planned-station::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        box-sizing: border-box;
+        border-radius: 50%;
+        background: var(--panel);
+      }
+      .is-coming-soon .course-part-title::before {
+        left: calc(var(--track-x) - var(--gutter) - 11px);
+        top: calc(0.65em - 11px);
+        width: 22px;
+        height: 22px;
+        border: 4px solid var(--unbuilt);
+        background: radial-gradient(circle, var(--unbuilt) 0 3.5px, var(--panel) 4px);
+      }
+      .planned-station {
+        color: var(--ink-muted);
+      }
+      .planned-station::before {
+        left: calc(var(--track-x) - var(--gutter) - 8px);
+        top: calc(0.7em - 8px);
+        width: 16px;
+        height: 16px;
+        border: 3px solid var(--unbuilt);
+      }
+      @media (min-width: 80rem) {
+        /* The sidebar takes all the room left of the 44rem column, less a 2rem gap and a 1rem
+           window margin; as a grid column it stretches to the page's height (so its sticky list
+           stays in view to the end) and a short page grows to fit it. Its dark panel runs from
+           the window's left edge, between the header and the footer. */
+        :root {
+          --index-width: min(19rem, calc(50vw - 22rem - 3rem));
+        }
+        .site-header .container {
+          /* the sidebar's left edge, plus its gutter */
+          padding-left: calc(50vw - 22rem - 2.5rem - var(--index-width) + 1.75rem);
+        }
+        .course-layout {
+          display: grid;
+          grid-template-columns: var(--index-width) minmax(0, 1fr);
+          column-gap: 2.5rem;
+          /* up against the header, whose bottom margin is 2.5rem */
+          margin: -2.5rem 0 0 calc(-1 * (var(--index-width) + 2.5rem));
+          flex: 1 0 auto; /* reaches down to the footer on a short page */
+        }
+        .course-layout > :not(.course-index) {
+          padding-top: 2.5rem;
+        }
+        .course-index {
+          margin: 0;
+          background: var(--panel);
+          /* paint the panel out to the window's left edge without widening the page */
+          border-image: linear-gradient(var(--panel), var(--panel)) fill 0 / 0 / 0 0 0 100vw;
+        }
+        .course-index > details {
+          position: sticky;
+          top: 0;
+          /* Taller than the window (only with several parts open), it scrolls on its own. */
+          max-height: 100vh;
+          box-sizing: border-box;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          scrollbar-width: thin;
+          scrollbar-color: var(--unbuilt) transparent;
+          border-radius: 0;
+          padding: 2.5rem 1rem 2rem 0;
+        }
+        .course-index > details > summary {
+          cursor: default;
+          list-style: none;
+        }
+        .course-index > details > summary::-webkit-details-marker {
+          display: none;
+        }
+        /* The heading lines up with the parts' labels. */
+        .course-index > details > summary .course-index-heading {
+          display: inline-block;
+          margin-left: var(--gutter);
+        }
+      }
+
+      figure {
+        margin: 1.5rem 0;
+      }
+      .example-title {
+        font:
+          700 0.95rem/1.3 system-ui,
+          -apple-system,
+          sans-serif;
+        margin-bottom: 0.4rem;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      figure audio {
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+      figcaption {
+        font:
+          0.875rem/1.4 "Accidentals",
+          system-ui,
+          sans-serif;
+        color: #666;
+        margin-top: 0.25rem;
+      }
+      /* The pianists the introduction names, side by side with their names (as in the video). */
+      .pianists {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+        margin: 1.5rem 0;
+      }
+      .person {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        text-align: center;
+      }
+      .person img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 10px;
+      }
+      .person-name {
+        font:
+          600 1rem "Outfit",
+          sans-serif;
+      }
+      .person-credit {
+        font:
+          400 0.75rem/1.3 "Outfit",
+          sans-serif;
+        color: #5a6b7d;
+      }
+      .person-credit a {
+        color: inherit;
+      }
+      @media (max-width: 30rem) {
+        .pianists {
+          gap: 0.75rem;
+        }
+        .person-name {
+          font-size: 0.85rem;
+        }
+      }
+      /* Technique subtitle: the one-line goal under each technique's heading. Same voice as the
+         lede, a step smaller and without its icon, sitting close to the heading it belongs to. */
+      .subtitle {
+        font-size: 1.1rem;
+        line-height: 1.4;
+        color: #6b7280;
+        font-style: italic;
+        font-weight: 600;
+        font-family: "Accidentals", "Source Serif 4", Georgia, serif;
+        margin-top: -0.35rem;
+        text-wrap: balance;
+      }
+      /* In a caption, the chord the lesson text explains: the colour its sheet music lights it in. */
+      .explained {
+        color: #2563eb;
+        font-weight: 600;
+      }
+
+      /* Side notes: asides to the main explanation. The label is CSS-only, so it is not narrated. */
+      .note > p {
+        margin: 0 0 0.75rem;
+      }
+      .note > p:last-child {
+        margin-bottom: 0;
+      }
+      .note {
+        margin: 1.5rem 0;
+        padding: 0.9rem 1.1rem;
+        border-left: 4px solid #4a90c4;
+        border-radius: 0 6px 6px 0;
+        background: #f1f6fb;
+        font-size: 0.975rem;
+        color: #333;
+      }
+      .note::before {
+        content: "Note";
+        display: block;
+        margin-bottom: 0.25rem;
+        font:
+          600 0.75rem system-ui,
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #3670a0;
+      }
+
+      /* The sign-in alert before the Drills (#139): a note's layout, in red, under its own title
+         instead of the notes' "Note". */
+      .note-alert {
+        border-left-color: #c81e1e;
+        background: #fdf0f0;
+      }
+      .note-alert[hidden] {
+        display: none;
+      }
+      .note-alert::before {
+        content: none;
+      }
+      .note-alert-title {
+        margin-bottom: 0.25rem;
+        font:
+          600 0.75rem system-ui,
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #a31616;
+      }
+      /* A link that reads as one: the page's link blue in the UI face, with a chevron, as easy
+         to hit with a thumb as the Drills box's buttons. */
+      .note-alert a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        min-height: 44px;
+        font:
+          600 0.975rem system-ui,
+          -apple-system,
+          sans-serif;
+        color: #2563eb;
+        text-decoration: none;
+      }
+      .note-alert a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+      .note-alert a:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .note-alert-chevron {
+        flex-shrink: 0;
+      }
+      .note-alert a:hover .note-alert-chevron {
+        transform: translateX(2px);
+      }
+
+      /* Exercises: collapsible practice tasks, set apart from the explanation in a warm tint. */
+      .exercise {
+        margin: 1.75rem 0;
+        border: 1px solid #e6c98f;
+        border-radius: 8px;
+        background: #fdf6e7;
+      }
+      .exercise summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.85rem 1.1rem;
+        font:
+          600 1rem/1.3 system-ui,
+          sans-serif;
+        color: #5b3d07;
+      }
+      .exercise summary::-webkit-details-marker {
+        display: none;
+      }
+      .exercise summary::after {
+        content: "";
+        margin-left: auto;
+        width: 0.55rem;
+        height: 0.55rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform 0.15s;
+      }
+      .exercise[open] summary::after {
+        transform: rotate(-135deg);
+      }
+      .exercise summary:focus-visible {
+        outline: 2px solid #b7791f;
+        outline-offset: 2px;
+        border-radius: 8px;
+      }
+      .exercise-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fff;
+        background: #b7791f;
+        border-radius: 999px;
+        padding: 0.15rem 0.6rem;
+        /* The badge never breaks or gives way: a long title wraps beside it instead. */
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .exercise-body {
+        padding: 0 1.1rem 1rem;
+      }
+      .exercise-body p:first-child {
+        margin-top: 0;
+      }
+      figure.detail {
+        min-width: min(100%, 16rem);
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .exercise figure {
+        background: #fff;
+        border-radius: 6px;
+        padding: 0.5rem;
+      }
+
+      /* Drills: the exercise above it in every key, to play along with. A purple box, apart from
+         the warm tint of the exercise it follows. */
+      .drills {
+        --drills-primary: #4c2f96;
+        --drills-ink: #231a3d;
+        --drills-muted: #5a5370;
+        --drills-control: #c9bdeb;
+        margin: 1.75rem 0;
+        padding: 1rem 1.1rem 1.1rem;
+        border: 1px solid #d6cdf0;
+        border-radius: 8px;
+        background: #f4f1fb;
+        color: var(--drills-ink);
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .drills [hidden] {
+        display: none !important;
+      }
+      .drills-head {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+      }
+      .drills-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--drills-primary);
+        border-radius: 999px;
+        padding: 0.15rem 0.6rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .drills h2.drills-title {
+        margin: 0;
+        font:
+          600 1rem/1.3 system-ui,
+          sans-serif;
+        color: var(--drills-ink);
+      }
+      .drills-group-label {
+        margin-bottom: 0.3rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--drills-muted);
+      }
+      .drills button {
+        font: inherit;
+        color: var(--drills-ink);
+        cursor: pointer;
+        min-height: 44px;
+        border: 1px solid var(--drills-control);
+        border-radius: 10px;
+        background: #fff;
+      }
+      .drills button:focus-visible {
+        outline: 2px solid var(--drills-primary);
+        outline-offset: 2px;
+      }
+      .drills button:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      /* Twelve keys on one line where there is room, two rows of six on a phone. */
+      .drills-keys {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .drills-keys button {
+        min-height: 52px;
+        padding: 6px 2px;
+        text-align: center;
+        /* Not started, until the student assesses a run in the key. */
+        border: 1px dashed #b5a8de;
+      }
+      /* A key's status is its latest self-assessment. They differ in lightness and in the mark
+         before the tempo as well as in hue, so none relies on colour alone. The same swatches
+         explain them in the legend and sit beside each answer. */
+      .drills [data-status="done"] {
+        --drills-status-fill: #4c2f96;
+        --drills-status-border: #4c2f96;
+        --drills-status-text: #fff;
+      }
+      .drills [data-status="progress"] {
+        --drills-status-fill: #dcd2f5;
+        --drills-status-border: #b9a5ee;
+        --drills-status-text: #231a3d;
+      }
+      .drills [data-status="attempted"] {
+        --drills-status-fill: #fbe9c8;
+        --drills-status-border: #d9a441;
+        --drills-status-text: #3d2a05;
+      }
+      .drills-keys button[data-status] {
+        border-style: solid;
+        border-color: var(--drills-status-border);
+        background: var(--drills-status-fill);
+        color: var(--drills-status-text);
+      }
+      .drills-keys button[data-status] .drills-key-tempo {
+        color: inherit;
+      }
+      .drills-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+        margin: 0.6rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.8rem;
+        color: var(--drills-muted);
+      }
+      .drills-legend li {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin: 0;
+      }
+      .drills-swatch {
+        flex-shrink: 0;
+        width: 0.85rem;
+        height: 0.85rem;
+        box-sizing: border-box;
+        border: 1px dashed #b5a8de;
+        border-radius: 3px;
+        background: #fff;
+      }
+      .drills-swatch[data-status] {
+        border-style: solid;
+        border-color: var(--drills-status-border);
+        background: var(--drills-status-fill);
+      }
+      .drills-key-name,
+      .drills-key-tempo {
+        display: block;
+      }
+      .drills-key-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .drills-key-tempo {
+        font-size: 0.75rem;
+        color: var(--drills-muted);
+      }
+      .drills-keys button[aria-pressed="true"] {
+        box-shadow:
+          0 0 0 2px #f4f1fb,
+          0 0 0 4px var(--drills-ink);
+      }
+      .drills-keys button:disabled[aria-pressed="true"] {
+        opacity: 1; /* the key being played stays readable while the others are locked */
+      }
+      .drills-panel {
+        margin-top: 1rem;
+        padding: 0.75rem;
+        border-radius: 6px;
+        background: #fff;
+      }
+      .drills-panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.75rem;
+        min-height: 1.5rem;
+      }
+      .drills-chord {
+        font:
+          600 1rem "Accidentals",
+          Georgia,
+          serif;
+      }
+      .drills-note {
+        display: grid;
+        justify-items: end;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--drills-primary);
+        text-align: right;
+      }
+      .drills-note > span {
+        grid-area: 1 / 1;
+        visibility: hidden;
+      }
+      .drills-note[data-muted="piano"] > [data-when="piano"],
+      .drills-note[data-muted="backing"] > [data-when="backing"],
+      .drills-note[data-muted="both"] > [data-when="both"] {
+        visibility: visible;
+      }
+      .drills-score {
+        position: relative;
+      }
+      .drills-score img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      /* The block being played: a band over the score, moved by the audio's own clock. */
+      .drills-cursor {
+        position: absolute;
+        top: 4%;
+        bottom: 4%;
+        width: 4.6%;
+        transform: translateX(-50%);
+        border-radius: 8px;
+        background: rgba(91, 63, 168, 0.22);
+        pointer-events: none;
+      }
+      .drills-transport {
+        margin-top: 1rem;
+        padding: 0.85rem;
+        border: 1px solid #d6cdf0;
+        border-radius: 10px;
+        background: #fff;
+      }
+      .drills-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0.75rem 1rem;
+      }
+      .drills-controls .drills-play {
+        min-width: 7rem;
+        padding: 0 1.1rem;
+        border: 0;
+        background: var(--drills-primary);
+        color: #fff;
+        font-weight: 600;
+      }
+      /* Bottom-aligned like the labelled groups beside it, so − and + sit level with every other
+         button however tall the tempo reading is. */
+      .drills-tempo {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.35rem;
+      }
+      .drills-step {
+        width: 44px;
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+      .drills-tempo-read {
+        min-width: 3.5rem;
+        text-align: center;
+      }
+      .drills-tempo-value {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .drills-unit {
+        font-size: 0.75rem;
+        color: var(--drills-muted);
+      }
+      .drills-repeats,
+      .drills-sound {
+        display: flex;
+        gap: 4px;
+      }
+      .drills-repeats button,
+      .drills-sound button {
+        min-width: 52px;
+        padding: 0 0.75rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .drills-repeats button[aria-pressed="true"],
+      .drills-sound button[aria-pressed="true"] {
+        border-color: var(--drills-primary);
+        background: #e4dcf7;
+      }
+      .drills-progress {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 0.85rem;
+      }
+      .drills-progress-track {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: #e7e0f7;
+        overflow: hidden;
+      }
+      .drills-progress-fill {
+        width: 0;
+        height: 100%;
+        border-radius: 3px;
+        background: #5b3fa8;
+      }
+      /* A fixed slot: "Count-in", "Repeat 8 of 8", the spinner or nothing all take the same room. */
+      .drills-status {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 0 0 7rem;
+        height: 1.25rem;
+        font-size: 0.8rem;
+        line-height: 1.25rem;
+        color: var(--drills-muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .drills-spinner {
+        display: none;
+        width: 1rem;
+        height: 1rem;
+        box-sizing: border-box;
+        border: 2px solid #e7e0f7;
+        border-top-color: var(--drills-primary);
+        border-radius: 50%;
+        animation: drills-spin 0.8s linear infinite;
+      }
+      .drills[data-state="loading"] .drills-spinner {
+        display: block;
+      }
+      /* While it waits the words are announced, not shown: the spinner says it on screen. */
+      .drills[data-state="loading"] .drills-status-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      @keyframes drills-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .drills-spinner {
+          animation: none;
+        }
+      }
+      .drills-error {
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+        color: #a3262a;
+      }
+      .drills-assess {
+        margin-top: 0.85rem;
+        padding: 0.75rem;
+        border-radius: 6px;
+        background: #fff;
+      }
+      .drills p.drills-assess-question {
+        margin: 0 0 0.6rem;
+        font-weight: 600;
+      }
+      .drills-answers {
+        display: grid;
+        gap: 6px;
+      }
+      .drills-answers button {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        text-align: left;
+      }
+      .drills-standin {
+        margin-top: 0.75rem;
+        font-size: 0.75rem;
+        color: var(--drills-muted);
+      }
+      @media (max-width: 40rem) {
+        .drills-keys {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+        /* On a phone every control gets a row of its own across the whole transport, its
+           buttons sharing the width equally, instead of each group keeping its desktop width
+           and leaving the right of the box empty. */
+        .drills-controls {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .drills-step,
+        .drills-repeats button,
+        .drills-sound button {
+          flex: 1 1 0;
+          width: auto;
+          min-width: 0;
+          padding: 0 0.5rem;
+        }
+        /* Room for the longest status, "Repeat 8 of 8", and no more, so the track gets the rest. */
+        .drills-progress {
+          gap: 0.6rem;
+        }
+        .drills-status {
+          flex-basis: 5.5rem;
+        }
+      }
+      @media (max-width: 22.5rem) {
+        .drills-keys {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+
+      /* Read-along mode */
+      .score {
+        position: relative;
+      }
+      .score svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .score svg path.Note.sounding {
+        fill: #e8590c;
+      }
+      /* Keyboard chart under each example (piano-chord-charts, compact): the keys of the chord
+         being played light up with its noteheads, in the generator's own highlight colour.
+         Drawn at its natural size, never wider than the example. */
+      .keyboard svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0.6rem auto 0;
+      }
+      .keyboard rect.sounding {
+        fill: #a0c6e8 !important; /* over the chart's inline key colours */
+      }
+      .reading {
+        background: #fffbea;
+        box-shadow: 0 0 0 0.5rem #fffbea;
+        border-radius: 2px;
+      }
+      .w {
+        border-radius: 3px;
+      }
+      .w.on {
+        background: #ffe066;
+      }
+      body.readalong article > :is(h1, h2, h3, p, aside, figure) {
+        cursor: pointer;
+      }
+      #listen {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 1;
+        font:
+          600 1rem system-ui,
+          sans-serif;
+        padding: 0.75rem 1.25rem;
+        border: 0;
+        border-radius: 999px;
+        background: #1d1d1f;
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+      }
+      #listen[hidden] {
+        display: none;
+      }
+
+      /* Course: where this lesson sits, above it, and the step to the next one, below it. */
+      .course-eyebrow {
+        margin: 0 0 -1rem;
+        font:
+          600 0.8rem system-ui,
+          -apple-system,
+          sans-serif;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #6b7280;
+      }
+      .course-eyebrow a {
+        color: inherit;
+      }
+      .lesson-nav {
+        margin: 3rem 0 4rem; /* the footer's own top margin is auto */
+        padding-top: 1.5rem;
+        border-top: 1px solid #e5e7eb;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .lesson-nav-steps {
+        display: flex;
+        /* Side by side while both fit. A long word in a title, "(descending)" or a part's
+           "Consolidating", takes a link past its half on a narrow phone: the links then stack,
+           and the page keeps its width. */
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+      }
+      .lesson-nav-steps a {
+        /* Half the bar each, less the gap, and never narrower than its longest word: a link that
+           needs more takes a line of its own rather than cut the word. Only a word wider than
+           the whole bar is broken. */
+        flex: 0 1 calc(50% - 0.5rem);
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        padding: 0.75rem 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        color: #1d1d1f;
+        font-weight: 600;
+        line-height: 1.3;
+        text-decoration: none;
+      }
+      .lesson-nav-steps a:hover,
+      .lesson-nav-steps a:focus-visible {
+        border-color: #2563eb;
+        color: #2563eb;
+      }
+      .lesson-nav-upcoming {
+        margin-left: auto;
+        text-align: right;
+        padding: 0.75rem 1rem;
+        max-width: 50%;
+        border: 1px dashed #d1d5db;
+        border-radius: 8px;
+        color: #6b7280;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .lesson-nav-steps a[rel="next"] {
+        margin-left: auto;
+        text-align: right;
+      }
+      .lesson-nav-step {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+  <div class="container">
+    <a class="site-logo" href="/">JazzJam</a>
+    
+<nav class="account-status" aria-label="Account" data-account-status data-state="loading">
+  <a class="account-sign-in" href="/account/sign-in/" data-signed-out>Sign in</a>
+  <span class="account-signed-in" data-signed-in>
+    <a class="account-email" href="/account/" data-account-email></a>
+    <form method="post" action="/auth/sign-out">
+      <input type="hidden" name="next" value="/" data-return-here />
+      <button type="submit">Sign out</button>
+    </form>
+  </span>
+</nav>
+<style>
+  .account-status {
+    display: flex;
+    align-items: center;
+    font:
+      500 0.95rem "Outfit",
+      system-ui,
+      sans-serif;
+  }
+  [data-account-status]:not([data-state="signed-out"]) [data-signed-out],
+  [data-account-status]:not([data-state="signed-in"]) [data-signed-in] {
+    display: none;
+  }
+  .account-signed-in {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .account-status a,
+  .account-status button {
+    color: inherit;
+    font: inherit;
+  }
+  .account-status .account-email {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 14rem;
+    text-decoration: none;
+  }
+  .account-status form {
+    margin: 0;
+  }
+  .account-status button,
+  .account-status .account-sign-in {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+</style>
+<script src="/assets/js/account-status.js" defer></script>
+
+  </div>
+</header>
+
+    <div class="course-layout">
+
+      <nav class="course-index" aria-label="Course contents">
+        <details open>
+          <summary><span class="course-index-heading">Course contents</span></summary>
+
+
+
+<ol class="course-parts">
+  
+  <li class="course-part">
+    
+    
+    
+    <div class="course-part-head">
+      <a class="course-part-link" href="/courses/block-chords/part-1/">
+        <span class="course-part-number">Part 1</span>
+        <span class="course-part-title">Harmonisation techniques</span>
+      </a>
+    </div>
+    <details class="course-part-fold" open>
+    <summary aria-label="Part 1 lessons"></summary>
+    <ol class="course-track">
+      
+      <li class="track-station" data-lesson="building-block-chords">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Building block chords” as completed"></button>
+        <a href="/courses/block-chords/building-block-chords/">Building block chords</a>
+      </li>
+      
+      <li class="track-station is-current" data-lesson="sixth-diminished-scale">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Harmonising the sixth-diminished scale” as completed"></button>
+        <a href="/courses/block-chords/sixth-diminished-scale/" aria-current="page">Harmonising the sixth-diminished scale</a>
+      </li>
+      
+      <li class="track-station" data-lesson="diminished-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diminished passing tones” as completed"></button>
+        <a href="/courses/block-chords/diminished-passing-tones/">Diminished passing tones</a>
+      </li>
+      
+      <li class="track-station" data-lesson="diatonic-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diatonic passing tones” as completed"></button>
+        <a href="/courses/block-chords/diatonic-passing-tones/">Diatonic passing tones</a>
+      </li>
+      
+      <li class="track-station" data-lesson="chromatic-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Chromatic passing tones” as completed"></button>
+        <a href="/courses/block-chords/chromatic-passing-tones/">Chromatic passing tones</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “2 5 1 passing tones” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-passing-tones/">2 5 1 passing tones</a>
+      </li>
+      
+    </ol>
+    </details>
+    
+  </li>
+  
+  <li class="course-part">
+    
+    
+    
+    <div class="course-part-head">
+      <a class="course-part-link" href="/courses/block-chords/part-2/">
+        <span class="course-part-number">Part 2</span>
+        <span class="course-part-title">Harmonising a minor 7th chord</span>
+      </a>
+    </div>
+    <details class="course-part-fold">
+    <summary aria-label="Part 2 lessons"></summary>
+    <ol class="course-track">
+      
+      <li class="track-station" data-lesson="minor-seventh-block-chords">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Building the minor 7th block chords” as completed"></button>
+        <a href="/courses/block-chords/minor-seventh-block-chords/">Building the minor 7th block chords</a>
+      </li>
+      
+      <li class="track-station" data-lesson="minor-seventh-group-of-7">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “The minor 7th group of 7” as completed"></button>
+        <a href="/courses/block-chords/minor-seventh-group-of-7/">The minor 7th group of 7</a>
+      </li>
+      
+      <li class="track-station" data-lesson="minor-seventh-diminished-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diminished passing tones for the minor 7th” as completed"></button>
+        <a href="/courses/block-chords/minor-seventh-diminished-passing-tones/">Diminished passing tones for the minor 7th</a>
+      </li>
+      
+      <li class="track-station" data-lesson="minor-seventh-diatonic-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diatonic passing tones for the minor 7th” as completed"></button>
+        <a href="/courses/block-chords/minor-seventh-diatonic-passing-tones/">Diatonic passing tones for the minor 7th</a>
+      </li>
+      
+      <li class="track-station" data-lesson="minor-seventh-chromatic-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Chromatic passing tones for the minor 7th” as completed"></button>
+        <a href="/courses/block-chords/minor-seventh-chromatic-passing-tones/">Chromatic passing tones for the minor 7th</a>
+      </li>
+      
+    </ol>
+    </details>
+    
+  </li>
+  
+  <li class="course-part">
+    
+    
+    
+    <div class="course-part-head">
+      <a class="course-part-link" href="/courses/block-chords/part-3/">
+        <span class="course-part-number">Part 3</span>
+        <span class="course-part-title">Harmonising a dominant 7th chord</span>
+      </a>
+    </div>
+    <details class="course-part-fold">
+    <summary aria-label="Part 3 lessons"></summary>
+    <ol class="course-track">
+      
+      <li class="track-station" data-lesson="dominant-seventh-block-chords">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Building the dominant block chords” as completed"></button>
+        <a href="/courses/block-chords/dominant-seventh-block-chords/">Building the dominant block chords</a>
+      </li>
+      
+      <li class="track-station" data-lesson="dominant-seventh-group-of-7">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “The dominant group of 7” as completed"></button>
+        <a href="/courses/block-chords/dominant-seventh-group-of-7/">The dominant group of 7</a>
+      </li>
+      
+      <li class="track-station" data-lesson="dominant-seventh-diminished-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diminished passing tones for the dominant” as completed"></button>
+        <a href="/courses/block-chords/dominant-seventh-diminished-passing-tones/">Diminished passing tones for the dominant</a>
+      </li>
+      
+      <li class="track-station" data-lesson="dominant-seventh-diatonic-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diatonic passing tones for the dominant” as completed"></button>
+        <a href="/courses/block-chords/dominant-seventh-diatonic-passing-tones/">Diatonic passing tones for the dominant</a>
+      </li>
+      
+      <li class="track-station" data-lesson="dominant-seventh-chromatic-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Chromatic passing tones for the dominant” as completed"></button>
+        <a href="/courses/block-chords/dominant-seventh-chromatic-passing-tones/">Chromatic passing tones for the dominant</a>
+      </li>
+      
+    </ol>
+    </details>
+    
+  </li>
+  
+  <li class="course-part">
+    
+    
+    
+    <div class="course-part-head">
+      <a class="course-part-link" href="/courses/block-chords/part-4/">
+        <span class="course-part-number">Part 4</span>
+        <span class="course-part-title">Harmonising a 2&nbsp;5&nbsp;1 progression</span>
+      </a>
+    </div>
+    <details class="course-part-fold">
+    <summary aria-label="Part 4 lessons"></summary>
+    <ol class="course-track">
+      
+      <li class="track-station" data-lesson="two-five-one-block-chords">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Building the 2 5 1 block chords” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-block-chords/">Building the 2 5 1 block chords</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-scales">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “The 2 5 1 scales” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-scales/">The 2 5 1 scales</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-diminished-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diminished passing tones on a 2 5 1” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-diminished-passing-tones/">Diminished passing tones on a 2 5 1</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-diatonic-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diatonic passing tones on a 2 5 1” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-diatonic-passing-tones/">Diatonic passing tones on a 2 5 1</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-chromatic-passing-tones">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Chromatic passing tones on a 2 5 1” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-chromatic-passing-tones/">Chromatic passing tones on a 2 5 1</a>
+      </li>
+      
+    </ol>
+    </details>
+    
+  </li>
+  
+  <li class="course-part">
+    
+    
+    
+    <div class="course-part-head">
+      <a class="course-part-link" href="/courses/block-chords/part-5/">
+        <span class="course-part-number">Part 5</span>
+        <span class="course-part-title">Consolidating the 2&nbsp;5&nbsp;1</span>
+      </a>
+    </div>
+    <details class="course-part-fold">
+    <summary aria-label="Part 5 lessons"></summary>
+    <ol class="course-track">
+      
+      <li class="track-station" data-lesson="two-five-one-block-chords-descending">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “The 2 5 1 block chords (descending)” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-block-chords-descending/">The 2 5 1 block chords (descending)</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-scales-descending">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “The 2 5 1 scales (descending)” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-scales-descending/">The 2 5 1 scales (descending)</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-diminished-passing-tones-descending">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diminished passing tones on a 2 5 1 (descending)” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-diminished-passing-tones-descending/">Diminished passing tones on a 2 5 1 (descending)</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-diatonic-passing-tones-descending">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Diatonic passing tones on a 2 5 1 (descending)” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-diatonic-passing-tones-descending/">Diatonic passing tones on a 2 5 1 (descending)</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-chromatic-passing-tones-descending">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “Chromatic passing tones on a 2 5 1 (descending)” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-chromatic-passing-tones-descending/">Chromatic passing tones on a 2 5 1 (descending)</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-passing-tones-on-the-one-chord">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “2 5 1 passing tones on the 1 chord” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/">2 5 1 passing tones on the 1 chord</a>
+      </li>
+      
+      <li class="track-station" data-lesson="two-five-one-passing-tones-on-the-one-chord-descending">
+        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “2 5 1 passing tones on the 1 chord (descending)” as completed"></button>
+        <a href="/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/">2 5 1 passing tones on the 1 chord (descending)</a>
+      </li>
+      
+    </ol>
+    </details>
+    
+  </li>
+  
+</ol>
+<script>
+  (() => {
+    // Completed lessons live in this browser only. Storage may be blocked (private windows,
+    // blocked site data): the toggles then still work for the page view.
+    const KEY = "jazzjam:block-chords:completed";
+    let saved = [];
+    try {
+      saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+    } catch {}
+    const done = new Set(Array.isArray(saved) ? saved : []);
+    const render = () => {
+      document.querySelectorAll(".track-station").forEach((station) => {
+        const on = done.has(station.dataset.lesson);
+        station.classList.toggle("is-completed", on);
+        station.querySelector(".track-stop").setAttribute("aria-pressed", String(on));
+      });
+      document.querySelectorAll(".course-part:not(.is-coming-soon)").forEach((part) => {
+        const stations = [...part.querySelectorAll(".track-station")];
+        part.classList.toggle(
+          "is-completed",
+          stations.length > 0 && stations.every((s) => done.has(s.dataset.lesson)),
+        );
+      });
+    };
+    document.querySelectorAll(".track-stop").forEach((stop) =>
+      stop.addEventListener("click", () => {
+        const lesson = stop.closest(".track-station").dataset.lesson;
+        if (done.has(lesson)) done.delete(lesson);
+        else done.add(lesson);
+        try {
+          localStorage.setItem(KEY, JSON.stringify([...done]));
+        } catch {}
+        render();
+      }),
+    );
+    render();
+  })();
+</script>
+
+        </details>
+      </nav>
+      <script>
+        // Always open as a sidebar on wide screens; folded by default above the page otherwise.
+        // Without JavaScript the index simply stays open.
+        (() => {
+          const index = document.querySelector(".course-index > details");
+          const wide = matchMedia("(min-width: 80rem)");
+          const sync = () => (index.open = wide.matches);
+          sync();
+          wide.addEventListener("change", sync);
+          index.querySelector(":scope > summary").addEventListener("click", (e) => {
+            if (wide.matches) e.preventDefault();
+          });
+        })();
+      </script>
+
+      <div class="course-main">
+      <p class="course-eyebrow">
+        <a href="/courses/block-chords/">Piano Block Chords</a> · Part
+        1 · Lesson 2
+      </p>
+      <article
+        data-narration="/assets/courses/block-chords/narration/sixth-diminished-scale/"
+        data-example-start="2"
+        data-exercise-start="1"
+      >
+  <h1>Harmonising the sixth-diminished scale</h1>
+  <p>
+    To build and practise every technique, we'll use Barry Harris's
+    sixth-diminished scale, also known as the major bebop scale. In C, it's
+    the C major scale with an extra semitone between G and A (G♯ or A♭): C, D, E, F, G, A♭ (or G♯), A, B. With eight notes instead of seven, the
+    scale lines up with the beat: played in eighth notes, the four notes of
+    C6 (C, E, G and A) land on the beat, and the four passing tones (D, F, A♭ and B) fall on the upbeat.
+  </p><section class="login-prompt" aria-labelledby="login-prompt-title">
+  <h2 id="login-prompt-title">Sign in to continue this lesson</h2>
+  <p>From this lesson on, the course keeps your progress, so you need to be signed in to read the rest. You'll come straight back here.</p>
+  <div class="login-prompt-ways">
+    <a class="login-prompt-primary" href="/account/sign-up/?next=%2Fcourses%2Fblock-chords%2Fsixth-diminished-scale%2F">Create an account</a>
+    <a href="/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fsixth-diminished-scale%2F">Sign in</a>
+  </div>
+  <style>
+    .login-prompt {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #eff6ff;
+      font-family:
+        system-ui,
+        -apple-system,
+        sans-serif;
+    }
+    .login-prompt h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+    }
+    .login-prompt p {
+      margin: 0 0 1.25rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .login-prompt-ways {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .login-prompt-ways a {
+      flex: 1 1 11rem;
+      padding: 0.75rem 1.2rem;
+      border: 1px solid #2563eb;
+      border-radius: 8px;
+      background: #fff;
+      color: #1d4ed8;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+    .login-prompt-ways a.login-prompt-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .login-prompt-ways a:hover {
+      text-decoration: underline;
+    }
+    .login-prompt-ways a:focus-visible {
+      outline: 2px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+  </style>
+</section>
+      </article>
+      <nav class="lesson-nav" aria-label="Previous and next lesson">
+        <div class="lesson-nav-steps">
+          
+          <a rel="prev" href="/courses/block-chords/building-block-chords/"
+            ><span class="lesson-nav-step">← Lesson 1</span
+            ><span class="lesson-nav-title">Building block chords</span></a
+          >
+          
+          
+          <a rel="next" href="/courses/block-chords/diminished-passing-tones/"
+            ><span class="lesson-nav-step">Lesson 3 →</span
+            ><span class="lesson-nav-title">Diminished passing tones</span></a
+          >
+          
+          
+        </div>
+      </nav>
+      </div>
+    </div>
+    <footer>
+  <div class="container">
+    
+<a href="/courses/block-chords/buy/">Pricing</a>
+<a href="/terms-of-service/">Terms of Service</a>
+<a href="/privacy-policy/">Privacy Policy</a>
+<a href="/refund-policy/">Refund Policy</a>
+<a href="/license/">License</a>
+
+  </div>
+</footer>
+
+    <button id="listen" type="button" hidden>▶ Listen</button>
+    <script type="module" src="/assets/js/drills/drills-box.mjs"></script>
+
+    <script>
+      // Read-along: narrates the lesson (pre-recorded with Kokoro TTS per lesson, see
+      // scripts/narration/narrate.py), highlights each word as it is spoken, and plays each
+      // example in turn with its noteheads lighting up chord by chord (timings from
+      // scripts/sheet-music/block-chords.py).
+      (async () => {
+        const article = document.querySelector("article");
+        const NARRATION = article.dataset.narration;
+        // Each lesson is a slice of the article: these offsets keep its examples and exercises
+        // numbered as they are in the article.
+        const exampleStart = Number(article.dataset.exampleStart),
+          exerciseStart = Number(article.dataset.exerciseStart);
+        const blocks = [
+          ...article.querySelectorAll(":scope > :is(h1, h2, h3, p, aside)"),
+        ];
+        // A note (aside) may hold an example: it plays right after the note's text.
+        const items = [
+          ...article.querySelectorAll(
+            ":scope > :is(h1, h2, h3, p, aside, figure)",
+          ),
+        ].flatMap((el) =>
+          el.tagName === "ASIDE"
+            ? [el, ...el.querySelectorAll("figure")]
+            : [el],
+        );
+        // The narrated text of a block: a note with an example narrates only its paragraph.
+        const textOf = (el) =>
+          (el.tagName === "ASIDE" && el.querySelector(":scope > p")) || el;
+
+        // Number the examples in page order so each one can be referred to as "Example N".
+        // Exercises are not examples: they keep their own count, "Exercise N", on their label.
+        [...article.querySelectorAll("figure")]
+          .filter((fig) => !fig.closest(".exercise"))
+          .forEach((fig, i) => {
+            const title = document.createElement("div");
+            title.className = "example-title";
+            title.textContent = `Example ${exampleStart + i + 1}`;
+            fig.prepend(title);
+          });
+        article.querySelectorAll(".exercise-label").forEach((label, i) => {
+          label.textContent = `Exercise ${exerciseStart + i + 1}`;
+        });
+
+        // Every example lights up its sounding notes, whether played by read-along or by hand.
+        // The SVG is inlined so its noteheads can be styled. The chord timings and x positions
+        // come from <example>.cursor.json.
+        for (const fig of article.querySelectorAll("figure")) {
+          const img = fig.querySelector("img"),
+            audio = fig.querySelector("audio");
+          const wrap = document.createElement("div");
+          wrap.className = "score";
+          img.replaceWith(wrap);
+          wrap.append(img);
+          let events = [],
+            heads = []; // heads[i] = noteheads of chord i
+          const src = img.getAttribute("src");
+          Promise.all([
+            fetch(src.replace(/\.svg$/, ".cursor.json")).then((r) => r.json()),
+            fetch(src).then((r) => r.text()),
+          ])
+            .then(([ev, text]) => {
+              events = ev;
+              const svg = new DOMParser().parseFromString(
+                text,
+                "image/svg+xml",
+              ).documentElement;
+              svg.removeAttribute("width");
+              svg.removeAttribute("height");
+              svg.setAttribute("role", "img");
+              svg.setAttribute("aria-label", img.alt);
+              img.replaceWith(svg);
+              // Detail figures keep their natural width: the notation is drawn at one size across
+              // them (a full-width example is 8217 units wide; details are shown 1.3x larger).
+              if (fig.classList.contains("detail")) {
+                fig.style.width =
+                  Math.min(100, (svg.viewBox.baseVal.width / 8217) * 130) + "%";
+              }
+              // Assign each notehead to the chord whose x position is nearest (paths start at the
+              // head's left edge; heads are ~107 units wide, chords several hundred apart). On a
+              // score with several lines, only chords on the head's own (nearest) line compete.
+              const { width, height } = svg.viewBox.baseVal;
+              const lineMid = (e) =>
+                e.top == null ? 50 : (e.top + e.bottom) / 2;
+              heads = events.map(() => []);
+              for (const head of svg.querySelectorAll("path.Note")) {
+                const [hx, hy] = head
+                  .getAttribute("d")
+                  .slice(1)
+                  .split(/[ ,L]/)
+                  .map(parseFloat);
+                const x = ((hx + 54) / width) * 100,
+                  y = (hy / height) * 100;
+                const line = Math.min(
+                  ...events.map((e) => Math.abs(lineMid(e) - y)),
+                );
+                let best = -1;
+                events.forEach((e, i) => {
+                  if (Math.abs(lineMid(e) - y) - line > 0.01) return;
+                  if (
+                    best < 0 ||
+                    Math.abs(e.x - x) < Math.abs(events[best].x - x)
+                  )
+                    best = i;
+                });
+                heads[best].push(head);
+              }
+            })
+            .catch(() => {}); // keep the plain <img> if anything fails
+          // The keyboard chart beneath the score: keys[i] = the keys chord i plays (rendered by
+          // scripts/keyboards/keyboard.js). Without it the example plays as before.
+          const keyboard = document.createElement("div");
+          keyboard.className = "keyboard";
+          wrap.after(keyboard);
+          let keys = [];
+          Promise.all([
+            fetch(src.replace(/\.svg$/, ".keys.json")).then((r) => r.json()),
+            fetch(src.replace(/\.svg$/, ".keyboard.svg")).then((r) => r.text()),
+          ])
+            .then(([data, text]) => {
+              const svg = new DOMParser().parseFromString(
+                text,
+                "image/svg+xml",
+              ).documentElement;
+              svg.setAttribute("aria-hidden", "true"); // the score carries the description
+              keyboard.append(svg);
+              const rects = svg.querySelectorAll("rect");
+              keys = data.chords.map((chord) => chord.map((j) => rects[j]));
+            })
+            .catch(() => keyboard.remove());
+          let lit = -1;
+          const light = (i) => {
+            if (i === lit) return;
+            heads[lit]?.forEach((h) => h.classList.remove("sounding"));
+            keys[lit]?.forEach((k) => k.classList.remove("sounding"));
+            heads[i]?.forEach((h) => h.classList.add("sounding"));
+            keys[i]?.forEach((k) => k.classList.add("sounding"));
+            lit = i;
+          };
+          const tick = () => {
+            const t = audio.currentTime;
+            const i = audio.paused
+              ? -1
+              : events.findIndex((e) => t >= e.t && t < e.end);
+            light(i);
+            if (!audio.paused) requestAnimationFrame(tick);
+          };
+          audio.addEventListener("play", () => requestAnimationFrame(tick));
+          audio.addEventListener("pause", tick);
+          audio.addEventListener("ended", () => light(-1));
+        }
+
+        let manifest;
+        try {
+          manifest = await (await fetch(NARRATION + "narration.json")).json();
+        } catch {
+          return; // no narration: the page still works as a plain lesson
+        }
+        if (manifest.length !== blocks.length) return;
+
+        // A recording belongs to the exact text it was made from: narrate.py stores the first
+        // 12 hex digits of the SHA-1 of each block's text (a note's example aside). A block whose
+        // text has changed since is left out of the read-along until it is re-recorded.
+        const hashOf = async (block) => {
+          const copy = block.cloneNode(true);
+          copy.querySelectorAll("figure").forEach((f) => f.remove());
+          const text = copy.textContent.trim().split(/\s+/).join(" ");
+          const digest = await crypto.subtle.digest(
+            "SHA-1",
+            new TextEncoder().encode(text),
+          );
+          return [...new Uint8Array(digest)]
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("")
+            .slice(0, 12);
+        };
+        const hashes = await Promise.all(blocks.map(hashOf));
+        hashes.forEach((hash, i) => {
+          if (hash !== manifest[i].hash) manifest[i] = null;
+        });
+
+        // Wrap each displayed word in a span, matching the narration's word list.
+        blocks.forEach((block, i) => {
+          if (!manifest[i]) return;
+          const el = textOf(block);
+          const words = el.textContent.trim().split(/\s+/);
+          if (words.length !== manifest[i].words.length)
+            return (manifest[i] = null);
+          el.textContent = "";
+          words.forEach((w, j) => {
+            if (j) el.append(" ");
+            const s = document.createElement("span");
+            s.className = "w";
+            s.textContent = w;
+            el.append(s);
+          });
+        });
+
+        const button = document.getElementById("listen");
+        // In the page, not detached: one player at a time is kept by the page's own players
+        // (the Drills box pauses every <audio> in the document when a drill starts, and stops
+        // its drill on any media "play" event), so the narration has to be one of them.
+        const voice = document.createElement("audio");
+        voice.hidden = true;
+        document.body.append(voice);
+        let current = -1,
+          playing = false,
+          media = null,
+          raf = 0;
+
+        const clear = () => {
+          cancelAnimationFrame(raf);
+          document
+            .querySelectorAll(".reading")
+            .forEach((e) => e.classList.remove("reading"));
+          document
+            .querySelectorAll(".w.on")
+            .forEach((e) => e.classList.remove("on"));
+        };
+        const setButton = () =>
+          (button.textContent = playing ? "❚❚ Pause" : "▶ Listen");
+
+        const follow = (el, timings) => {
+          const spans = el.querySelectorAll(".w");
+          const step = () => {
+            const t = voice.currentTime;
+            timings.forEach(([s, e], j) =>
+              spans[j].classList.toggle("on", t >= s && t < e),
+            );
+            if (!voice.paused) raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+        };
+
+        const playItem = (i) => {
+          clear();
+          if (media) media.onended = null;
+          voice.pause();
+          items.forEach((it) => it.querySelector("audio")?.pause());
+          current = i;
+          if (i >= items.length) return stop();
+          const el = items[i];
+          el.classList.add("reading");
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (el.tagName === "FIGURE") {
+            media = el.querySelector("audio");
+            media.currentTime = 0;
+          } else {
+            const n = blocks.indexOf(el);
+            if (!manifest[n]) return playItem(i + 1); // text changed since narration was recorded
+            media = voice;
+            voice.src = NARRATION + `${n}.mp3`;
+            voice.onplay = () => follow(el, manifest[n].words);
+          }
+          media.onended = () => playItem(i + 1);
+          media.play();
+        };
+
+        const stop = () => {
+          clear();
+          playing = false;
+          current = -1;
+          document.body.classList.remove("readalong");
+          setButton();
+        };
+
+        button.addEventListener("click", () => {
+          if (!playing && current < 0) {
+            document.body.classList.add("readalong");
+            playing = true;
+            playItem(0);
+          } else if (playing) {
+            media?.pause();
+            playing = false;
+          } else {
+            media?.play();
+            playing = true;
+          }
+          setButton();
+        });
+
+        // Paused by something else on the page (a drill starting): the button offers to carry on.
+        // Read-along's own pauses (a block ending, the button) leave it nothing to do here.
+        document.addEventListener(
+          "pause",
+          (e) => {
+            if (e.target !== media || !playing || media.ended || !media.paused) return;
+            playing = false;
+            setButton();
+          },
+          true,
+        );
+        // Resumed from outside the button (an example's own controls): read-along plays on.
+        document.addEventListener(
+          "play",
+          (e) => {
+            if (e.target !== media || current < 0 || playing) return;
+            playing = true;
+            setButton();
+          },
+          true,
+        );
+
+        // While read-along is on, clicking any block jumps there.
+        article.addEventListener("click", (e) => {
+          if (!document.body.classList.contains("readalong")) return;
+          if (e.target.closest("audio")) return;
+          const i = items.findIndex((it) => it.contains(e.target));
+          if (i < 0) return;
+          playing = true;
+          setButton();
+          playItem(i);
+        });
+
+        button.hidden = false;
+      })();
+    </script>
+  </body>

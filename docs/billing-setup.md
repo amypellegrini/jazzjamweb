@@ -83,7 +83,9 @@ transaction by itself
   checkouts and preview prices, nothing more. `/billing/config`, which names the buyer,
   still needs a sign-in.
 - **When it cannot open a checkout** (no `_ptxn`, no token, Paddle.js blocked), it says so
-  and gives the support address. It is `noindex`, and nothing on the site links to it.
+  and gives the support address. Paddle.js sends no event at all when its checkout is
+  blocked or down, so after 20 seconds of silence the page says that too, and still
+  follows the checkout if it opens later. It is `noindex`, and nothing on the site links to it.
 
 A subscriber manages or cancels their subscription with Paddle, not in RevenueCat's
 Customer Portal, which is not used with Paddle.
@@ -115,9 +117,11 @@ about a key says which one it is. So the Worker goes by which setting a key is i
 - The sandbox environment is the mirror image: it reads only the sandbox setting.
 - Paddle's client-side tokens do say which environment they are for. Production reads only
   `PADDLE_CLIENT_TOKEN_LIVE` and serves only a `live_` token; sandbox reads only
-  `PADDLE_CLIENT_TOKEN_SANDBOX` and serves only a `test_` one. Anything else in either
-  setting, a Paddle API key or a RevenueCat key included, is refused and logged the same
-  way.
+  `PADDLE_CLIENT_TOKEN_SANDBOX` and serves only a `test_` one. Either is the prefix and
+  exactly 27 letters and digits
+  (<https://developer.paddle.com/paddlejs/client-side-tokens>). Anything else in either
+  setting, a token cut short in a paste, a Paddle API key or a RevenueCat key included, is
+  refused and logged the same way.
 - **What no test can catch:** the sandbox `pdl_` key pasted into
   `REVENUECAT_API_KEY_LIVE` while the sandbox setting is empty. That is the "check
   production uses the live keys" step below.
@@ -280,10 +284,42 @@ Issue #138's manual verification, in sandbox, and the payment page with it:
    a Paddle test card.
 3. In RevenueCat (sandbox data on), find the customer by their Supabase user id:
    `all_access` is active, and `block_chords` is not.
-4. Get an update-payment-method link for that subscription from sandbox Paddle. It opens
-   jazzjam.app, which only has the live token, so change its
-   `https://jazzjam.app` to `http://localhost:8787` and keep the `?_ptxn=…`. Signed out,
-   see the checkout open.
+4. Open a real update-payment-details link on the payment page. Only Paddle's API gives one
+   with a `_ptxn`
+   ([reference](https://developer.paddle.com/api-reference/subscriptions/get-subscription-update-payment-method-transaction)):
+   the subscription's own `update_payment_method` management link opens Paddle's customer
+   portal instead. All of this is in **sandbox** Paddle, never live:
+
+   1. Check that **Checkout → Checkout settings → Default payment link** is
+      `https://jazzjam.app/account/payment/`: Paddle builds the link from it.
+   2. Copy the id (`sub_…`) of the subscription bought in step 2. It must be active.
+   3. Under **My account → Settings → Authentication → API keys**, create a temporary API
+      key with one permission, write on transactions (`transaction.write`), and the
+      shortest expiry offered. It is a secret: never put it in `.dev.vars`, the Worker, an
+      issue or a chat.
+   4. In Git Bash or any other Bash shell, paste the key when `read` waits for it (nothing
+      is shown), press Enter, then run the rest with the subscription's id:
+
+      ```sh
+      read -rs PADDLE_KEY
+      ```
+
+      ```sh
+      curl -s -H "Authorization: Bearer $PADDLE_KEY" \
+        https://sandbox-api.paddle.com/subscriptions/sub_…/update-payment-method-transaction |
+        node -p 'const r = JSON.parse(fs.readFileSync(0)); r.data?.checkout?.url ?? r.error'
+      unset PADDLE_KEY
+      ```
+
+      Paddle creates a zero-value transaction and this prints its `data.checkout.url`,
+      `https://jazzjam.app/account/payment/?_ptxn=…`, or Paddle's error.
+   5. **Revoke the API key** in the same place, whether or not that worked.
+   6. The link opens jazzjam.app, which only has the live token, so change its
+      `https://jazzjam.app` to `http://localhost:8787` and keep the `?_ptxn=…`. With the
+      local Worker running, open it in a private window, so signed out: the checkout opens,
+      and the page behind it says so. Finish it with a test card and the page says "That's
+      all done".
 5. In live, before switching the default payment link, open
    <https://jazzjam.app/billing/payment-config>: `environment` is `production` and `token`
-   starts `live_`. <https://jazzjam.app/account/payment/> says there is no payment to open.
+   is `live_` followed by 27 letters and digits. `misconfigured` means the secret holds
+   something else: paste the token again. <https://jazzjam.app/account/payment/> says there is no payment to open.

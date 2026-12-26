@@ -241,6 +241,40 @@ test.describe("Whose lesson it is", () => {
     expect(await stored(context)).toEqual([]);
   });
 
+  // The first page's answer, still on its way, is about whoever was signed in when it was asked for.
+  test("a late answer about nobody does not drop the lesson of a student who has signed in since", async ({
+    page,
+    context,
+  }) => {
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    let reads = 0;
+    await page.route(`**${API}`, async (route) => {
+      if (isRecord(route.request())) return unavailable(route);
+      if (++reads > 1) return route.continue();
+      await held;
+      await route.fulfill({ status: 401, contentType: "application/json", body: '{"error":"signed_out"}' });
+    });
+    const asked = page.waitForRequest(isRead);
+    await page.goto(`${AUTH_ORIGIN}${lessons[0].url}`);
+    await asked;
+    await signIn(context);
+    const refused = page.waitForResponse((r) => isRecord(r.request()));
+    const tab = context.waitForEvent("page");
+    await next(page).click({ button: "middle" });
+    await (await tab).close();
+    await refused;
+    const answered = page.waitForResponse((r) => isRead(r.request()));
+    answer();
+    await (await answered).finished();
+    await page.waitForTimeout(200); // time for the page to act on it
+
+    await page.unroute(`**${API}`);
+    await open(page, BASE);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
   test("one student's lesson being stored does not drop the same lesson of the next", async ({ page, context }) => {
     const first = uniqueEmail();
     await signIn(context, first);

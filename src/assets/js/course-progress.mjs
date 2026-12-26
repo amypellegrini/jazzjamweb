@@ -137,10 +137,15 @@ async function refresh() {
   keyless = key() ? null : student;
   read = new Set(answer.lessons);
   // What is stored need not wait, and nobody else's is kept: not signed out, nor for the next student.
-  setWaiting(waiting().filter((entry) => entry.student === student && !read.has(entry.lessonId)));
+  // The answer may be late, and about whoever was signed in before: what is waiting for the student
+  // signed in by now stays, and is theirs whatever the answer says is read.
+  const now = key();
+  setWaiting(
+    waiting().filter((entry) => (entry.student === student ? !read.has(entry.lessonId) : entry.student === now)),
+  );
   render();
   // The records may be slow: each lesson shows once it is stored.
-  for (const entry of waiting()) if (entry.lessonId !== opened) store(entry.lessonId, student);
+  for (const entry of waiting()) if (entry.lessonId !== opened) store(entry.lessonId, entry.student);
   if (!student || !opened || read.has(opened) || (opener && opener !== student)) return;
   const owner = student;
   const outcome = await opening;

@@ -156,18 +156,16 @@ async function refresh() {
   } else if (outcome === "failed") wait(opened, owner);
 }
 
+// The outline's own script (src/_includes/block-chords/syllabus.njk) calls this whenever the link to
+// the next lesson is used, and stood in for it until now.
 if (here) {
-  const moveOn = () => {
+  window.leaveLesson = () => {
     const owner = reader();
     // With nobody known to be signed in the Worker decides. It is then sent once only, as there is
     // nobody to keep it for.
     if (owner) store(idOf(here), owner);
     else record(idOf(here));
   };
-  const next = document.querySelector('.lesson-nav a[rel="next"]');
-  next?.addEventListener("click", moveOn);
-  // The middle button opens the next lesson in a new tab.
-  next?.addEventListener("auxclick", (event) => event.button === 1 && moveOn());
 }
 
 // A page the browser kept and brings back (Back, Forward) still shows what was read when it was left.

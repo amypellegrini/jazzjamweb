@@ -743,6 +743,136 @@ test.describe("Moving on before the first answer on what has been read", () => {
   });
 });
 
+// On a slow connection the link is there well before the script that records the lesson.
+test.describe("Moving on before the course's script has run", () => {
+  // Holds the script back on the first page only, for good or until `release` is called.
+  async function holdScript(page: Page) {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    let asked = 0;
+    await page.route("**/course-progress.mjs", async (route) => {
+      if (++asked === 1) await held;
+      await route.continue().catch(() => {}); // the page may be gone
+    });
+    return release;
+  }
+  const openAtOnce = (page: Page, i: number) =>
+    page.goto(`${AUTH_ORIGIN}${lessons[i].url}`, { waitUntil: "commit" });
+  const inTab = (page: Page) => page.evaluate(() => JSON.stringify({ ...sessionStorage, ...localStorage }));
+
+  for (const [how, leave] of [
+    ["clicked", (page: Page) => next(page).click()],
+    ["used from the keyboard", (page: Page) => next(page).press("Enter")],
+  ] as [string, (page: Page) => Promise<void>][]) {
+    test(`the lesson just left shows as read when the link is ${how}, even if its record fails`, async ({
+      page,
+      context,
+    }) => {
+      await signIn(context);
+      await holdScript(page);
+      let records = 0;
+      await page.route(`**${API}`, (route) =>
+        isRecord(route.request()) && ++records === 1 ? unavailable(route) : route.continue(),
+      );
+      await openAtOnce(page, 0);
+      await leave(page);
+      await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+      await expect(station(page, 0)).toHaveClass(/is-completed/);
+      await expect(readStations(page)).toHaveCount(1);
+      expect(await stored(context)).toEqual([idOf(0)]);
+    });
+  }
+
+  for (const [how, options] of [
+    ["the middle button", { button: "middle" }],
+    ["Ctrl or Cmd", { modifiers: ["ControlOrMeta"] }],
+  ] as [string, Parameters<ReturnType<typeof next>["click"]>[0]][]) {
+    test(`a lesson opened in a new tab with ${how} is stored, and shows once the script runs`, async ({
+      page,
+      context,
+    }) => {
+      await signIn(context);
+      const release = await holdScript(page);
+      await openAtOnce(page, 0);
+      const tab = context.waitForEvent("page");
+      await next(page).click(options);
+      await (await tab).close();
+      await expect.poll(() => stored(context)).toEqual([idOf(0)]);
+      release();
+      await expect(station(page, 0)).toHaveClass(/is-completed/);
+    });
+  }
+
+  test("the lesson is recorded where the browser blocks storage", async ({ page, context }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "sessionStorage", {
+        get() {
+          throw new Error("blocked");
+        },
+      });
+    });
+    await signIn(context);
+    await holdScript(page);
+    await openAtOnce(page, 0);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await expect.poll(() => stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("the last lesson, left at once, is stored from the next course page", async ({ page, context }) => {
+    await signIn(context);
+    await holdScript(page);
+    await openAtOnce(page, last);
+    await expect(page.locator(".lesson-nav")).toBeVisible();
+    await page.goto(`${AUTH_ORIGIN}${BASE}`);
+    await expect(station(page, last)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(last)]);
+  });
+
+  test("the lesson is not credited to the next student to sign in", async ({ page, context }) => {
+    await signIn(context);
+    await holdScript(page);
+    await page.route(`**${API}`, unavailable);
+    await openAtOnce(page, 0);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await page.waitForLoadState("networkidle");
+    expect(await inTab(page)).toContain(idOf(0));
+    await page.goto(`${AUTH_ORIGIN}/`);
+    await page.unroute(`**${API}`);
+    await context.clearCookies();
+    await signIn(context);
+    await open(page, BASE);
+    await page.waitForLoadState("networkidle");
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+
+  test("a signed-out visitor keeps nothing, on any lesson", async ({ page }) => {
+    for (const i of [0, last]) {
+      await page.unroute("**/course-progress.mjs");
+      await holdScript(page);
+      await openAtOnce(page, i);
+      await expect(page.locator(".lesson-nav")).toBeVisible();
+      if (i !== last) await next(page).click({ button: "middle" });
+      expect(await inTab(page)).not.toContain("block-chords");
+    }
+  });
+
+  test("once the script has run, one click is one record", async ({ page, context }) => {
+    await signIn(context);
+    let records = 0;
+    page.on("request", (request) => isRecord(request) && records++);
+    await open(page, lessons[0].url);
+    await page.waitForLoadState("networkidle");
+    const tab = context.waitForEvent("page");
+    await next(page).click({ button: "middle" });
+    await (await tab).close();
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(records).toBe(1);
+  });
+});
+
 test.describe("Continue where you left off", () => {
   test("opens the first lesson not yet read, even with later ones read", async ({ page, context }) => {
     await signIn(context);

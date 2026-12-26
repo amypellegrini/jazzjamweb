@@ -51,4 +51,43 @@
   </li>
   {% endfor %}
 </ol>
+<script>
+  // Until /assets/js/course-progress.mjs has run, a lesson that is read is kept here for it, in the same
+  // waiting list, and sent once. The link to the next lesson comes after this in the page, so it can
+  // never be used before there is something to record it. Every use of it comes through here: the
+  // module only replaces window.leaveLesson, so one use is handled once.
+  (() => {
+    const stations = [...document.querySelectorAll(".track-station")];
+    const here = stations.find((station) => station.classList.contains("is-current"));
+    if (!here) return;
+    const lessonId = `block-chords/${here.dataset.lesson}`;
+    const key = () => document.cookie.match(/(?:^|; )jj_student=([0-9a-f]+)/)?.[1];
+    const wait = (student) => {
+      const WAITING = "jazzjam:block-chords:waiting";
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(WAITING));
+        const others = (Array.isArray(saved) ? saved : []).filter(
+          (entry) => entry.lessonId !== lessonId || entry.student !== student,
+        );
+        sessionStorage.setItem(WAITING, JSON.stringify([...others, { lessonId, student }]));
+      } catch {} // storage may be blocked
+    };
+    window.leaveLesson = () => {
+      const student = key();
+      if (student) wait(student);
+      fetch("/api/lesson-reads", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ lessonId, student }),
+        keepalive: true,
+      }).catch(() => {});
+    };
+    const used = (event) => event.target.closest('.lesson-nav a[rel="next"]') && window.leaveLesson();
+    document.addEventListener("click", used);
+    // The middle button opens the next lesson in a new tab.
+    document.addEventListener("auxclick", (event) => event.button === 1 && used(event));
+    // The last lesson, which has no next one, is read when it opens.
+    if (here === stations.at(-1) && key()) wait(key());
+  })();
+</script>
 <script type="module" src="/assets/js/course-progress.mjs"></script>

@@ -1,8 +1,8 @@
 {# The course outline as a metro line, part by part: each lesson is a stop, the current lesson
-   is marked on the line, and clicking a stop toggles that lesson completed (remembered in this
-   browser only; visiting a lesson never completes it). A part still to be written is a dashed,
+   is marked on the line, and a stop fills once the signed-in student has read its lesson
+   (/assets/js/course-progress.mjs: the course records that, nobody marks it by hand). A part still to be written is a dashed,
    coming-soon stretch of line that links nowhere until its lessons exist; its planned lessons
-   are listed on it by title, with no link and no completion toggle. A written part's heading is
+   are listed on it by title, with no link and no stop to fill. A written part's heading is
    the station of its cover (the page the part starts on): it links there and is marked when you
    are on it. The link and the part's fold are separate controls, since a link inside a
    <summary> would swallow the fold's click: the heading's link sits before the <details>, and
@@ -41,7 +41,7 @@
     <ol class="course-track">
       {% for item in lessons %}{% if item.part == part.number %}
       <li class="track-station{% if item.url == page.url %} is-current{% endif %}" data-lesson="{{ item.slug }}">
-        <button type="button" class="track-stop" aria-pressed="false" aria-label="Mark “{{ item.title }}” as completed"></button>
+        <span class="track-stop"></span>
         <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
       </li>
       {% endif %}{% endfor %}
@@ -52,40 +52,43 @@
   {% endfor %}
 </ol>
 <script>
+  // Until /assets/js/course-progress.mjs has run, a lesson that is read is kept here for it, in the same
+  // waiting list, and sent once. The link to the next lesson comes after this in the page, so it can
+  // never be used before there is something to record it. Every use of it comes through here: the
+  // module only replaces window.leaveLesson, so one use is handled once.
   (() => {
-    // Completed lessons live in this browser only. Storage may be blocked (private windows,
-    // blocked site data): the toggles then still work for the page view.
-    const KEY = "jazzjam:block-chords:completed";
-    let saved = [];
-    try {
-      saved = JSON.parse(localStorage.getItem(KEY) || "[]");
-    } catch {}
-    const done = new Set(Array.isArray(saved) ? saved : []);
-    const render = () => {
-      document.querySelectorAll(".track-station").forEach((station) => {
-        const on = done.has(station.dataset.lesson);
-        station.classList.toggle("is-completed", on);
-        station.querySelector(".track-stop").setAttribute("aria-pressed", String(on));
-      });
-      document.querySelectorAll(".course-part:not(.is-coming-soon)").forEach((part) => {
-        const stations = [...part.querySelectorAll(".track-station")];
-        part.classList.toggle(
-          "is-completed",
-          stations.length > 0 && stations.every((s) => done.has(s.dataset.lesson)),
+    const stations = [...document.querySelectorAll(".track-station")];
+    const here = stations.find((station) => station.classList.contains("is-current"));
+    // A lesson shown only as its teaser (scripts/login-gate.mjs) is not read, however it is left.
+    if (!here || document.documentElement.hasAttribute("data-teaser")) return;
+    const lessonId = `block-chords/${here.dataset.lesson}`;
+    const key = () => document.cookie.match(/(?:^|; )jj_student=([0-9a-f]+)/)?.[1];
+    const wait = (student) => {
+      const WAITING = "jazzjam:block-chords:waiting";
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(WAITING));
+        const others = (Array.isArray(saved) ? saved : []).filter(
+          (entry) => entry.lessonId !== lessonId || entry.student !== student,
         );
-      });
+        sessionStorage.setItem(WAITING, JSON.stringify([...others, { lessonId, student }]));
+      } catch {} // storage may be blocked
     };
-    document.querySelectorAll(".track-stop").forEach((stop) =>
-      stop.addEventListener("click", () => {
-        const lesson = stop.closest(".track-station").dataset.lesson;
-        if (done.has(lesson)) done.delete(lesson);
-        else done.add(lesson);
-        try {
-          localStorage.setItem(KEY, JSON.stringify([...done]));
-        } catch {}
-        render();
-      }),
-    );
-    render();
+    window.leaveLesson = () => {
+      const student = key();
+      if (student) wait(student);
+      fetch("/api/lesson-reads", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ lessonId, student }),
+        keepalive: true,
+      }).catch(() => {});
+    };
+    const used = (event) => event.target.closest('.lesson-nav a[rel="next"]') && window.leaveLesson();
+    document.addEventListener("click", used);
+    // The middle button opens the next lesson in a new tab.
+    document.addEventListener("auxclick", (event) => event.button === 1 && used(event));
+    // The last lesson, which has no next one, is read when it opens.
+    if (here === stations.at(-1) && key()) wait(key());
   })();
 </script>
+<script type="module" src="/assets/js/course-progress.mjs"></script>

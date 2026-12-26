@@ -346,19 +346,9 @@ html {
         width: 16px;
         height: 16px;
         box-sizing: border-box;
-        padding: 0;
-        font: inherit; /* so 0.7em matches the title's first line */
         border: 3px solid var(--line);
         border-radius: 50%;
         background: var(--panel);
-        cursor: pointer;
-      }
-      .track-stop:hover {
-        border-color: var(--ink);
-      }
-      .track-stop:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 2px;
       }
       .is-current > .track-stop {
         border-color: var(--ink);
@@ -382,7 +372,7 @@ html {
       }
       /* A written part: the line runs solid from the part before, through a station at its
          title, so a folded part still shows on the line. The station fills once all its
-         lessons are completed. */
+         lessons are read. */
       .course-part:not(.is-coming-soon)::before {
         content: "";
         position: absolute;

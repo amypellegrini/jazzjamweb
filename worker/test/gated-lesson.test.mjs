@@ -78,7 +78,7 @@ test("made-up session cookies are given the teaser, and cleared", async () => {
   browser.jar.set("jj_rt", "made-up");
   const response = await open(browser);
   assert.equal(await response.text(), TEASER);
-  assert.deepEqual(response.headers.getSetCookie().map((c) => c.split(";")[0]), ["jj_at=", "jj_rt="]);
+  assert.deepEqual(response.headers.getSetCookie().map((c) => c.split(";")[0]), ["jj_at=", "jj_rt=", "jj_student="]);
 });
 
 test("a student whose access token expired is given the whole lesson, and stays signed in", async () => {
@@ -86,7 +86,7 @@ test("a student whose access token expired is given the whole lesson, and stays 
   browser.supabase.expireAccessTokens();
   const response = await open(browser);
   assert.equal(await response.text(), FULL);
-  assert.deepEqual(response.headers.getSetCookie().map((c) => c.split("=")[0]), ["jj_at", "jj_rt"]);
+  assert.deepEqual(response.headers.getSetCookie().map((c) => c.split("=")[0]), ["jj_student", "jj_at", "jj_rt"]);
 });
 
 test("a session nobody can check is given the teaser, and kept", async () => {

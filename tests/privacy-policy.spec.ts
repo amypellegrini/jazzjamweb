@@ -123,7 +123,7 @@ test.describe("Privacy Policy", () => {
 
   test("shows when the policy was last updated", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 22, 2026"
+      "Last Updated: December 25, 2026"
     );
   });
 
@@ -193,6 +193,13 @@ test.describe("Privacy Policy", () => {
     await expect(body).toContainText("renew each time you return");
     await expect(body).toContainText(
       "not used for tracking or advertising"
+    );
+  });
+
+  test("discloses the cookie that remembers where an account was created from", async ({ page }) => {
+    await page.goto("/privacy-policy/");
+    await expect(page.locator("body")).toContainText(
+      "a cookie that lasts up to a day remembers that page",
     );
   });
 

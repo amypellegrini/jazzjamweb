@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { drillOf } from "../../scripts/drills/drill-of.mjs";
@@ -155,7 +155,11 @@ test("a lesson added to the course data gets its Drills box on its page, with no
     );
     const build = spawnSync("node", ["node_modules/@11ty/eleventy/cmd.cjs", "--quiet"], { cwd: dir, encoding: "utf8" });
     assert.equal(build.status, 0, build.stderr + build.stdout);
-    const page = (slug) => readFileSync(path.join(dir, `_site/courses/block-chords/${slug}/index.html`), "utf8");
+    // A lesson that needs a login is whole only in _gated/ (scripts/login-gate.mjs).
+    const page = (slug) => {
+      const [whole, published] = ["_gated", "_site"].map((d) => path.join(dir, d, "courses/block-chords", slug, "index.html"));
+      return readFileSync(existsSync(whole) ? whole : published, "utf8");
+    };
     const html = page("made-up-lesson");
     assert.equal(html.match(/<section class="drills"/g)?.length, 1);
     const config = JSON.parse(html.match(/class="drills-config">([\s\S]*?)<\/script>/)[1]);

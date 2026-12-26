@@ -1,0 +1,60 @@
+{#- What a signed-out visitor is shown in place of the rest of a lesson that needs a login (#198).
+    Only the lesson's teaser has it (scripts/login-gate.mjs). Both ways in come back to this lesson.
+    A <section>, so the read-along leaves it out. -#}
+<section class="login-prompt" aria-labelledby="login-prompt-title">
+  <h2 id="login-prompt-title">Sign in to continue this lesson</h2>
+  <p>From this lesson on, the course keeps your progress, so you need to be signed in to read the rest. You'll come straight back here.</p>
+  <div class="login-prompt-ways">
+    <a class="login-prompt-primary" href="/account/sign-up/?next={{ page.url | urlencode }}">Create an account</a>
+    <a href="/account/sign-in/?next={{ page.url | urlencode }}">Sign in</a>
+  </div>
+  <style>
+    .login-prompt {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #eff6ff;
+      font-family:
+        system-ui,
+        -apple-system,
+        sans-serif;
+    }
+    .login-prompt h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+    }
+    .login-prompt p {
+      margin: 0 0 1.25rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .login-prompt-ways {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .login-prompt-ways a {
+      flex: 1 1 11rem;
+      padding: 0.75rem 1.2rem;
+      border: 1px solid #2563eb;
+      border-radius: 8px;
+      background: #fff;
+      color: #1d4ed8;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+    .login-prompt-ways a.login-prompt-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .login-prompt-ways a:hover {
+      text-decoration: underline;
+    }
+    .login-prompt-ways a:focus-visible {
+      outline: 2px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+  </style>
+</section>

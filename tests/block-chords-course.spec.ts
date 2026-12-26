@@ -1,8 +1,10 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { openWholeLessons } from "./support/whole-lessons";
 
 const BASE = "/courses/block-chords/";
+test.beforeEach(({ page }) => openWholeLessons(page));
 
 // Part 1 is the block chords article cut into lessons, each ending on its exercise, behind a
 // landing page at BASE; Part 2 carries on from it with the minor 7th chord, Part 3 with the

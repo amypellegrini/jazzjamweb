@@ -40,6 +40,21 @@ module.exports = async function (eleventyConfig) {
   const { drillOf } = await import("./scripts/drills/drill-of.mjs");
   eleventyConfig.addFilter("drillOf", drillOf);
 
+  // A lesson that needs a login is published as its teaser; its whole page goes to _gated/, for
+  // the Worker. `LESSON_GATE=off npm start` previews the whole lesson at its address: only the
+  // dev server listens to it, never a build.
+  const { gateLesson, publishTeaser, splitLesson } = await import("./scripts/login-gate.mjs");
+  const { lessons } = require("./src/courses/block-chords/block-chords.11tydata.json");
+  const gated = new Set(lessons.filter((lesson) => lesson.access === "login").map((lesson) => lesson.url));
+  const ungated = process.env.LESSON_GATE === "off" && process.env.ELEVENTY_RUN_MODE === "serve";
+  eleventyConfig.addFilter("gateLesson", gateLesson);
+  eleventyConfig.addTransform("login-gate", function (content) {
+    const { url } = this.page;
+    if (!gated.has(url)) return content;
+    const teaser = publishTeaser(content, { url });
+    return ungated ? splitLesson(content).full : teaser;
+  });
+
   // Watch for CSS changes
   eleventyConfig.addWatchTarget("./src/css/");
 

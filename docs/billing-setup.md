@@ -149,8 +149,8 @@ never later ones. The product exists in both Paddle accounts, as "Block Chords c
 - **Entitlement `block_chords`** holds the sandbox and live products and nothing else.
 - **Offering `block_chords`** has one package, `$rc_lifetime`, with both products.
 - **Sandbox and live share the entitlement and the offering.** A sandbox purchase
-  therefore grants the same `block_chords` as a live one, and only the environment
-  tells them apart.
+  therefore grants the same `block_chords` as a live one: check the environment, not
+  just the entitlement.
 - **A purchase must name the offering.** The current offering is still `default`, which
   is what a bare `startPurchase()` buys from. The course is:
 
@@ -159,11 +159,14 @@ never later ones. The product exists in both Paddle accounts, as "Block Chords c
   ```
 
 - **It never expires.** The entitlement has no end date and no renewal.
-- **It is separate from the subscription.** `all_access` is its own entitlement, which so
-  far holds only the sandbox monthly subscription. Never attach a product to both:
-  buying it would then grant both.
+- **It is separate from the subscription.** `all_access` is its own entitlement. It
+  holds two products, both "Monthly subscription" (#138): sandbox
+  `pri_01mapfst0t5kbhgs83gshc9dhr` and live `pri_01mapjmmrdc7cfbqxadj07pb45`. Never
+  attach a product to both entitlements: buying it would then grant both.
 
-No purchase of it has been made yet, in sandbox or live.
+A browser agent did this setup and later re-read the ids, prices and entitlements in
+both dashboards (25-12-2026). The owner's own check and a first sandbox purchase are
+tracked on #97; no purchase has been recorded yet.
 
 ## Manual setup
 
@@ -202,7 +205,9 @@ In order. None of it is in the repository.
    `startPurchase({ offeringId: "sandbox-test" })` names. An earlier version of this page
    said to mark that offering current. In a RevenueCat project shared with the mobile app
    that is unsafe: the app's paywall shows whichever offering is current. Check that the
-   app's own offering is the current one.
+   app's own offering is the current one. Never attach the test product to
+   `block_chords`. The subscription students will buy is a separate matter: it belongs on
+   `all_access` (#138).
 3. **Create the webhook.** In RevenueCat, **Integrations → Webhooks**: URL
    `https://jazzjam.app/webhooks/revenuecat`, events for both sandbox and production,
    and an Authorization header value of your own making (a long random string, for
@@ -296,9 +301,9 @@ still goes to jazzjam.app, where the event is logged with `"environment":"SANDBO
    await startPurchase({ offeringId: "sandbox-test" }); // or "all-access"
    ```
 
-   and pay with one of the test cards from Paddle's developer documentation. That buys
-   from the current offering. For the Block Chords course, name it, and keep the result
-   for the [check below](#the-block-chords-course):
+   and pay with one of the test cards from Paddle's developer documentation. For the
+   Block Chords course, name its offering and package, and keep the result for the
+   [check below](#the-block-chords-course):
 
    ```js
    const { startPurchase } = await import("/assets/js/billing/purchases.mjs");
@@ -393,3 +398,8 @@ Issue #138's manual verification, in sandbox, and the payment page with it:
    always true for lifetime access.
 3. In RevenueCat (sandbox data on), see `block_chords` on the customer with no expiry
    date.
+4. In `wrangler tail jazzjamweb`, expect a `NON_RENEWING_PURCHASE` line, not the
+   `INITIAL_PURCHASE` a new subscription sends. This is from
+   [RevenueCat's event types](https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields),
+   whose store tables do not list Paddle; it has not been observed here yet, so correct
+   this step if the log says otherwise. The entitlement sync (#89) must handle it.

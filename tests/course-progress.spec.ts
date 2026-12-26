@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 const BASE = "/courses/block-chords/";
 const course = JSON.parse(
   readFileSync("src/courses/block-chords/block-chords.11tydata.json", "utf8"),
-) as { lessons: { url: string; slug: string; title: string; part: number }[] };
+) as { lessons: { url: string; slug: string; title: string; part: number; access?: string }[] };
 const lessons = course.lessons;
 const last = lessons.length - 1;
 const lastOfPart1 = lessons.findLastIndex((l) => l.part === 1);
@@ -870,6 +870,120 @@ test.describe("Moving on before the course's script has run", () => {
     await (await tab).close();
     await expect(station(page, 0)).toHaveClass(/is-completed/);
     expect(records).toBe(1);
+  });
+});
+
+// A lesson that needs a login is only its opening to anyone the Worker cannot confirm is signed in
+// (#198), and still links on to the next one. Nobody has read the lesson from there.
+test.describe("A lesson shown only as its teaser", () => {
+  const gated = course.lessons.findIndex((lesson) => lesson.access === "login");
+  const prompt = (page: Page) => page.locator(".login-prompt");
+  // What the Worker answers someone who is signed out: asked for without the browser's cookies.
+  const teaser = async () => (await fetch(`${AUTH_ORIGIN}${lessons[gated].url}`)).text();
+  const holdScript = (page: Page) =>
+    page.route("**/course-progress.mjs", (route) =>
+      route.request().frame().url().endsWith(lessons[gated].url) ? undefined : route.continue(),
+    );
+
+  // Everything the browser sent or kept about a lesson from here on.
+  function watchRecords(page: Page) {
+    const sent: string[] = [];
+    page.context().on("request", (request) => {
+      if (isRecord(request)) sent.push(request.postDataJSON().lessonId);
+    });
+    return async (lesson: number) => {
+      expect(await page.evaluate(() => JSON.stringify({ ...sessionStorage }))).not.toContain(idOf(lesson));
+      expect(sent).not.toContain(idOf(lesson));
+    };
+  }
+
+  const newTab = (options: Parameters<ReturnType<typeof next>["click"]>[0]) => async (page: Page) => {
+    const tab = page.context().waitForEvent("page");
+    await next(page).click(options);
+    const opened = await tab;
+    await expect(opened).toHaveURL(`${AUTH_ORIGIN}${lessons[gated + 1].url}`);
+    await opened.close();
+  };
+  const sameTab = (use: (page: Page) => Promise<void>) => async (page: Page) => {
+    await use(page);
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[gated + 1].url}`);
+  };
+  const ways: [string, (page: Page) => Promise<void>][] = [
+    ["a click", sameTab((page) => next(page).click())],
+    ["the keyboard", sameTab((page) => next(page).press("Enter"))],
+    ["the middle button", newTab({ button: "middle" })],
+    ["Ctrl or Cmd", newTab({ modifiers: ["ControlOrMeta"] })],
+  ];
+  for (const early of [false, true])
+    for (const [way, use] of ways)
+      test(`in an outage, moving on with ${way}${early ? " before the script has run" : ""} leaves it unread`, async ({
+        page,
+        context,
+      }) => {
+        await signIn(context);
+        await markRead(context, ...lessons.slice(0, gated).map((_, i) => i));
+        const body = await teaser();
+        await page.route(`**${lessons[gated].url}`, (route) =>
+          route.fulfill({ status: 503, contentType: "text/html; charset=utf-8", body }),
+        );
+        if (early) await holdScript(page);
+        const nothingRecorded = watchRecords(page);
+        if (early) await page.goto(`${AUTH_ORIGIN}${lessons[gated].url}`, { waitUntil: "commit" });
+        else await open(page, lessons[gated].url);
+        await expect(prompt(page)).toBeVisible();
+        await use(page);
+
+        await nothingRecorded(gated);
+        await page.goto(`${AUTH_ORIGIN}${BASE}`);
+        await expect(cta(page)).toHaveText(CONTINUE);
+        await expect(cta(page)).toHaveAttribute("href", lessons[gated].url);
+        await page.waitForLoadState("networkidle");
+        await nothingRecorded(gated);
+        expect(await stored(context)).not.toContain(idOf(gated));
+      });
+
+  test("opened signed out, then signed in from another tab, it stays unread", async ({ page, context }) => {
+    await open(page, lessons[gated].url);
+    await expect(prompt(page)).toBeVisible();
+    await signIn(context);
+    const nothingRecorded = watchRecords(page);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[gated + 1].url}`);
+    await page.waitForLoadState("networkidle");
+    await nothingRecorded(gated);
+    await expect(readStations(page)).toHaveCount(0);
+    expect(await stored(context)).toEqual([]);
+  });
+
+  for (const early of [false, true])
+    test(`the whole lesson is still marked when left${early ? " before the script has run" : ""}`, async ({
+      page,
+      context,
+    }) => {
+      await signIn(context);
+      if (early) await holdScript(page);
+      await page.goto(`${AUTH_ORIGIN}${lessons[gated].url}`, { waitUntil: early ? "commit" : "load" });
+      await expect(page.locator("article section.drills")).toBeAttached();
+      await expect(prompt(page)).toHaveCount(0);
+      await next(page).click();
+      await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[gated + 1].url}`);
+      await expect(station(page, gated)).toHaveClass(/is-completed/);
+      expect(await stored(context)).toEqual([idOf(gated)]);
+    });
+
+  // No last lesson needs a login yet: this gives it the page tag a real teaser has.
+  test("a last lesson that is only a teaser is not read by opening it", async ({ page, context }) => {
+    await signIn(context);
+    const tag = (await teaser()).match(/<html[^>]*>/)![0];
+    await page.route(`**${lessons[last].url}`, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replace(/<html[^>]*>/, tag) });
+    });
+    const nothingRecorded = watchRecords(page);
+    await open(page, lessons[last].url);
+    await page.waitForLoadState("networkidle");
+    await nothingRecorded(last);
+    expect(await stored(context)).toEqual([]);
   });
 });
 

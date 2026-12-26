@@ -39,6 +39,14 @@ test("a lesson is cut after its first paragraph", () => {
   assert.equal(full, "<a><h1>T</h1>\n<p>One</p>\n<p>Two</p>\n</a>");
 });
 
+// The course's progress goes by this: nobody has read a lesson from its teaser.
+test("the teaser says on its page tag that it is one, and the whole lesson does not", () => {
+  const page = `<!doctype html>\n<html lang="en"><body>${gateLesson("<p>One</p><p>Two</p>", "<b>Prompt</b>")}</body></html>`;
+  const { teaser, full } = splitLesson(page);
+  assert.match(teaser, /<html data-teaser lang="en">/);
+  assert.doesNotMatch(full, /data-teaser/);
+});
+
 test("a lesson that cannot be cut fails the build rather than being published whole", () => {
   assert.throws(() => gateLesson("<h1>No paragraph</h1>", "<b>Prompt</b>"), /opening paragraph/);
   assert.throws(() => splitLesson("<h1>Never gated</h1><p>One</p>"), /login gate/);
@@ -77,20 +85,21 @@ test("the built site", { timeout: 120_000 }, async (t) => {
       for (const text of texts) assert.ok(!squash(page.content).includes(text), `${page.url}: ${text}`);
     }
     assert.doesNotMatch(teaser, /<figure|class="exercise"|class="drills"|login-gate:/);
+    assert.match(teaser, /<html[^>]* data-teaser/);
   });
 
   await t.test("keeps the whole lesson for the Worker, without the prompt", () => {
     const full = squash(read(`_gated${LESSON}index.html`));
     for (const text of hiddenTexts) assert.ok(full.includes(text), text);
     assert.match(full, /<section class="drills"/);
-    assert.doesNotMatch(full, /login-prompt|login-gate:/);
+    assert.doesNotMatch(full, /login-prompt|login-gate:|<html[^>]* data-teaser/);
   });
 
   await t.test("leaves every other lesson whole", () => {
     for (const lesson of course.lessons.filter((l) => l.url !== LESSON)) {
       const { content } = pages.find((p) => p.url === lesson.url);
       assert.match(content, /<details class="exercise">/, lesson.slug);
-      assert.doesNotMatch(content, /login-prompt/, lesson.slug);
+      assert.doesNotMatch(content, /login-prompt|<html[^>]* data-teaser/, lesson.slug);
     }
   });
 });

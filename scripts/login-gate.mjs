@@ -20,7 +20,9 @@ export function gateLesson(body, prompt) {
 export function splitLesson(page) {
   const [before, prompt, rest, after, ...more] = page.split(/<!-- login-gate: (?:prompt|rest|end) -->/);
   if (after === undefined || more.length) throw new Error("A lesson that needs a login has no login gate");
-  return { teaser: before + prompt + after, full: before + rest + after };
+  // The teaser says it is one, before anything else on the page: a script that records a lesson as
+  // read must leave it alone (src/_includes/block-chords/syllabus.njk, course-progress.mjs).
+  return { teaser: before.replace("<html", "<html data-teaser") + prompt + after, full: before + rest + after };
 }
 
 // Publishes the teaser of the page at url and keeps its whole page in dir.

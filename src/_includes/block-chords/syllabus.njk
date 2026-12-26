@@ -59,7 +59,8 @@
   (() => {
     const stations = [...document.querySelectorAll(".track-station")];
     const here = stations.find((station) => station.classList.contains("is-current"));
-    if (!here) return;
+    // A lesson shown only as its teaser (scripts/login-gate.mjs) is not read, however it is left.
+    if (!here || document.documentElement.hasAttribute("data-teaser")) return;
     const lessonId = `block-chords/${here.dataset.lesson}`;
     const key = () => document.cookie.match(/(?:^|; )jj_student=([0-9a-f]+)/)?.[1];
     const wait = (student) => {

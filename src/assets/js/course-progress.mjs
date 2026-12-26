@@ -15,7 +15,11 @@ const WAITING = "jazzjam:block-chords:waiting";
 
 const stations = [...document.querySelectorAll(".track-station")];
 const idOf = (station) => `block-chords/${station.dataset.lesson}`;
-const here = stations.find((station) => station.classList.contains("is-current"));
+// The lesson that can be read here. A teaser (scripts/login-gate.mjs) is not one: it shows the
+// progress, and records nothing.
+const here = document.documentElement.hasAttribute("data-teaser")
+  ? undefined
+  : stations.find((station) => station.classList.contains("is-current"));
 const button = document.querySelector("a.course-start");
 const original = button && { href: button.getAttribute("href"), label: button.textContent };
 

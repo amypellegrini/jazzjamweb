@@ -103,9 +103,11 @@ function setWaiting(list) {
   } catch {}
 }
 
-const forget = (lessonId) => setWaiting(waiting().filter((entry) => entry.lessonId !== lessonId));
-const wait = (lessonId, owner) =>
-  setWaiting([...waiting().filter((entry) => entry.lessonId !== lessonId), { lessonId, student: owner }]);
+// A lesson may wait for more than one student, each as their own.
+const others = (lessonId, owner) =>
+  waiting().filter((entry) => entry.lessonId !== lessonId || entry.student !== owner);
+const forget = (lessonId, owner) => setWaiting(others(lessonId, owner));
+const wait = (lessonId, owner) => setWaiting([...others(lessonId, owner), { lessonId, student: owner }]);
 
 // Records a lesson its owner has read, and keeps it waiting until it is settled. That takes an answer
 // on what they have read: until then it stays, for that answer may be from before it was stored.
@@ -113,7 +115,7 @@ async function store(lessonId, owner) {
   wait(lessonId, owner);
   const outcome = await record(lessonId, owner);
   if (outcome === "failed" || student !== owner) return;
-  forget(lessonId);
+  forget(lessonId, owner);
   if (outcome === "stored") show(lessonId);
 }
 
@@ -144,7 +146,7 @@ async function refresh() {
   const outcome = await opening;
   if (student !== owner) return;
   if (outcome === "stored") {
-    forget(opened);
+    forget(opened, owner);
     show(opened);
   } else if (outcome === "failed") wait(opened, owner);
 }

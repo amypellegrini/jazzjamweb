@@ -241,6 +241,64 @@ test.describe("Whose lesson it is", () => {
     expect(await stored(context)).toEqual([]);
   });
 
+  test("one student's lesson being stored does not drop the same lesson of the next", async ({ page, context }) => {
+    const first = uniqueEmail();
+    await signIn(context, first);
+    let finish = () => {};
+    const held = new Promise<void>((resolve) => (finish = resolve));
+    let records = 0;
+    await page.route(`**${API}`, async (route) => {
+      if (!isRecord(route.request())) return route.continue();
+      if (++records > 1) return unavailable(route);
+      await held;
+      await route.fulfill({ status: 201, contentType: "application/json", body: "{}" });
+    });
+    await open(page, lessons[0].url);
+    await page.waitForLoadState("networkidle");
+    const openInTab = async () => {
+      const asked = page.waitForRequest(isRecord);
+      const tab = context.waitForEvent("page");
+      await next(page).click({ button: "middle" });
+      await (await tab).close();
+      await asked;
+    };
+    await openInTab();
+    await handOver(context);
+    const failed = page.waitForResponse((r) => isRecord(r.request()) && r.status() === 503);
+    await openInTab();
+    await failed;
+    const done = page.waitForResponse((r) => isRecord(r.request()) && r.status() === 201);
+    finish();
+    await (await done).finished();
+    await page.waitForTimeout(200); // time for the page to act on it
+
+    await page.unroute(`**${API}`);
+    await open(page, BASE);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
+  test("two students' waiting records of one lesson are kept apart", async ({ page, context }) => {
+    const first = uniqueEmail();
+    await signIn(context, first);
+    await page.route(`**${API}`, unavailable);
+    await open(page, lessons[0].url);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await handOver(context);
+    await page.goto(`${AUTH_ORIGIN}${lessons[0].url}`);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
+    await page.waitForLoadState("networkidle");
+    await context.clearCookies();
+    await signIn(context, first);
+    await page.unroute(`**${API}`);
+
+    await open(page, BASE);
+    await expect(station(page, 0)).toHaveClass(/is-completed/);
+    expect(await stored(context)).toEqual([idOf(0)]);
+  });
+
   test("a session with no key for the page still records, and keeps what it can", async ({ page, context }) => {
     await signInWithoutKey(context);
     let records = 0;

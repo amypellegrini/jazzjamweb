@@ -11,6 +11,13 @@ test.describe("Privacy Policy", () => {
     ).toBeVisible();
   });
 
+  test("names the person responsible for personal data", async ({ page }) => {
+    await expect(page.locator("main")).toContainText(
+      "Jazz Jam Studio is the trading name of Vicente Saraco"
+    );
+    await expect(page.locator("main")).toContainText("data controller");
+  });
+
   test("discloses Sentry crash reporting in data collection", async ({
     page,
   }) => {
@@ -123,7 +130,7 @@ test.describe("Privacy Policy", () => {
 
   test("shows when the policy was last updated", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 25, 2026"
+      "Last Updated: December 27, 2026"
     );
   });
 

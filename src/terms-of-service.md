@@ -5,15 +5,14 @@ title: Terms of Service
 
 # Terms of Service for Jazz Jam Studio
 
-Last Updated: December 22, 2026
+Last Updated: December 27, 2026
 
 ## Introduction
 
-{# TODO(amypellegrini/jazzjamweb#174): name the legal entity that operates Jazz Jam Studio (the
-   owner's registered legal or trading name, and a business address if one is to be published)
-   once the business registration is done. Paddle's website review may ask for it. Nothing is
-   stated here that is not yet a fact. #}
-These Terms of Service ("Terms") govern your use of the Jazz Jam Studio mobile application ("App") and the jazzjam.app website ("Website"), operated by Jazz Jam Studio ("we", "us", or "our"). By downloading, installing, or using the App, or by creating an account or making a purchase on the Website, you agree to be bound by these Terms. If you do not agree, do not use the App and do not create an account or make a purchase on the Website.
+{# TODO(amypellegrini/jazzjamweb#194): add the owner's tax id (NIF) and an address before live
+   sales. Spain's LSSI, article 10, asks for both. Nothing is stated here that is not yet a
+   fact. #}
+These Terms of Service ("Terms") govern your use of the Jazz Jam Studio mobile application ("App") and the jazzjam.app website ("Website"), operated by Vicente Saraco, trading as Jazz Jam Studio ("we", "us", or "our"). Jazz Jam Studio is a trading name, not a registered company, so your agreement under these Terms is with Vicente Saraco. By downloading, installing, or using the App, or by creating an account or making a purchase on the Website, you agree to be bound by these Terms. If you do not agree, do not use the App and do not create an account or make a purchase on the Website.
 
 ## Licence to Use the App
 
@@ -40,7 +39,7 @@ The App offers an optional one-time in-app purchase, "Pro Unlock", which permane
 The Website sells access to paid course content, such as the Piano Block Chords course. This section applies to those purchases. It does not apply to purchases made inside the App.
 
 - **Who sells it.** Our order process is conducted by our online reseller Paddle.com. Paddle.com ("Paddle") is the merchant of record for every order placed on the Website: you buy from Paddle, Paddle takes your payment, and Paddle handles returns. [Paddle's Buyer Terms](https://www.paddle.com/legal/buyer-terms) apply to your purchase alongside these Terms.
-- **Payment.** Payment is taken by Paddle at checkout. Paddle processes your payment details; we never receive or store your card details. Paddle works out any sales tax or VAT that applies where you live and shows it at checkout before you pay. Your receipt comes from Paddle, and the charge on your statement may show Paddle's name.
+- **Payment.** Payment is taken by Paddle at checkout. Paddle processes your payment details; we never receive or store your card details. Paddle works out any sales tax or VAT that applies where you live and shows it at checkout before you pay. Your receipt comes from Paddle, and the charge on your statement may show Paddle's name. The checkout, receipt, and statement may show the name Vicente Saraco or Jazz Jam Studio: both mean us.
 - **Price.** The plans for what the Website sells, and the price of each, are shown on the course's [buy page](/courses/block-chords/buy/). The price, and whether it is a one-time payment or a recurring one, is shown again at checkout before you pay.
 - **Your account.** A purchase on the Website is tied to the jazzjam.app account you are signed in to when you buy, so you need an account to buy. You are responsible for keeping your sign-in details to yourself.
 - **What you get.** When you buy paid course content, we grant you a personal, non-transferable, non-exclusive licence to access that content on the Website through your account, for your own non-commercial study. You may not share your account, or copy, redistribute, or resell the lessons, notated examples, or recordings. All intellectual property rights in the course content remain with us and our licensors.
@@ -83,4 +82,4 @@ We may update these Terms from time to time. We will notify you of any material 
 
 ## Contact Us
 
-For any questions about these Terms, please contact us at support@jazzjam.app.
+For any questions about these Terms, please contact Vicente Saraco, trading as Jazz Jam Studio, at support@jazzjam.app.

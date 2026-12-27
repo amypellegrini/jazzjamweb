@@ -9,9 +9,6 @@ Last Updated: December 27, 2026
 
 ## Introduction
 
-{# TODO(amypellegrini/jazzjamweb#194): add the owner's tax id (NIF) and an address before live
-   sales. Spain's LSSI, article 10, asks for both. Nothing is stated here that is not yet a
-   fact. #}
 These Terms of Service ("Terms") govern your use of the Jazz Jam Studio mobile application ("App") and the jazzjam.app website ("Website"), operated by Vicente Saraco, trading as Jazz Jam Studio ("we", "us", or "our"). Jazz Jam Studio is a trading name, not a registered company, so your agreement under these Terms is with Vicente Saraco. By downloading, installing, or using the App, or by creating an account or making a purchase on the Website, you agree to be bound by these Terms. If you do not agree, do not use the App and do not create an account or make a purchase on the Website.
 
 ## Licence to Use the App
@@ -82,4 +79,10 @@ We may update these Terms from time to time. We will notify you of any material 
 
 ## Contact Us
 
-For any questions about these Terms, please contact Vicente Saraco, trading as Jazz Jam Studio, at support@jazzjam.app.
+For any questions about these Terms, please contact us. These are our details:
+
+- **Legal name:** Vicente Saraco
+- **Trading name:** Jazz Jam Studio
+- **Tax ID (NIF):** Z0045710Z
+- **Address:** Rambla del Poblenou 99, 1ro 1ra, 08005, Barcelona, Spain
+- **Email:** [support@jazzjam.app](mailto:support@jazzjam.app)

@@ -31,6 +31,22 @@ test.describe("Terms of Service", () => {
     );
   });
 
+  // Spain's e-commerce law (LSSI, article 10) asks a site that sells for all of these.
+  test("gives the owner's tax id, address and email", async ({ page }) => {
+    const main = page.locator("main");
+    for (const detail of [
+      "Legal name: Vicente Saraco",
+      "Trading name: Jazz Jam Studio",
+      "Tax ID (NIF): Z0045710Z",
+      "Address: Rambla del Poblenou 99, 1ro 1ra, 08005, Barcelona, Spain",
+    ]) {
+      await expect(main.getByRole("listitem").filter({ hasText: detail })).toBeVisible();
+    }
+    await expect(
+      main.getByRole("listitem").getByRole("link", { name: "support@jazzjam.app" }).last()
+    ).toHaveAttribute("href", "mailto:support@jazzjam.app");
+  });
+
   test("says which names a buyer may see at checkout and on the receipt", async ({
     page,
   }) => {

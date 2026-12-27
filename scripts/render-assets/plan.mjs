@@ -12,7 +12,7 @@
 //   examples   example keys for scripts/sheet-music/block-chords.py
 //   drills     drill scores for the same script (`drill:<score>`)
 //   keyboards  example keys for scripts/keyboards/keyboard.js
-//   narration  lesson slugs to narrate from their built page
+//   narration  slugs of the lessons, and the introduction, to narrate from their built page
 //
 // On a push, an example or drill is rendered only when it is out of date: its MusicXML as the
 // generator builds it now differs from the committed one, or a rendered file is missing
@@ -25,6 +25,9 @@ import { drillScore } from "../drills/drill-of.mjs";
 
 const COURSE_DIR = "src/courses/block-chords";
 const DATA = `${COURSE_DIR}/block-chords.11tydata.json`;
+// The course's introduction: no lesson, so not in the course data, but narrated like one. The
+// example, exercise and drill it shows are a lesson's own, rendered with that lesson.
+const INTRO = "how-to-use-this-course";
 const STYLE = /^scripts\/sheet-music\/.*\.mss$/;
 const GENERATOR = /^scripts\/sheet-music\//;
 const KEYBOARDS = /^scripts\/keyboards\//;
@@ -55,16 +58,17 @@ function sharedDataChanged(before, after) {
 
 export function plan({ changed = [], courseBefore, courseAfter, pages, stale, only = null, sheet = true, narration = true }) {
   const all = courseAfter.lessons.map((l) => l.slug);
+  const narratable = pages[INTRO] ? [INTRO, ...all] : all;
   const examplesOf = (slugs) => [...new Set(slugs.flatMap((s) => lessonExamples(pages[s] || "")))];
   const drillsOf = (slugs) =>
     courseAfter.exercises.filter((e) => slugs.includes(e.lesson)).map(drillScore);
-  const inOrder = (slugs) => all.filter((s) => slugs.has(s));
+  const inOrder = (slugs) => narratable.filter((s) => slugs.has(s));
 
   if (only) {
-    const slugs = only.includes("all") ? all : only;
-    for (const s of slugs) if (!all.includes(s)) throw new Error(`no lesson "${s}" in ${DATA}`);
+    const slugs = only.includes("all") ? narratable : only;
+    for (const s of slugs) if (!narratable.includes(s)) throw new Error(`no lesson "${s}" in ${DATA}`);
     const lessons = inOrder(new Set(slugs));
-    const examples = sheet ? examplesOf(lessons) : [];
+    const examples = sheet ? examplesOf(lessons.filter((s) => s !== INTRO)) : [];
     return {
       lessons,
       examples,
@@ -77,7 +81,7 @@ export function plan({ changed = [], courseBefore, courseAfter, pages, stale, on
   const edited = new Set(
     changed
       .map((f) => f.match(new RegExp(`^${COURSE_DIR}/([^/]+)\\.html$`))?.[1])
-      .filter((s) => s && all.includes(s)),
+      .filter((s) => s && narratable.includes(s)),
   );
   const dataChanged = changed.includes(DATA);
   if (dataChanged) for (const s of lessonsWithChangedData(courseBefore, courseAfter)) edited.add(s);
@@ -86,14 +90,14 @@ export function plan({ changed = [], courseBefore, courseAfter, pages, stale, on
   const restyled = anyChange(STYLE);
   // A generator change can touch any example: the stale check finds which.
   const sheetScope =
-    anyChange(GENERATOR) || (dataChanged && sharedDataChanged(courseBefore, courseAfter)) ? all : inOrder(edited);
+    anyChange(GENERATOR) || (dataChanged && sharedDataChanged(courseBefore, courseAfter)) ? all : inOrder(edited).filter((s) => s !== INTRO);
 
   const staleExamples = new Set(stale.examples);
   const staleDrills = new Set(stale.drills);
   const examples = restyled ? examplesOf(all) : examplesOf(sheetScope).filter((k) => staleExamples.has(k));
   const drills = restyled ? drillsOf(all) : drillsOf(sheetScope).filter((k) => staleDrills.has(k));
   const keyboards = anyChange(KEYBOARDS) ? examplesOf(all) : examples;
-  const narrated = anyChange(NARRATOR) ? all : inOrder(edited);
+  const narrated = anyChange(NARRATOR) ? narratable : inOrder(edited);
 
   const touched = new Set(narrated);
   for (const s of all) {
@@ -125,9 +129,9 @@ function main(argv) {
   };
   const courseAfter = JSON.parse(fs.readFileSync(DATA, "utf8"));
   const pages = Object.fromEntries(
-    courseAfter.lessons.map((l) => {
-      const file = path.join(COURSE_DIR, `${l.slug}.html`);
-      return [l.slug, fs.existsSync(file) ? fs.readFileSync(file, "utf8") : ""];
+    [INTRO, ...courseAfter.lessons.map((l) => l.slug)].map((slug) => {
+      const file = path.join(COURSE_DIR, `${slug}.html`);
+      return [slug, fs.existsSync(file) ? fs.readFileSync(file, "utf8") : ""];
     }),
   );
   const lessonsArg = arg("--lessons");

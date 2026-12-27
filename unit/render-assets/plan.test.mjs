@@ -105,6 +105,33 @@ test("the course landing page is not a lesson", () => {
   assert.deepEqual(p.lessons, []);
 });
 
+// The course's introduction is no lesson, but it is read along like one. The example, exercise and
+// drill it shows are a lesson's own, rendered with that lesson.
+const INTRO = "how-to-use-this-course";
+const withIntro = (input) =>
+  plan({
+    courseBefore: course,
+    courseAfter: course,
+    stale: allStale,
+    pages: { ...pages, [INTRO]: `<h1>How to use</h1>${figure("a")}${figure("ex-one")}` },
+    ...input,
+  });
+
+test("editing the introduction records its narration and renders nothing", () => {
+  assert.deepEqual(withIntro({ changed: [LESSON(INTRO)] }), {
+    lessons: [INTRO], examples: [], keyboards: [], drills: [], narration: [INTRO],
+  });
+});
+
+test("the introduction is narrated with the lessons when the narrator changes, or by hand", () => {
+  const everything = [INTRO, "one", "two", "three"];
+  assert.deepEqual(withIntro({ changed: ["scripts/narration/narrate.py"] }).narration, everything);
+  assert.deepEqual(withIntro({ only: ["all"] }).narration, everything);
+  assert.deepEqual(withIntro({ only: [INTRO] }), {
+    lessons: [INTRO], examples: [], keyboards: [], drills: [], narration: [INTRO],
+  });
+});
+
 test("changing one lesson's course data re-renders that lesson only", () => {
   const after = structuredClone(course);
   after.exercises[1].drill = { title: "Two in all keys" };

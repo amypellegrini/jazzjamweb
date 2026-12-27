@@ -21,6 +21,8 @@ const API = "/api/lesson-reads";
 
 const CONTINUE = "Continue where you left off";
 const START = "Start the course";
+// Where it starts: the introduction (tests/block-chords-intro.spec.ts).
+const INTRO = `${BASE}how-to-use-this-course/`;
 
 let counter = 0;
 const uniqueEmail = () => `course-progress-${Date.now()}-${process.pid}-${++counter}@example.com`;
@@ -148,7 +150,7 @@ test.describe("Lessons read, in the outline", () => {
 
   test("a part's station fills once all its lessons are read", async ({ page, context }) => {
     await signIn(context);
-    const part1 = page.locator("nav.course-index .course-part").first();
+    const part1 = page.locator("nav.course-index .course-part:not(.course-intro)").first();
     const image = () =>
       part1.locator(".course-part-title").evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
     const ofPart1 = lessons.slice(0, lastOfPart1 + 1).map((_, i) => i);
@@ -572,7 +574,7 @@ test.describe("Recording never gets in the way", () => {
       await expect(page.locator("article h1")).toHaveText(lessons[2].title);
       await open(page, BASE);
       await expect(cta(page)).toHaveText(START);
-      await expect(cta(page)).toHaveAttribute("href", `${BASE}part-1/`);
+      await expect(cta(page)).toHaveAttribute("href", INTRO);
       await expect(readStations(page)).toHaveCount(0);
       expect(errors).toEqual([]);
     });
@@ -1060,7 +1062,7 @@ test.describe("Continue where you left off", () => {
     await open(page, BASE);
     await page.waitForLoadState("networkidle");
     await expect(cta(page)).toHaveText(START);
-    await expect(cta(page)).toHaveAttribute("href", `${BASE}part-1/`);
+    await expect(cta(page)).toHaveAttribute("href", INTRO);
   });
 
   test("once the last lesson is opened with all the others read, the original button is back", async ({
@@ -1078,7 +1080,7 @@ test.describe("Continue where you left off", () => {
     await open(page, BASE);
     await expect(readStations(page)).toHaveCount(lessons.length);
     await expect(cta(page)).toHaveText(START);
-    await expect(cta(page)).toHaveAttribute("href", `${BASE}part-1/`);
+    await expect(cta(page)).toHaveAttribute("href", INTRO);
   });
 
   test("keeps the button inside a phone's width", async ({ page, context }) => {
@@ -1102,7 +1104,7 @@ test("a signed-out visitor sees the original button, and nothing they open is re
   await open(page, BASE);
   await page.waitForLoadState("networkidle");
   await expect(cta(page)).toHaveText(START);
-  await expect(cta(page)).toHaveAttribute("href", `${BASE}part-1/`);
+  await expect(cta(page)).toHaveAttribute("href", INTRO);
   await expect(readStations(page)).toHaveCount(0);
 
   // Nor does signing in afterwards bring any of it into the account.

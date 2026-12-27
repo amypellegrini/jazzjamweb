@@ -1,0 +1,142 @@
+---
+# The course's introduction: first in the outline and before lesson 1, but not a lesson itself, so
+# the lessons keep their numbers. The outline and the links to it read its title and URL from here.
+lesson: 0
+title: How to use this course
+tags: blockChordsIntro
+description: >-
+  How to learn and practice with Jazz Jam Studio: playable scores with keyboard diagrams, swing feel, exercises and drills in all twelve keys.
+---
+  <h1>How to use this course</h1>
+  <p>
+    This page shows you what you'll find in the lessons and how to use it.
+  </p>
+  <h2>The interactive score and keyboard</h2>
+  <p>
+    Every example comes as a score with a piano keyboard diagram. You can play
+    the sheet music and the keyboard will highlight what is being played.
+  </p>
+  <p>
+    Try this one: press play on the player below the keyboard.
+  </p>
+  <figure>
+    <img
+      src="/assets/articles/block-chords/scale-chord-tones.svg"
+      alt="The left hand plays an ascending scale in eighth notes while the right hand plays a C6 block chord on every beat, and both end on a held C6"
+    />
+    <audio
+      controls
+      preload="none"
+      src="/assets/articles/block-chords/scale-chord-tones.mp3"
+    ></audio>
+    <figcaption>
+      Each example comes with a caption like this one with additional details
+      about the example.
+    </figcaption>
+  </figure>
+  <h2>Swing feel</h2>
+  <p>
+    Unless otherwise stated, all exercises are played with swing feel.
+  </p>
+  <p>
+    The eighth notes are notated even on the score, but they're played long
+    and short: the one on the beat lasts longer than the one on the upbeat.
+  </p>
+  <p>
+    This is done so because most of the content is written with the Swing
+    style in mind. Once other styles are added that do not require swing
+    eighths this setting will be adjusted accordingly.
+  </p>
+  <h2>Exercises</h2>
+  <p>
+    Every lesson ends with an exercise contained in a yellow box. This exercise
+    is intended to demonstrate how to apply the concepts in a practical manner,
+    and serves as a preparation for the drills.
+  </p>
+  <!-- Prompts, exercise and drills are not read aloud, as in the lessons. Each prompt leads to the
+       control its data-try selects (/assets/js/try-it.mjs). -->
+  <ul class="try-it" aria-label="Try the exercise">
+    <li><button type="button" data-try=".exercise summary">Open the exercise</button></li>
+    <li><button type="button" data-try=".exercise audio">Play the exercise</button></li>
+  </ul>
+  <details class="exercise">
+    <summary>
+      <span class="exercise-label">Exercise</span> Preparation for block
+      chords scale in C6
+    </summary>
+    <div class="exercise-body">
+      <p>
+        Play the C6 block chord in every position, ascending and then
+        descending, one block per beat. The left hand doubles the melody an
+        octave lower.
+      </p>
+      <figure>
+        <img
+          src="/assets/articles/block-chords/c6-positions.svg"
+          alt="The C6 block chord with the melody ascending through C, E, G, A and the top C, then descending to C, one per beat"
+        />
+        <audio
+          controls
+          preload="none"
+          src="/assets/articles/block-chords/c6-positions.mp3"
+        ></audio>
+        <figcaption>
+          The C6 block in every position (ascending and descending).
+        </figcaption>
+      </figure>
+    </div>
+  </details>
+  <h2>Drills</h2>
+  <p>
+    Drills allow you to practice a given exercise through all twelve keys, with
+    a piano and drums backing track. When an exercise has drills, they're in a
+    box right below it.
+  </p>
+  <p>
+    Choose a key, a comfortable tempo and the number of repeats, then press
+    Play to play along the interactive sheet music (the first time you play a
+    new key or tempo, the audio can take a few seconds to get ready).
+  </p>
+  <p>
+    Turn off Piano to play the part yourself over the drums, or turn off
+    Backing to hear the piano alone.
+  </p>
+  <ul class="try-it" aria-label="Try the drills">
+    <li><button type="button" data-try=".drills-keys">Choose a key</button></li>
+    <li><button type="button" data-try=".drills-tempo">Change the tempo</button></li>
+    <li><button type="button" data-try=".drills-repeats">Choose the repeats</button></li>
+    <li><button type="button" data-try=".drills-play">Play along</button></li>
+    <li><button type="button" data-try=".drills [data-stem=piano]">Turn off the piano</button></li>
+    <li><button type="button" data-try=".drills [data-stem=backing]">Turn off the drums</button></li>
+  </ul>
+  {% set exercise = exercises[0] %}
+  {% set drill = exercise | drillOf({ lessons: lessons, parts: parts, drills: drills }) %}
+  {% include "block-chords/signin-alert.njk" %}
+  {% include "block-chords/drills-box.njk" %}
+  <p>
+    After a run of four repeats or more, the box will ask you to perform a self
+    assessment. A Drill that you can play at least four times without mistakes
+    is considered mastered (Done) at that tempo.
+  </p>
+  <ul class="try-it" aria-label="Try the self-assessment">
+    <li><button type="button" data-try="#drill-c6-positions-demo .drills-assess">Perform self assessment</button></li>
+  </ul>
+  {# The same drill again, at its question: a demo, which keeps none of the answers. #}
+  {% set demo = true %}
+  {% include "block-chords/drills-box.njk" %}
+  <p>
+    When you're logged in, the progress you make on the drills will be recorded
+    so you can return later on and pick up where you left off.
+  </p>
+  <p>
+    If you can't play a drill well today, don't worry! You can lower the tempo
+    and try again, or try again tomorrow. The self assessment will allow you to
+    remember where you should focus your practice.
+  </p>
+  <h2>Listening to a lesson</h2>
+  <p>
+    Press Listen, in the corner of the page, to have the lesson read to you.
+    Each word is marked as it's spoken, and the examples play when the reading
+    gets to them. Once it has started, click any paragraph or example to jump
+    to it.
+  </p>

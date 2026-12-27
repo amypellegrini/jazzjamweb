@@ -5,10 +5,11 @@ the payment provider and merchant of record. This page records how a purchase is
 to an account, how the site hears about it afterwards, how sandbox and live are kept
 apart, and the one-time manual setup, none of which can be done from the repository.
 
-What #159 leaves to others: the lifetime Block Chords product (#97), storing what a
-student owns on their account (#89), and anything a student sees (#98, #99). The
-all-access subscription (#138) is set up [below](#the-all-access-subscription). No page
-loads the purchase code yet.
+It also records the two products sold this way: the
+[Block Chords course](#the-block-chords-course-lifetime) (#97) and the
+[all-access subscription](#the-all-access-subscription) (#138). Left to others: storing
+what a student owns on their account (#89), and anything a student sees (#98, #99). No
+page loads the purchase code yet.
 
 ## Decision: the RevenueCat app user id is the Supabase user id
 
@@ -129,6 +130,45 @@ about a key says which one it is. So the Worker goes by which setting a key is i
 The sandbox test product (a subscription, so renewals can be exercised) exists only in
 sandbox Paddle and the sandbox RevenueCat app. It is never created in live.
 
+## The Block Chords course (lifetime)
+
+One payment unlocks the Block Chords course for good (#97). It covers this course only,
+never later ones. The product exists in both Paddle accounts, as "Block Chords course
+(lifetime)":
+
+|                | Sandbox                          | Live                             |
+| -------------- | -------------------------------- | -------------------------------- |
+| Paddle product | `pro_01mapgcngkkb01by5csa7j4anf` | `pro_01mapjcfkcsr5fve8vm5914gwp` |
+| Paddle price   | `pri_01mapge5vd8pvm93nz55mc3pbf` | `pri_01mapjdfbhmw8htjkpx5pptttq` |
+
+- **The price** is one-time, with no trial, a quantity of exactly 1 and no country
+  overrides. Tax is added at checkout; the tax category is SaaS. The amount is the
+  Lifetime plan's in the workbench's `content/shared.json`, and is not repeated here.
+- **RevenueCat's product identifier is the Paddle price id** (`pri_…`), not the product
+  id.
+- **Entitlement `block_chords`** holds the sandbox and live products and nothing else.
+- **Offering `block_chords`** has one package, `$rc_lifetime`, with both products.
+- **Sandbox and live share the entitlement and the offering.** A sandbox purchase
+  therefore grants the same `block_chords` as a live one: check the environment, not
+  just the entitlement.
+- **A purchase must name the offering.** The current offering is still `default`, which
+  is what a bare `startPurchase()` buys from. The course is:
+
+  ```js
+  await startPurchase({ offeringId: "block_chords", packageId: "$rc_lifetime" });
+  ```
+
+- **It never expires.** The entitlement has no end date and no renewal.
+- **It is separate from the subscription.** `all_access` is its own entitlement. It
+  holds two products, both "Monthly subscription" (#138): sandbox
+  `pri_01mapfst0t5kbhgs83gshc9dhr` and live `pri_01mapjmmrdc7cfbqxadj07pb45`. Never
+  attach a product to both entitlements: buying it would then grant both.
+
+A browser agent did this setup and later re-read the ids, prices and entitlements in
+both dashboards (25-12-2026). The first sandbox purchase (26-12-2026) granted
+`block_chords` only, with no end date. That purchase and the owner's own check of the
+dashboards are tracked on #97.
+
 ## Manual setup
 
 In order. None of it is in the repository.
@@ -166,7 +206,9 @@ In order. None of it is in the repository.
    `startPurchase({ offeringId: "sandbox-test" })` names. An earlier version of this page
    said to mark that offering current. In a RevenueCat project shared with the mobile app
    that is unsafe: the app's paywall shows whichever offering is current. Check that the
-   app's own offering is the current one.
+   app's own offering is the current one. Never attach the test product to
+   `block_chords`. The subscription students will buy is a separate matter: it belongs on
+   `all_access` (#138).
 3. **Create the webhook.** In RevenueCat, **Integrations → Webhooks**: URL
    `https://jazzjam.app/webhooks/revenuecat`, events for both sandbox and production,
    and an Authorization header value of your own making (a long random string, for
@@ -188,6 +230,16 @@ In order. None of it is in the repository.
    the deployed Worker: they have no use there.
 5. **Send a test event** from the webhook's page in RevenueCat and see it logged
    (`wrangler tail`) with `"type":"TEST"`.
+6. **Create the Block Chords course product.** Already done; these are the steps to
+   recreate it, with the values from [its section](#the-block-chords-course-lifetime).
+   1. In Paddle, sandbox then live: create the product, then its one-time price. Paddle
+      requires an internal description on the price; customers do not see it.
+   2. In RevenueCat, import each product into the app for its Paddle account.
+   3. Create the entitlement `block_chords` and attach both products to it. Attach
+      neither to any other entitlement.
+   4. Create the offering `block_chords` with one package, `$rc_lifetime`, holding both
+      products. Leave `default` as the current offering.
+   5. Update the ids in that section.
 
 ## The all-access subscription
 
@@ -250,11 +302,18 @@ still goes to jazzjam.app, where the event is logged with `"environment":"SANDBO
    await startPurchase({ offeringId: "sandbox-test" }); // or "all-access"
    ```
 
-   and pay with one of the test cards from Paddle's developer documentation.
+   and pay with one of the test cards from Paddle's developer documentation. For the
+   Block Chords course, name its offering and package, and keep the result for the
+   [check below](#the-block-chords-course):
+
+   ```js
+   const { startPurchase } = await import("/assets/js/billing/purchases.mjs");
+   const result = await startPurchase({ offeringId: "block_chords", packageId: "$rc_lifetime" });
+   ```
 
 ## Check it works
 
-The issue's manual verification:
+The manual verification of #159:
 
 1. Signed in locally as above, make a sandbox purchase with a Paddle test card.
 2. In RevenueCat (sandbox data on), find the customer whose id is your Supabase user id
@@ -323,3 +382,25 @@ Issue #138's manual verification, in sandbox, and the payment page with it:
    <https://jazzjam.app/billing/payment-config>: `environment` is `production` and `token`
    is `live_` followed by 27 letters and digits. `misconfigured` means the secret holds
    something else: paste the token again. <https://jazzjam.app/account/payment/> says there is no payment to open.
+
+### The Block Chords course
+
+1. In both dashboards, sandbox then live, see the product, and in RevenueCat that
+   `block_chords` holds the two products and `all_access` holds neither.
+2. Make the sandbox purchase of the course as above, then in the same console:
+
+   ```js
+   const { block_chords, all_access } = result.customerInfo.entitlements.active;
+   console.log(block_chords.expirationDate, all_access);
+   ```
+
+   `expirationDate` is `null`: no expiry. `all_access` is `undefined`, unless this
+   student also bought the subscription. Ignore `willRenew`: the SDK documents it as
+   always true for lifetime access.
+3. In RevenueCat (sandbox data on), see `block_chords` on the customer with no expiry
+   date.
+4. In `wrangler tail jazzjamweb`, expect a `NON_RENEWING_PURCHASE` line, not the
+   `INITIAL_PURCHASE` a new subscription sends. This is from
+   [RevenueCat's event types](https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields),
+   whose store tables do not list Paddle; it has not been observed here yet, so correct
+   this step if the log says otherwise. The entitlement sync (#89) must handle it.

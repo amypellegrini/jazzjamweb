@@ -18,6 +18,7 @@ const PAGES = [
   "/refund-policy/",
   "/courses/block-chords/buy/",
   "/license/",
+  "/dashboard/",
 ];
 
 let counter = 0;
@@ -129,8 +130,10 @@ test.describe("Account flows", () => {
 
     await page.goto(await emailLink(page, email, "email"));
     await page.getByRole("button", { name: "Confirm my email" }).click();
-    await expect(page).toHaveURL(/\/account\/$/);
+    // Back on the page they set out from, as signing in does.
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}/`);
     await expectSignedIn(page, email);
+    await page.goto("/account/");
     await expect(page.locator("main")).toContainText(`You're signed in as ${email}`);
   });
 
@@ -214,7 +217,7 @@ test.describe("Account flows", () => {
 
     // Coming back after the hour an access token lasts: the refresh token carries it.
     const reopened = await browser.newContext({ storageState: saved });
-    await reopened.request.post(`${FAKE}/__control/expire-access-tokens`);
+    await reopened.request.post(`${FAKE}/__control/expire-access-tokens`, { data: { email } });
     const again = await reopened.newPage();
     await again.route("https://plausible.io/**", (route) => route.fulfill({ body: "" }));
     await again.goto(`${AUTH_ORIGIN}/`);

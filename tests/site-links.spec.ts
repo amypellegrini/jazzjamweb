@@ -37,6 +37,7 @@ const PAGES = [
   "/privacy-policy/",
   "/refund-policy/",
   "/license/",
+  "/dashboard/",
 ];
 
 test.describe("Footer links to the pricing and policy pages", () => {

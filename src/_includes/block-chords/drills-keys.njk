@@ -1,0 +1,9 @@
+{#- A drill's keys row: `drill` (scripts/drills/drill-of.mjs) in each of `drills.keys`, not started
+    until /assets/js/drills/key-status.mjs shows the student's standing. In the Drills box each key
+    is a button that selects it. With `keysLink`, the URL of the drill's lesson (the dashboard),
+    each is a link to the drill with that key selected; drills-box.mjs reads the link. -#}
+    {%- for key in drills.keys %}
+    {%- set name = drill.names[key] %}
+    {%- set keyLabel = (drill.chord | replace("{key}", name)) + ", not started" %}
+    {% if keysLink %}<a href="{{ keysLink }}?key={{ key }}#drill-{{ drill.score }}" data-key="{{ key }}" aria-label="{{ keyLabel }}">{% else %}<button type="button" data-key="{{ key }}" aria-pressed="{{ 'true' if key == drill.home else 'false' }}" aria-label="{{ keyLabel }}">{% endif %}<span class="drills-key-name">{{ name }}</span><span class="drills-key-tempo" aria-hidden="true">–</span>{% if keysLink %}</a>{% else %}</button>{% endif %}
+    {%- endfor %}

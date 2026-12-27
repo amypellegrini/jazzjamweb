@@ -11,19 +11,10 @@ import { createPlayer } from "./player.mjs";
 import { positionAt } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
+import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
 // A run of at least this many completed repeats asks the student how it went (#118).
 const ASSESS_AFTER = 4;
-// What a key's status reads as, and the mark before its tempo on the key.
-const STATUS = {
-  done: { words: "done", mark: "✓ " },
-  progress: { words: "in progress", mark: "" },
-  attempted: { words: "attempted", mark: "↓ " },
-};
-// The practice-session API (worker/practice.mjs). It answers only a signed-in student; anyone
-// else gets 401 signed_out (503 in an outage, 404 where no Worker runs), and their answers stay
-// on this page.
-const SESSIONS = "/api/practice-sessions";
 
 // The error the box shows, named for the usage report: a fixed word, never the message itself.
 const errorCode = (error) =>
@@ -34,6 +25,13 @@ const errorCode = (error) =>
       : error.status >= 400
         ? "render_refused"
         : "render_unusable";
+
+// The key a link asks this box for, ?key=<key>#<the box's id>, or null when it asks for none of
+// its keys or for another drill (#117).
+function linkedKey(box, config) {
+  const key = new URLSearchParams(location.search).get("key");
+  return location.hash === `#${box.id}` && config.keys.includes(key) ? key : null;
+}
 
 function initDrillsBox(box) {
   const config = JSON.parse(box.querySelector(".drills-config").textContent);
@@ -67,7 +65,7 @@ function initDrillsBox(box) {
 
   const state = {
     mode: "idle", // idle | loading | playing | assess
-    key: config.home, // the key the exercise is written in
+    key: linkedKey(box, config) ?? config.home, // home is the key the exercise is written in
     tempo: config.tempo.start,
     repeats: config.repeats.start,
     muted: { piano: false, backing: false },
@@ -138,18 +136,7 @@ function initDrillsBox(box) {
       const key = button.dataset.key;
       button.setAttribute("aria-pressed", String(key === state.key));
       button.disabled = locked;
-      const assessed = state.statuses[key];
-      const tempo = button.querySelector(".drills-key-tempo");
-      if (assessed) {
-        const { words, mark } = STATUS[assessed.status];
-        button.dataset.status = assessed.status;
-        button.setAttribute("aria-label", `${chordOf(key)}, ${words} at ${assessed.tempo} bpm`);
-        tempo.textContent = `${mark}${assessed.tempo}`;
-      } else {
-        delete button.dataset.status;
-        button.setAttribute("aria-label", `${chordOf(key)}, not started`);
-        tempo.textContent = "–";
-      }
+      showKeyStatus(button, chordOf(key), state.statuses[key]);
     }
     el.tempo.textContent = state.tempo;
     // A step stops at the end of the range, so both ends are reached exactly.
@@ -412,30 +399,20 @@ function initDrillsBox(box) {
   // The statuses stored for this exercise, for a signed-in student; whether they are signed in.
   // A key answered on the page before they arrive keeps its newer answer.
   const account = (async () => {
-    const who = await loadStanding();
+    const { who, standing } = await loadStanding();
+    if (who === "signed-in") {
+      for (const [key, assessed] of Object.entries(keyStatuses(standing[config.exerciseId])))
+        if (!answered.has(key)) state.statuses[key] = assessed;
+      showControls();
+    }
     // Only the Worker's signed_out answer has the alert before the box invite them to sign in
     // (#139). An outage or a failed request says nothing about who they are, so it stays hidden.
     if (who === "signed-out") for (const alert of document.querySelectorAll(".signin-alert")) alert.hidden = false;
     return who === "signed-in";
   })();
-  // "signed-in", "signed-out" (the Worker said so), or "unknown" (anything else).
-  async function loadStanding() {
-    try {
-      const response = await fetch(SESSIONS, { headers: { accept: "application/json" } });
-      if (response.status === 401) return (await response.json())?.error === "signed_out" ? "signed-out" : "unknown";
-      if (!response.ok) return "unknown";
-      const { standing } = await response.json();
-      for (const [key, standingOfKey] of Object.entries(standing?.[config.exerciseId] ?? {}))
-        if (standingOfKey.status && !answered.has(key))
-          state.statuses[key] = { status: standingOfKey.status, tempo: standingOfKey.statusTempoBpm };
-      showControls();
-      return "signed-in";
-    } catch {
-      return "unknown";
-    }
-  }
 
-  loadPositions(state.key);
+  if (state.key === config.home) loadPositions(state.key);
+  else showKey(); // the page is served showing the home key
   showControls();
 }
 

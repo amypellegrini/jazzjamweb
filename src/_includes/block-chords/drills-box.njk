@@ -4,6 +4,8 @@
     and the course-wide `drills` settings. The behaviour is /assets/js/drills/drills-box.mjs, which
     reads the JSON below. The audio is asked for by the path of the MusicXML published for the
     selected key under `scores`, the same file its SVG was engraved from.
+    With `demo` it is the box at its self-assessment question, to try the answers: they colour the
+    key and are never kept or sent, and the question stays, so every other control stays locked.
     Not a <figure>, and none inside: figures are the lesson's notated examples. -#}
 {%- set drillsConfig = {
   exerciseId: exercise.id,
@@ -14,17 +16,19 @@
   keys: drills.keys,
   tempo: drills.tempo,
   repeats: drills.repeats,
-  endpoint: drillsRender.endpoint
+  endpoint: drillsRender.endpoint,
+  demo: true if demo else undefined
 } -%}
 {%- set firstChord = drill.chord | replace("{key}", drill.names[drill.home]) -%}
-<section class="drills" id="drill-{{ drill.score }}" data-state="idle" aria-labelledby="drills-title-{{ exercise.number }}">
+{%- set boxId = exercise.number + "-demo" if demo else exercise.number -%}
+<section class="drills" id="drill-{{ drill.score }}{{ '-demo' if demo }}" {% if demo %}data-demo data-state="assess" aria-label="Self-assessment example: {{ drill.title }}"{% else %}data-state="idle" aria-labelledby="drills-title-{{ boxId }}"{% endif %}>
   <script type="application/json" class="drills-config">{{ drillsConfig | dump | safe }}</script>
   <div class="drills-head">
     <span class="drills-label">Drills</span>
-    <h2 class="drills-title" id="drills-title-{{ exercise.number }}">{{ drill.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</h2>
+    <h2 class="drills-title" id="drills-title-{{ boxId }}">{{ drill.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</h2>
   </div>
-  <div class="drills-group-label" id="drills-keys-{{ exercise.number }}">Key</div>
-  <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ exercise.number }}">
+  <div class="drills-group-label" id="drills-keys-{{ boxId }}">Key</div>
+  <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ boxId }}">
 {% include "block-chords/drills-keys.njk" %}
   </div>
 {% include "block-chords/drills-legend.njk" %}
@@ -53,16 +57,16 @@
         <button type="button" class="drills-step" data-step="1" aria-label="Faster">+</button>
       </div>
       <div class="drills-group">
-        <div class="drills-group-label" id="drills-repeats-{{ exercise.number }}">Repeats</div>
-        <div class="drills-repeats" role="group" aria-labelledby="drills-repeats-{{ exercise.number }}">
+        <div class="drills-group-label" id="drills-repeats-{{ boxId }}">Repeats</div>
+        <div class="drills-repeats" role="group" aria-labelledby="drills-repeats-{{ boxId }}">
           {%- for count in drills.repeats.options %}
           <button type="button" data-repeats="{{ count }}" aria-pressed="{{ 'true' if count == drills.repeats.start else 'false' }}">{{ count }}×</button>
           {%- endfor %}
         </div>
       </div>
       <div class="drills-group">
-        <div class="drills-group-label" id="drills-sound-{{ exercise.number }}">Sound</div>
-        <div class="drills-sound" role="group" aria-labelledby="drills-sound-{{ exercise.number }}">
+        <div class="drills-group-label" id="drills-sound-{{ boxId }}">Sound</div>
+        <div class="drills-sound" role="group" aria-labelledby="drills-sound-{{ boxId }}">
           <button type="button" data-stem="piano" aria-pressed="true">Piano</button>
           <button type="button" data-stem="backing" aria-pressed="true">Backing</button>
         </div>
@@ -76,8 +80,8 @@
     <div class="drills-error" role="alert" hidden></div>
     {#- After a run of four or more completed repeats: how did it go? The answer is the key's new
         status. The tempo is the run's, filled in by the script. -#}
-    <div class="drills-assess" role="group" aria-labelledby="drills-assess-{{ exercise.number }}" hidden>
-      <p class="drills-assess-question" id="drills-assess-{{ exercise.number }}">Were you able to play at least 4 reps at <span class="drills-assess-tempo"></span> bpm without committing mistakes?</p>
+    <div class="drills-assess" role="group" aria-labelledby="drills-assess-{{ boxId }}"{% if not demo %} hidden{% endif %}>
+      <p class="drills-assess-question" id="drills-assess-{{ boxId }}">Were you able to play at least 4 reps at <span class="drills-assess-tempo">{% if demo %}{{ drills.tempo.start }}{% endif %}</span> bpm without committing mistakes?</p>
       <div class="drills-answers">
         <button type="button" data-assessment="done"><span class="drills-swatch" data-status="done" aria-hidden="true"></span>Yes, I can play at least 4 reps without mistakes</button>
         <button type="button" data-assessment="progress"><span class="drills-swatch" data-status="progress" aria-hidden="true"></span>Almost, I had a few mistakes (I need more reps)</button>

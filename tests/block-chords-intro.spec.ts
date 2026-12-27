@@ -14,9 +14,20 @@ const FAKE = `${AUTH_ORIGIN}/__fake-supabase`;
 
 const outline = (page: Page) => page.locator("nav.course-index ol.course-parts > li");
 const exercise = (page: Page) => page.locator("article details.exercise");
-const drills = (page: Page) => page.locator("article section.drills");
+// The page has two Drills boxes: the exercise's own, and after it a demo of the self-assessment.
+const drills = (page: Page) => page.locator("article section.drills:not([data-demo])");
+const demo = (page: Page) => page.locator("article section.drills[data-demo]");
 const drillButton = (page: Page, name: string) => drills(page).getByRole("button", { name, exact: true });
 const prompt = (page: Page, target: string) => page.locator(`.try-it button[data-try^="${target}"]`);
+
+/** Waits until the page has stopped scrolling. */
+const settled = (page: Page) =>
+  page.evaluate(async () => {
+    for (let last = NaN, still = 0; still < 10; last = scrollY) {
+      await new Promise(requestAnimationFrame);
+      still = scrollY === last ? still + 1 : 0;
+    }
+  });
 
 test.describe("Block chords course introduction", () => {
   test("is published, open to anyone, under its own heading", async ({ page }) => {
@@ -127,15 +138,13 @@ test.describe("Block chords course introduction", () => {
     );
   });
 
-  test("explains the score and keyboard, exercises, drills and notes", async ({ page }) => {
+  test("explains the score and keyboard, swing, exercises, drills and the read-along", async ({ page }) => {
     await page.goto(INTRO);
     const headings = page.locator("article > h2");
-    for (const element of [/score.*keyboard/i, /exercise/i, /drill/i, /note/i]) {
+    for (const element of [/score.*keyboard/i, /swing/i, /exercise/i, /drill/i, /listen/i]) {
       const heading = headings.filter({ hasText: element }).first();
       expect(await heading.evaluate((h) => h.nextElementSibling?.tagName), String(element)).toBe("P");
     }
-    // A real note, as the lessons show them.
-    await expect(page.locator("article > aside.note")).toHaveCount(1);
   });
 
   test("leaves the completion circles to the outline", async ({ page }) => {
@@ -204,16 +213,56 @@ test.describe("Block chords course introduction", () => {
       ".drills [data-stem=piano]",
       ".drills [data-stem=backing]",
     ]) {
-      const control = page.locator(target);
+      // The exercise's own box, never the demo after it.
+      const control = page.locator(target).first();
+      expect(await control.evaluate((el) => !!el.closest("[data-demo]")), target).toBe(false);
       await prompt(page, target).click();
       await expect(control, target).toHaveClass(/is-pointed/);
       await expect(control, target).toBeInViewport();
       expect(await control.evaluate((el) => el.contains(document.activeElement)), target).toBe(true);
       await expect(page.locator(".is-pointed")).toHaveCount(1);
+      // The next click scrolls back to its prompt: during this smooth scroll, the browser may drop
+      // the one that follows.
+      await settled(page);
     }
     await expect(drills(page)).toHaveAttribute("data-state", "idle");
     await expect(drills(page).locator(".drills-tempo-value")).toHaveText("60");
     await expect(drillButton(page, "Piano")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("shows the self-assessment on a second Drills box, told apart from the first", async ({ page }) => {
+    await page.goto(INTRO);
+    await expect(demo(page)).toHaveCount(1);
+    await expect(demo(page)).toHaveAttribute("data-state", "assess");
+    const question = demo(page).locator(".drills-assess");
+    await expect(question).toBeVisible();
+    // About the key and tempo the box shows: the exercise's own key, at the starting tempo.
+    await expect(question.locator(".drills-assess-question")).toContainText("at 60 bpm");
+    await expect(demo(page).locator('.drills-keys [aria-pressed="true"]')).toHaveAttribute("data-key", "C");
+    await expect(drills(page).locator(".drills-assess")).toBeHidden();
+    const names = await page.getByRole("region").evaluateAll((all) =>
+      all.filter((el) => el.matches(".drills")).map((el) =>
+        el.getAttribute("aria-label") ?? document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent,
+      ),
+    );
+    expect(names).toEqual(["Block chords scale in all keys", "Self-assessment example: Block chords scale in all keys"]);
+    // Its prompt sits between the two boxes and leads to the question.
+    await prompt(page, "#drill-c6-positions-demo").click();
+    await expect(question).toHaveClass(/is-pointed/);
+    await expect(question).toBeInViewport();
+    await expect(question.locator("button").first()).toBeFocused();
+    await expect(page.locator("article .signin-alert")).toHaveCount(1);
+  });
+
+  // A dashboard link names the exercise's drill (amypellegrini/jazzjamweb#117): the demo is no drill
+  // to link to, here or in lesson 1.
+  test("leaves links to a drill's key to the exercise's own box", async ({ page }) => {
+    await page.goto(`${INTRO}?key=F#drill-c6-positions`);
+    await expect(drills(page).locator('.drills-keys [aria-pressed="true"]')).toHaveAttribute("data-key", "F");
+    await expect(demo(page).locator('.drills-keys [aria-pressed="true"]')).toHaveAttribute("data-key", "C");
+    await page.goto(`${LESSON_1}?key=F#drill-c6-positions`);
+    await expect(page.locator("article section.drills")).toHaveCount(1);
+    await expect(drills(page).locator('.drills-keys [aria-pressed="true"]')).toHaveAttribute("data-key", "F");
   });
 
   test("reads along past the prompts and boxes, as a lesson does", async ({ page }) => {
@@ -298,13 +347,14 @@ test.describe("Block chords course introduction", () => {
   });
 
   // The course's wording rules: "melody", and direction only as "ascending" and "descending".
+  // "Pick up where you left off" is the owner's wording (27-12-2026) and no direction.
   test("keeps to the course's wording", async ({ page }) => {
     await page.goto(INTRO);
     await exercise(page).locator("summary").click();
     await expect(page.locator("article .score svg")).toHaveCount(2);
     const text = await page.locator("article").innerText();
     const alts = await page.locator("article .score svg").evaluateAll((all) => all.map((el) => el.getAttribute("aria-label")));
-    expect(`${text} ${alts.join(" ")}`.match(/\b(?:tunes?|up|down|upwards?|downwards?)\b/gi) ?? []).toEqual([]);
+    expect(`${text} ${alts.join(" ")}`.replace("pick up where you left off", "").match(/\b(?:tunes?|up|down|upwards?|downwards?)\b/gi) ?? []).toEqual([]);
   });
 
   test("fits a phone without sideways scrolling", async ({ page }) => {
@@ -339,24 +389,17 @@ test.describe("Block chords course introduction drill", () => {
     );
   }
 
-  /** Follows the page's prompts through a whole run in F at the fastest tempo, and answers it. */
+  /** Plays a whole run in F at the fastest tempo, and answers it. */
   async function run(page: Page) {
     await page.goto(INTRO);
     await expect(drills(page)).toHaveAttribute("data-state", "idle");
     await drills(page).locator('[data-key="F"]').click();
     while (await drillButton(page, "Faster").isEnabled()) await drillButton(page, "Faster").click();
-    // Until there is a question to answer, its prompt leads to Play.
-    const answer = prompt(page, ".drills-assess");
-    await answer.click();
-    await expect(drillButton(page, "Play")).toBeFocused();
     await drillButton(page, "Play").click();
     await expect(drills(page)).toHaveAttribute("data-state", "playing", { timeout: 15_000 });
     await drillButton(page, "Piano").click();
     await expect(drillButton(page, "Piano")).toHaveAttribute("aria-pressed", "false");
     await expect(drills(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
-    await answer.click();
-    await expect(drills(page).locator(".drills-assess")).toBeInViewport();
-    await expect(drills(page).locator(".drills-assess")).toHaveClass(/is-pointed/);
     await drills(page).locator('[data-assessment="progress"]').click();
     await expect(drills(page).locator('[data-key="F"]')).toHaveAttribute("data-status", "progress");
   }
@@ -387,4 +430,75 @@ test.describe("Block chords course introduction drill", () => {
     await page.reload();
     await expect(drills(page).locator('[data-key="F"]')).not.toHaveAttribute("data-status");
   });
+
+  // The demo is for trying the answers: none of them is kept (owner, 27-12-2026).
+  for (const signedIn of [true, false])
+    test(`keeps nothing of the demo's answers, signed ${signedIn ? "in" : "out"}`, async ({ page, context }) => {
+      // As on the live site, with a render service: that is where usage events would go.
+      const SERVICE = "https://render.example";
+      const usage: string[] = [];
+      await page.route(`${SERVICE}/**`, (route) => {
+        usage.push(route.request().url());
+        return route.fulfill({ status: 204, body: "" });
+      });
+      await page.route(`**${INTRO}`, async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace(/"endpoint":(?:null|"[^"]*")/g, `"endpoint":"${SERVICE}"`);
+        await route.fulfill({ response, body });
+      });
+      const stored = async () => (await context.request.get(`${AUTH_ORIGIN}/api/practice-sessions`)).json();
+      if (signedIn) {
+        await signIn(context);
+        const saved = await context.request.post(`${AUTH_ORIGIN}/api/practice-sessions`, {
+          data: { exerciseId: "block-chords/c6-positions", key: "C", tempoBpm: 90, repeats: 4, assessment: "done" },
+        });
+        expect(saved.status()).toBe(201);
+      }
+      const before = await stored();
+      await page.goto(INTRO);
+      const own = drills(page).locator('[data-key="C"]');
+      const key = demo(page).locator('[data-key="C"]');
+      if (signedIn) await expect(own).toHaveAttribute("data-status", "done");
+      else await expect(page.locator(".signin-alert")).toBeVisible();
+      // The demo starts with no status, whatever the student has stored.
+      await expect(key).not.toHaveAttribute("data-status");
+      await page.waitForLoadState("networkidle");
+      expect(await drills(page).locator(".drills-config").textContent()).toContain(SERVICE);
+
+      const sent: string[] = [];
+      page.on("request", (request) => sent.push(`${request.method()} ${request.url()}`));
+      const ownBefore = await drills(page).innerHTML();
+      // Every answer can be tried, in any order: the question stays.
+      for (const [answer, words] of [
+        ["attempted", "attempted"],
+        ["progress", "in progress"],
+        ["done", "done"],
+        ["attempted", "attempted"],
+      ]) {
+        await demo(page).locator(`[data-assessment="${answer}"]`).click();
+        await expect(key).toHaveAttribute("data-status", answer);
+        await expect(key).toHaveAccessibleName(`C6, ${words} at 60 bpm`);
+        await expect(demo(page).locator(".drills-assess")).toBeVisible();
+      }
+      // The rest of the box is as it is while any question is open: only the sound can be switched.
+      await expect(demo(page).locator(".drills-play")).toBeDisabled();
+      for (const button of await demo(page).locator("button:enabled:not([data-assessment])").all()) {
+        await expect(button).toHaveAttribute("data-stem", /./);
+        await button.click();
+      }
+      // Usage events are sent when the page is left or hidden, if not before.
+      await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+      await page.waitForTimeout(500);
+      expect(sent).toEqual([]);
+      expect(usage).toEqual([]);
+      expect(await drills(page).innerHTML()).toBe(ownBefore);
+      expect(await stored()).toEqual(before);
+      // Nor is there anything for the next page: not lesson 1's drill, the dashboard or the outline.
+      if (!signedIn) return;
+      await page.goto(LESSON_1);
+      await expect(drills(page).locator('[data-key="C"]')).toHaveAccessibleName("C6, done at 90 bpm");
+      await expect(page.locator("nav.course-index .is-completed")).toHaveCount(0);
+      await page.goto("/dashboard/");
+      await expect(page.locator('.dashboard-started [data-key="C"]:visible')).toHaveAccessibleName("C6, done at 90 bpm");
+    });
 });

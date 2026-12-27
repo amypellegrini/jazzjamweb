@@ -2,20 +2,10 @@
 // the box it is in, bringing it into view, focusing it and outlining it for a moment. It never
 // presses the control: that is for the student to do.
 //
-//   <button type="button" data-try="<selector>[, <fallback selector>…]">
-//
-// The first selector whose control is showing is the one it leads to.
+//   <button type="button" data-try="<selector>">
 
 const OUTLINED_MS = 2500;
 let clear = () => {};
-
-const find = (selectors) => {
-  for (const selector of selectors.split(",")) {
-    const control = document.querySelector(selector);
-    if (control && !control.closest("[hidden]")) return control;
-  }
-  return null;
-};
 
 function pointAt(control) {
   clear();
@@ -37,6 +27,6 @@ function pointAt(control) {
 
 for (const button of document.querySelectorAll("[data-try]"))
   button.addEventListener("click", () => {
-    const control = find(button.dataset.try);
+    const control = document.querySelector(button.dataset.try);
     if (control) pointAt(control);
   });

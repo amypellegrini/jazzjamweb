@@ -61,7 +61,8 @@ function initDrillsBox(box) {
     : { endpoint: STANDIN_ENDPOINT, fetch: createStandinFetch() };
   // Usage events go to the same service (amypellegrini/jazzjamweb#153). With the stand-in there is
   // no service, and the tracker does nothing. It never throws, whatever happens to a report.
-  const tracker = createTracker({ endpoint: config.endpoint });
+  // Nor does it for a demo.
+  const tracker = createTracker({ endpoint: config.demo ? null : config.endpoint });
 
   const state = {
     mode: "idle", // idle | loading | playing | assess
@@ -73,6 +74,11 @@ function initDrillsBox(box) {
   };
   let lastPosition = null; // where the playing run last was, to count its completed repeats
   let assessing = null; // the run being asked about: { key, tempo, repeats }
+  if (config.demo) {
+    // A demo is always at the question, about the run its settings describe (drills-box.njk).
+    state.mode = "assess";
+    assessing = { key: state.key, tempo: state.tempo, repeats: state.repeats };
+  }
   const answered = new Set(); // keys answered on this page, newer than anything stored
   let player = null;
   let render = null;
@@ -327,6 +333,11 @@ function initDrillsBox(box) {
 
   const answer = (assessment) => {
     const run = assessing;
+    if (config.demo) {
+      // Shown on the key and kept nowhere. The question stays, for the other answers to be tried.
+      state.statuses[run.key] = { status: assessment, tempo: run.tempo };
+      return showControls();
+    }
     assessing = null;
     state.statuses[run.key] = { status: assessment, tempo: run.tempo };
     answered.add(run.key);
@@ -398,7 +409,7 @@ function initDrillsBox(box) {
 
   // The statuses stored for this exercise, for a signed-in student; whether they are signed in.
   // A key answered on the page before they arrive keeps its newer answer.
-  const account = (async () => {
+  const account = config.demo ? null : (async () => {
     const { who, standing } = await loadStanding();
     if (who === "signed-in") {
       for (const [key, assessed] of Object.entries(keyStatuses(standing[config.exerciseId])))

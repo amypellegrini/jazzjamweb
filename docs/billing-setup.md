@@ -165,8 +165,9 @@ never later ones. The product exists in both Paddle accounts, as "Block Chords c
   attach a product to both entitlements: buying it would then grant both.
 
 A browser agent did this setup and later re-read the ids, prices and entitlements in
-both dashboards (25-12-2026). The owner's own check and a first sandbox purchase are
-tracked on #97; no purchase has been recorded yet.
+both dashboards (25-12-2026). The first sandbox purchase (26-12-2026) granted
+`block_chords` only, with no end date. That purchase and the owner's own check of the
+dashboards are tracked on #97.
 
 ## Manual setup
 

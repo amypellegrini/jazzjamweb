@@ -16,6 +16,10 @@ test.describe("Privacy Policy", () => {
       "Jazz Jam Studio is the trading name of Vicente Saraco"
     );
     await expect(page.locator("main")).toContainText("data controller");
+    // Paddle answers for the payment data it collects itself, as the purchases section says.
+    await expect(page.locator("main")).toContainText(
+      "except where it says another company is responsible, such as Paddle at checkout"
+    );
   });
 
   test("discloses Sentry crash reporting in data collection", async ({

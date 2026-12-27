@@ -4,11 +4,11 @@
 // and held here as the REVENUECAT_WEBHOOK_SECRET Worker secret. Anything without it
 // is turned away before its body is read.
 //
-// A verified event is handed to onEvent. Out of the box that only logs it
-// (logBillingEvent); storing what the student now owns is
-// amypellegrini/jazzjamweb#89, and it plugs in there. Three things it must know:
+// A verified event is handed to onEvent, which in the Worker brings the student's
+// entitlements up to date (syncBillingEvent in worker/entitlements.mjs); on its own this
+// file only logs it. Three things onEvent must know:
 //   - RevenueCat sends an event again when it gets anything but a 200, and may send
-//     one twice anyway, so handle each event id once.
+//     one twice anyway, so handling an event again must change nothing.
 //   - event.environment is "SANDBOX" for test purchases, which reach this same
 //     endpoint: a sandbox event must never unlock anything on the live site.
 //   - event.anonymous marks a purchase with no student behind it.

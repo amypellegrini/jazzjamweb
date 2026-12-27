@@ -91,6 +91,8 @@ The Website uses RevenueCat, a purchase-management service, to keep track of wha
 
 After that, RevenueCat tells us about the purchase: what you bought, when, whether a subscription renewed, and whether it was refunded or cancelled, together with your account identifier. That record does not include your card details.
 
+Each time you sign in, we also ask RevenueCat what your account has bought, so that a purchase is never missed. To do that we send it your jazzjam.app account identifier, whether or not you have bought anything, and nothing else about you.
+
 ### How We Use Purchase Data
 
 We use purchase data only to:

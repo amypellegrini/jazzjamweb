@@ -66,6 +66,14 @@ test.describe("Privacy Policy", () => {
     }
   });
 
+  test("says RevenueCat is asked about the account at each sign-in, not only when buying", async ({
+    page,
+  }) => {
+    await expect(page.locator("body")).toContainText(
+      "Each time you sign in, we also ask RevenueCat what your account has bought"
+    );
+  });
+
   test("discloses RevenueCat in-app purchase data collection", async ({
     page,
   }) => {

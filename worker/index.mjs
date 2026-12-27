@@ -5,14 +5,16 @@
 // is deployed: this, with those lessons handed to it.
 import { handleAuth } from "./auth.mjs";
 import { handleBilling } from "./billing.mjs";
+import { syncBillingEvent, syncOnSignIn } from "./entitlements.mjs";
 import { handleGatedLesson } from "./gated-lesson.mjs";
 import { handleApi } from "./practice.mjs";
 import { redirectFor } from "./redirects.mjs";
 import { handleRevenueCatWebhook } from "./revenuecat-webhook.mjs";
 
-// onBillingEvent is what happens to a verified RevenueCat event; left out, it is
-// logged (worker/revenuecat-webhook.mjs). gatedLessons is the whole page of each lesson
-// that needs a login, by its address; without it such a lesson is only its teaser.
+// onBillingEvent is what happens to a verified RevenueCat event; left out, the student's
+// entitlements are brought up to date (worker/entitlements.mjs). gatedLessons is the whole
+// page of each lesson that needs a login, by its address; without it such a lesson is only
+// its teaser.
 export async function handleRequest(
   request,
   env,
@@ -22,10 +24,14 @@ export async function handleRequest(
   const { pathname } = url;
   const redirect = redirectFor(url);
   if (redirect) return redirect;
-  if (pathname.startsWith("/auth/")) return handleAuth(request, env, { fetch });
+  if (pathname.startsWith("/auth/"))
+    return handleAuth(request, env, { fetch, onSignedIn: (user) => syncOnSignIn(user, env, { fetch }) });
   if (pathname.startsWith("/api/")) return handleApi(request, env, { fetch });
   if (pathname.startsWith("/billing/")) return handleBilling(request, env, { fetch });
-  if (pathname === "/webhooks/revenuecat") return handleRevenueCatWebhook(request, env, { onEvent: onBillingEvent });
+  if (pathname === "/webhooks/revenuecat")
+    return handleRevenueCatWebhook(request, env, {
+      onEvent: onBillingEvent ?? ((event) => syncBillingEvent(event, env, { fetch })),
+    });
   if (pathname.startsWith("/webhooks/")) return new Response("Not found", { status: 404 });
   if (Object.hasOwn(gatedLessons, pathname) && ["GET", "HEAD"].includes(request.method))
     return handleGatedLesson(request, env, { fetch, html: gatedLessons[pathname] });

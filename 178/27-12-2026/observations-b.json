@@ -1,0 +1,795 @@
+[
+ {
+  "id": "S10-desktop",
+  "ok": true,
+  "obs": {
+   "a": {
+    "open": true,
+    "pointed": true,
+    "focusInside": true,
+    "focused": "EXERCISE\nPreparation for block",
+    "disabled": true,
+    "outline": "solid 3px",
+    "view": "full"
+   },
+   "b": {
+    "open": true,
+    "pointed": true,
+    "focusInside": true,
+    "focused": "AUDIO",
+    "disabled": true,
+    "outline": "solid 3px",
+    "view": "full",
+    "paused": true
+   },
+   "c": {
+    "t": 0.942195,
+    "notes": 5,
+    "keys": 5
+   }
+  }
+ },
+ {
+  "id": "S11-desktop",
+  "ok": true,
+  "obs": {
+   "out": [
+    {
+     "n": "Choose a key",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "C\n–",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Change the tempo",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "−",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Choose the repeats",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "1×",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Play along",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Play",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Turn off the piano",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Piano",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Turn off the drums",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Backing",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    }
+   ],
+   "st": [
+    "idle",
+    "60",
+    "C\n–",
+    "4×",
+    "Piano",
+    "Backing"
+   ]
+  }
+ },
+ {
+  "id": "S12-desktop",
+  "ok": true,
+  "obs": {
+   "pointed": true,
+   "focusInside": true,
+   "focused": "Yes, I can play at least 4 rep",
+   "disabled": false,
+   "outline": "solid 3px",
+   "view": "full",
+   "keyView": "out",
+   "visibleHead": "DRILLS\nBlock chords scale in all keys",
+   "ownHead": "DRILLS\nBlock chords scale in all keys",
+   "aria": "Self-assessment example: Block chords scale in all keys",
+   "afterAnswerKeyView": "out",
+   "scrollMoved": false
+  }
+ },
+ {
+  "id": "S10-phone",
+  "ok": true,
+  "obs": {
+   "a": {
+    "open": true,
+    "pointed": true,
+    "focusInside": true,
+    "focused": "EXERCISE\nPreparation for block",
+    "disabled": true,
+    "outline": "solid 3px",
+    "view": "full"
+   },
+   "b": {
+    "open": true,
+    "pointed": true,
+    "focusInside": true,
+    "focused": "AUDIO",
+    "disabled": true,
+    "outline": "solid 3px",
+    "view": "full",
+    "paused": true
+   },
+   "c": {
+    "t": 0.961489,
+    "notes": 5,
+    "keys": 5
+   }
+  }
+ },
+ {
+  "id": "S11-phone",
+  "ok": true,
+  "obs": {
+   "out": [
+    {
+     "n": "Choose a key",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "C\n–",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Change the tempo",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "−",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Choose the repeats",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "1×",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Play along",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Play",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Turn off the piano",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Piano",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    },
+    {
+     "n": "Turn off the drums",
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Backing",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full"
+    }
+   ],
+   "st": [
+    "idle",
+    "60",
+    "C\n–",
+    "4×",
+    "Piano",
+    "Backing"
+   ]
+  }
+ },
+ {
+  "id": "S12-phone",
+  "ok": true,
+  "obs": {
+   "pointed": true,
+   "focusInside": true,
+   "focused": "Yes, I can play at least 4 rep",
+   "disabled": false,
+   "outline": "solid 3px",
+   "view": "full",
+   "keyView": "out",
+   "visibleHead": "DRILLS\nBlock chords scale in all keys",
+   "ownHead": "DRILLS\nBlock chords scale in all keys",
+   "aria": "Self-assessment example: Block chords scale in all keys",
+   "afterAnswerKeyView": "out",
+   "scrollMoved": false
+  }
+ },
+ {
+  "id": "S13-desktop",
+  "ok": true,
+  "obs": {
+   "start": null,
+   "seen": [
+    [
+     "done",
+     "done",
+     "C6, done at 60 bpm",
+     "rgb(76, 47, 150)"
+    ],
+    [
+     "progress",
+     "progress",
+     "C6, in progress at 60 bpm",
+     "rgb(220, 210, 245)"
+    ],
+    [
+     "attempted",
+     "attempted",
+     "C6, attempted at 60 bpm",
+     "rgb(251, 233, 200)"
+    ],
+    [
+     "done",
+     "done",
+     "C6, done at 60 bpm",
+     "rgb(76, 47, 150)"
+    ]
+   ],
+   "sent1": [],
+   "usage": [],
+   "posts": [],
+   "ownSame": true,
+   "storageSame": true,
+   "storedSame": true,
+   "dis": {
+    "enabled": [
+     "Piano",
+     "Backing",
+     "Yes, I can play at l",
+     "Almost, I had a few ",
+     "I can't play this ex"
+    ],
+    "state": "assess"
+   },
+   "locked": [
+    "C ✓ 60",
+    "4×",
+    "Piano",
+    "Backing",
+    "60",
+    "assess"
+   ],
+   "l1": {
+    "status": "C6, not started",
+    "read": 0
+   },
+   "dash": "Dashboard\n\nTo see your practice across the course you need to be signed in.\n\nSign in",
+   "reload": [
+    null,
+    "C6, not started"
+   ],
+   "errs": []
+  }
+ },
+ {
+  "id": "S13-phone",
+  "ok": true,
+  "obs": {
+   "start": null,
+   "seen": [
+    [
+     "done",
+     "done",
+     "C6, done at 60 bpm",
+     "rgb(76, 47, 150)"
+    ],
+    [
+     "progress",
+     "progress",
+     "C6, in progress at 60 bpm",
+     "rgb(220, 210, 245)"
+    ],
+    [
+     "attempted",
+     "attempted",
+     "C6, attempted at 60 bpm",
+     "rgb(251, 233, 200)"
+    ],
+    [
+     "done",
+     "done",
+     "C6, done at 60 bpm",
+     "rgb(76, 47, 150)"
+    ]
+   ],
+   "sent1": [],
+   "usage": [],
+   "posts": [],
+   "ownSame": true,
+   "storageSame": true,
+   "storedSame": true,
+   "dis": {
+    "enabled": [
+     "Piano",
+     "Backing",
+     "Yes, I can play at l",
+     "Almost, I had a few ",
+     "I can't play this ex"
+    ],
+    "state": "assess"
+   },
+   "locked": [
+    "C ✓ 60",
+    "4×",
+    "Piano",
+    "Backing",
+    "60",
+    "assess"
+   ],
+   "l1": {
+    "status": "C6, not started",
+    "read": 0
+   },
+   "dash": "Dashboard\n\nTo see your practice across the course you need to be signed in.\n\nSign in",
+   "reload": [
+    null,
+    "C6, not started"
+   ],
+   "errs": []
+  }
+ },
+ {
+  "id": "S14-desktop",
+  "ok": true,
+  "obs": {
+   "start": null,
+   "seen": [
+    [
+     "done",
+     "done",
+     "C6, done at 60 bpm",
+     "rgb(76, 47, 150)"
+    ],
+    [
+     "progress",
+     "progress",
+     "C6, in progress at 60 bpm",
+     "rgb(220, 210, 245)"
+    ],
+    [
+     "attempted",
+     "attempted",
+     "C6, attempted at 60 bpm",
+     "rgb(251, 233, 200)"
+    ],
+    [
+     "done",
+     "done",
+     "C6, done at 60 bpm",
+     "rgb(76, 47, 150)"
+    ]
+   ],
+   "sent1": [],
+   "usage": [],
+   "posts": [],
+   "ownSame": true,
+   "storageSame": true,
+   "storedSame": true,
+   "dis": {
+    "enabled": [
+     "Piano",
+     "Backing",
+     "Yes, I can play at l",
+     "Almost, I had a few ",
+     "I can't play this ex"
+    ],
+    "state": "assess"
+   },
+   "locked": [
+    "C ✓ 60",
+    "4×",
+    "Piano",
+    "Backing",
+    "60",
+    "assess"
+   ],
+   "l1": {
+    "status": "C6, attempted at 90 bpm",
+    "read": 0
+   },
+   "dash": [
+    "C6, attempted at 90 bpm"
+   ],
+   "reload": [
+    null,
+    "C6, attempted at 90 bpm"
+   ],
+   "errs": []
+  }
+ },
+ {
+  "id": "S14-phone",
+  "ok": true,
+  "obs": {
+   "start": null,
+   "seen": [
+    [
+     "done",
+     "done",
+     "C6, done at 60 bpm",
+     "rgb(76, 47, 150)"
+    ],
+    [
+     "progress",
+     "progress",
+     "C6, in progress at 60 bpm",
+     "rgb(220, 210, 245)"
+    ],
+    [
+     "attempted",
+     "attempted",
+     "C6, attempted at 60 bpm",
+     "rgb(251, 233, 200)"
+    ],
+    [
+     "done",
+     "done",
+     "C6, done at 60 bpm",
+     "rgb(76, 47, 150)"
+    ]
+   ],
+   "sent1": [],
+   "usage": [],
+   "posts": [],
+   "ownSame": true,
+   "storageSame": true,
+   "storedSame": true,
+   "dis": {
+    "enabled": [
+     "Piano",
+     "Backing",
+     "Yes, I can play at l",
+     "Almost, I had a few ",
+     "I can't play this ex"
+    ],
+    "state": "assess"
+   },
+   "locked": [
+    "C ✓ 60",
+    "4×",
+    "Piano",
+    "Backing",
+    "60",
+    "assess"
+   ],
+   "l1": {
+    "status": "C6, attempted at 90 bpm",
+    "read": 0
+   },
+   "dash": [
+    "C6, attempted at 90 bpm"
+   ],
+   "reload": [
+    null,
+    "C6, attempted at 90 bpm"
+   ],
+   "errs": []
+  }
+ },
+ {
+  "id": "S19-desktop",
+  "ok": true,
+  "obs": {
+   "playing": {
+    "Choose a key": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Choose a key",
+     "disabled": true,
+     "outline": "solid 3px",
+     "text": "C\n–\nF\n–\nB♭",
+     "state": "playing"
+    },
+    "Play along": {
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Stop",
+     "disabled": false,
+     "outline": "solid 3px",
+     "text": "Stop",
+     "state": "playing"
+    }
+   },
+   "waiting": {
+    "Choose a key": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Choose a key",
+     "disabled": true,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "partial"
+    },
+    "Change the tempo": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Change the tempo",
+     "disabled": true,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "full"
+    },
+    "Choose the repeats": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Choose the repeats",
+     "disabled": true,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "full"
+    },
+    "Play along": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Play along",
+     "disabled": true,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "full"
+    },
+    "Turn off the piano": {
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Piano",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "full"
+    },
+    "Turn off the drums": {
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Backing",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "full"
+    }
+   }
+  }
+ },
+ {
+  "id": "S16-desktop",
+  "ok": false,
+  "obs": {
+   "alert": true,
+   "count": "Count-in",
+   "cursor": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "muted": "piano",
+   "q": "Were you able to play at least 4 reps at 240 bpm without committing mistakes?",
+   "lab": "F6, in progress at 240 bpm",
+   "enabled": true,
+   "demoF": null,
+   "posts": [],
+   "href": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fhow-to-use-this-course%2F",
+   "signin": "http://localhost:8092/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fhow-to-use-this-course%2F"
+  }
+ },
+ {
+  "id": "S19-phone",
+  "ok": true,
+  "obs": {
+   "playing": {
+    "Choose a key": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Choose a key",
+     "disabled": true,
+     "outline": "solid 3px",
+     "text": "C\n–\nF\n–\nB♭",
+     "state": "playing"
+    },
+    "Play along": {
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Stop",
+     "disabled": false,
+     "outline": "solid 3px",
+     "text": "Stop",
+     "state": "playing"
+    }
+   },
+   "waiting": {
+    "Choose a key": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Choose a key",
+     "disabled": true,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "out"
+    },
+    "Change the tempo": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Change the tempo",
+     "disabled": true,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "partial"
+    },
+    "Choose the repeats": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Choose the repeats",
+     "disabled": true,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "partial"
+    },
+    "Play along": {
+     "pointed": true,
+     "focusInside": false,
+     "focused": "Play along",
+     "disabled": true,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "partial"
+    },
+    "Turn off the piano": {
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Piano",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "full"
+    },
+    "Turn off the drums": {
+     "pointed": true,
+     "focusInside": true,
+     "focused": "Backing",
+     "disabled": false,
+     "outline": "solid 3px",
+     "view": "full",
+     "questionInView": "full"
+    }
+   }
+  }
+ },
+ {
+  "id": "S16-phone",
+  "ok": false,
+  "obs": {
+   "alert": true,
+   "count": "Count-in",
+   "cursor": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "muted": "piano",
+   "q": "Were you able to play at least 4 reps at 240 bpm without committing mistakes?",
+   "lab": "F6, in progress at 240 bpm",
+   "enabled": true,
+   "demoF": null,
+   "posts": [],
+   "href": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fhow-to-use-this-course%2F",
+   "signin": "http://localhost:8092/courses/block-chords/how-to-use-this-course/"
+  }
+ },
+ {
+  "id": "S25-desktop",
+  "ok": true,
+  "obs": {
+   "url": "http://localhost:8092/courses/block-chords/building-block-chords/?key=F#drill-c6-positions",
+   "sel": "F",
+   "view": "full"
+  }
+ },
+ {
+  "id": "S17-desktop",
+  "ok": false,
+  "obs": {
+   "alert": false,
+   "count": "Count-in",
+   "cursor": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "muted": "piano",
+   "q": "Were you able to play at least 4 reps at 240 bpm without committing mistakes?",
+   "lab": "F6, in progress at 240 bpm",
+   "enabled": true,
+   "demoF": null,
+   "posts": [
+    "http://localhost:8092/api/practice-sessions {\"exerciseId\":\"block-chords/c6-positions\",\"key\":\"F\",\"tempoBpm\":240,\"repeats\":4,\"assessment\":\"progress\"}"
+   ],
+   "href": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fhow-to-use-this-course%2F",
+   "stored": "{\"sessions\":[{\"id\":3,\"user_id\":\"user-10-57f5m85w\",\"practised_at\":\"2026-12-27T12:02:09.676Z\",\"exercise_id\":\"block-chords/c6-positions\",\"key\":\"F\",\"tempo_bpm\":240,\"repeats\":4,\"assessment\":\"progress\"}],\"standing\":{\"block-chords/c6-positions\":{\"F\":{\"sessions\":1,\"repeats\":4,\"lastTempoBpm\":240,\"lastPractisedAt\":\"2026-12-27T12:02:09.676Z\",\"status\":\"progress\",\"statusTempoBpm\":240,\"statusAt\":\"2026-12-27T12:02:09.676Z\"}}}}",
+   "l1": "F6, in progress at 240 bpm",
+   "dash": "F6, in progress at 240 bpm"
+  }
+ },
+ {
+  "id": "S25-phone",
+  "ok": false,
+  "obs": {
+   "url": "http://localhost:8092/dashboard/",
+   "sel": "C",
+   "view": "full"
+  }
+ },
+ {
+  "id": "S17-phone",
+  "ok": false,
+  "obs": {
+   "alert": false,
+   "count": "Count-in",
+   "cursor": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "muted": "piano",
+   "q": "Were you able to play at least 4 reps at 240 bpm without committing mistakes?",
+   "lab": "F6, in progress at 240 bpm",
+   "enabled": true,
+   "demoF": null,
+   "posts": [
+    "http://localhost:8092/api/practice-sessions {\"exerciseId\":\"block-chords/c6-positions\",\"key\":\"F\",\"tempoBpm\":240,\"repeats\":4,\"assessment\":\"progress\"}"
+   ],
+   "href": "/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fhow-to-use-this-course%2F",
+   "stored": "{\"sessions\":[{\"id\":4,\"user_id\":\"user-13-aqzkxs95\",\"practised_at\":\"2026-12-27T12:02:29.492Z\",\"exercise_id\":\"block-chords/c6-positions\",\"key\":\"F\",\"tempo_bpm\":240,\"repeats\":4,\"assessment\":\"progress\"}],\"standing\":{\"block-chords/c6-positions\":{\"F\":{\"sessions\":1,\"repeats\":4,\"lastTempoBpm\":240,\"lastPractisedAt\":\"2026-12-27T12:02:29.492Z\",\"status\":\"progress\",\"statusTempoBpm\":240,\"statusAt\":\"2026-12-27T12:02:29.492Z\"}}}}",
+   "l1": "F6, in progress at 240 bpm",
+   "dash": "F6, in progress at 240 bpm"
+  }
+ },
+ {
+  "id": "S18",
+  "ok": true,
+  "obs": {
+   "state": "idle"
+  }
+ }
+]

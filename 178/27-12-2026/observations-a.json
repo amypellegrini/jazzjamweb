@@ -1,0 +1,325 @@
+[
+ {
+  "id": "S1-desktop",
+  "ok": true,
+  "obs": {
+   "titles": [
+    "INTRO",
+    "PART 1 HARMONISATION TECHNIQUES",
+    "PART 2 HARMONISING A MINOR 7TH CHORD",
+    "PART 3 HARMONISING A DOMINANT 7TH CHORD",
+    "PART 4 HARMONISING A 2 5 1 PROGRESSION",
+    "PART 5 CONSOLIDATING THE 2 5 1"
+   ],
+   "firstOfAll": "/courses/block-chords/how-to-use-this-course/",
+   "st": 200,
+   "url": "http://localhost:8092/courses/block-chords/how-to-use-this-course/",
+   "errs": [
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/lesson-reads",
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/lesson-reads",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/practice-sessions"
+   ]
+  }
+ },
+ {
+  "id": "S1-phone",
+  "ok": true,
+  "obs": {
+   "titles": [
+    "INTRO",
+    "PART 1 HARMONISATION TECHNIQUES",
+    "PART 2 HARMONISING A MINOR 7TH CHORD",
+    "PART 3 HARMONISING A DOMINANT 7TH CHORD",
+    "PART 4 HARMONISING A 2 5 1 PROGRESSION",
+    "PART 5 CONSOLIDATING THE 2 5 1"
+   ],
+   "firstOfAll": "/courses/block-chords/how-to-use-this-course/",
+   "st": 200,
+   "url": "http://localhost:8092/courses/block-chords/how-to-use-this-course/",
+   "errs": [
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/lesson-reads",
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/lesson-reads",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/practice-sessions"
+   ]
+  }
+ },
+ {
+  "id": "S2",
+  "ok": true,
+  "obs": [
+   "Start the course",
+   "http://localhost:8092/courses/block-chords/how-to-use-this-course/",
+   "http://localhost:8092/courses/block-chords/part-1/",
+   "http://localhost:8092/courses/block-chords/building-block-chords/",
+   "Building block chords",
+   "prev: http://localhost:8092/courses/block-chords/part-1/"
+  ]
+ },
+ {
+  "id": "S3",
+  "ok": true,
+  "obs": {
+   "fresh": [
+    "Start the course",
+    "/courses/block-chords/how-to-use-this-course/"
+   ],
+   "afterIntro": [
+    "Start the course",
+    "/courses/block-chords/how-to-use-this-course/"
+   ],
+   "after": [
+    "Continue where you left off",
+    "/courses/block-chords/sixth-diminished-scale/"
+   ],
+   "at": "http://localhost:8092/courses/block-chords/sixth-diminished-scale/",
+   "read": 1,
+   "first": "INTRO\nHow to use this course"
+  }
+ },
+ {
+  "id": "S4",
+  "ok": true,
+  "obs": {
+   "items": 28,
+   "diff": [],
+   "extra": [
+    "<DIV note note-alert signin-alert> Alert To save your progress on the drills below you need to be logged in. Log in to save your progress"
+   ]
+  }
+ },
+ {
+  "id": "S5",
+  "ok": true,
+  "obs": {
+   "bad": [],
+   "noteWords": [
+    "The eighth notes are notated even on the score"
+   ],
+   "blockChord": [
+    "Preparation for block chords scale in C6",
+    "Block chords scale in all keys",
+    "Block chords scale in all keys"
+   ],
+   "eyebrow": "PIANO BLOCK CHORDS · INTRO"
+  }
+ },
+ {
+  "id": "S6",
+  "ok": true,
+  "obs": {
+   "yellow": "rgb(253, 246, 231)",
+   "order": [
+    "exercise",
+    "note note-alert signin-alert",
+    "drills",
+    "drills"
+   ],
+   "controls": [
+    "Play",
+    "Slower",
+    "Faster",
+    "1×",
+    "4×",
+    "8×",
+    "Piano",
+    "Backing"
+   ],
+   "keys": 12,
+   "listen": [
+    true,
+    {
+     "x": 1323.390625,
+     "y": 839,
+     "width": 100.609375,
+     "height": 45
+    }
+   ],
+   "keyboardAbovePlayer": true,
+   "lessons": 28,
+   "lessonsWithExerciseAndDrills": 28,
+   "lessonsWithDemo": 0
+  }
+ },
+ {
+  "id": "S7",
+  "ok": true,
+  "obs": {
+   "durations": [
+    0.435,
+    0.217,
+    0.435,
+    0.217,
+    0.435,
+    0.218,
+    0.434,
+    0.218,
+    2.608
+   ]
+  }
+ },
+ {
+  "id": "S8",
+  "ok": true,
+  "obs": {
+   "samples": [
+    {
+     "t": 0.25,
+     "paused": false,
+     "notes": "10,11,12,13,26",
+     "keys": "1,3,5,6,8"
+    },
+    {
+     "t": 0.6,
+     "paused": false,
+     "notes": "23",
+     "keys": "2"
+    },
+    {
+     "t": 0.94,
+     "paused": false,
+     "notes": "9,15,16,17,28",
+     "keys": "3,5,6,8,10"
+    },
+    {
+     "t": 1.31,
+     "paused": false,
+     "notes": "20",
+     "keys": "4"
+    },
+    {
+     "t": 1.65,
+     "paused": false,
+     "notes": "5,14,18,19,27",
+     "keys": "5,6,8,10,12"
+    },
+    {
+     "t": 1.99,
+     "paused": false,
+     "notes": "1,2,3,4,24",
+     "keys": "6,8,10,12,13"
+    }
+   ],
+   "paused": {
+    "t": 2,
+    "paused": true,
+    "notes": "",
+    "keys": ""
+   },
+   "back": {
+    "t": 0.21,
+    "paused": false,
+    "notes": "10,11,12,13,26",
+    "keys": "1,3,5,6,8"
+   },
+   "end": {
+    "t": 8.25,
+    "paused": true,
+    "notes": "",
+    "keys": ""
+   },
+   "errs": [
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/lesson-reads",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/practice-sessions"
+   ]
+  }
+ },
+ {
+  "id": "S9",
+  "ok": true,
+  "obs": {
+   "samples": [
+    {
+     "t": 0.3,
+     "paused": false,
+     "notes": "10,11,12,13,26",
+     "keys": "1,3,5,6,8"
+    },
+    {
+     "t": 0.64,
+     "paused": false,
+     "notes": "23",
+     "keys": "2"
+    },
+    {
+     "t": 0.98,
+     "paused": false,
+     "notes": "9,15,16,17,28",
+     "keys": "3,5,6,8,10"
+    },
+    {
+     "t": 1.39,
+     "paused": false,
+     "notes": "5,14,18,19,27",
+     "keys": "5,6,8,10,12"
+    },
+    {
+     "t": 1.73,
+     "paused": false,
+     "notes": "5,14,18,19,27",
+     "keys": "5,6,8,10,12"
+    },
+    {
+     "t": 2.08,
+     "paused": false,
+     "notes": "1,2,3,4,24",
+     "keys": "6,8,10,12,13"
+    }
+   ],
+   "paused": {
+    "t": 2.1,
+    "paused": true,
+    "notes": "",
+    "keys": ""
+   },
+   "back": {
+    "t": 0.2,
+    "paused": false,
+    "notes": "10,11,12,13,26",
+    "keys": "1,3,5,6,8"
+   },
+   "end": {
+    "t": 8.25,
+    "paused": true,
+    "notes": "",
+    "keys": ""
+   },
+   "errs": [
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/lesson-reads",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized) @http://localhost:8092/api/practice-sessions"
+   ]
+  }
+ },
+ {
+  "id": "S22-1440",
+  "ok": true,
+  "obs": {
+   "sw": 1440,
+   "iw": 1440,
+   "wide": []
+  }
+ },
+ {
+  "id": "S22-320",
+  "ok": true,
+  "obs": {
+   "sw": 320,
+   "iw": 320,
+   "wide": []
+  }
+ },
+ {
+  "id": "S22-390",
+  "ok": true,
+  "obs": {
+   "sw": 390,
+   "iw": 390,
+   "wide": []
+  }
+ }
+]

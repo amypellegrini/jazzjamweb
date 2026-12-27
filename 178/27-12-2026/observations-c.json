@@ -1,0 +1,390 @@
+[
+ {
+  "id": "S16b-intro-desktop",
+  "ok": true,
+  "obs": {
+   "positions": 9,
+   "phases": [
+    "idle|",
+    "loading|Preparing the audio…",
+    "playing|Count-in",
+    "playing|Repeat 1 of 4",
+    "playing|Repeat 2 of 4",
+    "playing|Repeat 3 of 4",
+    "playing|Repeat 4 of 4"
+   ],
+   "q": true,
+   "lab": "F6, done at 240 bpm",
+   "playEnabled": true,
+   "boxes": 2,
+   "label": "EXERCISE",
+   "errs": [],
+   "signin": "http://localhost:8092/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fhow-to-use-this-course%2F"
+  }
+ },
+ {
+  "id": "S16b-intro-phone",
+  "ok": true,
+  "obs": {
+   "positions": 9,
+   "phases": [
+    "idle|",
+    "loading|Preparing the audio…",
+    "playing|Count-in",
+    "playing|Repeat 1 of 4",
+    "playing|Repeat 2 of 4",
+    "playing|Repeat 3 of 4",
+    "playing|Repeat 4 of 4"
+   ],
+   "q": true,
+   "lab": "F6, done at 240 bpm",
+   "playEnabled": true,
+   "boxes": 2,
+   "label": "EXERCISE",
+   "errs": [],
+   "signin": "http://localhost:8092/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fhow-to-use-this-course%2F"
+  }
+ },
+ {
+  "id": "S17b-intro-desktop",
+  "ok": true,
+  "obs": {
+   "positions": 9,
+   "phases": [
+    "idle|",
+    "loading|Preparing the audio…",
+    "playing|Count-in",
+    "playing|Repeat 1 of 4",
+    "playing|Repeat 2 of 4",
+    "playing|Repeat 3 of 4",
+    "playing|Repeat 4 of 4"
+   ],
+   "q": true,
+   "lab": "F6, done at 240 bpm",
+   "playEnabled": true,
+   "boxes": 2,
+   "label": "EXERCISE",
+   "errs": []
+  }
+ },
+ {
+  "id": "S17b-intro-phone",
+  "ok": true,
+  "obs": {
+   "positions": 9,
+   "phases": [
+    "idle|",
+    "loading|Preparing the audio…",
+    "playing|Count-in",
+    "playing|Repeat 1 of 4",
+    "playing|Repeat 2 of 4",
+    "playing|Repeat 3 of 4",
+    "playing|Repeat 4 of 4"
+   ],
+   "q": true,
+   "lab": "F6, done at 240 bpm",
+   "playEnabled": true,
+   "boxes": 2,
+   "label": "EXERCISE",
+   "errs": []
+  }
+ },
+ {
+  "id": "S23-lesson1-desktop",
+  "ok": true,
+  "obs": {
+   "positions": 9,
+   "phases": [
+    "idle|",
+    "loading|Preparing the audio…",
+    "playing|Count-in",
+    "playing|Repeat 1 of 4",
+    "playing|Repeat 2 of 4",
+    "playing|Repeat 3 of 4",
+    "playing|Repeat 4 of 4"
+   ],
+   "q": true,
+   "lab": "F6, done at 240 bpm",
+   "playEnabled": true,
+   "boxes": 1,
+   "label": "EXERCISE 1",
+   "errs": [],
+   "signin": "http://localhost:8092/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fbuilding-block-chords%2F"
+  }
+ },
+ {
+  "id": "S23-lesson1-phone",
+  "ok": true,
+  "obs": {
+   "positions": 9,
+   "phases": [
+    "idle|",
+    "loading|Preparing the audio…",
+    "playing|Count-in",
+    "playing|Repeat 1 of 4",
+    "playing|Repeat 2 of 4",
+    "playing|Repeat 3 of 4",
+    "playing|Repeat 4 of 4"
+   ],
+   "q": true,
+   "lab": "F6, done at 240 bpm",
+   "playEnabled": true,
+   "boxes": 1,
+   "label": "EXERCISE 1",
+   "errs": [],
+   "signin": "http://localhost:8092/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fbuilding-block-chords%2F"
+  }
+ },
+ {
+  "id": "S16-login-return",
+  "ok": true,
+  "obs": "http://localhost:8092/courses/block-chords/how-to-use-this-course/"
+ },
+ {
+  "id": "S25-phone",
+  "ok": true,
+  "obs": {
+   "url": "http://localhost:8092/courses/block-chords/building-block-chords/?key=F#drill-c6-positions",
+   "s": "F",
+   "view": "full"
+  }
+ },
+ {
+  "id": "S20-desktop",
+  "ok": true,
+  "obs": {
+   "msg": "The drill's audio could not be loaded. Please try again.",
+   "state": "idle"
+  }
+ },
+ {
+  "id": "S20-phone",
+  "ok": true,
+  "obs": {
+   "msg": "The drill's audio could not be loaded. Please try again.",
+   "state": "idle"
+  }
+ },
+ {
+  "id": "S19-loading",
+  "ok": true,
+  "obs": {
+   "Choose a key": {
+    "pointed": true,
+    "focusInside": false,
+    "focused": "Choose a key",
+    "disabled": true,
+    "outline": "solid 3px",
+    "state": "loading"
+   },
+   "Play along": {
+    "pointed": true,
+    "focusInside": true,
+    "focused": "Stop",
+    "disabled": false,
+    "outline": "solid 3px",
+    "state": "loading"
+   },
+   "after": "idle"
+  }
+ },
+ {
+  "id": "S21",
+  "ok": false,
+  "obs": {
+   "blocks": 20,
+   "recordings": 20,
+   "silent": [],
+   "label0": "▶ Listen",
+   "label1": "❚❚ Pause",
+   "word": [
+    [
+     "course",
+     "w on"
+    ]
+   ],
+   "ex": 10,
+   "next": [],
+   "jump": [
+    "If you can't play a drill well"
+   ]
+  }
+ },
+ {
+  "id": "S24-desktop",
+  "ok": true,
+  "obs": {
+   "out": {
+    "h1": "Harmonising the sixth-diminished scale",
+    "p": 1,
+    "drills": 0,
+    "prompt": true
+   },
+   "i": {
+    "fig": 2,
+    "ex": 1,
+    "dr": 1,
+    "state": "idle",
+    "prompt": 0,
+    "errs": []
+   }
+  }
+ },
+ {
+  "id": "S24-phone",
+  "ok": true,
+  "obs": {
+   "out": {
+    "h1": "Harmonising the sixth-diminished scale",
+    "p": 1,
+    "drills": 0,
+    "prompt": true
+   },
+   "i": {
+    "fig": 2,
+    "ex": 1,
+    "dr": 1,
+    "state": "idle",
+    "prompt": 0,
+    "errs": []
+   }
+  }
+ },
+ {
+  "id": "S26-desktop",
+  "ok": true,
+  "obs": {
+   "o": [
+    [
+     1,
+     200,
+     [
+      "Part 1 Harmonisation techniques"
+     ],
+     "/courses/block-chords/building-block-chords/",
+     200,
+     [],
+     true
+    ],
+    [
+     2,
+     200,
+     [
+      "Part 2 Harmonising a minor 7th chord"
+     ],
+     "/courses/block-chords/minor-seventh-block-chords/",
+     200,
+     [],
+     true
+    ],
+    [
+     3,
+     200,
+     [
+      "Part 3 Harmonising a dominant 7th chord"
+     ],
+     "/courses/block-chords/dominant-seventh-block-chords/",
+     200,
+     [],
+     true
+    ],
+    [
+     4,
+     200,
+     [
+      "Part 4 Harmonising a 2 5 1 progression"
+     ],
+     "/courses/block-chords/two-five-one-block-chords/",
+     200,
+     [],
+     true
+    ],
+    [
+     5,
+     200,
+     [
+      "Part 5 Consolidating the 2 5 1"
+     ],
+     "/courses/block-chords/two-five-one-block-chords-descending/",
+     200,
+     [],
+     true
+    ]
+   ],
+   "errs": []
+  }
+ },
+ {
+  "id": "S26-phone",
+  "ok": true,
+  "obs": {
+   "o": [
+    [
+     1,
+     200,
+     [
+      "Part 1 Harmonisation techniques"
+     ],
+     "/courses/block-chords/building-block-chords/",
+     200,
+     [],
+     true
+    ],
+    [
+     2,
+     200,
+     [
+      "Part 2 Harmonising a minor 7th chord"
+     ],
+     "/courses/block-chords/minor-seventh-block-chords/",
+     200,
+     [],
+     true
+    ],
+    [
+     3,
+     200,
+     [
+      "Part 3 Harmonising a dominant 7th chord"
+     ],
+     "/courses/block-chords/dominant-seventh-block-chords/",
+     200,
+     [],
+     true
+    ],
+    [
+     4,
+     200,
+     [
+      "Part 4 Harmonising a 2 5 1 progression"
+     ],
+     "/courses/block-chords/two-five-one-block-chords/",
+     200,
+     [],
+     true
+    ],
+    [
+     5,
+     200,
+     [
+      "Part 5 Consolidating the 2 5 1"
+     ],
+     "/courses/block-chords/two-five-one-block-chords-descending/",
+     200,
+     [],
+     true
+    ]
+   ],
+   "errs": []
+  }
+ },
+ {
+  "id": "X-exercise-same",
+  "ok": true,
+  "obs": {
+   "same": false,
+   "a": "Exercise Preparation for block chords scale in C6 Play the C6 block chord in every position, ascending and then descending, one block per beat. The left hand doubles the melody an octave lower. c6-positions.musicxml Generated by MuseScore Studio 4.7.6 The C6 block in every position (ascending and descending).",
+   "b": "Exercise 1 Preparation for block chords scale in C6 Play all positions of the C6 block chord in ascending and descending order, one block per beat: the melody on C, E, G and A, ascending to the C an octave higher, then descending to C again. The melody always doubled an octave lower in the left hand. c6-positions.musicxml Generated by MuseScore Studio 4.7.6 The C6 block in every position (ascendin"
+  }
+ }
+]

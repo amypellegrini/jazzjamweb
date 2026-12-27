@@ -1,0 +1,110 @@
+[
+ {
+  "id": "S21-desktop",
+  "ok": true,
+  "obs": {
+   "s": [
+    [
+     1.6,
+     "How to use this course"
+    ],
+    [
+     1.6,
+     "-"
+    ],
+    [
+     1.9,
+     "Try this one: press play on "
+    ],
+    [
+     5.1,
+     "-"
+    ],
+    [
+     5.4,
+     "EXAMPLE"
+    ],
+    [
+     13.7,
+     "-"
+    ],
+    [
+     14,
+     "Swing feel"
+    ],
+    [
+     14.8,
+     "-"
+    ],
+    [
+     15.4,
+     "Unless otherwise stated, all"
+    ],
+    [
+     19.6,
+     "-"
+    ],
+    [
+     20.2,
+     "The eighth notes are notated"
+    ]
+   ],
+   "clickExamplePlays": true,
+   "pauseStopsAll": true
+  }
+ },
+ {
+  "id": "S21-phone",
+  "ok": true,
+  "obs": {
+   "s": [
+    [
+     1.5,
+     "How to use this course"
+    ],
+    [
+     1.6,
+     "-"
+    ],
+    [
+     1.9,
+     "Try this one: press play on "
+    ],
+    [
+     5.1,
+     "-"
+    ],
+    [
+     5.4,
+     "EXAMPLE"
+    ],
+    [
+     13.7,
+     "-"
+    ],
+    [
+     14,
+     "Swing feel"
+    ],
+    [
+     14.8,
+     "-"
+    ],
+    [
+     15.4,
+     "Unless otherwise stated, all"
+    ],
+    [
+     19.6,
+     "-"
+    ],
+    [
+     20.2,
+     "The eighth notes are notated"
+    ]
+   ],
+   "clickExamplePlays": true,
+   "pauseStopsAll": true
+  }
+ }
+]

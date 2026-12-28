@@ -51,7 +51,7 @@ function initDrillsBox(box) {
       const mark = document.createElement("span");
       mark.className = "drills-count-in-stop";
       mark.style.left = `${stop * 100}%`;
-      return $(".drills-count-in-track").appendChild(mark);
+      return $(".drills-count-in").appendChild(mark);
     }),
     play: $(".drills-play"),
     steps: $$(".drills-step"),

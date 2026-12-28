@@ -33,8 +33,14 @@
   </div>
 {% include "block-chords/drills-legend.njk" %}
   <div class="drills-panel">
+    {#- The count-in, to see as well as hear: the panel's top edge is a bar that passes a stop on
+        each click and is full on beat one, and the number being counted is beside the chord name.
+        The script places the stops. Both are always there, like the progress tracker, so nothing
+        moves. Hidden from screen readers: the status says "Count-in". -#}
+    <div class="drills-count-in" aria-hidden="true"><div class="drills-count-in-fill"></div></div>
     <div class="drills-panel-head">
       <div class="drills-chord">{{ firstChord }}</div>
+      <span class="drills-count-in-number" aria-hidden="true"></span>
       {#- Every wording sits in the same cell and only the one that applies is visible, so the
           note keeps the room of its longest wording and muting a sound moves nothing. -#}
       <div class="drills-note" data-muted="">
@@ -42,13 +48,6 @@
         <span data-when="backing">Drums muted</span>
         <span data-when="both">Piano muted · Drums muted</span>
       </div>
-    </div>
-    {#- The count-in, to see as well as hear: the number being counted, and a bar that passes a stop
-        on each click and is full on beat one. The script places the stops. Always there, like the
-        progress tracker, so nothing moves. Hidden from screen readers: the status says "Count-in". -#}
-    <div class="drills-count-in" aria-hidden="true">
-      <span class="drills-count-in-number"></span>
-      <div class="drills-count-in-track"><div class="drills-count-in-fill"></div></div>
     </div>
     <div class="drills-score">
       <img src="{{ drillsConfig.scores }}{{ drill.home }}.svg" alt="Sheet music for the {{ firstChord }} drill" />

@@ -52,8 +52,12 @@ function showStatus(message) {
   status.hidden = false;
 }
 
-function setBusy(busy) {
-  for (const button of buttons) button.disabled = busy;
+// One purchase at a time: while one is being set up, open or unconfirmed, no plan can start
+// another, whether pressed or resumed after signing in.
+let busy = false;
+function setBusy(value) {
+  busy = value;
+  for (const button of buttons) button.disabled = value;
 }
 
 // The student may have paid: look for the course on the account until it lands. The plan
@@ -71,7 +75,7 @@ async function awaitCourse() {
 
 async function buy(planId) {
   const checkout = checkoutFor(planId);
-  if (!checkout) return;
+  if (!checkout || busy) return;
   status.hidden = true;
   setBusy(true);
   try {
@@ -114,16 +118,24 @@ function planToResume() {
 
 async function open() {
   const resume = planToResume();
+  // The checkout for this plan is about to open by itself, so the buttons wait for it. With
+  // no plan to resume they stay live, and what a press started meanwhile is left alone.
+  const resuming = checkoutFor(resume) !== null;
+  if (resuming) setBusy(true);
   let held;
   try {
     held = await entitlements();
   } catch {
     // Signed out, or what the account holds cannot be asked right now: the plans stay as
     // they are, and pressing one finds out again.
+    if (resuming) setBusy(false);
     return;
   }
   if (hasCourse(held)) return showOwned("owned");
-  if (resume) await buy(resume);
+  if (resuming) {
+    setBusy(false);
+    await buy(resume);
+  }
 }
 
 open();

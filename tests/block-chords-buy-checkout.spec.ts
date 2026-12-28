@@ -47,8 +47,11 @@ type Stand = {
   held?: string[];
   // "cancel": the student closes the checkout; otherwise they pay. "unconfirmed": the SDK
   // then gives up asking RevenueCat how the payment went, before the entitlement has landed;
-  // "landed": the same, but the entitlement is there by the time the page looks.
-  checkout?: "pay" | "cancel" | "unconfirmed" | "landed";
+  // "landed": the same, but the entitlement is there by the time the page looks; "open":
+  // the checkout stays open.
+  checkout?: "pay" | "cancel" | "unconfirmed" | "landed" | "open";
+  // RevenueCat answers what the student holds only once the test calls __answer().
+  customerInfoWaits?: boolean;
   // RevenueCat cannot be asked what the student holds.
   customerInfoFails?: boolean;
 };
@@ -63,6 +66,10 @@ async function standInForRevenueCat(page: Page, stand: Stand = {}) {
       w.__sells = sells;
       w.__checkouts = [];
       w.__held = [...(stand.held ?? [])];
+      w.__asked = 0;
+      w.__answered = stand.customerInfoWaits
+        ? new Promise<void>((resolve) => (w.__answer = resolve))
+        : Promise.resolve();
     },
     { stand, sells: SELLS },
   );
@@ -84,6 +91,8 @@ async function standInForRevenueCat(page: Page, stand: Stand = {}) {
               isAnonymous: () => false,
               isSandbox: () => true,
               getCustomerInfo: async () => {
+                window.__asked++;
+                await window.__answered;
                 if (window.__stand.customerInfoFails) throw new Error("RevenueCat is down");
                 return info();
               },
@@ -99,6 +108,7 @@ async function standInForRevenueCat(page: Page, stand: Stand = {}) {
                   customerEmail,
                 });
                 if (window.__stand.checkout === "cancel") throw Object.assign(new Error("cancelled"), { errorCode: 1 });
+                if (window.__stand.checkout === "open") return new Promise(() => {});
                 const givesUp = () =>
                   Object.assign(new Error("Max attempts reached trying to get successful purchase status"), { errorCode: 0 });
                 if (window.__stand.checkout === "unconfirmed") throw givesUp();
@@ -140,6 +150,21 @@ test.describe("Each plan's button opens the checkout for that plan", () => {
       ]);
     });
   }
+
+  test("the page's own check finishing does not put the buttons back under an open checkout", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await standInForRevenueCat(page, { customerInfoWaits: true, checkout: "open" });
+    await page.goto(BUY);
+    await page.waitForFunction(() => (window as unknown as { __asked: number }).__asked > 0);
+    await cta(page, "monthly").click();
+    await page.evaluate(() => (window as unknown as { __answer: () => void }).__answer());
+
+    await expect.poll(async () => (await checkouts(page)).length).toBe(1);
+    for (const plan of plans) await expect(cta(page, plan.id)).toBeDisabled();
+  });
 
   test("every plan on the page has a button that buys", async ({ page }) => {
     await page.goto(BUY);
@@ -290,6 +315,27 @@ test.describe("A signed-out visitor is asked to sign in first", () => {
     ]);
     // The plan is not left in the address: reloading the page opens no second checkout.
     await expect(page).toHaveURL(`${AUTH_ORIGIN}${BUY}#plans`);
+  });
+
+  // Back from sign-in, the page asks what the account holds before it opens the checkout.
+  test("a plan pressed while the way back to another is still being checked opens no second checkout", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await standInForRevenueCat(page, { customerInfoWaits: true, checkout: "open" });
+    await page.goto(`${BUY}?plan=lifetime#plans`);
+    await page.waitForFunction(() => (window as unknown as { __asked: number }).__asked > 0);
+
+    await page.locator('[data-buy-plan="monthly"]').evaluate((button: HTMLButtonElement) => button.click());
+    for (const plan of plans) await expect.soft(cta(page, plan.id)).toBeDisabled();
+    await page.evaluate(() => (window as unknown as { __answer: () => void }).__answer());
+
+    await expect.poll(async () => (await checkouts(page)).length).toBeGreaterThan(0);
+    await page.waitForLoadState("networkidle");
+    expect((await checkouts(page)).map((checkout) => checkout.package)).toEqual([SELLS.lifetime.package]);
+    // Its checkout is still open, so nothing else can be bought.
+    for (const plan of plans) await expect(cta(page, plan.id)).toBeDisabled();
   });
 
   test("a link back to a plan opens nothing for someone who is still signed out", async ({ page }) => {

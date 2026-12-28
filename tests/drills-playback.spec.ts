@@ -151,6 +151,90 @@ test.describe("Drills playback", () => {
     expect(over.at).toBeLessThan(played.durationSeconds + 0.5);
   });
 
+  // The count-in's visual cue (#147): a bar over the sheet music with a stop on each click.
+  type Frame = { at: number; number: string; passed: number; bar: number };
+  /** Plays a drill and reads the cue on every frame until the exercise has started. */
+  const watchCountIn = async (page: Page) => {
+    await box(page).evaluate((el: any) => {
+      const frames: Frame[] = ((window as any).cueFrames = []);
+      const cue = el.querySelector(".drills-count-in");
+      const fill = cue.querySelector(".drills-count-in-fill");
+      const track = cue.querySelector(".drills-count-in-track");
+      const frame = () => {
+        if (el.dataset.state === "playing") {
+          frames.push({
+            at: el.drills.position(),
+            number: cue.querySelector(".drills-count-in-number").innerText.trim(),
+            passed: cue.querySelectorAll(".drills-count-in-stop[data-passed]").length,
+            bar: fill.getBoundingClientRect().width / track.getBoundingClientRect().width,
+          });
+          if (Number(el.dataset.block) >= 0) return;
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-block", /^\d+$/, { timeout: 20_000 });
+    return page.evaluate(() => (window as any).cueFrames as Frame[]);
+  };
+
+  for (const [tempo, stepsUp] of [[60, 0], [120, 12]])
+    test(`shows the count-in at ${tempo} bpm: a stop passed on each click, the bar full on beat one`, async ({ page }) => {
+      test.setTimeout(60_000);
+      await open(page);
+      for (let i = 0; i < stepsUp; i++) await button(page, "Faster").click();
+      await expect(box(page).locator(".drills-tempo-value")).toHaveText(String(tempo));
+      const frames = await watchCountIn(page);
+      const beat = 60 / tempo;
+      expect((await render(page)).blocks[0].startSeconds).toBeCloseTo(8 * beat, 5);
+
+      // "1... 2... 1, 2, 3, 4": each number appears as its stop is passed, on its click.
+      const changes = frames.filter((f, i) => f.passed > 0 && f.passed !== frames[i - 1]?.passed);
+      expect(changes.map((f) => f.number)).toEqual(["1", "2", "1", "2", "3", "4"]);
+      expect(changes.map((f) => f.passed)).toEqual([1, 2, 3, 4, 5, 6]);
+      // On every frame the stops passed are the clicks the clock has reached. The clock can move on
+      // a little between the page's reading of it and this one, never the other way.
+      const clicked = (at: number) => [0, 2, 4, 5, 6, 7].filter((click) => click * beat <= at).length;
+      for (const f of frames.filter((f) => f.passed > 0)) {
+        expect(f.passed, `stops at ${f.at}`).toBeLessThanOrEqual(clicked(f.at));
+        expect(f.passed, `stops at ${f.at}`).toBeGreaterThanOrEqual(clicked(f.at - 0.05));
+      }
+      // The bar runs with the clock, and is full on the first beat of the exercise, not before.
+      const last = frames.at(-1)!;
+      for (const f of frames.slice(0, -1)) {
+        expect(Math.abs(f.bar - f.at / (8 * beat)), `bar at ${f.at}`).toBeLessThan(0.06);
+        expect(f.at).toBeLessThan(8 * beat + 0.05);
+      }
+      expect(last.bar).toBeCloseTo(1, 2);
+      expect(last.number).toBe("");
+      expect(last.at).toBeGreaterThanOrEqual(8 * beat);
+
+      // Stopped, it is back at its start.
+      await button(page, "Stop").click();
+      await expect(box(page).locator(".drills-count-in-fill")).toHaveCSS("width", "0px");
+      await expect(box(page).locator(".drills-count-in-stop[data-passed]")).toHaveCount(0);
+    });
+
+  test("shows the count-in above the sheet music, with its stops where the clicks fall", async ({ page }) => {
+    await open(page);
+    await scoreLoaded(page);
+    const at = await box(page).evaluate((el) => {
+      const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect();
+      const track = rect(".drills-count-in-track");
+      return {
+        gap: rect(".drills-score").top - rect(".drills-count-in").bottom,
+        stops: [...el.querySelectorAll(".drills-count-in-stop")].map((stop) => {
+          const r = stop.getBoundingClientRect();
+          return (r.left + r.width / 2 - track.left) / track.width;
+        }),
+      };
+    });
+    expect(at.gap).toBeGreaterThanOrEqual(0);
+    expect(at.stops).toHaveLength(6);
+    [0, 0.25, 0.5, 0.625, 0.75, 0.875].forEach((stop, i) => expect(at.stops[i]).toBeCloseTo(stop, 2));
+  });
+
   test("plays the chosen number of repeats, then stops on its own", async ({ page }) => {
     test.setTimeout(60_000);
     await open(page);

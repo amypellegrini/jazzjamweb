@@ -200,6 +200,52 @@
       .drills-note[data-muted="both"] > [data-when="both"] {
         visibility: visible;
       }
+      /* The count-in over the sheet music, its number big enough to read from the piano. */
+      .drills-count-in {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        height: 2.25rem;
+        margin: 0.25rem 0 0.5rem;
+        padding-right: 0.4rem;
+      }
+      .drills-count-in-number {
+        flex: 0 0 1.5rem;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        color: var(--drills-primary);
+        font-variant-numeric: tabular-nums;
+      }
+      .drills-count-in-track {
+        position: relative;
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: #e7e0f7;
+      }
+      .drills-count-in-fill {
+        width: 0;
+        height: 100%;
+        border-radius: 3px;
+        background: #5b3fa8;
+      }
+      .drills-count-in-stop {
+        position: absolute;
+        top: 50%;
+        width: 14px;
+        height: 14px;
+        box-sizing: border-box;
+        transform: translate(-50%, -50%);
+        border: 2px solid var(--drills-control);
+        border-radius: 50%;
+        background: #fff;
+      }
+      .drills-count-in-stop[data-passed] {
+        border-color: var(--drills-primary);
+        background: var(--drills-primary);
+      }
       .drills-score {
         position: relative;
       }

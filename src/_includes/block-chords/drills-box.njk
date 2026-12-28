@@ -43,6 +43,13 @@
         <span data-when="both">Piano muted · Drums muted</span>
       </div>
     </div>
+    {#- The count-in, to see as well as hear: the number being counted, and a bar that passes a stop
+        on each click and is full on beat one. The script places the stops. Always there, like the
+        progress tracker, so nothing moves. Hidden from screen readers: the status says "Count-in". -#}
+    <div class="drills-count-in" aria-hidden="true">
+      <span class="drills-count-in-number"></span>
+      <div class="drills-count-in-track"><div class="drills-count-in-fill"></div></div>
+    </div>
     <div class="drills-score">
       <img src="{{ drillsConfig.scores }}{{ drill.home }}.svg" alt="Sheet music for the {{ firstChord }} drill" />
       <div class="drills-cursor" hidden></div>

@@ -26,32 +26,63 @@ const RENEWAL_WAIT = 60 * 60 * 1000;
 // the mobile app's customers above all, has another kind of id and no account here.
 const SUPABASE_USER_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
+// The products behind each entitlement, live and sandbox (docs/billing-setup.md). RevenueCat names
+// only one purchase per entitlement, whichever ends last, so a sandbox purchase can stand in front
+// of the live one that also grants it, or the reverse. This is how the other one is found. A
+// product missing here still counts when it is the one RevenueCat names.
+const PRODUCTS = {
+  block_chords: ["pri_01mapjdfbhmw8htjkpx5pptttq", "pri_01mapge5vd8pvm93nz55mc3pbf"],
+  all_access: ["pri_01mapjmmrdc7cfbqxadj07pb45", "pri_01mapfst0t5kbhgs83gshc9dhr"],
+};
+
 const time = (value) => (value ? Date.parse(value) : null);
 
-const awaitsRenewal = (subscription) =>
-  Boolean(subscription) && !subscription.unsubscribe_detected_at && !subscription.billing_issues_detected_at;
+// When what RevenueCat dates this way ends; Infinity when it never does. While a failed renewal
+// payment is retried, access runs to the end of the grace period.
+function endOf({ expires_date, grace_period_expires_date }) {
+  const expires = time(expires_date) ?? Infinity;
+  return Math.max(expires, time(grace_period_expires_date) ?? expires);
+}
 
-// What a RevenueCat customer holds in one environment, as rows of public.entitlements.
-// The entitlement itself does not say whether it was bought in the sandbox; its purchase does.
+// Every purchase of a product, with when the access it gives ends. A one-time purchase has no end
+// of its own: it lasts as long as the entitlement does.
+function purchasesOf(product, subscriber, entitlement, now) {
+  const purchases = (subscriber.non_subscriptions?.[product] ?? []).map((purchase) => ({
+    ...purchase,
+    product,
+    ends: endOf(entitlement),
+  }));
+  const subscription = subscriber.subscriptions?.[product];
+  if (subscription) {
+    const ends = endOf(subscription);
+    const renewing = !subscription.unsubscribe_detected_at && !subscription.billing_issues_detected_at;
+    purchases.push({ ...subscription, product, ends: ends <= now && renewing ? ends + RENEWAL_WAIT : ends });
+  }
+  return purchases;
+}
+
+// A refund counts until the product is paid for again.
+const refunded = ({ refunded_at, purchase_date }) => refunded_at && !(time(refunded_at) < time(purchase_date));
+
+// What a RevenueCat customer holds in one environment, as rows of public.entitlements. Only that
+// environment's own purchases count, and only for an entitlement RevenueCat lists.
 function heldEntitlements(subscriber, environment, now) {
   const held = [];
   for (const [id, entitlement] of Object.entries(subscriber.entitlements)) {
-    const product = entitlement.product_identifier;
-    const expires = time(entitlement.expires_date);
-    // While a failed renewal payment is retried, access runs to the end of the grace period.
-    let ends = expires === null ? null : Math.max(expires, time(entitlement.grace_period_expires_date) ?? expires);
-    if (ends !== null && ends <= now && awaitsRenewal(subscriber.subscriptions?.[product])) ends += RENEWAL_WAIT;
-    if (ends !== null && !(ends > now)) continue;
-
-    const purchase = subscriber.subscriptions?.[product] ?? subscriber.non_subscriptions?.[product]?.at(-1);
-    if (typeof purchase?.is_sandbox !== "boolean") {
-      console.error(JSON.stringify({ message: "entitlement_without_purchase", entitlement: id, product }));
-      continue;
+    const named = entitlement.product_identifier;
+    const purchases = [...new Set([named, ...(PRODUCTS[id] ?? [])])]
+      .flatMap((product) => purchasesOf(product, subscriber, entitlement, now))
+      .filter(({ is_sandbox }) => typeof is_sandbox === "boolean");
+    if (endOf(entitlement) > now && !purchases.some(({ product }) => product === named)) {
+      console.error(JSON.stringify({ message: "entitlement_without_purchase", entitlement: id, product: named }));
     }
-    if (purchase.is_sandbox !== (environment === "sandbox")) continue;
-    // A refund counts until the product is paid for again.
-    if (purchase.refunded_at && !(time(purchase.refunded_at) < time(purchase.purchase_date))) continue;
-    held.push({ entitlement_id: id, product_id: product, expires_at: ends === null ? null : new Date(ends).toISOString() });
+
+    const [last] = purchases
+      .filter((purchase) => purchase.is_sandbox === (environment === "sandbox") && purchase.ends > now && !refunded(purchase))
+      .sort((a, b) => (a.ends < b.ends ? 1 : -1));
+    if (!last) continue;
+    const expires_at = last.ends === Infinity ? null : new Date(last.ends).toISOString();
+    held.push({ entitlement_id: id, product_id: last.product, expires_at });
   }
   return held;
 }

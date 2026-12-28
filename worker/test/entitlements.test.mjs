@@ -141,6 +141,7 @@ quietly("a failed renewal payment keeps the subscription through RevenueCat's gr
   revenuecat.buy(ann, SUBSCRIPTION, { days: -1 });
   const until = new Date(Date.now() + 3 * DAY).toISOString();
   revenuecat.customer(ann).entitlements.all_access.grace_period_expires_date = until;
+  revenuecat.customer(ann).subscriptions[SUBSCRIPTION.product].grace_period_expires_date = until;
 
   await event("BILLING_ISSUE");
 
@@ -195,6 +196,69 @@ quietly("a sandbox purchase is recorded apart and unlocks nothing on the live si
   assert.deepEqual(stored(ann, "sandbox"), ["block_chords"]);
   assert.deepEqual(stored(), []);
   assert.equal(await holds("block_chords"), false);
+});
+
+quietly("a sandbox subscription that ends later does not hide the live one", async () => {
+  const { ann, revenuecat, supabase, event, signIn, holds, stored } = billing();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 10 });
+  await event("INITIAL_PURCHASE");
+  const paidUntil = supabase.entitlements[0].expires_at;
+
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30, sandbox: true });
+  assert.equal(revenuecat.customer(ann).entitlements.all_access.product_identifier, SUBSCRIPTION.sandboxProduct);
+  await event("INITIAL_PURCHASE", { environment: "SANDBOX" });
+  await event("RENEWAL");
+  await signIn();
+
+  assert.equal(await holds("all_access"), true);
+  const [live] = supabase.entitlements.filter(({ environment }) => environment === "production");
+  assert.equal(live.expires_at, paidUntil, "with the live purchase's own end date");
+  assert.equal(live.product_id, SUBSCRIPTION.product);
+  assert.deepEqual(stored(ann, "sandbox"), ["all_access"]);
+});
+
+quietly("a live subscription that ends later does not hide the sandbox one", async () => {
+  const { ann, revenuecat, signIn, holds } = billing({ sandbox: true });
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 10, sandbox: true });
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+  await signIn();
+  assert.equal(await holds("all_access"), true);
+});
+
+quietly("a sandbox purchase of the course does not hide the one paid for", async () => {
+  const { ann, revenuecat, event, stored } = billing();
+  revenuecat.buy(ann, COURSE);
+  revenuecat.buy(ann, COURSE, { sandbox: true });
+  await event("NON_RENEWING_PURCHASE");
+  assert.deepEqual(stored(), ["block_chords"]);
+});
+
+quietly("a sandbox subscription does not keep a live one that ended or was refunded", async () => {
+  const { ann, revenuecat, event, stored } = billing();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30, sandbox: true });
+  revenuecat.buy(ann, SUBSCRIPTION, { days: -1 });
+  await event("EXPIRATION");
+  assert.deepEqual(stored(), []);
+
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 10 });
+  revenuecat.customer(ann).subscriptions[SUBSCRIPTION.product].refunded_at = new Date().toISOString();
+  await event("CANCELLATION", { cancel_reason: "CUSTOMER_SUPPORT" });
+  assert.deepEqual(stored(), []);
+});
+
+quietly("a product not listed in the Worker counts when RevenueCat names it on the entitlement", async () => {
+  const { ann, revenuecat, event, stored } = billing();
+  revenuecat.buy(ann, { entitlement: "all_access", product: "pri_new" }, { days: 30 });
+  await event("INITIAL_PURCHASE");
+  assert.deepEqual(stored(), ["all_access"]);
+});
+
+quietly("a one-time purchase whose entitlement RevenueCat has taken away is not held", async () => {
+  const { ann, revenuecat, event, stored } = billing();
+  revenuecat.buy(ann, COURSE);
+  delete revenuecat.customer(ann).entitlements.block_chords;
+  await event("CANCELLATION", { cancel_reason: "CUSTOMER_SUPPORT" });
+  assert.deepEqual(stored(), []);
 });
 
 quietly("in the sandbox environment, sandbox purchases are the ones that count", async () => {

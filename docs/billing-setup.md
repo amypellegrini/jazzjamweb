@@ -98,8 +98,15 @@ To watch events arrive: `npx wrangler@4.158.0 tail jazzjamweb`, then make the pu
 - **Sandbox is kept apart.** Sandbox and production share this database, so each row says
   its `environment`, taken from the purchase itself. The live site reads only `production`
   rows; a Worker with `BILLING_ENVIRONMENT=sandbox` reads only `sandbox` ones. RevenueCat
-  lists an entitlement once per customer, so test with an account that has not also bought
-  it for real.
+  names only one purchase per entitlement, [the one that ends
+  last](https://www.revenuecat.com/docs/api-v1/customer-info-model), so the Worker also looks
+  for the entitlement's other products among the customer's purchases. An account can hold
+  the same entitlement in both environments, and neither affects the other.
+- **A new product must be listed in the Worker.** `PRODUCTS` in `worker/entitlements.mjs`
+  has each entitlement's products, live and sandbox, because RevenueCat's answer does not
+  say which products grant what. When one is attached to an entitlement, add its id there,
+  and keep the old ones while anyone still holds them. One that is missing works until the
+  same account also makes a purchase that ends later.
 - **Who can write.** Only the project's secret key. A student can read their own rows and
   change nothing.
 - **Asking.** `holdsEntitlement({ env, fetch, access }, "block_chords")` answers
@@ -288,7 +295,7 @@ In order. None of it is in the repository.
       neither to any other entitlement.
    4. Create the offering `block_chords` with one package, `$rc_lifetime`, holding both
       products. Leave `default` as the current offering.
-   5. Update the ids in that section.
+   5. Update the ids in that section, and in `PRODUCTS` in `worker/entitlements.mjs`.
 
 ## The all-access subscription
 

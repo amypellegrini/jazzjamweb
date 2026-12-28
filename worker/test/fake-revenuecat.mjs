@@ -5,8 +5,18 @@
 export const REVENUECAT_ORIGIN = "https://api.revenuecat.com";
 export const FAKE_REVENUECAT_KEY = "pdl_FakePublicKey";
 
-export const COURSE = { entitlement: "block_chords", product: "pri_course" };
-export const SUBSCRIPTION = { entitlement: "all_access", product: "pri_monthly" };
+// The real products (docs/billing-setup.md): each entitlement has one in live Paddle and one in
+// sandbox Paddle.
+export const COURSE = {
+  entitlement: "block_chords",
+  product: "pri_01mapjdfbhmw8htjkpx5pptttq",
+  sandboxProduct: "pri_01mapge5vd8pvm93nz55mc3pbf",
+};
+export const SUBSCRIPTION = {
+  entitlement: "all_access",
+  product: "pri_01mapjmmrdc7cfbqxadj07pb45",
+  sandboxProduct: "pri_01mapfst0t5kbhgs83gshc9dhr",
+};
 
 const DAY = 24 * 60 * 60 * 1000;
 const iso = (ms) => new Date(ms).toISOString();
@@ -24,17 +34,23 @@ export function createFakeRevenueCat() {
       return customers.get(id);
     },
 
-    // A subscription when it has days to run, a one-time purchase when it has none.
-    buy(id, { entitlement, product }, { days = null, sandbox = false } = {}) {
+    // A subscription when it has days to run, a one-time purchase when it has none. An entitlement
+    // names only one purchase, the one with the furthest-out end date.
+    buy(id, { entitlement, product: live, sandboxProduct }, { days = null, sandbox = false } = {}) {
+      const product = sandbox ? sandboxProduct : live;
       const purchase_date = iso(Date.now() - DAY);
       const expires_date = days === null ? null : iso(Date.now() + days * DAY);
       const subscriber = fake.customer(id);
-      subscriber.entitlements[entitlement] = {
-        expires_date,
-        grace_period_expires_date: null,
-        product_identifier: product,
-        purchase_date,
-      };
+      const named = subscriber.entitlements[entitlement];
+      const ends = (date) => (date === null ? Infinity : Date.parse(date));
+      if (!named || named.product_identifier === product || ends(named.expires_date) <= ends(expires_date)) {
+        subscriber.entitlements[entitlement] = {
+          expires_date,
+          grace_period_expires_date: null,
+          product_identifier: product,
+          purchase_date,
+        };
+      }
       if (days === null) {
         subscriber.non_subscriptions[product] = [{ id: "txn", is_sandbox: sandbox, purchase_date, store: "paddle" }];
       } else {

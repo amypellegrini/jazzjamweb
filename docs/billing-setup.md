@@ -7,9 +7,10 @@ apart, and the one-time manual setup, none of which can be done from the reposit
 
 It also records the two products sold this way: the
 [Block Chords course](#the-block-chords-course-lifetime) (#97) and the
-[all-access subscription](#the-all-access-subscription) (#138). Left to others: storing
-what a student owns on their account (#89), and anything a student sees (#98, #99). No
-page loads the purchase code yet.
+[all-access subscription](#the-all-access-subscription) (#138), and how what a student
+bought [gets onto their account](#what-a-student-owns-entitlements-on-the-account) (#89).
+Left to others: anything a student sees (#98, #99) and locking the paid pages (#88, #96).
+No page loads the purchase code yet.
 
 ## Decision: the RevenueCat app user id is the Supabase user id
 
@@ -61,13 +62,63 @@ RevenueCat posts every purchase, renewal, cancellation, refund and expiry to
   `type`, `appUserId`, `environment`, `id`, `productId`, `cancelReason`, `anonymous`.
   A refund is a `CANCELLATION` whose `cancelReason` is `CUSTOMER_SUPPORT`. Event types
   the Worker has never heard of are logged and acknowledged like any other.
-- **Nothing is stored.** That is #89. It plugs in as `onBillingEvent` in
-  `worker/main.mjs`, in place of the logging default, and must: handle each event `id`
-  once (RevenueCat can deliver twice); never let an event whose `environment` is
-  `SANDBOX` unlock anything on the live site (sandbox events reach this same
-  endpoint); and match the student on `appUserId`, which is the Supabase user id.
+- **Then the student's entitlements are brought up to date**, as the next section says. A
+  second line, `entitlements_synced`, gives the account, the `outcome` and what is now
+  `held`. If that fails the answer is a 500, so RevenueCat sends the event again.
 
 To watch events arrive: `npx wrangler@4.158.0 tail jazzjamweb`, then make the purchase.
+
+## What a student owns: entitlements on the account
+
+`public.entitlements` in Supabase holds one row per entitlement an account holds
+(`20261227120000_entitlements.sql`), copied from RevenueCat by `worker/entitlements.mjs`.
+
+- **One way to write it.** The Worker asks RevenueCat what the customer holds now
+  (`GET /v1/subscribers/{app user id}`, with the same public key the browser gets) and
+  stores exactly that. An event only says whom to ask about, never what they own, so one
+  delivered twice, late or out of order does no harm. This is what
+  [RevenueCat recommends](https://www.revenuecat.com/docs/integrations/webhooks). Two
+  answers stored in the wrong order are caught by `entitlement_syncs`, which keeps the time
+  of the last one: an older answer is dropped (`"outcome":"stale"`).
+- **When.** On every webhook event about a jazzjam.app account, and on every sign-in
+  (password, Google or an email link), so a webhook that never arrived is made up for the
+  next time the student signs in. A sign-in waits at most 3 seconds for this and never fails
+  because of it. A student who stays signed in is otherwise re-read only at the end of a
+  period paid for, as the next point says.
+- **Renewals.** The stored end date is the end of the period paid for, and the renewal is
+  charged at that moment, so the date passes a little before the `RENEWAL` event is in. A
+  check that finds it passed asks RevenueCat again (3 seconds at most) and stores the
+  answer. If RevenueCat has not heard of the renewal either, the subscription is held for
+  up to an hour past the end date, unless RevenueCat already shows it cancelled, refunded
+  or with a billing issue. If RevenueCat cannot be asked, the check answers `unavailable`.
+- **What counts as held.** A lifetime purchase, or a subscription up to the end of the
+  period paid for (or of RevenueCat's grace period while a failed payment is retried). Not
+  after a refund, nor once RevenueCat says a period that ended was not renewed, even if no
+  event said so.
+- **Sandbox is kept apart.** Sandbox and production share this database, so each row says
+  its `environment`, taken from the purchase itself. The live site reads only `production`
+  rows; a Worker with `BILLING_ENVIRONMENT=sandbox` reads only `sandbox` ones. RevenueCat
+  names only one purchase per entitlement, [the one that ends
+  last](https://www.revenuecat.com/docs/api-v1/customer-info-model), so the Worker also looks
+  for the entitlement's other products among the customer's purchases. An account can hold
+  the same entitlement in both environments, and neither affects the other.
+- **A new product must be listed in the Worker.** `PRODUCTS` in `worker/entitlements.mjs`
+  has each entitlement's products, live and sandbox, because RevenueCat's answer does not
+  say which products grant what. When one is attached to an entitlement, add its id there,
+  and keep the old ones while anyone still holds them. One that is missing works until the
+  same account also makes a purchase that ends later.
+- **Who can write.** Only the project's secret key. A student can read their own rows and
+  change nothing.
+- **Asking.** `holdsEntitlement({ env, fetch, access }, "block_chords")` answers
+  `{ held, unavailable }` for the account behind `access`, the token `currentUser()`
+  returns. It is about that entitlement alone: a page that both the course and the
+  subscription open asks about each.
+- **RevenueCat makes a customer of every student who signs in**, since asking about an
+  unknown id creates one. It is sent the user id and nothing else.
+
+Until `SUPABASE_SECRET_KEY` is set (step 4 of [Manual setup](#manual-setup)), nothing is
+stored: webhook events about accounts are answered 500, and each sign-in logs
+`entitlements_sign_in_sync_failed` and carries on.
 
 ## The payment page: Paddle's default payment link
 
@@ -103,6 +154,7 @@ about a key says which one it is. So the Worker goes by which setting a key is i
 | `REVENUECAT_API_KEY_LIVE`     | secret | Public API key of the RevenueCat app connected to **live** Paddle |
 | `REVENUECAT_API_KEY_SANDBOX`  | secret | Public API key of the app connected to **sandbox** Paddle         |
 | `REVENUECAT_WEBHOOK_SECRET`   | secret | The webhook's Authorization header value                          |
+| `SUPABASE_SECRET_KEY`         | secret | The Supabase project's secret key, which stores entitlements      |
 | `PADDLE_CLIENT_TOKEN_LIVE`    | secret | Client-side token (`live_…`) of the **live** Paddle account       |
 | `PADDLE_CLIENT_TOKEN_SANDBOX` | secret | Client-side token (`test_…`) of the **sandbox** Paddle account    |
 
@@ -220,13 +272,17 @@ In order. None of it is in the repository.
    npx wrangler@4.158.0 secret put REVENUECAT_WEBHOOK_SECRET
    npx wrangler@4.158.0 secret put REVENUECAT_API_KEY_LIVE
    npx wrangler@4.158.0 secret put PADDLE_CLIENT_TOKEN_LIVE
+   npx wrangler@4.158.0 secret put SUPABASE_SECRET_KEY
    ```
 
    `REVENUECAT_WEBHOOK_SECRET` is the header value from step 3, exactly.
    `REVENUECAT_API_KEY_LIVE` is the public API key of the **live** Paddle app.
    `PADDLE_CLIENT_TOKEN_LIVE` is a client-side token created in the **live** Paddle
    account (**My account → Settings → Authentication → Client-side tokens**), never an
-   API key. Do not set `REVENUECAT_API_KEY_SANDBOX` or `PADDLE_CLIENT_TOKEN_SANDBOX` on
+   API key. `SUPABASE_SECRET_KEY` is a secret key (`sb_secret_…`) of the Supabase project,
+   under **Project Settings → API Keys**; make one named for the Worker. It can read and
+   change everything in the database, so it goes nowhere but here and `.dev.vars`. Do not
+   set `REVENUECAT_API_KEY_SANDBOX` or `PADDLE_CLIENT_TOKEN_SANDBOX` on
    the deployed Worker: they have no use there.
 5. **Send a test event** from the webhook's page in RevenueCat and see it logged
    (`wrangler tail`) with `"type":"TEST"`.
@@ -239,7 +295,7 @@ In order. None of it is in the repository.
       neither to any other entitlement.
    4. Create the offering `block_chords` with one package, `$rc_lifetime`, holding both
       products. Leave `default` as the current offering.
-   5. Update the ids in that section.
+   5. Update the ids in that section, and in `PRODUCTS` in `worker/entitlements.mjs`.
 
 ## The all-access subscription
 
@@ -403,4 +459,28 @@ Issue #138's manual verification, in sandbox, and the payment page with it:
    `INITIAL_PURCHASE` a new subscription sends. This is from
    [RevenueCat's event types](https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields),
    whose store tables do not list Paddle; it has not been observed here yet, so correct
-   this step if the log says otherwise. The entitlement sync (#89) must handle it.
+   this step if the log says otherwise. The entitlement sync does not depend on it: it
+   treats every event type alike.
+
+### Entitlements on the account
+
+Issue #89's manual verification. The tables reach Supabase only with the deploy, and a
+migration is never applied by hand, so against the real project all of it comes **after the
+merge**.
+
+1. In the **Deploy** run, see the `migrate` job apply `20261227120000_entitlements.sql`, and
+   `entitlements` in Supabase's **Table Editor**. Set `SUPABASE_SECRET_KEY` on the Worker.
+2. Add `SUPABASE_SECRET_KEY` to `.dev.vars` and run the site locally in sandbox
+   ([above](#sandbox-purchases-locally)), signed in as a test student who has bought nothing.
+   Buy the course. The webhook goes to jazzjam.app: `wrangler tail jazzjamweb` shows
+   `entitlements_synced` with `"environment":"sandbox"`, and the table a `block_chords` row,
+   `sandbox`, for the student's id. If `held` is empty, the live key is not shown sandbox
+   purchases: sign out and in on the local site, which asks with the sandbox key, and note it
+   here.
+3. Buy `all-access` too: a second row, `all_access`, with an `expires_at`.
+4. Refund each from sandbox Paddle: its row goes, and the other stays. This has not been seen
+   with a real refund yet; if a row stays, look at what RevenueCat lists for the customer.
+5. Turn the webhook off in RevenueCat, buy again, and see no row. Sign out and in on the
+   local site: the row appears. Turn the webhook back on.
+6. On jazzjam.app, signed in as the same student, the sandbox rows count for nothing: there
+   is no `production` row.

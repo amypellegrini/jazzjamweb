@@ -129,5 +129,27 @@ export function createSupabaseData({ url, anonKey, fetch = globalThis.fetch }) {
       }),
     listLessonReads: (accessToken) =>
       call("/lesson_reads", { method: "GET", token: accessToken, query: { select: "lesson_id" } }),
+    findEntitlement: (accessToken, { entitlementId, environment }) =>
+      call("/entitlements", {
+        method: "GET",
+        token: accessToken,
+        query: { select: "user_id,expires_at", entitlement_id: `eq.${entitlementId}`, environment: `eq.${environment}` },
+      }),
+  };
+}
+
+// The Data API with the project's secret key, which skips row-level security: only for what no
+// student may do themselves, and never for a call on their behalf.
+export function createSupabaseAdmin({ url, secretKey, fetch = globalThis.fetch }) {
+  const { call } = apiClient({ url, anonKey: secretKey, fetch, prefix: "/rest/v1" });
+  // The legacy service_role key is a JWT, and only counts when it is also the bearer.
+  const token = secretKey.startsWith("eyJ") ? secretKey : undefined;
+  return {
+    // Resolves with "synced", "stale" or "unknown_user" (supabase/migrations/20261227120000_entitlements.sql).
+    syncEntitlements: ({ userId, environment, asOf, held }) =>
+      call("/rpc/sync_entitlements", {
+        token,
+        body: { p_user_id: userId, p_environment: environment, p_as_of: asOf, p_entitlements: held },
+      }),
   };
 }

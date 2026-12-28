@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { handleRequest } from "../index.mjs";
+import { handleRevenueCatWebhook } from "../revenuecat-webhook.mjs";
 import { ORIGIN } from "./helpers.mjs";
 
 const SECRET = "Bearer a-long-random-shared-secret";
@@ -184,7 +185,7 @@ test("a failure handling the event is a 500, so RevenueCat sends it again", asyn
   assert.ok(logs.some(({ level, line }) => level === "error" && line.includes("evt-RENEWAL")));
 });
 
-test("with nothing else wired in, the event's type and app user id are logged", async () => {
+test("with nothing wired in to handle it, the event's type and app user id are logged", async () => {
   const { env } = setup();
   const lines = [];
   const original = console.log;
@@ -200,7 +201,7 @@ test("with nothing else wired in, the event's type and app user id are logged", 
         headers: { authorization: SECRET, "content-type": "application/json" },
         body: JSON.stringify(body),
       });
-      assert.equal((await handleRequest(request, env)).status, 200);
+      assert.equal((await handleRevenueCatWebhook(request, env)).status, 200);
     }
   } finally {
     console.log = original;

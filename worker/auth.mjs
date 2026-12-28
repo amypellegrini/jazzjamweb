@@ -233,7 +233,7 @@ const routes = {
     return response;
   },
 
-  "POST /auth/sign-up": async ({ request, url, supabase }) => {
+  "POST /auth/sign-up": async ({ request, url, supabase, signedIn }) => {
     const { email, password, next } = await form(request);
     if (!supabase) return redirect(withQuery(PAGES.signUp, { error: "unavailable" }));
     const result = await supabase.signUp({ email, password, redirectTo: `${url.origin}/auth/confirm` });
@@ -247,15 +247,15 @@ const routes = {
         back ? serializeCookie(COOKIES.next, back, { maxAge: NEXT_MAX_AGE }) : clearCookie(COOKIES.next),
       ]);
     }
-    return redirect(safeNext(next), await sessionCookies(result.data));
+    return redirect(safeNext(next), await signedIn(result.data));
   },
 
-  "POST /auth/sign-in": async ({ request, supabase }) => {
+  "POST /auth/sign-in": async ({ request, supabase, signedIn }) => {
     const { email, password, next } = await form(request);
     if (!supabase) return redirect(withQuery(PAGES.signIn, { error: "unavailable" }));
     const result = await supabase.signInWithPassword({ email, password });
     if (!result.ok) return redirect(withQuery(PAGES.signIn, { error: result.error, next }));
-    return redirect(safeNext(next), await sessionCookies(result.data));
+    return redirect(safeNext(next), await signedIn(result.data));
   },
 
   "GET /auth/google": async ({ url, supabase }) => {
@@ -273,7 +273,7 @@ const routes = {
     return response;
   },
 
-  "GET /auth/callback": async ({ url, supabase, cookies }) => {
+  "GET /auth/callback": async ({ url, supabase, cookies, signedIn }) => {
     const clearPkce = clearCookie(COOKIES.pkce);
     const [verifier, encodedNext] = (cookies[COOKIES.pkce] ?? "").split("|");
     const code = url.searchParams.get("code");
@@ -283,7 +283,7 @@ const routes = {
     }
     const result = await supabase.exchangeCode({ code, verifier });
     if (!result.ok) return redirect(withQuery(PAGES.signIn, { error: "oauth_failed", next }), [clearPkce]);
-    return redirect(next || PAGES.account, [clearPkce, ...(await sessionCookies(result.data))]);
+    return redirect(next || PAGES.account, [clearPkce, ...(await signedIn(result.data))]);
   },
 
   // Opening the link only shows a button: mail scanners (Outlook Safe Links and the
@@ -298,7 +298,7 @@ const routes = {
     return confirmPage({ tokenHash, type });
   },
 
-  "POST /auth/confirm": async ({ request, supabase, cookies }) => {
+  "POST /auth/confirm": async ({ request, supabase, cookies, signedIn }) => {
     const { token_hash: tokenHash, type } = await form(request);
     if (!supabase) return redirect(withQuery(PAGES.signIn, { error: "unavailable" }));
     // Back to the page the student signed up from; a password reset has a page of its own.
@@ -307,8 +307,8 @@ const routes = {
     if (!tokenHash || !Object.hasOwn(EMAIL_LINK_LANDING, type)) return expired;
     const result = await supabase.verifyEmailLink({ tokenHash, type });
     if (!result.ok) return expired;
-    if (!next) return redirect(EMAIL_LINK_LANDING[type], await sessionCookies(result.data));
-    return redirect(next, [clearCookie(COOKIES.next), ...(await sessionCookies(result.data))]);
+    if (!next) return redirect(EMAIL_LINK_LANDING[type], await signedIn(result.data));
+    return redirect(next, [clearCookie(COOKIES.next), ...(await signedIn(result.data))]);
   },
 
   "POST /auth/sign-out": async ({ request, supabase, cookies }) => {
@@ -352,10 +352,18 @@ export function supabaseFor(env, fetch) {
     : null;
 }
 
-export async function handleAuth(request, env, { fetch }) {
+// onSignedIn is called with the student's Supabase user each time one signs in, by whichever
+// route, and waited for before they are sent on. Renewing a session is not signing in.
+export async function handleAuth(request, env, { fetch, onSignedIn = async () => {} }) {
   const url = new URL(request.url);
   const route = routes[`${request.method} ${url.pathname}`];
   if (!route) return new Response("Not found", { status: 404 });
   if (request.method === "POST" && crossSite(request, url)) return new Response("Forbidden", { status: 403 });
-  return route({ request, url, env, supabase: supabaseFor(env, fetch), cookies: parseCookies(request.headers.get("cookie")) });
+  // The cookies of a session that has just begun.
+  const signedIn = async (session) => {
+    await onSignedIn(session.user);
+    return sessionCookies(session);
+  };
+  const cookies = parseCookies(request.headers.get("cookie"));
+  return route({ request, url, env, supabase: supabaseFor(env, fetch), cookies, signedIn });
 }

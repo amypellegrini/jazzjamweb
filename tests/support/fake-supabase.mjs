@@ -1,10 +1,10 @@
 // An in-memory stand-in for the slice of the Supabase Auth (GoTrue) HTTP API the
-// Worker calls, and of the Data (PostgREST) API for public.practice_sessions and
-// public.lesson_reads. CI can't reach a real Supabase project, so both the Worker's unit
+// Worker calls, and of the Data (PostgREST) API for public.practice_sessions,
+// public.lesson_reads and public.entitlements. CI can't reach a real Supabase project, so both the Worker's unit
 // tests (worker/test/) and the Playwright auth harness (tests/support/auth-harness.mjs)
 // run against this. It mirrors the request and response shapes of the real API
 // closely enough to pin them, not its every rule. The table's own rules (row-level
-// security, constraints) are tested against the real migration in unit/practice/;
+// security, constraints) are tested against the real migration in unit/practice/ and unit/billing/;
 // here a token simply sees and adds its own user's rows.
 //
 // Test-only controls live beside the API under /__control:
@@ -28,6 +28,7 @@ function apiError(status, errorCode, msg) {
 }
 
 export const FAKE_ANON_KEY = "fake-anon-key";
+export const FAKE_SECRET_KEY = "sb_secret_fake";
 
 export function createFakeSupabase({
   basePath = "",
@@ -45,6 +46,8 @@ export function createFakeSupabase({
   const practiceSessions = []; // rows of public.practice_sessions
   let practiceSessionId = 0;
   const lessonReads = []; // rows of public.lesson_reads
+  const entitlements = []; // rows of public.entitlements
+  const entitlementSyncs = new Map(); // `${user_id} ${environment}` -> as_of
   let counter = 0;
   const next = (prefix) => `${prefix}-${++counter}-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -67,7 +70,7 @@ export function createFakeSupabase({
   }
 
   function createUser(email, password, confirmed) {
-    const user = { id: next("user"), email, password, confirmed };
+    const user = { id: crypto.randomUUID(), email, password, confirmed };
     users.set(email, user);
     return user;
   }
@@ -242,6 +245,35 @@ export function createFakeSupabase({
       return json(lessonReads.filter((row) => row.user_id === id).map(({ lesson_id }) => ({ lesson_id })));
     },
 
+    // public.sync_entitlements(), as unit/billing/entitlements-table.test.mjs pins it.
+    "POST /rest/v1/rpc/sync_entitlements": async (request) => {
+      if (request.headers.get("apikey") !== FAKE_SECRET_KEY) {
+        return json({ code: "42501", message: "permission denied for function sync_entitlements" }, 401);
+      }
+      const { p_user_id: given, p_environment, p_as_of, p_entitlements } = await body(request);
+      const p_user_id = given.toLowerCase(); // Postgres reads a uuid in either case as the same one
+      if (![...users.values()].some((user) => user.id === p_user_id)) return json("unknown_user");
+      const account = `${p_user_id} ${p_environment}`;
+      if (entitlementSyncs.get(account) > p_as_of) return json("stale");
+      entitlementSyncs.set(account, p_as_of);
+      const kept = entitlements.filter((row) => row.user_id !== p_user_id || row.environment !== p_environment);
+      const held = p_entitlements.map((row) => ({ user_id: p_user_id, environment: p_environment, ...row }));
+      entitlements.splice(0, entitlements.length, ...kept, ...held);
+      return json("synced");
+    },
+
+    "GET /rest/v1/entitlements": async (request, url) => {
+      const email = accessTokens.get(bearer(request));
+      if (!email) return json({ code: "PGRST301", message: "JWT expired" }, 401);
+      const wanted = (column) => url.searchParams.get(column)?.replace(/^eq\./, "");
+      return json(
+        entitlements
+          .filter((row) => row.user_id === users.get(email).id)
+          .filter((row) => ["environment", "entitlement_id"].every((c) => [undefined, row[c]].includes(wanted(c))))
+          .map(({ user_id, expires_at }) => ({ user_id, expires_at })),
+      );
+    },
+
     "GET /__control/outbox": async (_request, url) => {
       const message = latestEmail(url.searchParams.get("email"));
       return message ? json(message) : json({ error: "no email sent" }, 404);
@@ -279,7 +311,7 @@ export function createFakeSupabase({
     if (!route) return apiError(404, "not_found", `No fake for ${request.method} ${path}`);
     // The browser itself opens /authorize, without the API key; every server call carries it.
     const needsKey = (path.startsWith("/auth/v1/") && path !== "/auth/v1/authorize") || path.startsWith("/rest/v1/");
-    if (needsKey && request.headers.get("apikey") !== FAKE_ANON_KEY) {
+    if (needsKey && ![FAKE_ANON_KEY, FAKE_SECRET_KEY].includes(request.headers.get("apikey"))) {
       return json({ message: "No API key found in request" }, 401);
     }
     if (missingTables.some((table) => path === `/rest/v1/${table}`)) {
@@ -294,6 +326,7 @@ export function createFakeSupabase({
     outbox,
     users,
     practiceSessions,
+    entitlements,
     latestEmail,
     // Same signature as the global fetch, answered by the fake.
     fetch: (input, init) => handle(new Request(input, init)),

@@ -6,7 +6,7 @@ session in HttpOnly cookies. None of the Supabase project, the Google OAuth clie
 or the Worker secrets can be created from the repository: this is the one-time
 manual setup, in order.
 
-The Worker needs exactly two values, both read from its environment and never
+Accounts need exactly two values, both read from the Worker's environment and never
 committed:
 
 | Name                | What it is                                                   |
@@ -14,8 +14,10 @@ committed:
 | `SUPABASE_URL`      | The project URL, `https://<project-ref>.supabase.co`         |
 | `SUPABASE_ANON_KEY` | The project's public key (the publishable key, or the legacy `anon` key) |
 
-No service-role (secret) key is needed: every call the Worker makes is one a browser
-could make. Until both are set, the site still deploys and works; the header shows
+Accounts need no service-role (secret) key: every such call the Worker makes is one a
+browser could make. Storing what a student has bought is the one exception, and has its own
+`SUPABASE_SECRET_KEY` ([billing-setup.md](billing-setup.md#what-a-student-owns-entitlements-on-the-account)).
+Until both are set, the site still deploys and works; the header shows
 everyone as signed out, the account forms say accounts are unavailable, and the lesson that
 needs a login (issue #198) shows everyone only its opening.
 

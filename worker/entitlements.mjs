@@ -119,7 +119,7 @@ export async function holdsEntitlement({ env, fetch, access }, entitlementId) {
   if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return { held: false, unavailable: true };
   const data = createSupabaseData({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch });
   const result = await data.findEntitlement(access, { entitlementId, environment: billingEnvironment(env) });
-  if (!result.ok) return { held: false, unavailable: true };
+  if (!result.ok || !Array.isArray(result.data)) return { held: false, unavailable: true };
   const held = result.data.some((row) => row.expires_at === null || Date.parse(row.expires_at) > Date.now());
   return { held, unavailable: false };
 }

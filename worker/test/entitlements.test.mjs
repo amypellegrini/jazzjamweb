@@ -407,6 +407,16 @@ quietly("the check says when it could not find out, rather than that nothing is 
   assert.deepEqual(await holdsEntitlement({ env, fetch, access }, "block_chords"), unknown);
 });
 
+quietly("the check says it could not find out when Supabase's answer is not a list of rows", async () => {
+  const { env, jar, signIn } = billing();
+  await signIn();
+  const access = jar.get(COOKIES.access);
+  for (const body of ["", "null", "{}", "<html>"]) {
+    const fetch = async () => new Response(body, { status: 200 });
+    assert.deepEqual(await holdsEntitlement({ env, fetch, access }, "block_chords"), { held: false, unavailable: true }, body);
+  }
+});
+
 test("each event and what came of it are logged", async () => {
   const { ann, revenuecat, event } = billing();
   revenuecat.buy(ann, COURSE);

@@ -7,10 +7,11 @@ apart, and the one-time manual setup, none of which can be done from the reposit
 
 It also records the two products sold this way: the
 [Block Chords course](#the-block-chords-course-lifetime) (#97) and the
-[all-access subscription](#the-all-access-subscription) (#138), and how what a student
-bought [gets onto their account](#what-a-student-owns-entitlements-on-the-account) (#89).
-Left to others: anything a student sees (#98, #99) and locking the paid pages (#88, #96).
-No page loads the purchase code yet.
+[all-access subscription](#the-all-access-subscription) (#138), how what a student
+bought [gets onto their account](#what-a-student-owns-entitlements-on-the-account) (#89),
+and [the buy page](#the-buy-page) that sells them (#98). Left to others: locking the paid
+pages (#88, #96) and where a buyer lands after paying (#100). The buy page is the only
+page that loads the purchase code.
 
 ## Decision: the RevenueCat app user id is the Supabase user id
 
@@ -141,6 +142,44 @@ transaction by itself
 
 A subscriber manages or cancels their subscription with Paddle, not in RevenueCat's
 Customer Portal, which is not used with Paddle.
+
+## The buy page
+
+`https://jazzjam.app/courses/block-chords/buy/` (`src/courses/block-chords/buy.njk`) is
+where the course is bought (#98). Each plan on it has a button, and
+`src/assets/js/billing/buy-page.mjs` opens the checkout for that plan with
+`startPurchase()`.
+
+- **What a plan sells.** The plans (name, price, terms) are shared content, `web.plans`.
+  What is behind each plan id is `src/assets/js/billing/course-plans.mjs`:
+
+  | Plan id    | Offering       | Package        | Grants         |
+  | ---------- | -------------- | -------------- | -------------- |
+  | `lifetime` | `block_chords` | `$rc_lifetime` | `block_chords` |
+  | `monthly`  | `all-access`   | `$rc_monthly`  | `all_access`   |
+
+  A plan added to the shared content needs a row there, or a unit test fails.
+- **Having the course is holding either entitlement.** The lifetime purchase grants
+  `block_chords`; the subscription grants `all_access`, which covers every course, and
+  never `block_chords`. Anything that asks "does this account have the course?", the
+  paywall (#96) included, must accept either.
+- **Signed out**, pressing a plan leads to the sign-in page and back to
+  `/courses/block-chords/buy/?plan=<id>#plans`, where the checkout for that plan opens by
+  itself. The `plan` is then taken out of the address, so a reload opens nothing, and it
+  opens nothing for a visitor who is still signed out.
+- **An account that already has the course is not sold it again.** The page asks
+  RevenueCat what the account holds (`entitlements()`) when it opens, and
+  `startPurchase({ unlessEntitledTo })` asks again when a plan is pressed, so a page left
+  open cannot sell twice. Either entitlement takes both buttons away: a lifetime owner is
+  not offered the subscription, nor a subscriber the lifetime plan. If RevenueCat cannot
+  say, no checkout opens. On the live site an entitlement that came from a sandbox purchase
+  does not count.
+- **The checkout is drawn inside the page**, in a `<div>` the SDK appends to `<body>`, with
+  no shadow root. A site rule written against a bare element reaches it: the course pages'
+  `footer { … }` rule once covered its order summary. Style classes, never bare elements,
+  on any page that opens it (`tests/checkout-styles.spec.ts`).
+- **After paying**, the page says the course is on the account. Where the buyer goes next
+  is #100.
 
 ## Sandbox and live
 
@@ -351,16 +390,17 @@ still goes to jazzjam.app, where the event is logged with `"environment":"SANDBO
 
 2. `npm run build && npx wrangler@4.158.0 dev`, open <http://localhost:8787> and sign
    in.
-3. There is no buy button yet (#98). Start the purchase from the browser console:
+3. Open <http://localhost:8787/courses/block-chords/buy/>, press a plan and pay with one
+   of the test cards from Paddle's developer documentation. The sandbox test product has
+   no button; start it from the browser console:
 
    ```js
    const { startPurchase } = await import("/assets/js/billing/purchases.mjs");
-   await startPurchase({ offeringId: "sandbox-test" }); // or "all-access"
+   await startPurchase({ offeringId: "sandbox-test" });
    ```
 
-   and pay with one of the test cards from Paddle's developer documentation. For the
-   Block Chords course, name its offering and package, and keep the result for the
-   [check below](#the-block-chords-course):
+   The console also buys the Block Chords course, by its offering and package, and keeps
+   the result for the [check below](#the-block-chords-course):
 
    ```js
    const { startPurchase } = await import("/assets/js/billing/purchases.mjs");

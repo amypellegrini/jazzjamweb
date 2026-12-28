@@ -8,6 +8,7 @@
 export function initFullScreen(box, button) {
   let open = false;
   let top = 0; // where the box was in the viewport, to put it back there
+  let width = 0; // how wide the page was then: another width on closing means the device was turned
   let behind = []; // what was made inert: the rest of the page
 
   const show = (on) => {
@@ -19,6 +20,7 @@ export function initFullScreen(box, button) {
 
   const enter = () => {
     top = box.getBoundingClientRect().top;
+    width = document.documentElement.clientWidth;
     // The lesson is covered, so neither the keyboard nor a screen reader may wander into it.
     for (let el = box; el !== document.body; el = el.parentElement)
       for (const sibling of el.parentElement.children)
@@ -39,7 +41,10 @@ export function initFullScreen(box, button) {
     show(false);
     for (const el of behind) el.inert = false;
     behind = [];
-    window.scrollBy({ top: box.getBoundingClientRect().top - top, behavior: "instant" });
+    // On a turned screen the old place may be past the bottom edge, so the box goes to the top. The
+    // height alone says nothing: a phone browser's address bar changes it as it comes and goes.
+    const turned = document.documentElement.clientWidth !== width;
+    window.scrollBy({ top: box.getBoundingClientRect().top - (turned ? 0 : top), behavior: "instant" });
   };
 
   // The browser's full screen ends first, so the page has its own size again when the box returns.

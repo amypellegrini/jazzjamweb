@@ -49,6 +49,23 @@ async function leave(page: Page) {
   await expect(button(page, "Full screen")).toBeVisible();
 }
 
+/** Scrolls the lesson until the box starts this far down the screen, or the lesson ends. */
+async function placeBox(page: Page, top: number) {
+  await box(page).evaluate(
+    (el, y) => window.scrollBy({ top: el.getBoundingClientRect().top - y, behavior: "instant" }),
+    top,
+  );
+  const atEnd = await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
+  if (!atEnd) expect(Math.abs((await box(page).boundingBox())!.y - top)).toBeLessThanOrEqual(1);
+}
+
+/** Turns the device. Playwright's own setViewportSize cannot resize a window in full screen. */
+async function turn(page: Page, size: { width: number; height: number }) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setDeviceMetricsOverride", { ...size, deviceScaleFactor: 1, mobile: false });
+  await expect.poll(() => page.evaluate(() => [innerWidth, innerHeight])).toEqual([size.width, size.height]);
+}
+
 const scoreWidth = async (page: Page) => (await box(page).locator(".drills-score img").boundingBox())!.width;
 
 /** The box is the whole screen: its edges are the viewport's and nothing else shows on a grid of points. */
@@ -143,6 +160,61 @@ test.describe("Drills full screen", () => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(page.locator("#listen")).toBeVisible();
     expect(await page.locator("[inert]").count()).toBe(0);
+  });
+
+  // Turned while open, the page has another width and height: the same offset may be off the screen.
+  for (const offered of [true, false])
+    for (const phone of [SIZES[0], { width: 390, height: 844 }, { width: 320, height: 568 }, SIZES[2]]) {
+      const upright = { width: phone.width, height: phone.height };
+      const onItsSide = { width: phone.height, height: phone.width };
+      for (const [from, to] of [[upright, onItsSide], [onItsSide, upright]])
+        test(`closes back to the box after turning ${from.width}x${from.height} to ${to.width}x${to.height}, ${offered ? "with" : "without"} the browser's own full screen`, async ({ page }) => {
+          if (!offered) await withoutNative(page);
+          await page.setViewportSize(from);
+          await open(page);
+          // Low on the screen (its button just in view), half-way down, and at the top.
+          for (const top of [from.height - 90, from.height / 2, 0]) {
+            await turn(page, from);
+            await placeBox(page, top);
+            await enter(page);
+            await expect.poll(() => native(page)).toBe(offered ? "drills" : null);
+            await turn(page, to);
+            await expectWholeScreen(page);
+            await leave(page);
+            await expect(button(page, "Full screen")).toBeInViewport({ ratio: 1 });
+            const { y, height } = (await box(page).boundingBox())!;
+            const showing = Math.min(to.height, y + height) - Math.max(0, y);
+            // Half the screen, or the whole box where it is shorter than that.
+            expect(showing, `opened with the box ${top}px down`).toBeGreaterThanOrEqual(Math.min(to.height / 2, height));
+          }
+        });
+    }
+
+  test("closes to the same place when turned and turned back", async ({ page }) => {
+    await withoutNative(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await placeBox(page, 422);
+    await enter(page);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expectWholeScreen(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expectWholeScreen(page);
+    await leave(page);
+    expect(Math.abs((await box(page).boundingBox())!.y - 422)).toBeLessThanOrEqual(1);
+  });
+
+  // A phone browser's address bar comes and goes, which changes the height alone.
+  test("closes to the same place when only the height changed", async ({ page }) => {
+    await withoutNative(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    await placeBox(page, 422);
+    await enter(page);
+    await page.setViewportSize({ width: 390, height: 788 });
+    await expectWholeScreen(page);
+    await leave(page);
+    expect(Math.abs((await box(page).boundingBox())!.y - 422)).toBeLessThanOrEqual(1);
   });
 
   for (const offered of [true, false])

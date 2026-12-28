@@ -1,0 +1,42 @@
+0 control: lesson text [SPAN.w] | 0:pointerdown(touch)@60  681:contextmenu(touch)@60 prevented=false  1501:pointerup(touch)@60 | sel 1 start 60 end 60
+0 control: score image in the Drills box [IMG.] | 0:pointerdown(touch)@60  680:contextmenu(touch)@60 prevented=false  1502:pointerup(touch)@60 | sel 0 start 60 end 60
+0 control: Play button in the Drills box [BUTTON.drills-play] | 0:pointerdown(touch)@60  681:contextmenu(touch)@60 prevented=false  1501:pointerup(touch)@60 | sel 0 start 60 end 60
+0 + mid-range [BUTTON.drills-step] | 0:pointerdown(touch)@60  681:contextmenu(touch)@70 prevented=true  1501:pointerup(touch)@105 | sel 0 start 60 end 105
+0 - mid-range [BUTTON.drills-step] | 0:pointerdown(touch)@160  680:contextmenu(touch)@150 prevented=true  1502:pointerup(touch)@115 | sel 0 start 160 end 115
+0 + short tap [BUTTON.drills-step] | 0:pointerdown(touch)@60  81:pointerup(touch)@60  81:click(touch)@60 | sel 0 start 60 end 65
+0 + from 225 [BUTTON.drills-step] | 0:pointerdown(touch)@225  680:contextmenu(touch)@235 prevented=true  2503:pointerup(touch)@240 | sel 0 start 225 end 240
+0 + from 230 [BUTTON.drills-step] | 0:pointerdown(touch)@230  680:contextmenu(touch)@240 prevented=true  2502:pointerup(touch)@240 | sel 0 start 230 end 240
+0 + from 235 [BUTTON.drills-step] | 0:pointerdown(touch)@235  680:contextmenu(touch)@240 prevented=true  2503:pointerup(touch)@240 | sel 0 start 235 end 240
+0 - from 55 [BUTTON.drills-step] | 0:pointerdown(touch)@55  680:contextmenu(touch)@45 prevented=true  2502:pointerup(touch)@40 | sel 0 start 55 end 40
+0 - from 50 [BUTTON.drills-step] | 0:pointerdown(touch)@50  680:contextmenu(touch)@40 prevented=true  2502:pointerup(touch)@40 | sel 0 start 50 end 40
+0 - from 45 [BUTTON.drills-step] | 0:pointerdown(touch)@45  681:contextmenu(touch)@40 prevented=true  2502:pointerup(touch)@40 | sel 0 start 45 end 40
+0 + at 240 (button disabled) [BUTTON.drills-step[disabled]] | 0:pointerdown(touch)@240  681:contextmenu(touch)@240 prevented=true  1501:pointerup(touch)@240 | sel 0 start 240 end 240
+0 - at 40 (button disabled) [BUTTON.drills-step[disabled]] | 0:pointerdown(touch)@40  681:contextmenu(touch)@40 prevented=true  1501:pointerup(touch)@40 | sel 0 start 40 end 40
+1 control: lesson text [SPAN.w] | 0:pointerdown(touch)@60  681:contextmenu(touch)@60 prevented=false  1502:pointerup(touch)@60 | sel 1 start 60 end 60
+1 control: score image in the Drills box [IMG.] | 0:pointerdown(touch)@60  681:contextmenu(touch)@60 prevented=false  1501:pointerup(touch)@60 | sel 0 start 60 end 60
+1 control: Play button in the Drills box [BUTTON.drills-play] | 0:pointerdown(touch)@60  681:contextmenu(touch)@60 prevented=false  1502:pointerup(touch)@60 | sel 0 start 60 end 60
+1 + mid-range [BUTTON.drills-step] | 0:pointerdown(touch)@60  681:contextmenu(touch)@70 prevented=true  1503:pointerup(touch)@105 | sel 0 start 60 end 105
+1 - mid-range [BUTTON.drills-step] | 0:pointerdown(touch)@160  680:contextmenu(touch)@150 prevented=true  1502:pointerup(touch)@115 | sel 0 start 160 end 115
+1 + short tap [BUTTON.drills-step] | 0:pointerdown(touch)@60  81:pointerup(touch)@60  81:click(touch)@60 | sel 0 start 60 end 65
+1 + from 225 [BUTTON.drills-step] | 0:pointerdown(touch)@225  681:contextmenu(touch)@235 prevented=true  2503:pointerup(touch)@240 | sel 0 start 225 end 240
+1 + from 230 [BUTTON.drills-step] | 0:pointerdown(touch)@230  681:contextmenu(touch)@240 prevented=true  2503:pointerup(touch)@240 | sel 0 start 230 end 240
+1 + from 235 [BUTTON.drills-step] | 0:pointerdown(touch)@235  681:contextmenu(touch)@240 prevented=true  2503:pointerup(touch)@240 | sel 0 start 235 end 240
+1 - from 55 [BUTTON.drills-step] | 0:pointerdown(touch)@55  682:contextmenu(touch)@45 prevented=true  2503:pointerup(touch)@40 | sel 0 start 55 end 40
+1 - from 50 [BUTTON.drills-step] | 0:pointerdown(touch)@50  681:contextmenu(touch)@40 prevented=true  2503:pointerup(touch)@40 | sel 0 start 50 end 40
+1 - from 45 [BUTTON.drills-step] | 0:pointerdown(touch)@45  681:contextmenu(touch)@40 prevented=true  2504:pointerup(touch)@40 | sel 0 start 45 end 40
+1 + at 240 (button disabled) [BUTTON.drills-step[disabled]] | 0:pointerdown(touch)@240  680:contextmenu(touch)@240 prevented=true  1502:pointerup(touch)@240 | sel 0 start 240 end 240
+1 - at 40 (button disabled) [BUTTON.drills-step[disabled]] | 0:pointerdown(touch)@40  681:contextmenu(touch)@40 prevented=true  1502:pointerup(touch)@40 | sel 0 start 40 end 40
+2 control: lesson text [SPAN.w] | 0:pointerdown(touch)@60  681:contextmenu(touch)@60 prevented=false  1501:pointerup(touch)@60 | sel 1 start 60 end 60
+2 control: score image in the Drills box [IMG.] | 0:pointerdown(touch)@60  681:contextmenu(touch)@60 prevented=false  1500:pointerup(touch)@60 | sel 0 start 60 end 60
+2 control: Play button in the Drills box [BUTTON.drills-play] | 0:pointerdown(touch)@60  681:contextmenu(touch)@60 prevented=false  1502:pointerup(touch)@60 | sel 0 start 60 end 60
+2 + mid-range [BUTTON.drills-step] | 0:pointerdown(touch)@60  680:contextmenu(touch)@70 prevented=true  1502:pointerup(touch)@105 | sel 0 start 60 end 105
+2 - mid-range [BUTTON.drills-step] | 0:pointerdown(touch)@160  681:contextmenu(touch)@150 prevented=true  1502:pointerup(touch)@115 | sel 0 start 160 end 115
+2 + short tap [BUTTON.drills-step] | 0:pointerdown(touch)@60  79:pointerup(touch)@60  80:click(touch)@60 | sel 0 start 60 end 65
+2 + from 225 [BUTTON.drills-step] | 0:pointerdown(touch)@225  680:contextmenu(touch)@235 prevented=true  2500:pointerup(touch)@240 | sel 0 start 225 end 240
+2 + from 230 [BUTTON.drills-step] | 0:pointerdown(touch)@230  680:contextmenu(touch)@240 prevented=true  2503:pointerup(touch)@240 | sel 0 start 230 end 240
+2 + from 235 [BUTTON.drills-step] | 0:pointerdown(touch)@235  680:contextmenu(touch)@240 prevented=true  2501:pointerup(touch)@240 | sel 0 start 235 end 240
+2 - from 55 [BUTTON.drills-step] | 0:pointerdown(touch)@55  681:contextmenu(touch)@45 prevented=true  2503:pointerup(touch)@40 | sel 0 start 55 end 40
+2 - from 50 [BUTTON.drills-step] | 0:pointerdown(touch)@50  680:contextmenu(touch)@40 prevented=true  2501:pointerup(touch)@40 | sel 0 start 50 end 40
+2 - from 45 [BUTTON.drills-step] | 0:pointerdown(touch)@45  681:contextmenu(touch)@40 prevented=true  2503:pointerup(touch)@40 | sel 0 start 45 end 40
+2 + at 240 (button disabled) [BUTTON.drills-step[disabled]] | 0:pointerdown(touch)@240  681:contextmenu(touch)@240 prevented=true  1500:pointerup(touch)@240 | sel 0 start 240 end 240
+2 - at 40 (button disabled) [BUTTON.drills-step[disabled]] | 0:pointerdown(touch)@40  681:contextmenu(touch)@40 prevented=true  1502:pointerup(touch)@40 | sel 0 start 40 end 40

@@ -1,0 +1,478 @@
+{
+ "H1": {
+  "seq": "65 70 75 80 85 90 95 100 105",
+  "ms": "409 614 801 958 1099 1222 1332 1427 1522",
+  "gaps": "205 187 157 141 123 110 95 95",
+  "upAt": 1586,
+  "E": [
+   "0:pointerdown/drills-step/0/mouse/prevented=false",
+   "1586:pointerup/drills-step/0/mouse/prevented=false",
+   "1586:click/drills-step/0/mouse/prevented=false"
+  ],
+  "sel": "",
+  "selEv": 0,
+  "y": 1502,
+  "atRelease": 105,
+  "after3s": 105
+ },
+ "H2": {
+  "seq": "155 150 145 140 135 130 125 120",
+  "ms": "408 612 798 954 1094 1219 1327 1434",
+  "gaps": "204 186 156 140 125 108 107",
+  "upAt": 1512,
+  "E": [
+   "0:pointerdown/drills-step/0/mouse/prevented=false",
+   "1512:pointerup/drills-step/0/mouse/prevented=false",
+   "1512:click/drills-step/0/mouse/prevented=false"
+  ],
+  "sel": "",
+  "selEv": 0,
+  "y": 1502,
+  "atRelease": 120,
+  "after3s": 120
+ },
+ "H3": {
+  "seq": "65 70 75 80 85",
+  "ms": "402 605 791 961 1102",
+  "gaps": "203 186 170 141",
+  "upAt": 1119,
+  "E": [
+   "0:pointerdown/drills-step/0/mouse/prevented=false",
+   "1119:pointerup/HTML/0/mouse/prevented=false",
+   "1119:click/HTML/0/mouse/prevented=false"
+  ],
+  "sel": "",
+  "selEv": 0,
+  "y": 1502,
+  "atRelease": 85,
+  "after": 85
+ },
+ "C2off": [
+  85,
+  90
+ ],
+ "H4": {
+  "seq": "",
+  "ms": "",
+  "gaps": "",
+  "upAt": 1509,
+  "E": [
+   "0:pointerdown/drills-step/2/mouse/prevented=false",
+   "1509:pointerup/drills-step/2/mouse/prevented=false",
+   "1510:contextmenu/drills-step/2/mouse/prevented=false"
+  ],
+  "sel": "",
+  "selEv": 0,
+  "y": 1502,
+  "v": 60
+ },
+ "B": [
+  {
+   "run": 0,
+   "n": "Faster",
+   "held": 240,
+   "after": 240,
+   "max": 240,
+   "min": 65,
+   "seq": "65 70 75 80 85 90 95 100 105 110 115 120 125 130 135 140 145 150 155 160 165 170 175 180 185 190 195 200 205 210 215 220 225 230 235 240",
+   "ms": "410 611 797 954 1095 1219 1326 1419 1513 1590 1653 1716 1779 1840 1902 1966 2027 2089 2152 2215 2276 2337 2399 2462 2525 2588 2651 2713 2775 2836 2898 2960 3023 3085 3147 3209",
+   "gaps": "201 186 157 141 124 107 93 94 77 63 63 63 61 62 64 61 62 63 63 61 61 62 63 63 63 63 62 62 61 62 62 63 62 62 62",
+   "upAt": 5293,
+   "E": [
+    "0:pointerdown/drills-step/0/mouse/prevented=false",
+    "5293:pointerup/drills-controls/0/mouse/prevented=false",
+    "5293:click/drills-controls/0/mouse/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1630
+  },
+  {
+   "run": 0,
+   "n": "Slower",
+   "held": 40,
+   "after": 40,
+   "max": 235,
+   "min": 40,
+   "seq": "235 230 225 220 215 210 205 200 195 190 185 180 175 170 165 160 155 150 145 140 135 130 125 120 115 110 105 100 95 90 85 80 75 70 65 60 55 50 45 40",
+   "ms": "400 603 790 945 1083 1208 1317 1410 1504 1582 1659 1721 1784 1846 1907 1970 2032 2095 2157 2219 2282 2345 2406 2470 2531 2594 2655 2718 2781 2843 2905 2967 3030 3092 3154 3217 3278 3342 3404 3468",
+   "gaps": "203 187 155 138 125 109 93 94 78 77 62 63 62 61 63 62 63 62 62 63 63 61 64 61 63 61 63 63 62 62 62 63 62 62 63 61 64 62 64",
+   "upAt": 5559,
+   "E": [
+    "0:pointerdown/drills-step/0/mouse/prevented=false",
+    "5559:pointerup/drills-step/0/mouse/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1630
+  },
+  {
+   "run": 1,
+   "n": "Faster",
+   "held": 240,
+   "after": 240,
+   "max": 240,
+   "min": 65,
+   "seq": "65 70 75 80 85 90 95 100 105 110 115 120 125 130 135 140 145 150 155 160 165 170 175 180 185 190 195 200 205 210 215 220 225 230 235 240",
+   "ms": "406 620 808 964 1103 1227 1335 1427 1519 1597 1660 1722 1782 1846 1906 1971 2032 2094 2157 2217 2281 2342 2404 2466 2529 2591 2652 2715 2779 2843 2904 2964 3026 3087 3151 3213",
+   "gaps": "214 188 156 139 124 108 92 92 78 63 62 60 64 60 65 61 62 63 60 64 61 62 62 63 62 61 63 64 64 61 60 62 61 64 62",
+   "upAt": 5248,
+   "E": [
+    "0:pointerdown/drills-step/0/mouse/prevented=false",
+    "5248:pointerup/drills-step/0/mouse/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1668
+  },
+  {
+   "run": 1,
+   "n": "Slower",
+   "held": 40,
+   "after": 40,
+   "max": 235,
+   "min": 40,
+   "seq": "235 230 225 220 215 210 205 200 195 190 185 180 175 170 165 160 155 150 145 140 135 130 125 120 115 110 105 100 95 90 85 80 75 70 65 60 55 50 45 40",
+   "ms": "412 614 801 958 1097 1223 1333 1428 1522 1599 1663 1739 1801 1863 1929 1989 2056 2119 2181 2244 2305 2368 2429 2492 2554 2615 2678 2740 2802 2863 2926 2990 3051 3114 3174 3235 3296 3363 3425 3486",
+   "gaps": "202 187 157 139 126 110 95 94 77 64 76 62 62 66 60 67 63 62 63 61 63 61 63 62 61 63 62 62 61 63 64 61 63 60 61 61 67 62 61",
+   "upAt": 5496,
+   "E": [
+    "0:pointerdown/drills-step/0/mouse/prevented=false",
+    "5496:pointerup/drills-step/0/mouse/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1668
+  },
+  {
+   "run": 2,
+   "n": "Faster",
+   "held": 240,
+   "after": 240,
+   "max": 240,
+   "min": 65,
+   "seq": "65 70 75 80 85 90 95 100 105 110 115 120 125 130 135 140 145 150 155 160 165 170 175 180 185 190 195 200 205 210 215 220 225 230 235 240",
+   "ms": "413 616 803 959 1099 1224 1332 1426 1519 1598 1675 1737 1798 1858 1920 1980 2044 2105 2168 2230 2291 2352 2413 2476 2538 2599 2661 2723 2787 2849 2912 2973 3035 3098 3159 3221",
+   "gaps": "203 187 156 140 125 108 94 93 79 77 62 61 60 62 60 64 61 63 62 61 61 61 63 62 61 62 62 64 62 63 61 62 63 61 62",
+   "upAt": 5237,
+   "E": [
+    "0:pointerdown/drills-step/0/mouse/prevented=false",
+    "5237:pointerup/drills-step/0/mouse/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1668
+  },
+  {
+   "run": 2,
+   "n": "Slower",
+   "held": 40,
+   "after": 40,
+   "max": 235,
+   "min": 40,
+   "seq": "235 230 225 220 215 210 205 200 195 190 185 180 175 170 165 160 155 150 145 140 135 130 125 120 115 110 105 100 95 90 85 80 75 70 65 60 55 50 45 40",
+   "ms": "416 618 804 960 1102 1227 1336 1429 1522 1600 1663 1725 1785 1849 1911 1974 2038 2098 2161 2223 2298 2359 2422 2483 2544 2606 2668 2729 2791 2853 2915 2976 3039 3100 3163 3226 3288 3350 3413 3474",
+   "gaps": "202 186 156 142 125 109 93 93 78 63 62 60 64 62 63 64 60 63 62 75 61 63 61 61 62 62 61 62 62 62 61 63 61 63 63 62 62 63 61",
+   "upAt": 5501,
+   "E": [
+    "0:pointerdown/drills-step/0/mouse/prevented=false",
+    "5501:pointerup/drills-step/0/mouse/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1668
+  }
+ ],
+ "M1": [
+  40,
+  45,
+  40
+ ],
+ "B3": [
+  {
+   "s": 235,
+   "seq": "240",
+   "ms": "406",
+   "gaps": "",
+   "upAt": 2510,
+   "E": [
+    "0:pointerdown/drills-step/0/mouse/prevented=false",
+    "2510:pointerup/drills-step/0/mouse/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1668,
+   "back": 235
+  },
+  {
+   "s": 45,
+   "seq": "40",
+   "ms": "402",
+   "gaps": "",
+   "upAt": 2516,
+   "E": [
+    "0:pointerdown/drills-step/0/mouse/prevented=false",
+    "2516:pointerup/drills-step/0/mouse/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1668,
+   "back": 45
+  }
+ ],
+ "C1": [
+  [
+   "Faster",
+   0,
+   60,
+   65
+  ],
+  [
+   "Faster",
+   50,
+   65,
+   70
+  ],
+  [
+   "Faster",
+   200,
+   70,
+   75
+  ],
+  [
+   "Slower",
+   0,
+   75,
+   70
+  ],
+  [
+   "Slower",
+   50,
+   70,
+   65
+  ],
+  [
+   "Slower",
+   200,
+   65,
+   60
+  ]
+ ],
+ "C2": {
+  "held": 80,
+  "click": 85,
+  "minus": 80
+ },
+ "C3": [
+  [
+   "Faster",
+   "Enter",
+   80,
+   85
+  ],
+  [
+   "Faster",
+   "Space",
+   85,
+   90
+  ],
+  [
+   "Slower",
+   "Enter",
+   90,
+   85
+  ],
+  [
+   "Slower",
+   "Space",
+   85,
+   80
+  ],
+  [
+   "Faster",
+   "Enter",
+   95,
+   100
+  ],
+  [
+   "Faster",
+   "Space",
+   115,
+   120
+  ]
+ ],
+ "C4": [
+  120,
+  95
+ ],
+ "T1": {
+  "seq": "65 70 75 80 85 90 95 100 105",
+  "ms": "407 608 786 950 1089 1209 1328 1423 1517",
+  "gaps": "201 178 164 139 120 119 95 94",
+  "upAt": 1565,
+  "E": [
+   "0:pointerdown/drills-step/0/touch/prevented=false",
+   "1565:pointerup/drills-step/0/touch/prevented=false",
+   "1567:click/drills-step/0/touch/prevented=false"
+  ],
+  "sel": "",
+  "selEv": 0,
+  "y": 1848,
+  "atLift": 105,
+  "after": 105
+ },
+ "T2": [
+  {
+   "n": "Faster",
+   "seq": "110 115 120 125 130 135 140 145 150 155 160 165 170 175 180 185 190 195 200 205 210 215 220 225 230 235 240",
+   "ms": "412 625 810 978 1128 1261 1380 1482 1566 1649 1715 1780 1848 1916 1983 2052 2116 2183 2250 2314 2383 2450 2516 2582 2648 2716 2779",
+   "gaps": "213 185 168 150 133 119 102 84 83 66 65 68 68 67 69 64 67 67 64 69 67 66 66 66 68 63",
+   "upAt": 4350,
+   "E": [
+    "0:pointerdown/drills-step/0/touch/prevented=false",
+    "4350:pointerup/drills-step/0/touch/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1848,
+   "taps": [
+    240,
+    235,
+    240
+   ]
+  },
+  {
+   "n": "Slower",
+   "seq": "235 230 225 220 215 210 205 200 195 190 185 180 175 170 165 160 155 150 145 140 135 130 125 120 115 110 105 100 95 90 85 80 75 70 65 60 55 50 45 40",
+   "ms": "412 625 810 977 1128 1261 1378 1479 1564 1648 1716 1782 1847 1915 1983 2048 2115 2181 2249 2315 2381 2446 2515 2582 2648 2715 2782 2849 2915 2981 3048 3113 3181 3245 3313 3377 3448 3516 3582 3648",
+   "gaps": "213 185 167 151 133 117 101 85 84 68 66 65 68 68 65 67 66 68 66 66 65 69 67 66 67 67 67 66 66 67 65 68 64 68 64 71 68 66 66",
+   "upAt": 5209,
+   "E": [
+    "0:pointerdown/drills-step/0/touch/prevented=false",
+    "5209:pointerup/drills-step/0/touch/prevented=false"
+   ],
+   "sel": "",
+   "selEv": 0,
+   "y": 1848,
+   "taps": [
+    40,
+    45,
+    40
+   ]
+  }
+ ],
+ "T3": {
+  "seq": "45 50 55 60 65 70 75 80 85 90 95",
+  "ms": "411 622 800 959 1096 1227 1348 1448 1532 1615 1680",
+  "gaps": "211 178 159 137 131 121 100 84 83 65",
+  "upAt": 1734,
+  "E": [
+   "0:pointerdown/drills-step/0/touch/prevented=false",
+   "1734:pointerup/drills-step/0/touch/prevented=false"
+  ],
+  "sel": "",
+  "selEv": 0,
+  "y": 1848,
+  "y0": 1848,
+  "afterDrift": 70,
+  "later": 95,
+  "end": 95
+ },
+ "P1": [
+  {
+   "hold": "Faster 1500",
+   "shown": 100,
+   "whilePlaying": 100,
+   "countInMs": 4917,
+   "expectedMs": "4800 (+100 lead)",
+   "Q": [
+    [
+     1811,
+     "idle"
+    ],
+    [
+     1961,
+     "loading"
+    ],
+    [
+     2058,
+     "count-in"
+    ],
+    [
+     6975,
+     "music"
+    ]
+   ]
+  },
+  {
+   "hold": "Slower 900",
+   "shown": 45,
+   "whilePlaying": 45,
+   "countInMs": 10796,
+   "expectedMs": "10667 (+100 lead)",
+   "Q": [
+    [
+     1232,
+     "idle"
+    ],
+    [
+     1287,
+     "loading"
+    ],
+    [
+     1469,
+     "count-in"
+    ],
+    [
+     12265,
+     "music"
+    ]
+   ]
+  },
+  {
+   "hold": "Faster 7000",
+   "shown": 240,
+   "whilePlaying": 240,
+   "countInMs": 2133,
+   "expectedMs": "2000 (+100 lead)",
+   "Q": [
+    [
+     7337,
+     "idle"
+    ],
+    [
+     7457,
+     "loading"
+    ],
+    [
+     7506,
+     "count-in"
+    ],
+    [
+     9639,
+     "music"
+    ]
+   ]
+  }
+ ],
+ "O1": {
+  "beforeLeftUp": 75,
+  "atLeftUp": 75,
+  "plus800": 100,
+  "rightUp": 105,
+  "after": 105,
+  "seq": "65 70 75 80 85 90 95 100 105",
+  "ms": "413 624 807 964 1173 1360 1525 1675 1798",
+  "gaps": "211 183 157 209 187 165 150 123",
+  "upAt": 1813,
+  "E": [
+   "0:pointerdown/drills-step/0/mouse/prevented=false",
+   "930:click/drills-step/0/mouse/prevented=false",
+   "1813:pointerup/drills-controls/2/mouse/prevented=false",
+   "1813:contextmenu/drills-controls/2/mouse/prevented=false"
+  ],
+  "sel": "",
+  "selEv": 0,
+  "y": 1630
+ }
+}

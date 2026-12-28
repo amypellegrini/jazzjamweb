@@ -1,0 +1,173 @@
+{
+ "G1": {
+  "keyboardEls": [
+   "DIV.keyboard"
+  ],
+  "imgs": [
+   "/assets/courses/block-chords/drills/c6-positions/C.svg 657x135"
+  ]
+ },
+ "R1": [
+  {
+   "label": "- at 60",
+   "before": 60,
+   "after": 60,
+   "E": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "label": "+ at 60",
+   "before": 60,
+   "after": 60,
+   "E": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "label": "- at 240",
+   "before": 240,
+   "after": 240,
+   "E": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "label": "+ at 40",
+   "before": 40,
+   "after": 40,
+   "E": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ]
+  }
+ ],
+ "R2": [
+  {
+   "label": "lesson text",
+   "before": 60,
+   "after": 60,
+   "E": [
+    "pointerdown/w/2/mouse/prevented=false",
+    "pointerup/w/2/mouse/prevented=false",
+    "contextmenu/w/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "label": "score image",
+   "before": 60,
+   "after": 60,
+   "E": [
+    "pointerdown/IMG/2/mouse/prevented=false",
+    "pointerup/IMG/2/mouse/prevented=false",
+    "contextmenu/IMG/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "label": "Play button",
+   "before": 60,
+   "after": 60,
+   "E": [
+    "pointerdown/drills-play/2/mouse/prevented=false",
+    "pointerup/drills-play/2/mouse/prevented=false",
+    "contextmenu/drills-play/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "label": "keyboard chart",
+   "before": 60,
+   "after": 60,
+   "E": [
+    "pointerdown/keyboard/2/mouse/prevented=false",
+    "pointerup/keyboard/2/mouse/prevented=false",
+    "contextmenu/keyboard/2/mouse/prevented=false"
+   ]
+  }
+ ],
+ "R3": [
+  {
+   "afterMouseHoldTo": 240,
+   "label": "+ at 240 after a mouse hold (disabled)",
+   "before": 240,
+   "after": 240,
+   "E": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "afterMouseHoldTo": 40,
+   "label": "- at 40 after a mouse hold (disabled)",
+   "before": 40,
+   "after": 40,
+   "E": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "label": "+ mid-range after a mouse hold",
+   "before": 115,
+   "after": 115,
+   "E": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ]
+  },
+  {
+   "label": "touch hold on Faster from 60, lift, then mouse right-click",
+   "hold": [
+    "pointerdown/drills-step/0/touch/prevented=false",
+    "pointerup/drills-step/0/touch/prevented=false",
+    "contextmenu/drills-step/-1/touch/prevented=true"
+   ],
+   "tempoAfterHold": 100,
+   "rightClick": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ],
+   "after": 100
+  },
+  {
+   "label": "touch hold on Faster from 235, lift, then mouse right-click",
+   "hold": [
+    "pointerdown/drills-step/0/touch/prevented=false",
+    "pointerup/drills-step/0/touch/prevented=false",
+    "contextmenu/drills-step/-1/touch/prevented=true"
+   ],
+   "tempoAfterHold": 240,
+   "rightClick": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ],
+   "after": 240
+  },
+  {
+   "label": "touch hold on Slower from 45, lift, then mouse right-click",
+   "hold": [
+    "pointerdown/drills-step/0/touch/prevented=false",
+    "pointerup/drills-step/0/touch/prevented=false",
+    "contextmenu/drills-step/-1/touch/prevented=true"
+   ],
+   "tempoAfterHold": 40,
+   "rightClick": [
+    "pointerdown/drills-step/2/mouse/prevented=false",
+    "pointerup/drills-step/2/mouse/prevented=false",
+    "contextmenu/drills-step/2/mouse/prevented=false"
+   ],
+   "after": 40
+  }
+ ]
+}

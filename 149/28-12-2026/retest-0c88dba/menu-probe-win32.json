@@ -1,0 +1,1343 @@
+[
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "control: lesson text",
+  "hit": "SPAN.w",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1504,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1505,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "control: score image in the Drills box",
+  "hit": "IMG.",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "control: Play button in the Drills box",
+  "hit": "BUTTON.drills-play",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1512,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1513,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ mid-range",
+  "hit": "BUTTON.drills-step",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1528,
+    "t": "pointerup",
+    "tempo": 100,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1529,
+    "t": "contextmenu",
+    "tempo": 100,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 100
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "- mid-range",
+  "hit": "BUTTON.drills-step",
+  "start": 160,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 160,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1507,
+    "t": "pointerup",
+    "tempo": 120,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1507,
+    "t": "contextmenu",
+    "tempo": 120,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 120
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ short tap",
+  "hit": "BUTTON.drills-step",
+  "start": 60,
+  "heldMs": 80,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 86,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 87,
+    "t": "click",
+    "tempo": 60,
+    "pointerType": "touch"
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 65
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ from 225",
+  "hit": "BUTTON.drills-step",
+  "start": 225,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 225,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2505,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2506,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ from 230",
+  "hit": "BUTTON.drills-step",
+  "start": 230,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 230,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2507,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2507,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ from 235",
+  "hit": "BUTTON.drills-step",
+  "start": 235,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 235,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2509,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2510,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "- from 55",
+  "hit": "BUTTON.drills-step",
+  "start": 55,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 55,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2506,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2508,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "- from 50",
+  "hit": "BUTTON.drills-step",
+  "start": 50,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 50,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2500,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2500,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "- from 45",
+  "hit": "BUTTON.drills-step",
+  "start": 45,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 45,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2503,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2504,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ at 240 (button disabled)",
+  "hit": "BUTTON.drills-step[disabled]",
+  "start": 240,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1510,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1510,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "- at 40 (button disabled)",
+  "hit": "BUTTON.drills-step[disabled]",
+  "start": 40,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1525,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1525,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "control: lesson text",
+  "hit": "SPAN.w",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1515,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1517,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "control: score image in the Drills box",
+  "hit": "IMG.",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1512,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1513,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "control: Play button in the Drills box",
+  "hit": "BUTTON.drills-play",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1515,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1516,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ mid-range",
+  "hit": "BUTTON.drills-step",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "pointerup",
+    "tempo": 100,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "contextmenu",
+    "tempo": 100,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 100
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "- mid-range",
+  "hit": "BUTTON.drills-step",
+  "start": 160,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 160,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1514,
+    "t": "pointerup",
+    "tempo": 120,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1515,
+    "t": "contextmenu",
+    "tempo": 120,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 120
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ short tap",
+  "hit": "BUTTON.drills-step",
+  "start": 60,
+  "heldMs": 80,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 93,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 95,
+    "t": "click",
+    "tempo": 60,
+    "pointerType": "touch"
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 65
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ from 225",
+  "hit": "BUTTON.drills-step",
+  "start": 225,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 225,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2531,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2533,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ from 230",
+  "hit": "BUTTON.drills-step",
+  "start": 230,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 230,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2501,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2502,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ from 235",
+  "hit": "BUTTON.drills-step",
+  "start": 235,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 235,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2515,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2515,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "- from 55",
+  "hit": "BUTTON.drills-step",
+  "start": 55,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 55,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2508,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2509,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "- from 50",
+  "hit": "BUTTON.drills-step",
+  "start": 50,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 50,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2501,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2501,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "- from 45",
+  "hit": "BUTTON.drills-step",
+  "start": 45,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 45,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2517,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2518,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ at 240 (button disabled)",
+  "hit": "BUTTON.drills-step[disabled]",
+  "start": 240,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "- at 40 (button disabled)",
+  "hit": "BUTTON.drills-step[disabled]",
+  "start": 40,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1508,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1509,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "control: lesson text",
+  "hit": "SPAN.w",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "control: score image in the Drills box",
+  "hit": "IMG.",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1510,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1511,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "control: Play button in the Drills box",
+  "hit": "BUTTON.drills-play",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1506,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1508,
+    "t": "contextmenu",
+    "tempo": 60,
+    "pointerType": "touch",
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 60
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ mid-range",
+  "hit": "BUTTON.drills-step",
+  "start": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1511,
+    "t": "pointerup",
+    "tempo": 100,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1512,
+    "t": "contextmenu",
+    "tempo": 100,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 100
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "- mid-range",
+  "hit": "BUTTON.drills-step",
+  "start": 160,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 160,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1535,
+    "t": "pointerup",
+    "tempo": 120,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1536,
+    "t": "contextmenu",
+    "tempo": 120,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 120
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ short tap",
+  "hit": "BUTTON.drills-step",
+  "start": 60,
+  "heldMs": 80,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 90,
+    "t": "pointerup",
+    "tempo": 60,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 91,
+    "t": "click",
+    "tempo": 60,
+    "pointerType": "touch"
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 65
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ from 225",
+  "hit": "BUTTON.drills-step",
+  "start": 225,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 225,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2514,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2515,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ from 230",
+  "hit": "BUTTON.drills-step",
+  "start": 230,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 230,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2502,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2503,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ from 235",
+  "hit": "BUTTON.drills-step",
+  "start": 235,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 235,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2503,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2505,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "- from 55",
+  "hit": "BUTTON.drills-step",
+  "start": 55,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 55,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2509,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2510,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "- from 50",
+  "hit": "BUTTON.drills-step",
+  "start": 50,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 50,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2514,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2515,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "- from 45",
+  "hit": "BUTTON.drills-step",
+  "start": 45,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 45,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2502,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 2502,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ at 240 (button disabled)",
+  "hit": "BUTTON.drills-step[disabled]",
+  "start": 240,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1507,
+    "t": "pointerup",
+    "tempo": 240,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1507,
+    "t": "contextmenu",
+    "tempo": 240,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 240
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "- at 40 (button disabled)",
+  "hit": "BUTTON.drills-step[disabled]",
+  "start": 40,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1510,
+    "t": "pointerup",
+    "tempo": 40,
+    "pointerType": "touch"
+   },
+   {
+    "ms": 1510,
+    "t": "contextmenu",
+    "tempo": 40,
+    "pointerType": "touch",
+    "prevented": true
+   }
+  ],
+  "sel": 0,
+  "selText": "",
+  "end": 40
+ }
+]

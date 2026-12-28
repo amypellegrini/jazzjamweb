@@ -1,0 +1,46 @@
+PASS  1.1 Course purchase event puts block_chords on the account
+PASS  1.2+1.3 Subscription purchase stores all_access with its end date; RENEWAL moves it
+PASS  1.4 The same event delivered twice
+PASS  1.5 Webhook without the right shared secret
+PASS  1.6 An event's own claims grant nothing
+PASS  1.7 Events about nobody on jazzjam.app
+PASS  1.8 Event about a UUID with no account
+PASS  1.9 Malformed webhook requests
+PASS  1.10 RevenueCat or Supabase cannot be asked during an event
+PASS  1.11 A sandbox purchase stays in sandbox
+PASS  1.12 A sandbox purchase that ends later does not hide the live one
+PASS  1.13 Events that name the student only as an alias or a transfer target
+PASS  2.1 Course and subscription are two rows
+PASS  2.2 One does not imply the other
+PASS  2.3 Refunding one leaves the other
+PASS  3.1 Course refund removes block_chords
+PASS  3.2 Subscription refund removes all_access
+PASS  3.3 refunded_at set while the end date is still ahead
+PASS  3.4 EXPIRATION of a cancelled subscription
+PASS  3.5 Period ends with no event; RevenueCat shows it cancelled
+PASS  3.6 Billing issue, without and with a grace period
+PASS  3.7 An older answer stored late
+PASS  3.8 A sandbox subscription does not keep an ended live one
+PASS  3.9 Refunded, then bought again
+PASS  3.10 A sandbox refund does not remove live access
+PASS  4.1 Missed webhook, email-and-password sign-in
+PASS  4.2 Missed webhook, Google sign-in
+PASS  4.3 Missed webhook, sign-in from an emailed link
+PASS  4.4 A refund whose event was missed is caught at sign-in
+PASS  4.5 RevenueCat down or hanging at sign-in
+PASS  4.6 SUPABASE_SECRET_KEY unset at sign-in
+PASS  4.7 Sign-in on a sandbox Worker
+PASS  4.8 Renewing a session or a wrong password is not a sign-in
+PASS  5.1-5.4 The check answers for the signed-in account, and nobody else
+PASS  5.5+5.6 Inside the period the check only reads; just past it, a renewal is found
+PASS  5.7 RevenueCat has not heard of the renewal yet
+PASS  5.8 Past the end date and RevenueCat cannot be asked
+PASS  5.9 Supabase's Data API cannot be asked
+PASS  5.10 Each environment's Worker reads only its own rows
+PASS  5.11 A student's own token straight at the Data API
+PASS  5.12 Deleting the account deletes its entitlements
+PASS  X1 First purchase while signed in, event lost, no sign-in since
+PASS  X2 Event about a customer whose id is the student's in capitals
+PASS  5.3b An access token that no longer works
+
+42 pass / 0 fail (planned scenarios; X* are observations)

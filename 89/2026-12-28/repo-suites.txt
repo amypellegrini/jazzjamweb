@@ -1,0 +1,14 @@
+Repo suites run in the QA worktree at aec0dd085a23bc51c4618ac83f0355a35a56c0c0 (Windows, Node 24.12.0). Supporting evidence only.
+
+npm run test:worker   191 tests, 191 pass, 0 fail
+npm run test:unit     870 tests, 867 pass, 3 fail
+
+The 3 unit failures are in code this PR does not touch and are a known Windows-only quirk
+(they pass in CI on this SHA, job "test"):
+  - naming examples draws only their keyboards        (keyboard CLI)
+  - naming no example draws every keyboard            (keyboard CLI)
+  - unit/registry-guard/check-registry.test.mjs       (registry guard test file)
+
+unit/billing/entitlements-table.test.mjs: all 9 tests pass.
+
+CI on the tested SHA: test, migrations, registry-guard, no-hand-edits all pass.

@@ -1,0 +1,253 @@
+import { test, expect, type Page } from "@playwright/test";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { openWholeLessons } from "./support/whole-lessons";
+
+// Full screen on the Drills box (amypellegrini/jazzjamweb#148): the box over the whole screen,
+// with the sheet music from edge to edge, and back to the lesson where it was. iPhone browsers
+// have no full screen for a page's elements, so everything here has to hold without it, too.
+const course = JSON.parse(
+  readFileSync(path.join(__dirname, "../src/courses/block-chords/block-chords.11tydata.json"), "utf8"),
+);
+const LESSON = "/courses/block-chords/building-block-chords/";
+const SIZES = [
+  { name: "phone", width: 375, height: 667 },
+  { name: "phone on its side", width: 667, height: 375 },
+  { name: "tablet", width: 820, height: 1180 },
+  { name: "desktop", width: 1280, height: 800 },
+];
+
+const box = (page: Page) => page.locator("article section.drills:not([data-demo])");
+const button = (page: Page, name: string) => box(page).getByRole("button", { name, exact: true });
+const native = (page: Page) => page.evaluate(() => document.fullscreenElement?.className ?? null);
+
+/** As on an iPhone: the browser has no full screen to offer. */
+const withoutNative = (page: Page) =>
+  page.addInitScript(() => {
+    delete (Element.prototype as any).requestFullscreen;
+  });
+
+async function open(page: Page, url = LESSON) {
+  await page.route("https://plausible.io/**", (route) => route.fulfill({ body: "" }));
+  await page.goto(url);
+  await expect(box(page)).toHaveAttribute("data-state", "idle");
+  await scoreLoaded(page);
+}
+
+const scoreLoaded = (page: Page) =>
+  expect
+    .poll(() => box(page).locator(".drills-score img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+    .toBeGreaterThan(0);
+
+async function enter(page: Page) {
+  await button(page, "Full screen").click();
+  await expect(button(page, "Close full screen")).toBeVisible();
+}
+
+async function leave(page: Page) {
+  await button(page, "Close full screen").click();
+  await expect(button(page, "Full screen")).toBeVisible();
+}
+
+const scoreWidth = async (page: Page) => (await box(page).locator(".drills-score img").boundingBox())!.width;
+
+/** The box is the whole screen: its edges are the viewport's and nothing else shows on a grid of points. */
+async function expectWholeScreen(page: Page) {
+  const seen = () =>
+    box(page).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      const { innerWidth: w, innerHeight: h } = window;
+      let outside = 0;
+      for (let i = 0; i <= 10; i++)
+        for (let j = 0; j <= 10; j++) {
+          const at = document.elementFromPoint(Math.min(w - 1, (w * i) / 10), Math.min(h - 1, (h * j) / 10));
+          if (!at || !el.contains(at)) outside++;
+        }
+      return {
+        edges: [r.left, r.top, w - r.right, h - r.bottom].map(Math.round),
+        frame: [style.marginTop, style.marginLeft, style.borderTopWidth, style.borderTopLeftRadius],
+        outside,
+        spills: el.scrollWidth > el.clientWidth,
+      };
+    });
+  await expect
+    .poll(seen)
+    .toEqual({ edges: [0, 0, 0, 0], frame: ["0px", "0px", "0px", "0px"], outside: 0, spills: false });
+}
+
+/** The sheet music runs from one side of the box to the other, bar a scrollbar. */
+const sheetMargins = (page: Page) =>
+  box(page).evaluate((el) => {
+    const img = el.querySelector(".drills-score img")!.getBoundingClientRect();
+    return [img.left, el.clientWidth - img.right].map(Math.round);
+  });
+
+test.describe("Drills full screen", () => {
+  for (const size of SIZES)
+    for (const offered of [true, false])
+      test(`fills a ${size.name}, ${offered ? "with" : "without"} the browser's own full screen`, async ({ page }) => {
+        await page.setViewportSize(size);
+        if (!offered) await withoutNative(page);
+        await open(page);
+        const inPage = await scoreWidth(page);
+
+        await enter(page);
+        await expect.poll(() => native(page)).toBe(offered ? "drills" : null);
+        await expectWholeScreen(page);
+        expect(await sheetMargins(page)).toEqual([0, 0]);
+        expect(await scoreWidth(page)).toBeGreaterThan(inPage);
+
+        await leave(page);
+        expect(await native(page)).toBeNull();
+        expect(await scoreWidth(page)).toBe(inPage);
+      });
+
+  test("fills a 320px phone, with every control reachable", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await withoutNative(page);
+    await open(page);
+    await enter(page);
+    await expectWholeScreen(page);
+    for (const control of await box(page).getByRole("button").all()) {
+      await control.scrollIntoViewIfNeeded();
+      await expect(control).toBeInViewport({ ratio: 1 });
+      expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test("closes back to the lesson where it was, with key, tempo, repeats and mute kept", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await withoutNative(page);
+    await open(page);
+    await button(page, "Full screen").scrollIntoViewIfNeeded();
+    const top = (await box(page).boundingBox())!.y;
+
+    await enter(page);
+    await box(page).locator('[data-key="Eb"]').click();
+    await button(page, "Faster").click();
+    await button(page, "8×").click();
+    await button(page, "Piano").click();
+    await leave(page);
+
+    expect(Math.abs((await box(page).boundingBox())!.y - top)).toBeLessThanOrEqual(1);
+    await expect(button(page, "Full screen")).toBeInViewport();
+    await expect(button(page, "Full screen")).toBeFocused();
+    await expect(box(page).locator('.drills-keys [aria-pressed="true"]')).toHaveAttribute("data-key", "Eb");
+    await expect(box(page).locator(".drills-chord")).toHaveText("E♭6");
+    await expect(box(page).locator(".drills-tempo-value")).toHaveText("65");
+    await expect(button(page, "8×")).toHaveAttribute("aria-pressed", "true");
+    await expect(button(page, "Piano")).toHaveAttribute("aria-pressed", "false");
+    await expect(button(page, "Backing")).toHaveAttribute("aria-pressed", "true");
+    // The lesson scrolls and answers again.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(page.locator("#listen")).toBeVisible();
+    expect(await page.locator("[inert]").count()).toBe(0);
+  });
+
+  for (const offered of [true, false])
+    test(`plays, mutes and assesses ${offered ? "with" : "without"} the browser's own full screen`, async ({ page }) => {
+      test.setTimeout(60_000);
+      await page.setViewportSize({ width: 375, height: 667 });
+      if (!offered) await withoutNative(page);
+      await open(page);
+      await enter(page);
+      await box(page).locator('[data-key="F"]').click();
+      while (await button(page, "Faster").isEnabled()) await button(page, "Faster").click();
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-block", /^[1-9]$/, { timeout: 20_000 });
+      await expect(box(page).locator(".drills-cursor")).toBeVisible();
+      await button(page, "Piano").click();
+      await expect(button(page, "Piano")).toHaveAttribute("aria-pressed", "false");
+      await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+      await expectWholeScreen(page);
+      await box(page).locator('[data-assessment="done"]').click();
+      await expect(box(page).locator('[data-key="F"]')).toHaveAttribute("aria-label", "F6, done at 240 bpm");
+      await leave(page);
+      await expect(box(page).locator('[data-key="F"]')).toHaveAttribute("aria-label", "F6, done at 240 bpm");
+    });
+
+  test("opens and closes during a run without stopping it", async ({ page }) => {
+    await open(page);
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing", { timeout: 15_000 });
+    await enter(page);
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    await leave(page);
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    await button(page, "Stop").click();
+  });
+
+  test("keeps the keyboard inside the box, and Escape closes it", async ({ page }) => {
+    await withoutNative(page);
+    await open(page);
+    await enter(page);
+    // Not even focus reaches the lesson behind it.
+    const focused = await page.evaluate(() => {
+      const link = document.querySelector<HTMLElement>("a[href]")!;
+      link.focus();
+      return document.activeElement === link;
+    });
+    expect(focused).toBe(false);
+    await page.keyboard.press("Escape");
+    await expect(button(page, "Full screen")).toBeVisible();
+    expect(await page.locator("[inert]").count()).toBe(0);
+  });
+
+  test("closes when the browser leaves its own full screen", async ({ page }) => {
+    await open(page);
+    await enter(page);
+    await expect.poll(() => native(page)).toBe("drills");
+    // What Escape, or Back on Android, does in a browser's full screen.
+    await page.evaluate(() => document.exitFullscreen());
+    await expect(button(page, "Full screen")).toBeVisible();
+    await expect(box(page)).toHaveCSS("position", "static");
+  });
+
+  test("fills the screen when the browser refuses its own full screen", async ({ page }) => {
+    await page.addInitScript(() => {
+      Element.prototype.requestFullscreen = () => Promise.reject(new TypeError("refused"));
+    });
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await open(page);
+    await enter(page);
+    await expectWholeScreen(page);
+    await leave(page);
+    expect(errors).toEqual([]);
+  });
+
+  test("is offered on the introduction's drill, and not on its self-assessment example", async ({ page }) => {
+    await open(page, "/courses/block-chords/how-to-use-this-course/");
+    await expect(page.locator(".drills[data-demo]").getByRole("button", { name: "Full screen" })).toHaveCount(0);
+    await enter(page);
+    await expectWholeScreen(page);
+    await leave(page);
+  });
+});
+
+test.describe("Drills full screen on every exercise", () => {
+  test.beforeEach(({ page }) => openWholeLessons(page));
+
+  for (const exercise of course.exercises) {
+    const lesson = course.lessons.find((l: { slug: string }) => l.slug === exercise.lesson);
+    const score = exercise.id.replace("block-chords/", "");
+    test(`Exercise ${exercise.number}: ${lesson.title}`, async ({ page }) => {
+      // Not rendered yet: the Render Assets workflow does it once the exercise is pushed.
+      test.skip(
+        !process.env.CI && !existsSync(path.join(__dirname, "../src/assets/courses/block-chords/drills", score)),
+        "its drill scores are not rendered yet",
+      );
+      for (const size of [SIZES[0], SIZES[3]]) {
+        await page.setViewportSize(size);
+        await open(page, lesson.url);
+        const inPage = await scoreWidth(page);
+        await enter(page);
+        await expectWholeScreen(page);
+        expect(await sheetMargins(page)).toEqual([0, 0]);
+        expect(await scoreWidth(page)).toBeGreaterThan(inPage);
+        await leave(page);
+      }
+    });
+  }
+});

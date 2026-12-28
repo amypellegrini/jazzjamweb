@@ -12,6 +12,7 @@ import { positionAt } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
 import { loadKeyboardChart } from "../keyboard-chart.mjs";
+import { initFullScreen } from "./full-screen.mjs";
 import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
 // A run of at least this many completed repeats asks the student how it went (#118).
@@ -458,6 +459,9 @@ function initDrillsBox(box) {
     if (who === "signed-out") for (const alert of document.querySelectorAll(".signin-alert")) alert.hidden = false;
     return who === "signed-in";
   })();
+
+  const fullScreen = $(".drills-full-screen"); // a demo has none
+  if (fullScreen) initFullScreen(box, fullScreen);
 
   if (state.key === config.home) {
     loadPositions(state.key);

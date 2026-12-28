@@ -26,6 +26,11 @@
   <div class="drills-head">
     <span class="drills-label">Drills</span>
     <h2 class="drills-title" id="drills-title-{{ boxId }}">{{ drill.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</h2>
+    {%- if not demo %}
+    <button type="button" class="drills-full-screen" aria-label="Full screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="drills-expand" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /><path class="drills-close" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    {%- endif %}
   </div>
   <div class="drills-group-label" id="drills-keys-{{ boxId }}">Key</div>
   <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ boxId }}">

@@ -44,6 +44,51 @@
           sans-serif;
         color: var(--drills-ink);
       }
+      .drills .drills-full-screen {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        height: 44px;
+        margin-left: auto;
+        padding: 0;
+      }
+      .drills-full-screen svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .drills:not([data-full-screen]) .drills-close,
+      .drills[data-full-screen] .drills-expand {
+        display: none;
+      }
+      /* Full screen (/assets/js/drills/full-screen.mjs): the box over everything else, without its
+         frame, and the sheet music from one side of the screen to the other. */
+      .drills[data-full-screen] {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        box-sizing: border-box;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .drills[data-full-screen] .drills-panel {
+        margin-inline: -1.1rem; /* the box's own side padding */
+        padding-inline: 0;
+        border-radius: 0;
+      }
+      .drills[data-full-screen] .drills-panel-head {
+        padding-inline: 1.1rem;
+      }
+      .drills-full-screen-open {
+        overflow: hidden;
+      }
       .drills-group-label {
         margin-bottom: 0.3rem;
         font-size: 0.8rem;

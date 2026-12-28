@@ -1,0 +1,70 @@
+S1 {"drill":{"w":392,"h":66,"viewBox":"0 0 391 65","rects":31,"margin":"9.6px 125.406px 0px","html":2878},"exercise":{"w":392,"h":66,"viewBox":"0 0 391 65","rects":31,"margin":"9.6px 129.406px 0px","html":2878},"below":true,"charts":1,"lit":0,"centred":0}
+S2 {"example":9,"drill":9,"same":true,"exFill":["rgb(160, 198, 232)"],"drillFill":"rgb(160, 198, 232)","exAfter":0,"drillAfter":0,"src":"http://localhost:8145/assets/articles/block-chords/c6-positions.mp3"}
+S2 pause {"during":5,"afterPause":0}
+S3 ok {"score":"c6-positions","key":"C","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":48,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"F","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":60,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"Bb","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":48,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"Eb","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":60,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"Ab","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":48,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"Db","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":48,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"Gb","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":48,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"B","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":48,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"E","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":60,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"A","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":48,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"D","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":60,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S3 ok {"score":"c6-positions","key":"G","reps":1,"chords":9,"seen":9,"ok":true,"keysMatch":true,"octaveShift":48,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0}
+S6 count-in ["Count-in",0]
+S6 locked keys during play 12
+S6 after stop lit 0 charts 1
+S6 stop in count-in lit 0
+S7 {"score":"c6-positions","key":"Eb","reps":4,"chords":9,"seen":36,"ok":true,"keysMatch":true,"octaveShift":60,"countInFrames":1,"countInUnlit":true,"oneChart":true,"litAfter":0} assess piano
+S8 rapid: charts 1 chord A6
+S8 link G♭6 charts 1
+errors ["Failed to load resource: net::ERR_NAME_NOT_RESOLVED https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js","Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8145/auth/session","Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8145/api/lesson-reads","Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8145/api/practice-sessions","Failed to load resource: net::ERR_NAME_NOT_RESOLVED https://plausible.io/js/pa-6gVA4g1_BezmrRwhMYs_B.js","Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8145/auth/session","Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8145/api/lesson-reads","Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8145/api/practice-sessions"]
+2 exercise-scale-chord-tones  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,17,null],["Eb",true,17,414]],"bad":0,"n":36,"min375":15.66,"min320":12.6,"errs":[]}
+3 exercise-diminished  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,17,null],["Ab",true,17,414]],"bad":0,"n":36,"min375":15.66,"min320":12.6,"errs":[]}
+1 c6-positions  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,9,null],["Bb",true,9,414]],"bad":0,"n":36,"min375":15.66,"min320":12.6,"errs":[]}
+4 exercise-diatonic  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,17,null],["Db",true,17,414]],"bad":0,"n":36,"min375":15.66,"min320":12.6,"errs":[]}
+5 exercise-chromatic  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,17,null],["Gb",true,17,414]],"bad":0,"n":36,"min375":15.66,"min320":12.6,"errs":[]}
+6 exercise-two-five-one  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,17,null],["Bb",true,17,414]],"bad":0,"n":36,"min375":15.66,"min320":12.6,"errs":[]}
+8 exercise-m7-group-chord-tones  {"boxes":1,"sameAsExercise":true,"plays":[["D",true,14,null],["Eb",true,14,391]],"bad":0,"n":36,"min375":16.58,"min320":13.34,"errs":[]}
+9 exercise-m7-diminished  {"boxes":1,"sameAsExercise":true,"plays":[["D",true,14,null],["Ab",true,14,391]],"bad":0,"n":36,"min375":16.58,"min320":13.34,"errs":[]}
+7 m7-positions  {"boxes":1,"sameAsExercise":true,"plays":[["D",true,9,null],["Eb",true,9,414]],"bad":0,"n":36,"min375":15.66,"min320":12.6,"errs":[]}
+10 exercise-m7-diatonic  {"boxes":1,"sameAsExercise":true,"plays":[["D",true,14,null],["Bb",true,14,391]],"bad":0,"n":36,"min375":16.58,"min320":13.34,"errs":[]}
+11 exercise-m7-chromatic  {"boxes":1,"sameAsExercise":true,"plays":[["D",true,14,null],["Eb",true,14,391]],"bad":0,"n":36,"min375":16.58,"min320":13.34,"errs":[]}
+12 dom7-positions  {"boxes":1,"sameAsExercise":true,"plays":[["G",true,9,null],["Eb",true,9,414]],"bad":0,"n":36,"min375":15.66,"min320":12.6,"errs":[]}
+13 exercise-dom7-group-chord-tones  {"boxes":1,"sameAsExercise":true,"plays":[["G",true,14,null],["Bb",true,14,391]],"bad":0,"n":36,"min375":16.58,"min320":13.34,"errs":[]}
+14 exercise-dom7-diminished  {"boxes":1,"sameAsExercise":true,"plays":[["G",true,14,null],["Eb",true,14,391]],"bad":0,"n":36,"min375":16.58,"min320":13.34,"errs":[]}
+15 exercise-dom7-diatonic  {"boxes":1,"sameAsExercise":true,"plays":[["G",true,14,null],["Ab",true,14,391]],"bad":0,"n":36,"min375":16.58,"min320":13.34,"errs":[]}
+16 exercise-dom7-chromatic  {"boxes":1,"sameAsExercise":true,"plays":[["G",true,14,null],["Bb",true,14,391]],"bad":0,"n":36,"min375":16.58,"min320":13.34,"errs":[]}
+17 exercise-progression-chord-tones  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,13,null],["Eb",true,13,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+18 exercise-progression-scales  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Ab",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+19 exercise-progression-diminished  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Db",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+20 exercise-progression-diatonic  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Gb",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+21 exercise-progression-chromatic  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Eb",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+22 exercise-progression-descending-chord-tones  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,13,null],["Ab",true,13,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+23 exercise-progression-descending-scales  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Db",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+24 exercise-progression-descending-diminished  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Gb",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+25 exercise-progression-descending-diatonic  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Eb",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+26 exercise-progression-descending-chromatic  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Ab",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+27 exercise-progression-two-five-one  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Db",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+28 exercise-progression-descending-two-five-one  {"boxes":1,"sameAsExercise":true,"plays":[["C",true,23,null],["Gb",true,23,483]],"bad":0,"n":36,"min375":13.42,"min320":10.8,"errs":[]}
+S9 throttled timeline
+   38ms {"label":"F6","n":1,"lit":0,"img":false,"chart":"C (previous)"}
+   2283ms {"label":"F6","n":1,"lit":0,"img":false,"chart":"F (new)"}
+   2926ms {"label":"F6","n":1,"lit":0,"img":true,"chart":"F (new)"}
+S9b before chart: blocks 6 with lit keys 0 cursor shown true
+S9b last repeat keys right true lit at end 0
+S10 failed: charts 0, label A♭6 asked 1
+S10 plays without chart; error shown: false asked 2 cursor true
+S10 after recovery true 0 asked 3
+touch 375 ex1-home {"scroll":375,"inner":375,"zoom":1,"white":16.577205657958984,"h":47.4375}
+touch 375 ex17-widest {"scroll":375,"inner":375,"zoom":1,"white":13.41964340209961,"h":38.421875}
+S14 375 true true
+touch 320 ex1-home {"scroll":320,"inner":320,"zoom":1,"white":13.341911315917969,"h":38.1875}
+touch 320 ex17-widest {"scroll":320,"inner":320,"zoom":1,"white":10.800594329833984,"h":30.921875}
+S14 320 true true
+S14 desktop true true
+S13 signed out: boxes 0 charts in box 0 errors [] login links 4
+S13 signed in true
+introduction http://localhost:8145/courses/block-chords/introduction/ boxes 0 demo 0 charts 0

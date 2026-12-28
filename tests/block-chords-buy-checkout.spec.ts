@@ -338,6 +338,39 @@ test.describe("A signed-out visitor is asked to sign in first", () => {
     for (const plan of plans) await expect(cta(page, plan.id)).toBeDisabled();
   });
 
+  // The plan is already out of the address by then, so dropping it here would lose it for good.
+  test("one failed look at the account on the way back still opens the checkout for the plan", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await standInForRevenueCat(page);
+    let refused = 0;
+    await page.route("**/billing/config", (route) =>
+      refused++ ? route.fallback() : route.fulfill({ status: 503, json: { error: "unavailable" } }),
+    );
+    await page.goto(`${BUY}?plan=monthly#plans`);
+
+    await expect.poll(() => checkouts(page)).toEqual([
+      expect.objectContaining({ offering: SELLS.monthly.offering, package: SELLS.monthly.package }),
+    ]);
+  });
+
+  test("when the account cannot be looked at on the way back, the page says so and offers the plans", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await standInForRevenueCat(page, { customerInfoFails: true });
+    await page.goto(`${BUY}?plan=lifetime#plans`);
+
+    const status = page.locator("[data-buy-status]");
+    await expect(status).toContainText("you have not been charged");
+    await expect(status).toContainText("support@jazzjam.app");
+    for (const plan of plans) await expect(cta(page, plan.id)).toBeEnabled();
+    expect(await checkouts(page)).toEqual([]);
+  });
+
   test("a link back to a plan opens nothing for someone who is still signed out", async ({ page }) => {
     await standInForRevenueCat(page);
     await page.goto(`${BUY}?plan=lifetime#plans`);

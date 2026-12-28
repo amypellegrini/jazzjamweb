@@ -122,14 +122,17 @@ async function open() {
   // no plan to resume they stay live, and what a press started meanwhile is left alone.
   const resuming = checkoutFor(resume) !== null;
   if (resuming) setBusy(true);
-  let held;
+  let held = [];
   try {
     held = await entitlements();
-  } catch {
-    // Signed out, or what the account holds cannot be asked right now: the plans stay as
-    // they are, and pressing one finds out again.
-    if (resuming) setBusy(false);
-    return;
+  } catch (error) {
+    // Signed out, there is no account to open a checkout for: the plans stay as they are.
+    // Any other failure leaves the resumed plan to buy(), which asks again and tells the
+    // student if there is still no answer.
+    if (error instanceof PurchaseUnavailableError && error.code === "signed_out") {
+      if (resuming) setBusy(false);
+      return;
+    }
   }
   if (hasCourse(held)) return showOwned("owned");
   if (resuming) {

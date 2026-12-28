@@ -1,0 +1,566 @@
+[
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "text",
+  "from": 0,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1503,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 1503,
+    "t": "contextmenu",
+    "tempo": 60,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "60"
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "image",
+  "from": 0,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1508,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 1508,
+    "t": "contextmenu",
+    "tempo": 60,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "60"
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ mid-range",
+  "from": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1504,
+    "t": "pointerup",
+    "tempo": 100
+   },
+   {
+    "ms": 1504,
+    "t": "contextmenu",
+    "tempo": 100,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "100"
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "- mid-range",
+  "from": 160,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 160
+   },
+   {
+    "ms": 1503,
+    "t": "pointerup",
+    "tempo": 120
+   },
+   {
+    "ms": 1504,
+    "t": "contextmenu",
+    "tempo": 120,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "120"
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ short tap",
+  "from": 60,
+  "heldMs": 80,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 93,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 93,
+    "t": "click",
+    "tempo": 60
+   }
+  ],
+  "sel": 0,
+  "end": "65"
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "+ from 235",
+  "from": 235,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 235
+   },
+   {
+    "ms": 2501,
+    "t": "pointerup",
+    "tempo": 240
+   },
+   {
+    "ms": 2502,
+    "t": "contextmenu",
+    "tempo": 240,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "win32",
+  "run": 0,
+  "n": "- from 45",
+  "from": 45,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 45
+   },
+   {
+    "ms": 2506,
+    "t": "pointerup",
+    "tempo": 40
+   },
+   {
+    "ms": 2506,
+    "t": "contextmenu",
+    "tempo": 40,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "text",
+  "from": 0,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1510,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 1510,
+    "t": "contextmenu",
+    "tempo": 60,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "60"
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "image",
+  "from": 0,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1509,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 1511,
+    "t": "contextmenu",
+    "tempo": 60,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "60"
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ mid-range",
+  "from": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1509,
+    "t": "pointerup",
+    "tempo": 100
+   },
+   {
+    "ms": 1510,
+    "t": "contextmenu",
+    "tempo": 100,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "100"
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "- mid-range",
+  "from": 160,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 160
+   },
+   {
+    "ms": 1502,
+    "t": "pointerup",
+    "tempo": 120
+   },
+   {
+    "ms": 1502,
+    "t": "contextmenu",
+    "tempo": 120,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "120"
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ short tap",
+  "from": 60,
+  "heldMs": 80,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 91,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 91,
+    "t": "click",
+    "tempo": 60
+   }
+  ],
+  "sel": 0,
+  "end": "65"
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "+ from 235",
+  "from": 235,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 235
+   },
+   {
+    "ms": 2514,
+    "t": "pointerup",
+    "tempo": 240
+   },
+   {
+    "ms": 2514,
+    "t": "contextmenu",
+    "tempo": 240,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "win32",
+  "run": 1,
+  "n": "- from 45",
+  "from": 45,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 45
+   },
+   {
+    "ms": 2503,
+    "t": "pointerup",
+    "tempo": 40
+   },
+   {
+    "ms": 2503,
+    "t": "contextmenu",
+    "tempo": 40,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "text",
+  "from": 0,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1500,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 1501,
+    "t": "contextmenu",
+    "tempo": 60,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "60"
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "image",
+  "from": 0,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1506,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 1506,
+    "t": "contextmenu",
+    "tempo": 60,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "60"
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ mid-range",
+  "from": 60,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 1511,
+    "t": "pointerup",
+    "tempo": 105
+   },
+   {
+    "ms": 1511,
+    "t": "contextmenu",
+    "tempo": 105,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "105"
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "- mid-range",
+  "from": 160,
+  "heldMs": 1500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 160
+   },
+   {
+    "ms": 1507,
+    "t": "pointerup",
+    "tempo": 120
+   },
+   {
+    "ms": 1507,
+    "t": "contextmenu",
+    "tempo": 120,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "120"
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ short tap",
+  "from": 60,
+  "heldMs": 80,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 60
+   },
+   {
+    "ms": 86,
+    "t": "pointerup",
+    "tempo": 60
+   },
+   {
+    "ms": 87,
+    "t": "click",
+    "tempo": 60
+   }
+  ],
+  "sel": 0,
+  "end": "65"
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "+ from 235",
+  "from": 235,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 235
+   },
+   {
+    "ms": 2501,
+    "t": "pointerup",
+    "tempo": 240
+   },
+   {
+    "ms": 2501,
+    "t": "contextmenu",
+    "tempo": 240,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "win32",
+  "run": 2,
+  "n": "- from 45",
+  "from": 45,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 45
+   },
+   {
+    "ms": 2508,
+    "t": "pointerup",
+    "tempo": 40
+   },
+   {
+    "ms": 2508,
+    "t": "contextmenu",
+    "tempo": 40,
+    "prevented": false
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ }
+]

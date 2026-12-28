@@ -1,0 +1,326 @@
+[
+ {
+  "platform": "linux",
+  "run": 0,
+  "n": "+ from 230",
+  "from": 230,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 230
+   },
+   {
+    "ms": 682,
+    "t": "contextmenu",
+    "tempo": 240,
+    "prevented": false
+   },
+   {
+    "ms": 2502,
+    "t": "pointerup",
+    "tempo": 240
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "linux",
+  "run": 0,
+  "n": "+ from 225",
+  "from": 225,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 225
+   },
+   {
+    "ms": 682,
+    "t": "contextmenu",
+    "tempo": 235,
+    "prevented": true
+   },
+   {
+    "ms": 2501,
+    "t": "pointerup",
+    "tempo": 240
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "linux",
+  "run": 0,
+  "n": "- from 50",
+  "from": 50,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 50
+   },
+   {
+    "ms": 681,
+    "t": "contextmenu",
+    "tempo": 40,
+    "prevented": false
+   },
+   {
+    "ms": 2505,
+    "t": "pointerup",
+    "tempo": 40
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ },
+ {
+  "platform": "linux",
+  "run": 0,
+  "n": "- from 55",
+  "from": 55,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 55
+   },
+   {
+    "ms": 681,
+    "t": "contextmenu",
+    "tempo": 45,
+    "prevented": true
+   },
+   {
+    "ms": 2501,
+    "t": "pointerup",
+    "tempo": 40
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ },
+ {
+  "platform": "linux",
+  "run": 1,
+  "n": "+ from 230",
+  "from": 230,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 230
+   },
+   {
+    "ms": 681,
+    "t": "contextmenu",
+    "tempo": 240,
+    "prevented": false
+   },
+   {
+    "ms": 2503,
+    "t": "pointerup",
+    "tempo": 240
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "linux",
+  "run": 1,
+  "n": "+ from 225",
+  "from": 225,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 225
+   },
+   {
+    "ms": 681,
+    "t": "contextmenu",
+    "tempo": 235,
+    "prevented": true
+   },
+   {
+    "ms": 2502,
+    "t": "pointerup",
+    "tempo": 240
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "linux",
+  "run": 1,
+  "n": "- from 50",
+  "from": 50,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 50
+   },
+   {
+    "ms": 681,
+    "t": "contextmenu",
+    "tempo": 40,
+    "prevented": false
+   },
+   {
+    "ms": 2503,
+    "t": "pointerup",
+    "tempo": 40
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ },
+ {
+  "platform": "linux",
+  "run": 1,
+  "n": "- from 55",
+  "from": 55,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 55
+   },
+   {
+    "ms": 684,
+    "t": "contextmenu",
+    "tempo": 45,
+    "prevented": true
+   },
+   {
+    "ms": 2503,
+    "t": "pointerup",
+    "tempo": 40
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ },
+ {
+  "platform": "linux",
+  "run": 2,
+  "n": "+ from 230",
+  "from": 230,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 230
+   },
+   {
+    "ms": 680,
+    "t": "contextmenu",
+    "tempo": 240,
+    "prevented": false
+   },
+   {
+    "ms": 2501,
+    "t": "pointerup",
+    "tempo": 240
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "linux",
+  "run": 2,
+  "n": "+ from 225",
+  "from": 225,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 225
+   },
+   {
+    "ms": 681,
+    "t": "contextmenu",
+    "tempo": 235,
+    "prevented": true
+   },
+   {
+    "ms": 2504,
+    "t": "pointerup",
+    "tempo": 240
+   }
+  ],
+  "sel": 0,
+  "end": "240"
+ },
+ {
+  "platform": "linux",
+  "run": 2,
+  "n": "- from 50",
+  "from": 50,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 50
+   },
+   {
+    "ms": 681,
+    "t": "contextmenu",
+    "tempo": 40,
+    "prevented": false
+   },
+   {
+    "ms": 2503,
+    "t": "pointerup",
+    "tempo": 40
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ },
+ {
+  "platform": "linux",
+  "run": 2,
+  "n": "- from 55",
+  "from": 55,
+  "heldMs": 2500,
+  "E": [
+   {
+    "ms": 0,
+    "t": "pointerdown",
+    "tempo": 55
+   },
+   {
+    "ms": 683,
+    "t": "contextmenu",
+    "tempo": 45,
+    "prevented": true
+   },
+   {
+    "ms": 2504,
+    "t": "pointerup",
+    "tempo": 40
+   }
+  ],
+  "sel": 0,
+  "end": "40"
+ }
+]

@@ -19,14 +19,13 @@ export const repeatDelay = (steps) =>
  * { end }, which ends a hold from outside.
  */
 export function holdToRepeat(button, { start, step, end }) {
-  let pointer = null; // the pointer holding the button down
+  let pointer = null; // the pointer pressing the button, until it lifts: a hold can end before that
   let steps = 0; // the steps of the latest press: any at all, and it was a hold
   let timer = 0;
   let holding = false;
 
   const finish = () => {
     clearTimeout(timer);
-    pointer = null;
     if (!holding) return;
     holding = false;
     end();
@@ -59,15 +58,28 @@ export function holdToRepeat(button, { start, step, end }) {
     steps = 0;
   });
 
-  // A long press on a phone would open a menu over the hold. A right click still opens one.
-  button.addEventListener("contextmenu", (event) => pointer !== null && event.preventDefault());
+  // A long press on a phone would open a menu over the button. It is kept away for as long as the
+  // finger is down, the hold over or not, and just after, when Windows asks for it. A right click
+  // still opens one. Heard on the window, as the button hears nothing once it is disabled.
+  window.addEventListener(
+    "contextmenu",
+    (event) => {
+      if (!button.contains(event.target)) return;
+      if (pointer !== null || event.pointerType === "touch") event.preventDefault();
+    },
+    true,
+  );
 
   // Released, wherever the pointer is by then; or taken away with no release to hear. A page being
   // left is for the caller to end(): another pagehide listener, run before the caller's own, would
   // let a request the navigation cancelled fail before the caller has given it up.
+  const release = () => {
+    pointer = null;
+    finish();
+  };
   for (const type of ["pointerup", "pointercancel"])
-    window.addEventListener(type, (event) => event.pointerId === pointer && finish(), true);
-  window.addEventListener("blur", finish);
+    window.addEventListener(type, (event) => event.pointerId === pointer && release(), true);
+  window.addEventListener("blur", release);
 
   return { end: finish };
 }

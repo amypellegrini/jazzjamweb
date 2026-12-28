@@ -191,4 +191,68 @@ test.describe("Holding the Drills tempo stepper with a finger", () => {
       expect(prevented).toEqual({ pressed: true, after: false });
     }
   });
+
+  // Held to the end of the range, the button is disabled and the hold is over, but the finger is
+  // still there: its long press comes later, or on some platforms only as it lifts.
+  for (const [name, away, from, end] of [
+    ["Faster", "Slower", "235", "240"],
+    ["Slower", "Faster", "45", "40"],
+  ]) {
+    test(`keeps the menu away while a finger rests on ${name} at ${end}`, async ({ page }) => {
+      await open(page);
+      await press(page, name);
+      await page.clock.runFor(10_000);
+      await page.mouse.up();
+      await button(page, away).click();
+      await expect(value(page)).toHaveText(from);
+      const pointer = (type: string) =>
+        button(page, name).dispatchEvent(type, { isPrimary: true, pointerId: 7, pointerType: "touch" });
+      const menuBlocked = (init: object = {}) =>
+        button(page, name).evaluate(
+          (el, init) => !el.dispatchEvent(new PointerEvent("contextmenu", { bubbles: true, cancelable: true, ...init })),
+          init,
+        );
+      await pointer("pointerdown");
+      await page.clock.runFor(1000);
+      await expect(value(page)).toHaveText(end);
+      await expect(button(page, name)).toBeDisabled();
+      expect(await menuBlocked()).toBe(true);
+      await pointer("pointerup");
+      // The finger's own menu can come just after it lifts; a right click still opens one.
+      expect(await menuBlocked({ pointerType: "touch" })).toBe(true);
+      expect(await menuBlocked({ pointerType: "mouse" })).toBe(false);
+    });
+
+    test(`opens no menu for a real long press on ${name} from ${from}`, async ({ page }) => {
+      await page.goto(LESSON);
+      await expect(box(page)).toHaveAttribute("data-state", "idle");
+      while ((await value(page).textContent()) !== from) await button(page, name).click();
+      await button(page, name).scrollIntoViewIfNeeded();
+      await page.evaluate(() => {
+        const seen = ((window as any).seen = { opened: 0, blocked: 0 });
+        window.addEventListener("contextmenu", (event) => seen[event.defaultPrevented ? "blocked" : "opened"]++);
+      });
+      const at = (await button(page, name).boundingBox())!;
+      const cdp = await page.context().newCDPSession(page);
+      // DevTools' own phone emulation: unlike bare touch events, its long press asks for a menu.
+      await cdp.send("Emulation.setEmitTouchEventsForMouse", { enabled: true, configuration: "mobile" });
+      // Not awaited: DevTools answers for the press only once it is over.
+      const finger = (type: "mousePressed" | "mouseReleased", buttons: number) =>
+        void cdp.send("Input.dispatchMouseEvent", {
+          type,
+          x: Math.round(at.x + at.width / 2),
+          y: Math.round(at.y + at.height / 2),
+          button: "left",
+          buttons,
+          clickCount: 1,
+        }).catch(() => {});
+      finger("mousePressed", 1);
+      await expect(value(page)).toHaveText(end);
+      await page.waitForTimeout(1500);
+      finger("mouseReleased", 0);
+      // The long press did ask for a menu, or this would prove nothing.
+      await expect.poll(() => page.evaluate(() => (window as any).seen)).toEqual({ opened: 0, blocked: 1 });
+      expect(await page.evaluate(() => String(getSelection()))).toBe("");
+    });
+  }
 });

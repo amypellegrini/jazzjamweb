@@ -269,7 +269,7 @@ export function createFakeSupabase({
         entitlements
           .filter((row) => row.user_id === users.get(email).id)
           .filter((row) => ["environment", "entitlement_id"].every((c) => [undefined, row[c]].includes(wanted(c))))
-          .map(({ expires_at }) => ({ expires_at })),
+          .map(({ user_id, expires_at }) => ({ user_id, expires_at })),
       );
     },
 

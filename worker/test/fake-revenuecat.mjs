@@ -39,12 +39,14 @@ export function createFakeRevenueCat() {
         subscriber.non_subscriptions[product] = [{ id: "txn", is_sandbox: sandbox, purchase_date, store: "paddle" }];
       } else {
         subscriber.subscriptions[product] = {
+          billing_issues_detected_at: null,
           expires_date,
           grace_period_expires_date: null,
           is_sandbox: sandbox,
           purchase_date,
           refunded_at: null,
           store: "paddle",
+          unsubscribe_detected_at: null,
         };
       }
     },

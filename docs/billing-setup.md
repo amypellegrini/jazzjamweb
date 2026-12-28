@@ -83,10 +83,18 @@ To watch events arrive: `npx wrangler@4.158.0 tail jazzjamweb`, then make the pu
 - **When.** On every webhook event about a jazzjam.app account, and on every sign-in
   (password, Google or an email link), so a webhook that never arrived is made up for the
   next time the student signs in. A sign-in waits at most 3 seconds for this and never fails
-  because of it. A student who stays signed in is not re-read until they sign in again.
+  because of it. A student who stays signed in is otherwise re-read only at the end of a
+  period paid for, as the next point says.
+- **Renewals.** The stored end date is the end of the period paid for, and the renewal is
+  charged at that moment, so the date passes a little before the `RENEWAL` event is in. A
+  check that finds it passed asks RevenueCat again (3 seconds at most) and stores the
+  answer. If RevenueCat has not heard of the renewal either, the subscription is held for
+  up to an hour past the end date, unless RevenueCat already shows it cancelled, refunded
+  or with a billing issue. If RevenueCat cannot be asked, the check answers `unavailable`.
 - **What counts as held.** A lifetime purchase, or a subscription up to the end of the
   period paid for (or of RevenueCat's grace period while a failed payment is retried). Not
-  after a refund, nor past `expires_at`, even if no event said so.
+  after a refund, nor once RevenueCat says a period that ended was not renewed, even if no
+  event said so.
 - **Sandbox is kept apart.** Sandbox and production share this database, so each row says
   its `environment`, taken from the purchase itself. The live site reads only `production`
   rows; a Worker with `BILLING_ENVIRONMENT=sandbox` reads only `sandbox` ones. RevenueCat

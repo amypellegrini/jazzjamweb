@@ -12,6 +12,7 @@ const SECRET = "Bearer webhook-secret";
 const EMAIL = "ann@example.com";
 const PASSWORD = "correct horse";
 const DAY = 24 * 60 * 60 * 1000;
+const HOUR = DAY / 24;
 
 function billing({ sandbox = false } = {}) {
   const site = setup();
@@ -391,6 +392,95 @@ quietly("the check refuses an entitlement past its end date even if no event sai
     expires_at: new Date(Date.now() - 1000).toISOString(),
   });
   assert.equal(await holds("all_access"), false);
+});
+
+// A signed-in subscriber whose stored period ended a moment ago, with no event about it yet and
+// RevenueCat not yet asked again.
+async function periodJustEnded({ ago = 20_000 } = {}) {
+  const site = billing();
+  const { ann, revenuecat, supabase, event, signIn } = site;
+  await signIn();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+  await event("INITIAL_PURCHASE");
+  revenuecat.buy(ann, SUBSCRIPTION, { days: -ago / DAY });
+  supabase.entitlements[0].expires_at = new Date(Date.now() - ago).toISOString();
+  revenuecat.calls.length = 0;
+  return { ...site, subscription: revenuecat.customer(ann).subscriptions[SUBSCRIPTION.product] };
+}
+
+quietly("a check inside the period paid for does not ask RevenueCat", async () => {
+  const { ann, revenuecat, event, signIn, holds } = billing();
+  await signIn();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+  await event("INITIAL_PURCHASE");
+  revenuecat.calls.length = 0;
+
+  assert.equal(await holds("all_access"), true);
+  assert.equal(await holds("block_chords"), false);
+  assert.equal(revenuecat.calls.length, 0);
+});
+
+quietly("a subscriber who renewed is held before the renewal event arrives", async () => {
+  const { ann, revenuecat, supabase, holds } = await periodJustEnded();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+
+  assert.equal(await holds("all_access"), true);
+
+  assert.ok(Date.parse(supabase.entitlements[0].expires_at) > Date.now() + 29 * DAY);
+  assert.equal(await holds("all_access"), true);
+  assert.equal(revenuecat.calls.length, 1, "asked once, then read from the account again");
+});
+
+quietly("a subscriber is held while RevenueCat has yet to hear of the renewal, for an hour at most", async () => {
+  const renewing = await periodJustEnded();
+  assert.equal(await renewing.holds("all_access"), true);
+  assert.equal(await renewing.holds("all_access"), true);
+  assert.equal(renewing.revenuecat.calls.length, 1);
+  const until = Date.parse(renewing.supabase.entitlements[0].expires_at);
+  assert.ok(until > Date.now() && until <= Date.now() + HOUR);
+
+  const neverRenewed = await periodJustEnded({ ago: HOUR + 1000 });
+  assert.equal(await neverRenewed.holds("all_access"), false);
+  assert.deepEqual(neverRenewed.stored(), []);
+});
+
+for (const [why, field] of [
+  ["was cancelled", "unsubscribe_detected_at"],
+  ["could not be charged for", "billing_issues_detected_at"],
+  ["was refunded", "refunded_at"],
+]) {
+  quietly(`a subscription that ${why} is not held once its period ends`, async () => {
+    const { revenuecat, subscription, holds, stored } = await periodJustEnded();
+    subscription[field] = new Date().toISOString();
+
+    assert.equal(await holds("all_access"), false);
+
+    assert.deepEqual(stored(), []);
+    assert.equal(await holds("all_access"), false);
+    assert.equal(revenuecat.calls.length, 1, "an ended subscription is asked about once");
+  });
+}
+
+quietly("when RevenueCat cannot be asked about a period that ended, the check could not find out", async () => {
+  const { revenuecat, check, stored } = await periodJustEnded();
+  revenuecat.respond = () => new Response("oops", { status: 500 });
+  assert.deepEqual(await check("all_access"), { held: false, unavailable: true });
+  assert.deepEqual(stored(), ["all_access"]);
+});
+
+quietly("a renewal stored while the check was asking RevenueCat is what it answers", async () => {
+  const { ann, revenuecat, subscription, event, holds } = await periodJustEnded();
+  subscription.unsubscribe_detected_at = new Date().toISOString();
+  revenuecat.respond = async (request) => {
+    revenuecat.respond = null;
+    revenuecat.now = Date.now() - 1000;
+    const older = await revenuecat.fetch(request);
+    revenuecat.now = null;
+    revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+    await event("RENEWAL");
+    return older;
+  };
+  assert.equal(await holds("all_access"), true);
 });
 
 quietly("the check says when it could not find out, rather than that nothing is held", async () => {

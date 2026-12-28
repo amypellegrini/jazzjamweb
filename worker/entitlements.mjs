@@ -4,24 +4,32 @@
 // asking RevenueCat.
 //
 // The copy is only ever made one way: ask RevenueCat what the customer holds now, and store
-// exactly that. It happens on every webhook event about them and on every sign-in. An event says
-// whom to ask about, never what they own, so one delivered twice, late or out of order can only
-// lead to the same, current answer.
+// exactly that. It happens on every webhook event about them, on every sign-in, and when a check
+// finds that the period paid for has ended. An event says whom to ask about, never what they own,
+// so one delivered twice, late or out of order can only lead to the same, current answer.
 import { billingEnvironment, revenueCatKey } from "./billing.mjs";
 import { logBillingEvent } from "./revenuecat-webhook.mjs";
 import { createSupabaseAdmin, createSupabaseData } from "./supabase.mjs";
 
 const REVENUECAT = "https://api.revenuecat.com/v1/subscribers/";
 
-// RevenueCat hangs up on a webhook after 60 seconds, and a student should not wait on a sign-in.
+// RevenueCat hangs up on a webhook after 60 seconds, and a student should not wait.
 const WEBHOOK_TIMEOUT = 20_000;
-const SIGN_IN_TIMEOUT = 3_000;
+const STUDENT_TIMEOUT = 3_000;
+
+// A renewal is charged when the period ends, so for a moment RevenueCat still shows a paying
+// subscriber the old end date. Access runs on this long past it, unless RevenueCat already says no
+// renewal is coming.
+const RENEWAL_WAIT = 60 * 60 * 1000;
 
 // A student's app user id is their Supabase user id. Everyone else in the RevenueCat project,
 // the mobile app's customers above all, has another kind of id and no account here.
 const SUPABASE_USER_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const time = (value) => (value ? Date.parse(value) : null);
+
+const awaitsRenewal = (subscription) =>
+  Boolean(subscription) && !subscription.unsubscribe_detected_at && !subscription.billing_issues_detected_at;
 
 // What a RevenueCat customer holds in one environment, as rows of public.entitlements.
 // The entitlement itself does not say whether it was bought in the sandbox; its purchase does.
@@ -31,7 +39,8 @@ function heldEntitlements(subscriber, environment, now) {
     const product = entitlement.product_identifier;
     const expires = time(entitlement.expires_date);
     // While a failed renewal payment is retried, access runs to the end of the grace period.
-    const ends = expires === null ? null : Math.max(expires, time(entitlement.grace_period_expires_date) ?? expires);
+    let ends = expires === null ? null : Math.max(expires, time(entitlement.grace_period_expires_date) ?? expires);
+    if (ends !== null && ends <= now && awaitsRenewal(subscriber.subscriptions?.[product])) ends += RENEWAL_WAIT;
     if (ends !== null && !(ends > now)) continue;
 
     const purchase = subscriber.subscriptions?.[product] ?? subscriber.non_subscriptions?.[product]?.at(-1);
@@ -102,7 +111,7 @@ export async function syncBillingEvent(event, env, { fetch }) {
 export async function syncOnSignIn(user, env, { fetch }) {
   if (!user?.id || revenueCatKey(env).error === "unavailable") return;
   try {
-    await syncEntitlements(user.id, env, { fetch, environment: billingEnvironment(env), timeout: SIGN_IN_TIMEOUT });
+    await syncEntitlements(user.id, env, { fetch, environment: billingEnvironment(env), timeout: STUDENT_TIMEOUT });
   } catch (error) {
     console.error(JSON.stringify({ message: "entitlements_sign_in_sync_failed", error: String(error) }));
   }
@@ -113,13 +122,34 @@ export async function syncOnSignIn(user, env, { fetch }) {
 // signed in. The answer is about that entitlement alone: a page the course and the subscription
 // both open must ask about each.
 //
-// unavailable is true when Supabase could not be asked, so nobody knows; held is then false.
+// Almost always this only reads the account's row. When the row's end date has passed, the
+// subscription has either ended or renewed without the event being here yet, so RevenueCat is asked
+// again first. That moves the row or removes it, so the next check is a plain read once more.
+//
+// unavailable is true when Supabase, or RevenueCat where it had to be, could not be asked, so
+// nobody knows; held is then false.
 export async function holdsEntitlement({ env, fetch, access }, entitlementId) {
   if (!access) return { held: false, unavailable: false };
   if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return { held: false, unavailable: true };
+  const environment = billingEnvironment(env);
   const data = createSupabaseData({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch });
-  const result = await data.findEntitlement(access, { entitlementId, environment: billingEnvironment(env) });
-  if (!result.ok || !Array.isArray(result.data)) return { held: false, unavailable: true };
-  const held = result.data.some((row) => row.expires_at === null || Date.parse(row.expires_at) > Date.now());
-  return { held, unavailable: false };
+  const read = async () => {
+    const { ok, data: rows } = await data.findEntitlement(access, { entitlementId, environment });
+    if (!ok || !Array.isArray(rows)) return { held: false, unavailable: true };
+    const held = rows.some((row) => row.expires_at === null || Date.parse(row.expires_at) > Date.now());
+    return { held, unavailable: false, endedFor: held ? undefined : rows[0]?.user_id };
+  };
+
+  const { endedFor, ...stored } = await read();
+  if (!endedFor) return stored;
+  try {
+    const { outcome, held } = await syncEntitlements(endedFor, env, { fetch, environment, timeout: STUDENT_TIMEOUT });
+    if (outcome === "synced") return { held: held.includes(entitlementId), unavailable: false };
+  } catch (error) {
+    console.error(JSON.stringify({ message: "entitlements_check_sync_failed", error: String(error) }));
+    return { held: false, unavailable: true };
+  }
+  // A newer answer than this one was stored in the meantime.
+  const { held, unavailable } = await read();
+  return { held, unavailable };
 }

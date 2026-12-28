@@ -133,7 +133,7 @@ export function createSupabaseData({ url, anonKey, fetch = globalThis.fetch }) {
       call("/entitlements", {
         method: "GET",
         token: accessToken,
-        query: { select: "expires_at", entitlement_id: `eq.${entitlementId}`, environment: `eq.${environment}` },
+        query: { select: "user_id,expires_at", entitlement_id: `eq.${entitlementId}`, environment: `eq.${environment}` },
       }),
   };
 }

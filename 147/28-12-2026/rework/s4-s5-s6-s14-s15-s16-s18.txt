@@ -1,0 +1,67 @@
+== S5/S6 every exercise's lesson page (site served with the lesson gate off, so each lesson shows in full)
+ 1 building-block-chords "C6" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,23,1,10,11,1 | full +9ms  | S6 key Gb "G♭6": 1 2 1 2 3 4, stop-click ms 12,13,12,2,11,11, full +12ms, edge true ok
+ 2 sixth-diminished-scale "C6" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 1,23,1,21,0,1 | full +9ms 
+ 3 diminished-passing-tones "C6" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,23,1,10,0,1 | full +1ms 
+ 4 diatonic-passing-tones "C6" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 1,23,1,21,0,1 | full +1ms 
+ 5 chromatic-passing-tones "C6" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,13,9,10,11,9 | full +9ms 
+ 6 two-five-one-passing-tones "C6" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,11,9 | full +9ms 
+ 7 minor-seventh-block-chords "Dm7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 1,23,1,10,11,1 | full +1ms  | S6 key Gb "F♯m7": 1 2 1 2 3 4, stop-click ms 20,2,20,21,19,1, full +20ms, edge true ok
+ 8 minor-seventh-group-of-7 "Dm7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 1,2,1,2,0,1 | full +1ms 
+ 9 minor-seventh-diminished-passing-tones "Dm7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,23,9,10,0,11 | full +1ms 
+10 minor-seventh-diatonic-passing-tones "Dm7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 1,23,1,10,0,1 | full +1ms 
+11 minor-seventh-chromatic-passing-tones "Dm7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,13,9,10,0,11 | full +1ms 
+12 dominant-seventh-block-chords "G7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,0,1 | full +9ms  | S6 key Gb "F♯7": 1 2 1 2 3 4, stop-click ms 1,2,1,2,0,1, full +1ms, edge true ok
+13 dominant-seventh-group-of-7 "G7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 1,23,1,21,11,1 | full +9ms 
+14 dominant-seventh-diminished-passing-tones "G7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 12,13,12,10,11,11 | full +12ms 
+15 dominant-seventh-diatonic-passing-tones "G7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,13,9,10,11,1 | full +9ms 
+16 dominant-seventh-chromatic-passing-tones "G7" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,23,1,21,0,1 | full +9ms 
+17 two-five-one-block-chords "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,0,1 | full +9ms  | S6 key Gb "2 5 1 in G♭": 1 2 1 2 3 4, stop-click ms 9,13,9,10,11,11, full +9ms, edge true ok
+18 two-five-one-scales "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,0,1 | full +9ms 
+19 two-five-one-diminished-passing-tones "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,0,1 | full +9ms 
+20 two-five-one-diatonic-passing-tones "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,11,1 | full +9ms 
+21 two-five-one-chromatic-passing-tones "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,0,1 | full +9ms 
+22 two-five-one-block-chords-descending "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,13,9,10,11,9 | full +9ms  | S6 key Gb "2 5 1 in G♭": 1 2 1 2 3 4, stop-click ms 9,10,9,10,8,9, full +9ms, edge true ok
+23 two-five-one-scales-descending "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,11,9 | full +9ms 
+24 two-five-one-diminished-passing-tones-descending "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,13,9,10,11,9 | full +9ms 
+25 two-five-one-diatonic-passing-tones-descending "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,13,9,10,0,9 | full +9ms 
+26 two-five-one-chromatic-passing-tones-descending "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,13,9,10,0,9 | full +9ms 
+27 two-five-one-passing-tones-on-the-one-chord "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,13,9,10,11,9 | full +9ms 
+28 two-five-one-passing-tones-on-the-one-chord-descending "2 5 1 in C" ok boxes 1 top-edge true number-in-chord-row true stops 6 | 1 2 1 2 3 4 | stop-click ms 9,2,9,10,0,9 | full +9ms 
+S5 ok 28 of 28 | lessons with an exercise: 28 of 28 | page errors []
+
+== S14 stop in mid count-in, second and third runs, end of run, question
+idle {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"","status":"","cursorHidden":true,"lit":0,"error":null} FAIL()
+mid count-in {"state":"playing","block":"-1","n":"1","passed":3,"stops":6,"bar":"55.7667%","status":"Count-in","cursorHidden":true,"lit":0,"error":null} ok
+stopped in mid count-in {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+1.5 s later {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+second run ok {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[20,20,20,0,20,0],"fullAfterBeatOneMs":20,"pianoOnset":4,"lastBeforeFull":99.967,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":21} ok
+exercise playing {"state":"playing","block":"1","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} ok
+ended (1x) {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+third run {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[12,12,12,11,12,11],"fullAfterBeatOneMs":12,"pianoOnset":4,"lastBeforeFull":99.767,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":22} ok
+ended 4x, at the question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+run after answering {"first":2,"clicks":6,"clickTimes":[0,0.498,1,1.25,1.5,1.75],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[9,13,9,10,11,1],"fullAfterBeatOneMs":20,"pianoOnset":2,"lastBeforeFull":99.933,"numberAtFull":"","maxBarError":0.0013,"shownBeforeFirstClick":0,"sameStart":true,"frames":122,"maxFrameGapMs":19} ok
+Play then Stop at once {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+run after that {"first":8,"clicks":6,"clickTimes":[0,2,4,5,6,7],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[1,1,1,1,1,1],"fullAfterBeatOneMs":1,"pianoOnset":8,"lastBeforeFull":99.75,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":481,"maxFrameGapMs":19} ok
+page errors []
+
+== S15 backing muted before Play and during the count-in
+muted before Play: note "Drums muted" | gains during the count-in [1,1] | after beat one [1,0] | {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[12,1,12,11,12,0],"fullAfterBeatOneMs":1,"pianoOnset":4,"lastBeforeFull":99.767,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":19} ok
+muted during Play: note "Drums muted" | gains during the count-in [1,0,1,1] | after beat one [1,0,1,0] | {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[9,9,9,8,9,8],"fullAfterBeatOneMs":9,"pianoOnset":4,"lastBeforeFull":99.7,"numberAtFull":"","maxBarError":0.0027,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":21} ok
+page errors []
+
+== S16 failed audio, and Stop while loading
+failed {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":"The drill's audio could not be loaded. Please try again."} ok | panel unchanged: ok
+loading {"state":"loading","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"Preparing the audio…","cursorHidden":true,"lit":0,"error":null} ok
+stopped while loading, after its audio arrived {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+next run {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[12,12,12,11,12,11],"fullAfterBeatOneMs":12,"pianoOnset":4,"lastBeforeFull":99.767,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":19} ok
+page errors (the failed request is logged to the console by the page, not thrown) []
+
+== S4/S18 frames and recording, 60 then 90 bpm, desktop
+60 bpm: number at each capture 1 2 1 2 3 4 (empty) | every value the number took, in order: ["1","2","1","2","3","4",""] ok
+90 bpm: number at each capture 1 2 1 2 3 4 (empty) | every value the number took, in order: ["1","2","1","2","3","4",""] ok
+video C:\Users\amyvp\jazzjam-workbench\.scratch\pqa-147-r2\ev\video\page@28f4946e3ff725876805beacbc38d3ac.webm
+
+FAILS 1
+ - S14 idle 
+
+QA note: the one "FAIL()" above, on the S14 "idle" line, is the harness, not the page. The check compared the fill's inline style with "0%"; a box that has never been played has no inline width at all (bar ""), and its measured width is 0 px (see the S17 lines in s9-s13-s17-layout.txt, "fill":0, and the idle captures). After any Stop or end the inline width reads "0%". Result for S14: pass.

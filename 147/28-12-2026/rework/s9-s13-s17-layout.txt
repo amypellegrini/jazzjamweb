@@ -1,0 +1,228 @@
+
+==== 1280px ex1-C6
+S9 panel {"left":18.6,"right":685.4,"top":187.8,"bottom":451.3,"width":666.8,"height":263.6} bar {"left":18.6,"right":685.4,"top":187.8,"bottom":199.8,"width":666.8,"height":12}
+S9 bar on panel top/left/right: ok ok ok | full width: ok | bar height 12
+S9 stops: 6 0.000 0.250 0.500 0.625 0.750 0.875 ok inside bar: ok
+S9 nothing above the bar; row starts below it: ok gap bar->row 8.0 | page sideways overflow ok
+S9 hit test {"mid":"drills-count-in","leftStop":"drills-count-in-stop","rightEnd":"drills-count-in","panelRadius":"6px","barRadius":"6px 6px","panelPaddingTop":"20px","panelBorder":"0px"} ok
+S10 head {"left":30.6,"right":673.4,"top":207.8,"bottom":231.8,"width":642.8,"height":24} chord {"left":30.6,"right":52.4,"top":208.8,"bottom":227.8,"width":21.8,"height":19} number {"left":64.4,"right":84.4,"top":207.8,"bottom":231.8,"width":20,"height":24} note {"left":509.6,"right":673.4,"top":207.8,"bottom":228.9,"width":163.8,"height":21.1}
+S10 same line: ok after chord: ok gap 12.0 before note: ok chord on one line: ok score right under the row: ok row height 24
+S12 note "Piano muted" {"left":599.4,"right":673.4,"top":207.8,"bottom":228.9,"width":74,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Piano muted · Drums muted" {"left":509.6,"right":673.4,"top":207.8,"bottom":228.9,"width":163.8,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Drums muted" {"left":593.8,"right":673.4,"top":207.8,"bottom":228.9,"width":79.6,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 widest chord "D♭6" (key Db) chord {"left":30.6,"right":61.5,"top":207.8,"bottom":228.8,"width":30.9,"height":21} number {"left":73.5,"right":93.5,"top":207.8,"bottom":231.8,"width":20,"height":24} note {"left":509.6,"right":673.4,"top":208.8,"bottom":229.9,"width":163.8,"height":21.1} lines 1 chord lines 1 ok
+S12 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S11 just after Play (loading/lead-in) "loading": ok
+S11 count 1 shows "1": ok
+S11 count 2 shows "2": ok
+S10 the digit's own ink box {"left":66.34375,"right":82.453125,"top":200.75,"bottom":237.75,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok clear of note: ok below the bar: ok
+S13 during the count-in: cursor hidden true keys lit 0 ok
+S9 fill inside the bar: {"left":18.6,"right":186.8,"top":187.8,"bottom":199.8,"width":168.3,"height":12} ok
+S11 count 3 shows "1": ok
+S11 count 4 shows "2": ok
+S11 count 5 shows "3": ok
+S11 count 6 shows "4": ok
+S11 playing (beat one passed): ok
+S13 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":85.875,"right":115.4375,"top":237.015625,"bottom":358.453125}
+S13 cursor shown inside the score, below the bar: ok keys lit: ok chart inside the panel under the score: ok bar full: ok
+S11 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 650.4 at question 875.8 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 1280px 251
+S9 panel {"left":18.6,"right":685.4,"top":187.8,"bottom":583.5,"width":666.8,"height":395.8} bar {"left":18.6,"right":685.4,"top":187.8,"bottom":199.8,"width":666.8,"height":12}
+S9 bar on panel top/left/right: ok ok ok | full width: ok | bar height 12
+S9 stops: 6 0.000 0.250 0.500 0.625 0.750 0.875 ok inside bar: ok
+S9 nothing above the bar; row starts below it: ok gap bar->row 8.0 | page sideways overflow ok
+S9 hit test {"mid":"drills-count-in","leftStop":"drills-count-in-stop","rightEnd":"drills-count-in","panelRadius":"6px","barRadius":"6px 6px","panelPaddingTop":"20px","panelBorder":"0px"} ok
+S10 head {"left":30.6,"right":673.4,"top":207.8,"bottom":231.8,"width":642.8,"height":24} chord {"left":30.6,"right":102.4,"top":208.8,"bottom":227.8,"width":71.8,"height":19} number {"left":114.4,"right":134.4,"top":207.8,"bottom":231.8,"width":20,"height":24} note {"left":509.6,"right":673.4,"top":207.8,"bottom":228.9,"width":163.8,"height":21.1}
+S10 same line: ok after chord: ok gap 12.0 before note: ok chord on one line: ok score right under the row: ok row height 24
+S12 note "Piano muted" {"left":599.4,"right":673.4,"top":207.8,"bottom":228.9,"width":74,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Piano muted · Drums muted" {"left":509.6,"right":673.4,"top":207.8,"bottom":228.9,"width":163.8,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Drums muted" {"left":593.8,"right":673.4,"top":207.8,"bottom":228.9,"width":79.6,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 widest chord "2 5 1 in D♭" (key Db) chord {"left":30.6,"right":111.5,"top":207.8,"bottom":228.8,"width":81,"height":21} number {"left":123.5,"right":143.5,"top":207.8,"bottom":231.8,"width":20,"height":24} note {"left":509.6,"right":673.4,"top":208.8,"bottom":229.9,"width":163.8,"height":21.1} lines 1 chord lines 1 ok
+S12 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S11 just after Play (loading/lead-in) "loading": ok
+S11 count 1 shows "1": ok
+S11 count 2 shows "2": ok
+S10 the digit's own ink box {"left":116.375,"right":132.484375,"top":200.75,"bottom":237.75,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok clear of note: ok below the bar: ok
+S13 during the count-in: cursor hidden true keys lit 0 ok
+S9 fill inside the bar: {"left":18.6,"right":185.5,"top":187.8,"bottom":199.8,"width":166.9,"height":12} ok
+S11 count 3 shows "1": ok
+S11 count 4 shows "2": ok
+S11 count 5 shows "3": ok
+S11 count 6 shows "4": ok
+S11 playing (beat one passed): ok
+S13 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":82.53125,"right":112.09375,"top":244.796875,"bottom":358.734375}
+S13 cursor shown inside the score, below the bar: ok keys lit: ok chart inside the panel under the score: ok bar full: ok
+S11 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 782.6 at question 1008 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 390px ex1-C6
+S9 panel {"left":18.6,"right":339.4,"top":278,"bottom":454.5,"width":320.8,"height":176.5} bar {"left":18.6,"right":339.4,"top":278,"bottom":290,"width":320.8,"height":12}
+S9 bar on panel top/left/right: ok ok ok | full width: ok | bar height 12
+S9 stops: 6 0.000 0.250 0.500 0.625 0.750 0.875 ok inside bar: ok
+S9 nothing above the bar; row starts below it: ok gap bar->row 8.0 | page sideways overflow ok
+S9 hit test {"mid":"drills-count-in","leftStop":"drills-count-in-stop","rightEnd":"drills-count-in","panelRadius":"6px","barRadius":"6px 6px","panelPaddingTop":"20px","panelBorder":"0px"} ok
+S10 head {"left":30.6,"right":327.4,"top":298,"bottom":322,"width":296.8,"height":24} chord {"left":30.6,"right":52.4,"top":299,"bottom":318,"width":21.8,"height":19} number {"left":64.4,"right":84.4,"top":298,"bottom":322,"width":20,"height":24} note {"left":163.6,"right":327.4,"top":298,"bottom":319.1,"width":163.8,"height":21.1}
+S10 same line: ok after chord: ok gap 12.0 before note: ok chord on one line: ok score right under the row: ok row height 24
+S12 note "Piano muted" {"left":253.4,"right":327.4,"top":298,"bottom":319.1,"width":74,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Piano muted · Drums muted" {"left":163.6,"right":327.4,"top":298,"bottom":319.1,"width":163.8,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Drums muted" {"left":247.8,"right":327.4,"top":298,"bottom":319.1,"width":79.6,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 widest chord "D♭6" (key Db) chord {"left":30.6,"right":61.5,"top":298,"bottom":319,"width":30.9,"height":21} number {"left":73.5,"right":93.5,"top":298,"bottom":322,"width":20,"height":24} note {"left":163.6,"right":327.4,"top":299,"bottom":320.1,"width":163.8,"height":21.1} lines 1 chord lines 1 ok
+S12 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S11 just after Play (loading/lead-in) "loading": ok
+S11 count 1 shows "1": ok
+S11 count 2 shows "2": ok
+S10 the digit's own ink box {"left":66.34375,"right":82.453125,"top":291.015625,"bottom":328.015625,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok clear of note: ok below the bar: ok
+S13 during the count-in: cursor hidden true keys lit 0 ok
+S9 fill inside the bar: {"left":18.6,"right":99.5,"top":278,"bottom":290,"width":80.9,"height":12} ok
+S11 count 3 shows "1": ok
+S11 count 4 shows "2": ok
+S11 count 5 shows "3": ok
+S11 count 6 shows "4": ok
+S11 playing (beat one passed): ok
+S13 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":56.1171875,"right":69.7578125,"top":324.453125,"bottom":380.515625}
+S13 cursor shown inside the score, below the bar: ok keys lit: ok chart inside the panel under the score: ok bar full: ok
+S11 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 880.4 at question 1246 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 390px 251
+S9 panel {"left":18.6,"right":339.4,"top":295,"bottom":525.1,"width":320.8,"height":230.1} bar {"left":18.6,"right":339.4,"top":295,"bottom":307,"width":320.8,"height":12}
+S9 bar on panel top/left/right: ok ok ok | full width: ok | bar height 12
+S9 stops: 6 0.000 0.250 0.500 0.625 0.750 0.875 ok inside bar: ok
+S9 nothing above the bar; row starts below it: ok gap bar->row 8.0 | page sideways overflow ok
+S9 hit test {"mid":"drills-count-in","leftStop":"drills-count-in-stop","rightEnd":"drills-count-in","panelRadius":"6px","barRadius":"6px 6px","panelPaddingTop":"20px","panelBorder":"0px"} ok
+S10 head {"left":30.6,"right":327.4,"top":315,"bottom":339,"width":296.8,"height":24} chord {"left":30.6,"right":102.4,"top":316,"bottom":335,"width":71.8,"height":19} number {"left":114.4,"right":134.4,"top":315,"bottom":339,"width":20,"height":24} note {"left":163.6,"right":327.4,"top":315,"bottom":336.1,"width":163.8,"height":21.1}
+S10 same line: ok after chord: ok gap 12.0 before note: ok chord on one line: ok score right under the row: ok row height 24
+S12 note "Piano muted" {"left":253.4,"right":327.4,"top":315,"bottom":336.1,"width":74,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Piano muted · Drums muted" {"left":163.6,"right":327.4,"top":315,"bottom":336.1,"width":163.8,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Drums muted" {"left":247.8,"right":327.4,"top":315,"bottom":336.1,"width":79.6,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 widest chord "2 5 1 in D♭" (key Db) chord {"left":30.6,"right":111.5,"top":315,"bottom":336,"width":81,"height":21} number {"left":123.5,"right":143.5,"top":315,"bottom":339,"width":20,"height":24} note {"left":163.6,"right":327.4,"top":316,"bottom":337.1,"width":163.8,"height":21.1} lines 1 chord lines 1 ok
+S12 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S11 just after Play (loading/lead-in) "loading": ok
+S11 count 1 shows "1": ok
+S11 count 2 shows "2": ok
+S10 the digit's own ink box {"left":116.375,"right":132.484375,"top":308.03125,"bottom":345.03125,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok clear of note: ok below the bar: ok
+S13 during the count-in: cursor hidden true keys lit 0 ok
+S9 fill inside the bar: {"left":18.6,"right":99.8,"top":295,"bottom":307,"width":81.2,"height":12} ok
+S11 count 3 shows "1": ok
+S11 count 4 shows "2": ok
+S11 count 5 shows "3": ok
+S11 count 6 shows "4": ok
+S11 playing (beat one passed): ok
+S13 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":54.5703125,"right":68.2109375,"top":345.046875,"bottom":397.671875}
+S13 cursor shown inside the score, below the bar: ok keys lit: ok chart inside the panel under the score: ok bar full: ok
+S11 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 950.9 at question 1316.5 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 360px ex1-C6
+S9 panel {"left":18.6,"right":309.4,"top":341.6,"bottom":506.9,"width":290.8,"height":165.3} bar {"left":18.6,"right":309.4,"top":341.6,"bottom":353.6,"width":290.8,"height":12}
+S9 bar on panel top/left/right: ok ok ok | full width: ok | bar height 12
+S9 stops: 6 0.000 0.250 0.500 0.625 0.750 0.875 ok inside bar: ok
+S9 nothing above the bar; row starts below it: ok gap bar->row 8.0 | page sideways overflow ok
+S9 hit test {"mid":"drills-count-in","leftStop":"drills-count-in-stop","rightEnd":"drills-count-in","panelRadius":"6px","barRadius":"6px 6px","panelPaddingTop":"20px","panelBorder":"0px"} ok
+S10 head {"left":30.6,"right":297.4,"top":361.6,"bottom":385.6,"width":266.8,"height":24} chord {"left":30.6,"right":52.4,"top":361.6,"bottom":380.6,"width":21.8,"height":19} number {"left":58.8,"right":78.8,"top":361.6,"bottom":385.6,"width":20,"height":24} note {"left":150,"right":297.4,"top":362.6,"bottom":381.6,"width":147.4,"height":19}
+S10 same line: ok after chord: ok gap 6.4 before note: ok chord on one line: ok score right under the row: ok row height 24
+S12 note "Piano muted" {"left":230.8,"right":297.4,"top":362.6,"bottom":381.6,"width":66.6,"height":19} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Piano muted · Drums muted" {"left":150,"right":297.4,"top":362.6,"bottom":381.6,"width":147.4,"height":19} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Drums muted" {"left":225.7,"right":297.4,"top":362.6,"bottom":381.6,"width":71.7,"height":19} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 widest chord "D♭6" (key Db) chord {"left":30.6,"right":61.5,"top":361.6,"bottom":382.6,"width":30.9,"height":21} number {"left":67.9,"right":87.9,"top":361.6,"bottom":385.6,"width":20,"height":24} note {"left":150,"right":297.4,"top":364.6,"bottom":383.6,"width":147.4,"height":19} lines 1 chord lines 1 ok
+S12 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S11 just after Play (loading/lead-in) "loading": ok
+S11 count 1 shows "1": ok
+S11 count 2 shows "2": ok
+S10 the digit's own ink box {"left":60.734375,"right":76.84375,"top":354.578125,"bottom":391.578125,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok clear of note: ok below the bar: ok
+S13 during the count-in: cursor hidden true keys lit 0 ok
+S9 fill inside the bar: {"left":18.6,"right":92.8,"top":341.6,"bottom":353.6,"width":74.2,"height":12} ok
+S11 count 3 shows "1": ok
+S11 count 4 shows "2": ok
+S11 count 5 shows "3": ok
+S11 count 6 shows "4": ok
+S11 playing (beat one passed): ok
+S13 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":53.5390625,"right":65.8046875,"top":387.765625,"bottom":438.171875}
+S13 cursor shown inside the score, below the bar: ok keys lit: ok chart inside the panel under the score: ok bar full: ok
+S11 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 932.7 at question 1326.4 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 360px 251
+S9 panel {"left":18.6,"right":309.4,"top":358.6,"bottom":572,"width":290.8,"height":213.4} bar {"left":18.6,"right":309.4,"top":358.6,"bottom":370.6,"width":290.8,"height":12}
+S9 bar on panel top/left/right: ok ok ok | full width: ok | bar height 12
+S9 stops: 6 0.000 0.250 0.500 0.625 0.750 0.875 ok inside bar: ok
+S9 nothing above the bar; row starts below it: ok gap bar->row 8.0 | page sideways overflow ok
+S9 hit test {"mid":"drills-count-in","leftStop":"drills-count-in-stop","rightEnd":"drills-count-in","panelRadius":"6px","barRadius":"6px 6px","panelPaddingTop":"20px","panelBorder":"0px"} ok
+S10 head {"left":30.6,"right":297.4,"top":378.6,"bottom":402.6,"width":266.8,"height":24} chord {"left":30.6,"right":102.4,"top":378.6,"bottom":397.6,"width":71.8,"height":19} number {"left":108.8,"right":128.8,"top":378.6,"bottom":402.6,"width":20,"height":24} note {"left":150,"right":297.4,"top":379.6,"bottom":398.6,"width":147.4,"height":19}
+S10 same line: ok after chord: ok gap 6.4 before note: ok chord on one line: ok score right under the row: ok row height 24
+S12 note "Piano muted" {"left":230.8,"right":297.4,"top":379.6,"bottom":398.6,"width":66.6,"height":19} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Piano muted · Drums muted" {"left":150,"right":297.4,"top":379.6,"bottom":398.6,"width":147.4,"height":19} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 note "Drums muted" {"left":225.7,"right":297.4,"top":379.6,"bottom":398.6,"width":71.7,"height":19} lines 1 in row: ok one line: ok clear of number: ok inside panel: ok nothing moved: ok
+S12 widest chord "2 5 1 in D♭" (key Db) chord {"left":30.6,"right":111.5,"top":378.6,"bottom":399.6,"width":81,"height":21} number {"left":117.9,"right":137.9,"top":378.6,"bottom":402.6,"width":20,"height":24} note {"left":150,"right":297.4,"top":381.6,"bottom":400.6,"width":147.4,"height":19} lines 1 chord lines 1 ok
+S12 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S11 just after Play (loading/lead-in) "loading": ok
+S11 count 1 shows "1": ok
+S11 count 2 shows "2": ok
+S10 the digit's own ink box {"left":110.765625,"right":126.875,"top":371.59375,"bottom":408.59375,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok clear of note: ok below the bar: ok
+S13 during the count-in: cursor hidden true keys lit 0 ok
+S9 fill inside the bar: {"left":18.6,"right":92.2,"top":358.6,"bottom":370.6,"width":73.6,"height":12} ok
+S11 count 3 shows "1": ok
+S11 count 4 shows "2": ok
+S11 count 5 shows "3": ok
+S11 count 6 shows "4": ok
+S11 playing (beat one passed): ok
+S13 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":52.1484375,"right":64.4140625,"top":408,"bottom":455.296875}
+S13 cursor shown inside the score, below the bar: ok keys lit: ok chart inside the panel under the score: ok bar full: ok
+S11 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S11 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 997.9 at question 1391.5 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== S17 how-to page 1280px
+{"id":"drill-c6-positions","demo":false,"state":"idle","playDisabled":false,"stops":6,"passed":0,"fill":0,"number":"","dTop":0,"dLeft":0,"dRight":0,"barW":666.8125,"panelW":666.8125,"barH":12,"headBelowBar":true,"numberOnChordLine":true} ok
+{"id":"drill-c6-positions-demo","demo":true,"state":"assess","playDisabled":true,"stops":6,"passed":0,"fill":0,"number":"","dTop":0,"dLeft":0,"dRight":0,"barW":666.8125,"panelW":666.8125,"barH":12,"headBelowBar":true,"numberOnChordLine":true} ok
+boxes 2 demo boxes 1
+demo after an answer {"passed":0,"n":"","fill":""} ok
+playable box on the how-to page counted: 1 2 1 2 3 4 ok | demo box meanwhile {"passed":0,"n":""} ok
+page errors []
+
+==== S17 how-to page 360px
+{"id":"drill-c6-positions","demo":false,"state":"idle","playDisabled":false,"stops":6,"passed":0,"fill":0,"number":"","dTop":0,"dLeft":0,"dRight":0,"barW":290.8125,"panelW":290.8125,"barH":12,"headBelowBar":true,"numberOnChordLine":true} ok
+{"id":"drill-c6-positions-demo","demo":true,"state":"assess","playDisabled":true,"stops":6,"passed":0,"fill":0,"number":"","dTop":0,"dLeft":0,"dRight":0,"barW":290.8125,"panelW":290.8125,"barH":12,"headBelowBar":true,"numberOnChordLine":true} ok
+boxes 2 demo boxes 1
+demo after an answer {"passed":0,"n":"","fill":""} ok
+playable box on the how-to page counted: 1 2 1 2 3 4 ok | demo box meanwhile {"passed":0,"n":""} ok
+page errors []
+
+FAILS 0

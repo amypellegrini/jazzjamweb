@@ -142,7 +142,7 @@ test.describe("Privacy Policy", () => {
 
   test("shows when the policy was last updated", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 27, 2026"
+      "Last Updated: December 28, 2026"
     );
   });
 
@@ -405,6 +405,23 @@ test.describe("Privacy Policy", () => {
     );
     await expect(body).toContainText(
       "what you bought, when, whether a subscription renewed, and whether it was refunded or cancelled"
+    );
+  });
+
+  // What an account can open is copied to Supabase (amypellegrini/jazzjamweb#89), so Paddle and
+  // RevenueCat are not the only ones holding something about a purchase.
+  test("discloses that Supabase stores what the account's purchases give access to", async ({
+    page,
+  }) => {
+    await expect(
+      page.locator("li").filter({ has: page.locator("strong") }).filter({ hasText: /^Supabase:/ })
+    ).toContainText(
+      "For purchases on the Website, it also stores what your account has access to, the product that gives it, and the date it ends, if there is one"
+    );
+    await expect(
+      page.locator("li").filter({ hasText: /^Payment details for purchases on the Website/ })
+    ).toContainText(
+      "Records of those purchases are held by Paddle and RevenueCat, and what they give your account access to is stored by Supabase"
     );
   });
 

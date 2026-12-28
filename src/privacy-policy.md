@@ -5,7 +5,7 @@ title: Privacy Policy
 
 # Privacy Policy for Jazz Jam Studio
 
-Last Updated: December 27, 2026
+Last Updated: December 28, 2026
 
 ## Introduction
 
@@ -129,7 +129,7 @@ We use the following third-party services:
 
 - **MailerLite**: Manages our email communications. When you provide your email, it will be processed according to MailerLite's privacy policy.
 - **Google Play Store**: Handles beta testing distribution and manages app downloads. Your interaction with the Play Store is governed by Google's privacy policy.
-- **Supabase**: Our authentication provider and database. Supabase Auth stores your jazzjam.app account data: your email address, your hashed password if you signed up with one, and, if you use Continue with Google, the name, profile picture, and Google account identifier we receive from Google. Supabase also stores your practice sessions and the lessons you have read, described in "Practice Sessions" and "Lessons Read" above. For more details, see [Supabase's Privacy Policy](https://supabase.com/privacy).
+- **Supabase**: Our authentication provider and database. Supabase Auth stores your jazzjam.app account data: your email address, your hashed password if you signed up with one, and, if you use Continue with Google, the name, profile picture, and Google account identifier we receive from Google. Supabase also stores your practice sessions and the lessons you have read, described in "Practice Sessions" and "Lessons Read" above. For purchases on the Website, it also stores what your account has access to, the product that gives it, and the date it ends, if there is one. For more details, see [Supabase's Privacy Policy](https://supabase.com/privacy).
 - **Google Sign-In**: If you choose "Continue with Google", Google acts as the sign-in provider and shares with us only the basic account information described in "Accounts and Google Sign-In" above. Your use of your Google account is governed by [Google's Privacy Policy](https://policies.google.com/privacy).
 - **Sentry**: Provides crash reporting and error tracking for the app. Sentry collects crash reports, device information (device model, OS version), and app state at the time of an error. This data is used to identify and fix bugs and improve app stability. No personally identifiable information is intentionally collected. For more details, see [Sentry's Privacy Policy](https://sentry.io/privacy/).
 - **RevenueCat**: Manages in-app purchases and subscriptions for the app. RevenueCat collects purchase receipts, an anonymous app user ID, and device data used to validate purchases and restore entitlements. This data is used solely to deliver and restore the features you have purchased. RevenueCat also keeps track of purchases on the Website, for which it receives your jazzjam.app account identifier, your account's email address, and the record of the purchase, as described in "Purchases on the Website" above. For more details, see [RevenueCat's Privacy Policy](https://www.revenuecat.com/privacy/).
@@ -141,7 +141,7 @@ We use the following third-party services:
 - App data is stored locally on your device
 - Website data (email addresses) is stored securely by our third-party providers (MailerLite and Google)
 - Account data and practice sessions for jazzjam.app accounts, and the lessons you have read, are stored by Supabase, our authentication provider and database. Passwords are stored only in hashed form
-- Payment details for purchases on the Website are held by Paddle, not by us. Records of those purchases are held by Paddle and RevenueCat
+- Payment details for purchases on the Website are held by Paddle, not by us. Records of those purchases are held by Paddle and RevenueCat, and what they give your account access to is stored by Supabase
 
 ## Your Rights
 

@@ -45,8 +45,10 @@ type Checkout = { offering: string; package: string; appUserId: string; customer
 type Stand = {
   // What RevenueCat says the student holds: entitlement ids.
   held?: string[];
-  // "cancel": the student closes the checkout; "fail": it breaks; otherwise they pay.
-  checkout?: "pay" | "cancel" | "fail";
+  // "cancel": the student closes the checkout; otherwise they pay. "unconfirmed": the SDK
+  // then gives up asking RevenueCat how the payment went, before the entitlement has landed;
+  // "landed": the same, but the entitlement is there by the time the page looks.
+  checkout?: "pay" | "cancel" | "unconfirmed" | "landed";
   // RevenueCat cannot be asked what the student holds.
   customerInfoFails?: boolean;
 };
@@ -97,8 +99,11 @@ async function standInForRevenueCat(page: Page, stand: Stand = {}) {
                   customerEmail,
                 });
                 if (window.__stand.checkout === "cancel") throw Object.assign(new Error("cancelled"), { errorCode: 1 });
-                if (window.__stand.checkout === "fail") throw Object.assign(new Error("store problem"), { errorCode: 2 });
+                const givesUp = () =>
+                  Object.assign(new Error("Max attempts reached trying to get successful purchase status"), { errorCode: 0 });
+                if (window.__stand.checkout === "unconfirmed") throw givesUp();
                 window.__held.push(rcPackage.grants);
+                if (window.__stand.checkout === "landed") throw givesUp();
                 return { customerInfo: info() };
               },
             };
@@ -203,21 +208,48 @@ test.describe("After the checkout", () => {
     await expect(page.locator("[data-buy-owned]")).toBeHidden();
   });
 
-  test("a checkout that breaks says so, gives the support address and lets the student try again", async ({
+  // Once the checkout has opened, the SDK can fail after the card was charged: it polls
+  // RevenueCat for the outcome, and gives up on a network error or after enough tries.
+  test("a checkout that fails once open never says nothing was charged, and sells nothing more while it is unclear", async ({
     page,
     context,
   }) => {
     await signIn(context);
-    await standInForRevenueCat(page, { checkout: "fail" });
+    await standInForRevenueCat(page, { checkout: "unconfirmed" });
     await page.goto(BUY);
     await cta(page, "lifetime").click();
 
     const status = page.locator("[data-buy-status]");
     await expect(status).toBeVisible();
-    await expect(status).toContainText("couldn't");
+    await expect(status).toContainText("couldn't confirm");
     await expect(status).toContainText("support@jazzjam.app");
+    await expect(status).not.toContainText("not been charged");
+    await expect(status).not.toContainText(/try again/i);
     await expect(page.locator("[data-buy-owned]")).toBeHidden();
-    for (const plan of plans) await expect(cta(page, plan.id)).toBeEnabled();
+    for (const plan of plans) await expect(cta(page, plan.id)).toBeDisabled();
+
+    // The payment had gone through: the entitlement lands, and the page finds it by itself.
+    await page.evaluate(() => {
+      (window as unknown as { __held: string[] }).__held.push("block_chords");
+    });
+    await expect(page.locator("[data-buy-owned]")).toContainText("Thank you", { timeout: 15_000 });
+    await expect(status).toBeHidden();
+    await expect(page.locator("[data-buy-plan]:visible")).toHaveCount(0);
+    expect(await checkouts(page)).toHaveLength(1);
+  });
+
+  test("a checkout that fails after the course reached the account says the payment went through", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await standInForRevenueCat(page, { checkout: "landed" });
+    await page.goto(BUY);
+    await cta(page, "monthly").click();
+
+    await expect(page.locator("[data-buy-owned]")).toContainText("Thank you");
+    await expect(page.locator("[data-buy-status]")).toBeHidden();
+    await expect(page.locator("[data-buy-plan]:visible")).toHaveCount(0);
   });
 });
 
@@ -329,8 +361,12 @@ test.describe("An account that already owns the course cannot buy it again", () 
     await page.goto(BUY);
     await cta(page, "lifetime").click();
 
-    await expect(page.locator("[data-buy-status]")).toContainText("support@jazzjam.app");
+    const status = page.locator("[data-buy-status]");
+    await expect(status).toContainText("support@jazzjam.app");
+    // No checkout ever opened, so this one can say so, and pressing again is safe.
+    await expect(status).toContainText("you have not been charged");
     expect(await checkouts(page)).toEqual([]);
+    for (const plan of plans) await expect(cta(page, plan.id)).toBeEnabled();
   });
 
   test("an account with nothing bought sees the plans, and no such message", async ({ page, context }) => {

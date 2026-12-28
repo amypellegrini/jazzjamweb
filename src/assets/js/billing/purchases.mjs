@@ -40,6 +40,20 @@ export class PurchaseUnavailableError extends Error {
   }
 }
 
+// The checkout had opened when the purchase failed, so the student may have been charged.
+// After a payment the SDK polls RevenueCat for its outcome, and rejects if that breaks or
+// takes too long, with the same error codes it uses for a checkout that never got going.
+// cause is the SDK's own error.
+export class PurchaseUnconfirmedError extends Error {
+  constructor(cause) {
+    super(`Purchase unconfirmed: ${cause?.message ?? cause}`, { cause });
+    this.name = "PurchaseUnconfirmedError";
+  }
+}
+
+// RevenueCat's ErrorCode.UserCancelledError: the student closed the checkout.
+export const CANCELLED = 1;
+
 const REFUSALS = new Set(["signed_out", "unavailable", "misconfigured"]);
 
 export function createBilling({ fetch, loadSdk, location }) {
@@ -147,6 +161,10 @@ export function createBilling({ fetch, loadSdk, location }) {
   // unless told otherwise. unlessEntitledTo lists entitlements that make the purchase
   // pointless: a student holding any of them is refused (already_owned), and so is
   // one RevenueCat cannot answer for, since not knowing is not a no.
+  //
+  // Closing the checkout rejects with the SDK's own error (errorCode CANCELLED), and any
+  // other failure once it has opened with PurchaseUnconfirmedError. Whatever else this
+  // rejects with came before the checkout, when nothing can have been charged.
   async function startPurchase({ offeringId, packageId, returnTo, unlessEntitledTo = [] } = {}) {
     let current;
     try {
@@ -172,7 +190,11 @@ export function createBilling({ fetch, loadSdk, location }) {
     if (instance.isAnonymous() || instance.getAppUserId() !== appUserId) {
       throw new PurchaseUnavailableError("unavailable");
     }
-    return instance.purchase(email ? { rcPackage, customerEmail: email } : { rcPackage });
+    try {
+      return await instance.purchase(email ? { rcPackage, customerEmail: email } : { rcPackage });
+    } catch (error) {
+      throw error?.errorCode === CANCELLED ? error : new PurchaseUnconfirmedError(error);
+    }
   }
 
   return { purchases, entitlements, startPurchase };

@@ -11,15 +11,23 @@
 //   - After a completed payment the page says so. Where a buyer should land next is
 //     amypellegrini/jazzjamweb#100.
 import { COURSE_ENTITLEMENTS, checkoutFor } from "./course-plans.mjs";
-import { PurchaseUnavailableError, entitlements, startPurchase } from "./purchases.mjs";
+import {
+  CANCELLED,
+  PurchaseUnavailableError,
+  PurchaseUnconfirmedError,
+  entitlements,
+  startPurchase,
+} from "./purchases.mjs";
 
-// RevenueCat's ErrorCode.UserCancelledError: the student closed the checkout.
-const CANCELLED = 1;
 const RESUME = "plan";
+// How long to wait before each look for a purchase that could not be confirmed, in seconds.
+const RECHECK_AFTER = [0, 5, 15, 30, 60, 120];
 
 const MESSAGES = {
   owned: "You already have this course on the account you are signed in with, so there is nothing more to buy.",
   purchased: "Thank you: your payment is complete, and the course is on your account.",
+  unconfirmed:
+    "We couldn't confirm your purchase, and your payment may have gone through, so please don't buy again. We are checking whether the course has reached your account, and this page will say when it does. If nothing changes in a few minutes, email support@jazzjam.app and we will sort it out.",
   failed:
     "We couldn't open the checkout, and you have not been charged. Try again in a few minutes, or email support@jazzjam.app for help.",
 };
@@ -39,13 +47,26 @@ function showOwned(message) {
   for (const button of buttons) button.hidden = true;
 }
 
-function showFailure() {
-  status.textContent = MESSAGES.failed;
+function showStatus(message) {
+  status.textContent = MESSAGES[message];
   status.hidden = false;
 }
 
 function setBusy(busy) {
   for (const button of buttons) button.disabled = busy;
+}
+
+// The student may have paid: look for the course on the account until it lands. The plan
+// buttons are left disabled meanwhile, and afterwards if it never does.
+async function awaitCourse() {
+  for (const seconds of RECHECK_AFTER) {
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+    try {
+      if (hasCourse(await entitlements())) return showOwned("purchased");
+    } catch {
+      // Not an answer: ask again next time.
+    }
+  }
 }
 
 async function buy(planId) {
@@ -62,12 +83,17 @@ async function buy(planId) {
     });
     showOwned("purchased");
   } catch (error) {
+    if (error instanceof PurchaseUnconfirmedError) {
+      console.error(error);
+      showStatus("unconfirmed");
+      return awaitCourse();
+    }
     const refusal = error instanceof PurchaseUnavailableError ? error.code : null;
     // signed_out: startPurchase has sent the visitor to sign in, and there is nothing to say.
     if (refusal === "already_owned") showOwned("owned");
     else if (refusal !== "signed_out" && error?.errorCode !== CANCELLED) {
       console.error(error);
-      showFailure();
+      showStatus("failed");
     }
   }
   setBusy(false);

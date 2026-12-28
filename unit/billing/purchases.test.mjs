@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createBilling, PurchaseUnavailableError, SDK_URL } from "../../src/assets/js/billing/purchases.mjs";
+import {
+  createBilling,
+  PurchaseUnavailableError,
+  PurchaseUnconfirmedError,
+  SDK_URL,
+} from "../../src/assets/js/billing/purchases.mjs";
 
 const USER_ID = "4f8b1c1e-7c1d-4f0e-9d0a-2f5a0c3b9e11";
 const CONFIG = { apiKey: "pdl_SandboxKey", appUserId: USER_ID, email: "student@example.com", environment: "sandbox" };
@@ -18,7 +23,7 @@ const OFFERINGS = {
 // The slice of @revenuecat/purchases-js the site uses, recording what it is asked.
 // entitlements: what RevenueCat says the student holds, as { id: { isSandbox } }, or an
 // Error for a RevenueCat that cannot be asked.
-function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, userId, driftsTo, entitlements = {} } = {}) {
+function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, userId, driftsTo, entitlements = {}, purchaseError } = {}) {
   // purchasedAs: the app user id of the instance each checkout was opened on.
   const calls = { configure: [], purchase: [], purchasedAs: [] };
   const Purchases = {
@@ -41,6 +46,7 @@ function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, us
         purchase: async (params) => {
           calls.purchase.push(params);
           calls.purchasedAs.push(current);
+          if (purchaseError) throw purchaseError;
           return { customerInfo: { originalAppUserId: current } };
         },
       };
@@ -410,5 +416,32 @@ test("what a student holds is asked of the SDK the checkout then opens on", asyn
   const sdk = fakeSdk({ driftsTo: OTHER_ID });
   const { billing } = page(CONFIG, sdk);
   assert.equal(await refusal(billing.startPurchase({ unlessEntitledTo: ["block_chords"] })), "unavailable");
+  assert.deepEqual(sdk.calls.purchase, []);
+});
+
+// The SDK's errorCode for one of these is no guide to whether the card was charged: the same
+// codes cover a checkout that never started and a payment whose outcome it could not fetch.
+test("once the checkout is open, a failure is one whose payment cannot be ruled out", async () => {
+  for (const errorCode of [0, 2, 10, 20]) {
+    const cause = Object.assign(new Error("the SDK's own words"), { errorCode });
+    const { billing } = harness({ sdk: fakeSdk({ purchaseError: cause }) });
+    await assert.rejects(billing.startPurchase(), (error) => {
+      assert.ok(error instanceof PurchaseUnconfirmedError);
+      assert.equal(error.cause, cause);
+      return true;
+    });
+  }
+});
+
+test("a checkout the student closed is passed on as the SDK's own cancellation", async () => {
+  const cancelled = Object.assign(new Error("cancelled"), { errorCode: 1 });
+  const { billing } = harness({ sdk: fakeSdk({ purchaseError: cancelled }) });
+  await assert.rejects(billing.startPurchase(), (error) => error === cancelled);
+});
+
+test("a failure before the checkout opens is never mistaken for an unconfirmed payment", async () => {
+  const down = Object.assign(new Error("network"), { errorCode: 10 });
+  const { billing, sdk } = harness({ sdk: fakeSdk({ entitlements: down }) });
+  await assert.rejects(billing.startPurchase({ unlessEntitledTo: ["block_chords"] }), (error) => error === down);
   assert.deepEqual(sdk.calls.purchase, []);
 });

@@ -165,10 +165,13 @@
         opacity: 1; /* the key being played stays readable while the others are locked */
       }
       .drills-panel {
-        --drills-count-in-height: 12px;
+        --drills-count-in-line: 4px;
+        --drills-count-in-dot: 12px;
+        /* What the count-in takes from the panel's top padding: down to the bottom of its dots. */
+        --drills-count-in-room: calc((var(--drills-count-in-line) + var(--drills-count-in-dot)) / 2);
         position: relative;
         margin-top: 1rem;
-        padding: calc(var(--drills-count-in-height) + 0.5rem) 0.75rem 0.75rem;
+        padding: calc(var(--drills-count-in-room) + 0.5rem) 0.75rem 0.75rem;
         border-radius: 6px;
         background: #fff;
       }
@@ -202,14 +205,12 @@
       .drills-note[data-muted="both"] > [data-when="both"] {
         visibility: visible;
       }
-      /* The count-in: the panel's top edge, from side to side and inside its rounded corners. */
+      /* The count-in: a straight line along the panel's top edge, its square ends over the panel's
+         rounded corners. Never clipped, because its dots are bigger than it is. */
       .drills-count-in {
         position: absolute;
         inset: 0 0 auto;
-        height: var(--drills-count-in-height);
-        overflow: hidden;
-        border-top-left-radius: inherit;
-        border-top-right-radius: inherit;
+        height: var(--drills-count-in-line);
         background: #d6cdf0;
       }
       .drills-count-in-fill {
@@ -217,19 +218,20 @@
         height: 100%;
         background: #5b3fa8;
       }
-      /* A stop starts at its click, so the first one is whole at the panel's corner. */
+      /* Centred on its click, so the first one is on the line's very end, half outside the panel. */
       .drills-count-in-stop {
         position: absolute;
-        top: 0;
-        width: var(--drills-count-in-height);
-        height: 100%;
+        top: 50%;
+        width: var(--drills-count-in-dot);
+        height: var(--drills-count-in-dot);
         box-sizing: border-box;
+        transform: translate(-50%, -50%);
         border: 2px solid var(--drills-control);
         border-radius: 50%;
         background: #fff;
       }
       .drills-count-in-stop[data-passed] {
-        border-color: #fff;
+        border-color: var(--drills-primary);
         background: var(--drills-primary);
       }
       /* Big enough to read from the piano, in the room the row has anyway. It keeps its width

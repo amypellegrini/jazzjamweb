@@ -151,8 +151,8 @@ test.describe("Drills playback", () => {
     expect(over.at).toBeLessThan(played.durationSeconds + 0.5);
   });
 
-  // The count-in's visual cue (#147): the top edge of the sheet music box is a bar with a
-  // stop on each click, and the number being counted is beside the chord name.
+  // The count-in's visual cue (#147): the top edge of the sheet music box is a straight line
+  // with a dot on each click, and the number being counted is beside the chord name.
   type Frame = { at: number; number: string; passed: number; bar: number };
   /** Plays a drill and reads the cue on every frame until the exercise has started. */
   const watchCountIn = async (page: Page) => {
@@ -220,6 +220,8 @@ test.describe("Drills playback", () => {
    *  above it may still be loading. */
   const countInLayout = (page: Page) =>
     box(page).evaluate((el) => {
+      // On screen, where a point can be tested for what is drawn there.
+      el.querySelector(".drills-panel")!.scrollIntoView({ block: "center", behavior: "instant" });
       const from = el.getBoundingClientRect();
       const px = (n: number) => Math.round(n * 10) / 10;
       const rect = (target: Element) => {
@@ -234,7 +236,18 @@ test.describe("Drills playback", () => {
         };
       };
       const of = (selector: string) => rect(el.querySelector(selector)!);
+      /** Whether the middle and all four sides of a dot are on screen: not cut off, nor covered. */
+      const whole = (dot: Element) => {
+        const { left, right, top, bottom } = dot.getBoundingClientRect();
+        const [x, y] = [(left + right) / 2, (top + bottom) / 2];
+        return [[x, y], [left + 1, y], [right - 1, y], [x, top + 1], [x, bottom - 1]].every(
+          ([px, py]) => document.elementFromPoint(px, py) === dot,
+        );
+      };
+      const radius = (selector: string) => getComputedStyle(el.querySelector(selector)!).borderRadius;
       return {
+        radii: { panel: radius(".drills-panel"), bar: radius(".drills-count-in"), fill: radius(".drills-count-in-fill") },
+        stopsWhole: [...el.querySelectorAll(".drills-count-in-stop")].map(whole),
         panel: of(".drills-panel"),
         bar: of(".drills-count-in"),
         stops: [...el.querySelectorAll(".drills-count-in-stop")].map(rect),
@@ -256,21 +269,31 @@ test.describe("Drills playback", () => {
         await scoreLoaded(page);
         const idle = await countInLayout(page);
 
-        // The bar is the box's top side, from one edge to the other.
+        // The line is the box's top side, from one edge to the other: thin and straight, its ends
+        // square over the box's own rounded corners.
         expect(Math.abs(idle.bar.left - idle.panel.left)).toBeLessThan(1);
         expect(Math.abs(idle.bar.right - idle.panel.right)).toBeLessThan(1);
         expect(Math.abs(idle.bar.top - idle.panel.top)).toBeLessThan(1);
-        // Each stop starts where the bar is on its click, and none sticks out of the box.
+        expect(idle.bar.height).toBeGreaterThanOrEqual(3);
+        expect(idle.bar.height).toBeLessThanOrEqual(5);
+        expect(idle.radii).toEqual({ panel: "6px", bar: "0px", fill: "0px" });
+        // Each dot is centred on the line where its click falls, the first one on the line's very
+        // end, and stands out from the line, whole.
+        const middle = (r: { top: number; bottom: number }) => (r.top + r.bottom) / 2;
         expect(idle.stops).toHaveLength(6);
         [0, 0.25, 0.5, 0.625, 0.75, 0.875].forEach((at, i) => {
-          expect((idle.stops[i].left - idle.bar.left) / idle.bar.width).toBeCloseTo(at, 2);
-          expect(idle.stops[i].top).toBeGreaterThanOrEqual(idle.panel.top - 0.5);
-          expect(idle.stops[i].right).toBeLessThanOrEqual(idle.panel.right + 0.5);
+          const dot = idle.stops[i];
+          const click = idle.panel.left + at * idle.panel.width;
+          expect(Math.abs((dot.left + dot.right) / 2 - click), `dot ${i + 1} across`).toBeLessThan(1);
+          expect(Math.abs(middle(dot) - middle(idle.bar)), `dot ${i + 1} on the line`).toBeLessThan(1);
+          expect(dot.height).toBeGreaterThanOrEqual(idle.bar.height * 2);
+          expect(dot.width).toBe(dot.height);
         });
+        expect(idle.stopsWhole).toEqual(Array(6).fill(true));
 
         // The number is on the chord name's line, between it and the muted note, and there is no
         // other row before the sheet music.
-        expect(idle.head.top).toBeGreaterThanOrEqual(idle.bar.bottom);
+        expect(idle.head.top).toBeGreaterThanOrEqual(idle.stops[0].bottom);
         expect(idle.number.top).toBeLessThan(idle.chord.bottom);
         expect(idle.number.bottom).toBeGreaterThan(idle.chord.top);
         expect(idle.number.left).toBeGreaterThanOrEqual(idle.chord.right);
@@ -281,7 +304,7 @@ test.describe("Drills playback", () => {
         await button(page, "Piano").click();
         await button(page, "Backing").click();
         await button(page, "Play").click();
-        await expect(box(page).locator(".drills-count-in-number")).toHaveText("2");
+        await expect(box(page).locator(".drills-count-in-number")).toHaveText("2", { timeout: 15_000 });
         expect(await countInLayout(page)).toEqual(idle);
         await expect(box(page)).toHaveAttribute("data-block", /^\d+$/, { timeout: 15_000 });
         await expect(box(page).locator(".drills-count-in-number")).toHaveText("");

@@ -1,0 +1,422 @@
+
+==== 1280px ex1-C6
+[idle] panel {"left":306.59,"right":973.41,"top":320.23,"bottom":579.8,"width":666.81,"height":259.56} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[idle] track {"left":306.59,"right":973.41,"top":320.23,"bottom":324.23,"width":666.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[idle] fill  {"left":306.59,"right":306.59,"top":320.23,"bottom":324.23,"width":0,"height":4} css height 4px radius 0px 0px 0px 0px width style  bg rgb(91, 63, 168)
+S9 [idle] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [idle] line on the panel's top edge: ok left: ok right: ok | width 666.81 vs panel 666.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [idle] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(166.71, 2.00) at 0.2500 | 12x12 r=50% centre(333.41, 2.00) at 0.5000 | 12x12 r=50% centre(416.75, 2.00) at 0.6250 | 12x12 r=50% centre(500.11, 2.00) at 0.7500 | 12x12 r=50% centre(583.46, 2.00) at 0.8750
+S11 [idle] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.008
+S12 [idle] first dot: left 300.59 vs panel left 306.59 (hangs 6.00 px outside), box left 288, box padding 17.6px, box overflow visible
+S12 [idle] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 -272 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [idle] top row starts below the dots: ok gap 8.00
+S12 [idle] dot 1 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 244,241,251 right 214,205,240 ok
+S12 [idle] dot 2 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S12 [idle] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S9/S10 [idle] right end, from the capture's pixels (214,205,240): 16 device rows = 4 px thick, drawn from y 320 to 324 (measured box 320.23 to 324.23); every row ends at x 973; the white panel's right edge is drawn at x 973 (measured box right 973.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S13 head {"left":30.6,"right":673.4,"top":203.8,"bottom":227.8,"width":642.8,"height":24} chord {"left":30.6,"right":52.4,"top":204.8,"bottom":223.8,"width":21.8,"height":19} number {"left":64.4,"right":84.4,"top":203.8,"bottom":227.8,"width":20,"height":24} note {"left":509.6,"right":673.4,"top":203.8,"bottom":224.9,"width":163.8,"height":21.1}
+S13 same line: ok after chord: ok gap 12.0 before note: ok chord on one line: ok score right under the row: ok row height 24
+S15 note "Piano muted" {"left":599.4,"right":673.4,"top":203.8,"bottom":224.9,"width":74,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 515.0 inside panel: ok nothing moved: ok
+S15 note "Piano muted · Drums muted" {"left":509.6,"right":673.4,"top":203.8,"bottom":224.9,"width":163.8,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 425.2 inside panel: ok nothing moved: ok
+S15 note "Drums muted" {"left":593.8,"right":673.4,"top":203.8,"bottom":224.9,"width":79.6,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 509.4 inside panel: ok nothing moved: ok
+S15 widest chord "D♭6" (key Db) chord {"left":30.6,"right":61.5,"top":203.8,"bottom":224.8,"width":30.9,"height":21} number {"left":73.5,"right":93.5,"top":203.8,"bottom":227.8,"width":20,"height":24} note {"left":509.6,"right":673.4,"top":204.8,"bottom":225.9,"width":163.8,"height":21.1} lines 1 chord lines 1 note clear of number by 416.1 ok
+S15 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S14 sounds back on: ok
+S14 just after Play (loading/lead-in) "loading": ok
+S14 count 1 shows "1": ok
+S14 count 2 shows "2": ok
+S13 the digit's own box {"left":66.34375,"right":82.453125,"top":196.75,"bottom":233.75,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok gap to chord 13.9 clear of note room: ok gap to note room 427.1 number's row below the dots: ok
+S16 during the count-in: cursor hidden true keys lit 0 ok
+S14 count 3 shows "1": ok
+[counting, 3 dots passed] panel {"left":306.59,"right":973.41,"top":320.23,"bottom":579.8,"width":666.81,"height":259.56} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[counting, 3 dots passed] track {"left":306.59,"right":973.41,"top":320.23,"bottom":324.23,"width":666.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[counting, 3 dots passed] fill  {"left":306.59,"right":655.03,"top":320.23,"bottom":324.23,"width":348.44,"height":4} css height 4px radius 0px 0px 0px 0px width style 52.2556% bg rgb(91, 63, 168)
+S9 [counting, 3 dots passed] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [counting, 3 dots passed] line on the panel's top edge: ok left: ok right: ok | width 666.81 vs panel 666.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [counting, 3 dots passed] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(166.71, 2.00) at 0.2500 | 12x12 r=50% centre(333.41, 2.00) at 0.5000 | 12x12 r=50% centre(416.75, 2.00) at 0.6250 | 12x12 r=50% centre(500.11, 2.00) at 0.7500 | 12x12 r=50% centre(583.46, 2.00) at 0.8750
+S11 [counting, 3 dots passed] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.008
+S12 [counting, 3 dots passed] first dot: left 300.59 vs panel left 306.59 (hangs 6.00 px outside), box left 288, box padding 17.6px, box overflow visible
+S12 [counting, 3 dots passed] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 -272 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [counting, 3 dots passed] top row starts below the dots: ok gap 8.00
+S11 [counting] passed dots passed passed passed - - - | colours passed rgb(76, 47, 150) 2px rgb(76, 47, 150) | not passed rgb(255, 255, 255) 2px rgb(201, 189, 235)
+S12 [counting] dot 1 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 244,241,251 right 91,63,168 ok
+S12 [counting] dot 3 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 91,63,168 right 91,63,168 ok
+S12 [counting] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S14 count 4 shows "2": ok
+S14 count 5 shows "3": ok
+S14 count 6 shows "4": ok
+S14 playing (beat one passed): ok
+S16 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":85.875,"right":115.4375,"top":233.015625,"bottom":354.453125}
+S16 cursor shown inside the score, below the line and dots: ok keys lit: ok chart inside the panel under the score: ok score and chart where they were when idle: ok line full: ok
+[playing, line full] panel {"left":306.59,"right":973.41,"top":320.23,"bottom":579.8,"width":666.81,"height":259.56} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[playing, line full] track {"left":306.59,"right":973.41,"top":320.23,"bottom":324.23,"width":666.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[playing, line full] fill  {"left":306.59,"right":973.41,"top":320.23,"bottom":324.23,"width":666.81,"height":4} css height 4px radius 0px 0px 0px 0px width style 100% bg rgb(91, 63, 168)
+S9 [playing, line full] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [playing, line full] line on the panel's top edge: ok left: ok right: ok | width 666.81 vs panel 666.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [playing, line full] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(166.71, 2.00) at 0.2500 | 12x12 r=50% centre(333.41, 2.00) at 0.5000 | 12x12 r=50% centre(416.75, 2.00) at 0.6250 | 12x12 r=50% centre(500.11, 2.00) at 0.7500 | 12x12 r=50% centre(583.46, 2.00) at 0.8750
+S11 [playing, line full] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.008
+S12 [playing, line full] first dot: left 300.59 vs panel left 306.59 (hangs 6.00 px outside), box left 288, box padding 17.6px, box overflow visible
+S12 [playing, line full] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 -272 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [playing, line full] top row starts below the dots: ok gap 8.00
+S9/S10 [full] right end, from the capture's pixels (91,63,168): 16 device rows = 4 px thick, drawn from y 320 to 324 (measured box 320.23 to 324.23); every row ends at x 973; the white panel's right edge is drawn at x 973 (measured box right 973.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S9 [full] fill is the track's whole width: ok
+S14 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 646.4 at question 871.8 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 1280px 251
+[idle] panel {"left":306.59,"right":973.41,"top":253.86,"bottom":645.66,"width":666.81,"height":391.8} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[idle] track {"left":306.59,"right":973.41,"top":253.86,"bottom":257.86,"width":666.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[idle] fill  {"left":306.59,"right":306.59,"top":253.86,"bottom":257.86,"width":0,"height":4} css height 4px radius 0px 0px 0px 0px width style  bg rgb(91, 63, 168)
+S9 [idle] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [idle] line on the panel's top edge: ok left: ok right: ok | width 666.81 vs panel 666.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [idle] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(166.71, 2.00) at 0.2500 | 12x12 r=50% centre(333.41, 2.00) at 0.5000 | 12x12 r=50% centre(416.75, 2.00) at 0.6250 | 12x12 r=50% centre(500.11, 2.00) at 0.7500 | 12x12 r=50% centre(583.46, 2.00) at 0.8750
+S11 [idle] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.008
+S12 [idle] first dot: left 300.59 vs panel left 306.59 (hangs 6.00 px outside), box left 288, box padding 17.6px, box overflow visible
+S12 [idle] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 -272 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [idle] top row starts below the dots: ok gap 8.00
+S12 [idle] dot 1 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 244,241,251 right 214,205,240 ok
+S12 [idle] dot 2 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S12 [idle] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S9/S10 [idle] right end, from the capture's pixels (214,205,240): 16 device rows = 4 px thick, drawn from y 254 to 258 (measured box 253.86 to 257.86); every row ends at x 973; the white panel's right edge is drawn at x 973 (measured box right 973.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S13 head {"left":30.6,"right":673.4,"top":203.8,"bottom":227.8,"width":642.8,"height":24} chord {"left":30.6,"right":102.4,"top":204.8,"bottom":223.8,"width":71.8,"height":19} number {"left":114.4,"right":134.4,"top":203.8,"bottom":227.8,"width":20,"height":24} note {"left":509.6,"right":673.4,"top":203.8,"bottom":224.9,"width":163.8,"height":21.1}
+S13 same line: ok after chord: ok gap 12.0 before note: ok chord on one line: ok score right under the row: ok row height 24
+S15 note "Piano muted" {"left":599.4,"right":673.4,"top":203.8,"bottom":224.9,"width":74,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 465.0 inside panel: ok nothing moved: ok
+S15 note "Piano muted · Drums muted" {"left":509.6,"right":673.4,"top":203.8,"bottom":224.9,"width":163.8,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 375.2 inside panel: ok nothing moved: ok
+S15 note "Drums muted" {"left":593.8,"right":673.4,"top":203.8,"bottom":224.9,"width":79.6,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 459.4 inside panel: ok nothing moved: ok
+S15 widest chord "2 5 1 in D♭" (key Db) chord {"left":30.6,"right":111.5,"top":203.8,"bottom":224.8,"width":81,"height":21} number {"left":123.5,"right":143.5,"top":203.8,"bottom":227.8,"width":20,"height":24} note {"left":509.6,"right":673.4,"top":204.8,"bottom":225.9,"width":163.8,"height":21.1} lines 1 chord lines 1 note clear of number by 366.1 ok
+S15 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S14 sounds back on: ok
+S14 just after Play (loading/lead-in) "loading": ok
+S14 count 1 shows "1": ok
+S14 count 2 shows "2": ok
+S13 the digit's own box {"left":116.375,"right":132.484375,"top":196.75,"bottom":233.75,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok gap to chord 14.0 clear of note room: ok gap to note room 377.1 number's row below the dots: ok
+S16 during the count-in: cursor hidden true keys lit 0 ok
+S14 count 3 shows "1": ok
+[counting, 3 dots passed] panel {"left":306.59,"right":973.41,"top":253.86,"bottom":645.66,"width":666.81,"height":391.8} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[counting, 3 dots passed] track {"left":306.59,"right":973.41,"top":253.86,"bottom":257.86,"width":666.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[counting, 3 dots passed] fill  {"left":306.59,"right":655.03,"top":253.86,"bottom":257.86,"width":348.44,"height":4} css height 4px radius 0px 0px 0px 0px width style 52.2556% bg rgb(91, 63, 168)
+S9 [counting, 3 dots passed] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [counting, 3 dots passed] line on the panel's top edge: ok left: ok right: ok | width 666.81 vs panel 666.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [counting, 3 dots passed] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(166.71, 2.00) at 0.2500 | 12x12 r=50% centre(333.41, 2.00) at 0.5000 | 12x12 r=50% centre(416.75, 2.00) at 0.6250 | 12x12 r=50% centre(500.11, 2.00) at 0.7500 | 12x12 r=50% centre(583.46, 2.00) at 0.8750
+S11 [counting, 3 dots passed] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.008
+S12 [counting, 3 dots passed] first dot: left 300.59 vs panel left 306.59 (hangs 6.00 px outside), box left 288, box padding 17.6px, box overflow visible
+S12 [counting, 3 dots passed] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 -272 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [counting, 3 dots passed] top row starts below the dots: ok gap 8.00
+S11 [counting] passed dots passed passed passed - - - | colours passed rgb(76, 47, 150) 2px rgb(76, 47, 150) | not passed rgb(255, 255, 255) 2px rgb(201, 189, 235)
+S12 [counting] dot 1 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 244,241,251 right 91,63,168 ok
+S12 [counting] dot 3 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 91,63,168 right 91,63,168 ok
+S12 [counting] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S14 count 4 shows "2": ok
+S14 count 5 shows "3": ok
+S14 count 6 shows "4": ok
+S14 playing (beat one passed): ok
+S16 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":82.53125,"right":112.09375,"top":240.796875,"bottom":354.734375}
+S16 cursor shown inside the score, below the line and dots: ok keys lit: ok chart inside the panel under the score: ok score and chart where they were when idle: ok line full: ok
+[playing, line full] panel {"left":306.59,"right":973.41,"top":253.86,"bottom":645.66,"width":666.81,"height":391.8} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[playing, line full] track {"left":306.59,"right":973.41,"top":253.86,"bottom":257.86,"width":666.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[playing, line full] fill  {"left":306.59,"right":973.41,"top":253.86,"bottom":257.86,"width":666.81,"height":4} css height 4px radius 0px 0px 0px 0px width style 100% bg rgb(91, 63, 168)
+S9 [playing, line full] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [playing, line full] line on the panel's top edge: ok left: ok right: ok | width 666.81 vs panel 666.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [playing, line full] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(166.71, 2.00) at 0.2500 | 12x12 r=50% centre(333.41, 2.00) at 0.5000 | 12x12 r=50% centre(416.75, 2.00) at 0.6250 | 12x12 r=50% centre(500.11, 2.00) at 0.7500 | 12x12 r=50% centre(583.46, 2.00) at 0.8750
+S11 [playing, line full] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.008
+S12 [playing, line full] first dot: left 300.59 vs panel left 306.59 (hangs 6.00 px outside), box left 288, box padding 17.6px, box overflow visible
+S12 [playing, line full] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 -272 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [playing, line full] top row starts below the dots: ok gap 8.00
+S9/S10 [full] right end, from the capture's pixels (91,63,168): 16 device rows = 4 px thick, drawn from y 254 to 258 (measured box 253.86 to 257.86); every row ends at x 973; the white panel's right edge is drawn at x 973 (measured box right 973.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S9 [full] fill is the track's whole width: ok
+S14 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 778.6 at question 1004 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 390px ex1-C6
+[idle] panel {"left":34.59,"right":355.41,"top":363.67,"bottom":536.17,"width":320.81,"height":172.5} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[idle] track {"left":34.59,"right":355.41,"top":363.67,"bottom":367.67,"width":320.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[idle] fill  {"left":34.59,"right":34.59,"top":363.67,"bottom":367.67,"width":0,"height":4} css height 4px radius 0px 0px 0px 0px width style  bg rgb(91, 63, 168)
+S9 [idle] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [idle] line on the panel's top edge: ok left: ok right: ok | width 320.81 vs panel 320.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [idle] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(80.21, 2.00) at 0.2500 | 12x12 r=50% centre(160.41, 2.00) at 0.5000 | 12x12 r=50% centre(200.50, 2.00) at 0.6250 | 12x12 r=50% centre(240.61, 2.00) at 0.7500 | 12x12 r=50% centre(280.71, 2.00) at 0.8750
+S11 [idle] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [idle] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [idle] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [idle] top row starts below the dots: ok gap 8.00
+S12 [idle] dot 1 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 244,241,251 right 214,205,240 ok
+S12 [idle] dot 2 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S12 [idle] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S9/S10 [idle] right end, from the capture's pixels (214,205,240): 16 device rows = 4 px thick, drawn from y 364 to 368 (measured box 363.67 to 367.67); every row ends at x 355; the white panel's right edge is drawn at x 355 (measured box right 355.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S13 head {"left":30.6,"right":327.4,"top":294,"bottom":318,"width":296.8,"height":24} chord {"left":30.6,"right":52.4,"top":295,"bottom":314,"width":21.8,"height":19} number {"left":64.4,"right":84.4,"top":294,"bottom":318,"width":20,"height":24} note {"left":163.6,"right":327.4,"top":294,"bottom":315.1,"width":163.8,"height":21.1}
+S13 same line: ok after chord: ok gap 12.0 before note: ok chord on one line: ok score right under the row: ok row height 24
+S15 note "Piano muted" {"left":253.4,"right":327.4,"top":294,"bottom":315.1,"width":74,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 169.0 inside panel: ok nothing moved: ok
+S15 note "Piano muted · Drums muted" {"left":163.6,"right":327.4,"top":294,"bottom":315.1,"width":163.8,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 79.2 inside panel: ok nothing moved: ok
+S15 note "Drums muted" {"left":247.8,"right":327.4,"top":294,"bottom":315.1,"width":79.6,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 163.4 inside panel: ok nothing moved: ok
+S15 widest chord "D♭6" (key Db) chord {"left":30.6,"right":61.5,"top":294,"bottom":315,"width":30.9,"height":21} number {"left":73.5,"right":93.5,"top":294,"bottom":318,"width":20,"height":24} note {"left":163.6,"right":327.4,"top":295,"bottom":316.1,"width":163.8,"height":21.1} lines 1 chord lines 1 note clear of number by 70.1 ok
+S15 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S14 sounds back on: ok
+S14 just after Play (loading/lead-in) "loading": ok
+S14 count 1 shows "1": ok
+S14 count 2 shows "2": ok
+S13 the digit's own box {"left":66.34375,"right":82.453125,"top":287.015625,"bottom":324.015625,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok gap to chord 13.9 clear of note room: ok gap to note room 81.1 number's row below the dots: ok
+S16 during the count-in: cursor hidden true keys lit 0 ok
+S14 count 3 shows "1": ok
+[counting, 3 dots passed] panel {"left":34.59,"right":355.41,"top":363.67,"bottom":536.17,"width":320.81,"height":172.5} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[counting, 3 dots passed] track {"left":34.59,"right":355.41,"top":363.67,"bottom":367.67,"width":320.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[counting, 3 dots passed] fill  {"left":34.59,"right":202.44,"top":363.67,"bottom":367.67,"width":167.84,"height":4} css height 4px radius 0px 0px 0px 0px width style 52.3222% bg rgb(91, 63, 168)
+S9 [counting, 3 dots passed] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [counting, 3 dots passed] line on the panel's top edge: ok left: ok right: ok | width 320.81 vs panel 320.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [counting, 3 dots passed] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(80.21, 2.00) at 0.2500 | 12x12 r=50% centre(160.41, 2.00) at 0.5000 | 12x12 r=50% centre(200.50, 2.00) at 0.6250 | 12x12 r=50% centre(240.61, 2.00) at 0.7500 | 12x12 r=50% centre(280.71, 2.00) at 0.8750
+S11 [counting, 3 dots passed] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [counting, 3 dots passed] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [counting, 3 dots passed] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [counting, 3 dots passed] top row starts below the dots: ok gap 8.00
+S11 [counting] passed dots passed passed passed - - - | colours passed rgb(76, 47, 150) 2px rgb(76, 47, 150) | not passed rgb(255, 255, 255) 2px rgb(201, 189, 235)
+S12 [counting] dot 1 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 244,241,251 right 91,63,168 ok
+S12 [counting] dot 3 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 91,63,168 right 91,63,168 ok
+S12 [counting] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S14 count 4 shows "2": ok
+S14 count 5 shows "3": ok
+S14 count 6 shows "4": ok
+S14 playing (beat one passed): ok
+S16 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":56.1171875,"right":69.7578125,"top":320.453125,"bottom":376.515625}
+S16 cursor shown inside the score, below the line and dots: ok keys lit: ok chart inside the panel under the score: ok score and chart where they were when idle: ok line full: ok
+[playing, line full] panel {"left":34.59,"right":355.41,"top":363.67,"bottom":536.17,"width":320.81,"height":172.5} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[playing, line full] track {"left":34.59,"right":355.41,"top":363.67,"bottom":367.67,"width":320.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[playing, line full] fill  {"left":34.59,"right":355.41,"top":363.67,"bottom":367.67,"width":320.81,"height":4} css height 4px radius 0px 0px 0px 0px width style 100% bg rgb(91, 63, 168)
+S9 [playing, line full] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [playing, line full] line on the panel's top edge: ok left: ok right: ok | width 320.81 vs panel 320.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [playing, line full] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(80.21, 2.00) at 0.2500 | 12x12 r=50% centre(160.41, 2.00) at 0.5000 | 12x12 r=50% centre(200.50, 2.00) at 0.6250 | 12x12 r=50% centre(240.61, 2.00) at 0.7500 | 12x12 r=50% centre(280.71, 2.00) at 0.8750
+S11 [playing, line full] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [playing, line full] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [playing, line full] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [playing, line full] top row starts below the dots: ok gap 8.00
+S9/S10 [full] right end, from the capture's pixels (91,63,168): 16 device rows = 4 px thick, drawn from y 364 to 368 (measured box 363.67 to 367.67); every row ends at x 355; the white panel's right edge is drawn at x 355 (measured box right 355.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S9 [full] fill is the track's whole width: ok
+S14 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 876.4 at question 1242 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 390px 251
+[idle] panel {"left":34.59,"right":355.41,"top":337.17,"bottom":563.23,"width":320.81,"height":226.06} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[idle] track {"left":34.59,"right":355.41,"top":337.17,"bottom":341.17,"width":320.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[idle] fill  {"left":34.59,"right":34.59,"top":337.17,"bottom":341.17,"width":0,"height":4} css height 4px radius 0px 0px 0px 0px width style  bg rgb(91, 63, 168)
+S9 [idle] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [idle] line on the panel's top edge: ok left: ok right: ok | width 320.81 vs panel 320.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [idle] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(80.21, 2.00) at 0.2500 | 12x12 r=50% centre(160.41, 2.00) at 0.5000 | 12x12 r=50% centre(200.50, 2.00) at 0.6250 | 12x12 r=50% centre(240.61, 2.00) at 0.7500 | 12x12 r=50% centre(280.71, 2.00) at 0.8750
+S11 [idle] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [idle] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [idle] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [idle] top row starts below the dots: ok gap 8.00
+S12 [idle] dot 1 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 244,241,251 right 214,205,240 ok
+S12 [idle] dot 2 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S12 [idle] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S9/S10 [idle] right end, from the capture's pixels (214,205,240): 16 device rows = 4 px thick, drawn from y 337 to 341 (measured box 337.17 to 341.17); every row ends at x 355; the white panel's right edge is drawn at x 355 (measured box right 355.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S13 head {"left":30.6,"right":327.4,"top":311,"bottom":335,"width":296.8,"height":24} chord {"left":30.6,"right":102.4,"top":312,"bottom":331,"width":71.8,"height":19} number {"left":114.4,"right":134.4,"top":311,"bottom":335,"width":20,"height":24} note {"left":163.6,"right":327.4,"top":311,"bottom":332.1,"width":163.8,"height":21.1}
+S13 same line: ok after chord: ok gap 12.0 before note: ok chord on one line: ok score right under the row: ok row height 24
+S15 note "Piano muted" {"left":253.4,"right":327.4,"top":311,"bottom":332.1,"width":74,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 119.0 inside panel: ok nothing moved: ok
+S15 note "Piano muted · Drums muted" {"left":163.6,"right":327.4,"top":311,"bottom":332.1,"width":163.8,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 29.2 inside panel: ok nothing moved: ok
+S15 note "Drums muted" {"left":247.8,"right":327.4,"top":311,"bottom":332.1,"width":79.6,"height":21.1} lines 1 in row: ok one line: ok clear of number: ok gap 113.4 inside panel: ok nothing moved: ok
+S15 widest chord "2 5 1 in D♭" (key Db) chord {"left":30.6,"right":111.5,"top":311,"bottom":332,"width":81,"height":21} number {"left":123.5,"right":143.5,"top":311,"bottom":335,"width":20,"height":24} note {"left":163.6,"right":327.4,"top":312,"bottom":333.1,"width":163.8,"height":21.1} lines 1 chord lines 1 note clear of number by 20.1 ok
+S15 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S14 sounds back on: ok
+S14 just after Play (loading/lead-in) "loading": ok
+S14 count 1 shows "1": ok
+S14 count 2 shows "2": ok
+S13 the digit's own box {"left":116.375,"right":132.484375,"top":304.03125,"bottom":341.03125,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok gap to chord 14.0 clear of note room: ok gap to note room 31.1 number's row below the dots: ok
+S16 during the count-in: cursor hidden true keys lit 0 ok
+S14 count 3 shows "1": ok
+[counting, 3 dots passed] panel {"left":34.59,"right":355.41,"top":337.17,"bottom":563.23,"width":320.81,"height":226.06} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[counting, 3 dots passed] track {"left":34.59,"right":355.41,"top":337.17,"bottom":341.17,"width":320.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[counting, 3 dots passed] fill  {"left":34.59,"right":201.94,"top":337.17,"bottom":341.17,"width":167.34,"height":4} css height 4px radius 0px 0px 0px 0px width style 52.1667% bg rgb(91, 63, 168)
+S9 [counting, 3 dots passed] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [counting, 3 dots passed] line on the panel's top edge: ok left: ok right: ok | width 320.81 vs panel 320.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [counting, 3 dots passed] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(80.21, 2.00) at 0.2500 | 12x12 r=50% centre(160.41, 2.00) at 0.5000 | 12x12 r=50% centre(200.50, 2.00) at 0.6250 | 12x12 r=50% centre(240.61, 2.00) at 0.7500 | 12x12 r=50% centre(280.71, 2.00) at 0.8750
+S11 [counting, 3 dots passed] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [counting, 3 dots passed] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [counting, 3 dots passed] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [counting, 3 dots passed] top row starts below the dots: ok gap 8.00
+S11 [counting] passed dots passed passed passed - - - | colours passed rgb(76, 47, 150) 2px rgb(76, 47, 150) | not passed rgb(255, 255, 255) 2px rgb(201, 189, 235)
+S12 [counting] dot 1 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 244,241,251 right 91,63,168 ok
+S12 [counting] dot 3 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 91,63,168 right 91,63,168 ok
+S12 [counting] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S14 count 4 shows "2": ok
+S14 count 5 shows "3": ok
+S14 count 6 shows "4": ok
+S14 playing (beat one passed): ok
+S16 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":54.5703125,"right":68.2109375,"top":341.046875,"bottom":393.671875}
+S16 cursor shown inside the score, below the line and dots: ok keys lit: ok chart inside the panel under the score: ok score and chart where they were when idle: ok line full: ok
+[playing, line full] panel {"left":34.59,"right":355.41,"top":337.17,"bottom":563.23,"width":320.81,"height":226.06} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[playing, line full] track {"left":34.59,"right":355.41,"top":337.17,"bottom":341.17,"width":320.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[playing, line full] fill  {"left":34.59,"right":355.41,"top":337.17,"bottom":341.17,"width":320.81,"height":4} css height 4px radius 0px 0px 0px 0px width style 100% bg rgb(91, 63, 168)
+S9 [playing, line full] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [playing, line full] line on the panel's top edge: ok left: ok right: ok | width 320.81 vs panel 320.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [playing, line full] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(80.21, 2.00) at 0.2500 | 12x12 r=50% centre(160.41, 2.00) at 0.5000 | 12x12 r=50% centre(200.50, 2.00) at 0.6250 | 12x12 r=50% centre(240.61, 2.00) at 0.7500 | 12x12 r=50% centre(280.71, 2.00) at 0.8750
+S11 [playing, line full] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [playing, line full] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [playing, line full] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [playing, line full] top row starts below the dots: ok gap 8.00
+S9/S10 [full] right end, from the capture's pixels (91,63,168): 16 device rows = 4 px thick, drawn from y 337 to 341 (measured box 337.17 to 341.17); every row ends at x 355; the white panel's right edge is drawn at x 355 (measured box right 355.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S9 [full] fill is the track's whole width: ok
+S14 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 946.9 at question 1312.5 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 360px ex1-C6
+[idle] panel {"left":34.59,"right":325.41,"top":369.16,"bottom":530.45,"width":290.81,"height":161.3} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[idle] track {"left":34.59,"right":325.41,"top":369.16,"bottom":373.16,"width":290.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[idle] fill  {"left":34.59,"right":34.59,"top":369.16,"bottom":373.16,"width":0,"height":4} css height 4px radius 0px 0px 0px 0px width style  bg rgb(91, 63, 168)
+S9 [idle] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [idle] line on the panel's top edge: ok left: ok right: ok | width 290.81 vs panel 290.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [idle] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(72.71, 2.00) at 0.2500 | 12x12 r=50% centre(145.41, 2.00) at 0.5000 | 12x12 r=50% centre(181.75, 2.00) at 0.6250 | 12x12 r=50% centre(218.11, 2.00) at 0.7500 | 12x12 r=50% centre(254.46, 2.00) at 0.8750
+S11 [idle] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [idle] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [idle] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [idle] top row starts below the dots: ok gap 8.00
+S12 [idle] dot 1 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 244,241,251 right 214,205,240 ok
+S12 [idle] dot 2 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S12 [idle] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S9/S10 [idle] right end, from the capture's pixels (214,205,240): 16 device rows = 4 px thick, drawn from y 369 to 373 (measured box 369.16 to 373.16); every row ends at x 325; the white panel's right edge is drawn at x 325 (measured box right 325.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S13 head {"left":30.6,"right":297.4,"top":357.6,"bottom":381.6,"width":266.8,"height":24} chord {"left":30.6,"right":52.4,"top":357.6,"bottom":376.6,"width":21.8,"height":19} number {"left":58.8,"right":78.8,"top":357.6,"bottom":381.6,"width":20,"height":24} note {"left":150,"right":297.4,"top":358.6,"bottom":377.6,"width":147.4,"height":19}
+S13 same line: ok after chord: ok gap 6.4 before note: ok chord on one line: ok score right under the row: ok row height 24
+S15 note "Piano muted" {"left":230.8,"right":297.4,"top":358.6,"bottom":377.6,"width":66.6,"height":19} lines 1 in row: ok one line: ok clear of number: ok gap 152.0 inside panel: ok nothing moved: ok
+S15 note "Piano muted · Drums muted" {"left":150,"right":297.4,"top":358.6,"bottom":377.6,"width":147.4,"height":19} lines 1 in row: ok one line: ok clear of number: ok gap 71.2 inside panel: ok nothing moved: ok
+S15 note "Drums muted" {"left":225.7,"right":297.4,"top":358.6,"bottom":377.6,"width":71.7,"height":19} lines 1 in row: ok one line: ok clear of number: ok gap 146.9 inside panel: ok nothing moved: ok
+S15 widest chord "D♭6" (key Db) chord {"left":30.6,"right":61.5,"top":357.6,"bottom":378.6,"width":30.9,"height":21} number {"left":67.9,"right":87.9,"top":357.6,"bottom":381.6,"width":20,"height":24} note {"left":150,"right":297.4,"top":360.6,"bottom":379.6,"width":147.4,"height":19} lines 1 chord lines 1 note clear of number by 62.1 ok
+S15 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S14 sounds back on: ok
+S14 just after Play (loading/lead-in) "loading": ok
+S14 count 1 shows "1": ok
+S14 count 2 shows "2": ok
+S13 the digit's own box {"left":60.734375,"right":76.84375,"top":350.578125,"bottom":387.578125,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok gap to chord 8.3 clear of note room: ok gap to note room 73.2 number's row below the dots: ok
+S16 during the count-in: cursor hidden true keys lit 0 ok
+S14 count 3 shows "1": ok
+[counting, 3 dots passed] panel {"left":34.59,"right":325.41,"top":369.16,"bottom":530.45,"width":290.81,"height":161.3} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[counting, 3 dots passed] track {"left":34.59,"right":325.41,"top":369.16,"bottom":373.16,"width":290.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[counting, 3 dots passed] fill  {"left":34.59,"right":186.3,"top":369.16,"bottom":373.16,"width":151.7,"height":4} css height 4px radius 0px 0px 0px 0px width style 52.1667% bg rgb(91, 63, 168)
+S9 [counting, 3 dots passed] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [counting, 3 dots passed] line on the panel's top edge: ok left: ok right: ok | width 290.81 vs panel 290.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [counting, 3 dots passed] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(72.71, 2.00) at 0.2500 | 12x12 r=50% centre(145.41, 2.00) at 0.5000 | 12x12 r=50% centre(181.75, 2.00) at 0.6250 | 12x12 r=50% centre(218.11, 2.00) at 0.7500 | 12x12 r=50% centre(254.46, 2.00) at 0.8750
+S11 [counting, 3 dots passed] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [counting, 3 dots passed] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [counting, 3 dots passed] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [counting, 3 dots passed] top row starts below the dots: ok gap 8.00
+S11 [counting] passed dots passed passed passed - - - | colours passed rgb(76, 47, 150) 2px rgb(76, 47, 150) | not passed rgb(255, 255, 255) 2px rgb(201, 189, 235)
+S12 [counting] dot 1 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 244,241,251 right 91,63,168 ok
+S12 [counting] dot 3 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 91,63,168 right 91,63,168 ok
+S12 [counting] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S14 count 4 shows "2": ok
+S14 count 5 shows "3": ok
+S14 count 6 shows "4": ok
+S14 playing (beat one passed): ok
+S16 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":53.5390625,"right":65.8046875,"top":383.765625,"bottom":434.171875}
+S16 cursor shown inside the score, below the line and dots: ok keys lit: ok chart inside the panel under the score: ok score and chart where they were when idle: ok line full: ok
+[playing, line full] panel {"left":34.59,"right":325.41,"top":369.16,"bottom":530.45,"width":290.81,"height":161.3} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[playing, line full] track {"left":34.59,"right":325.41,"top":369.16,"bottom":373.16,"width":290.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[playing, line full] fill  {"left":34.59,"right":325.41,"top":369.16,"bottom":373.16,"width":290.81,"height":4} css height 4px radius 0px 0px 0px 0px width style 100% bg rgb(91, 63, 168)
+S9 [playing, line full] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [playing, line full] line on the panel's top edge: ok left: ok right: ok | width 290.81 vs panel 290.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [playing, line full] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(72.71, 2.00) at 0.2500 | 12x12 r=50% centre(145.41, 2.00) at 0.5000 | 12x12 r=50% centre(181.75, 2.00) at 0.6250 | 12x12 r=50% centre(218.11, 2.00) at 0.7500 | 12x12 r=50% centre(254.46, 2.00) at 0.8750
+S11 [playing, line full] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [playing, line full] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [playing, line full] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [playing, line full] top row starts below the dots: ok gap 8.00
+S9/S10 [full] right end, from the capture's pixels (91,63,168): 16 device rows = 4 px thick, drawn from y 369 to 373 (measured box 369.16 to 373.16); every row ends at x 325; the white panel's right edge is drawn at x 325 (measured box right 325.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S9 [full] fill is the track's whole width: ok
+S14 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 928.7 at question 1322.4 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+==== 360px 251
+[idle] panel {"left":34.59,"right":325.41,"top":345.11,"bottom":554.55,"width":290.81,"height":209.44} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[idle] track {"left":34.59,"right":325.41,"top":345.11,"bottom":349.11,"width":290.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[idle] fill  {"left":34.59,"right":34.59,"top":345.11,"bottom":349.11,"width":0,"height":4} css height 4px radius 0px 0px 0px 0px width style  bg rgb(91, 63, 168)
+S9 [idle] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [idle] line on the panel's top edge: ok left: ok right: ok | width 290.81 vs panel 290.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [idle] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(72.71, 2.00) at 0.2500 | 12x12 r=50% centre(145.41, 2.00) at 0.5000 | 12x12 r=50% centre(181.75, 2.00) at 0.6250 | 12x12 r=50% centre(218.11, 2.00) at 0.7500 | 12x12 r=50% centre(254.46, 2.00) at 0.8750
+S11 [idle] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [idle] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [idle] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [idle] top row starts below the dots: ok gap 8.00
+S12 [idle] dot 1 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 244,241,251 right 214,205,240 ok
+S12 [idle] dot 2 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S12 [idle] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S9/S10 [idle] right end, from the capture's pixels (214,205,240): 16 device rows = 4 px thick, drawn from y 345 to 349 (measured box 345.11 to 349.11); every row ends at x 325; the white panel's right edge is drawn at x 325 (measured box right 325.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S13 head {"left":30.6,"right":297.4,"top":374.6,"bottom":398.6,"width":266.8,"height":24} chord {"left":30.6,"right":102.4,"top":374.6,"bottom":393.6,"width":71.8,"height":19} number {"left":108.8,"right":128.8,"top":374.6,"bottom":398.6,"width":20,"height":24} note {"left":150,"right":297.4,"top":375.6,"bottom":394.6,"width":147.4,"height":19}
+S13 same line: ok after chord: ok gap 6.4 before note: ok chord on one line: ok score right under the row: ok row height 24
+S15 note "Piano muted" {"left":230.8,"right":297.4,"top":375.6,"bottom":394.6,"width":66.6,"height":19} lines 1 in row: ok one line: ok clear of number: ok gap 102.0 inside panel: ok nothing moved: ok
+S15 note "Piano muted · Drums muted" {"left":150,"right":297.4,"top":375.6,"bottom":394.6,"width":147.4,"height":19} lines 1 in row: ok one line: ok clear of number: ok gap 21.2 inside panel: ok nothing moved: ok
+S15 note "Drums muted" {"left":225.7,"right":297.4,"top":375.6,"bottom":394.6,"width":71.7,"height":19} lines 1 in row: ok one line: ok clear of number: ok gap 96.9 inside panel: ok nothing moved: ok
+S15 widest chord "2 5 1 in D♭" (key Db) chord {"left":30.6,"right":111.5,"top":374.6,"bottom":395.6,"width":81,"height":21} number {"left":117.9,"right":137.9,"top":374.6,"bottom":398.6,"width":20,"height":24} note {"left":150,"right":297.4,"top":377.6,"bottom":396.6,"width":147.4,"height":19} lines 1 chord lines 1 note clear of number by 12.1 ok
+S15 widest chord while counting: 3 ok
+back on the home key, same as at first: ok
+S14 sounds back on: ok
+S14 just after Play (loading/lead-in) "loading": ok
+S14 count 1 shows "1": ok
+S14 count 2 shows "2": ok
+S13 the digit's own box {"left":110.765625,"right":126.875,"top":367.59375,"bottom":404.59375,"font":"28px","weight":"700","color":"rgb(76, 47, 150)"} inside its reserved room: ok clear of chord: ok gap to chord 8.4 clear of note room: ok gap to note room 23.1 number's row below the dots: ok
+S16 during the count-in: cursor hidden true keys lit 0 ok
+S14 count 3 shows "1": ok
+[counting, 3 dots passed] panel {"left":34.59,"right":325.41,"top":345.11,"bottom":554.55,"width":290.81,"height":209.44} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[counting, 3 dots passed] track {"left":34.59,"right":325.41,"top":345.11,"bottom":349.11,"width":290.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[counting, 3 dots passed] fill  {"left":34.59,"right":186.55,"top":345.11,"bottom":349.11,"width":151.95,"height":4} css height 4px radius 0px 0px 0px 0px width style 52.2556% bg rgb(91, 63, 168)
+S9 [counting, 3 dots passed] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [counting, 3 dots passed] line on the panel's top edge: ok left: ok right: ok | width 290.81 vs panel 290.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [counting, 3 dots passed] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(72.71, 2.00) at 0.2500 | 12x12 r=50% centre(145.41, 2.00) at 0.5000 | 12x12 r=50% centre(181.75, 2.00) at 0.6250 | 12x12 r=50% centre(218.11, 2.00) at 0.7500 | 12x12 r=50% centre(254.46, 2.00) at 0.8750
+S11 [counting, 3 dots passed] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [counting, 3 dots passed] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [counting, 3 dots passed] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [counting, 3 dots passed] top row starts below the dots: ok gap 8.00
+S11 [counting] passed dots passed passed passed - - - | colours passed rgb(76, 47, 150) 2px rgb(76, 47, 150) | not passed rgb(255, 255, 255) 2px rgb(201, 189, 235)
+S12 [counting] dot 1 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 244,241,251 right 91,63,168 ok
+S12 [counting] dot 3 pixels: centre 76,47,150 | ring at 5 px (L R T B and diagonals) 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 76,47,150 | 7.5 px left 91,63,168 right 91,63,168 ok
+S12 [counting] dot 6 pixels: centre 255,255,255 | ring at 5 px (L R T B and diagonals) 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 201,189,235 | 7.5 px left 214,205,240 right 214,205,240 ok
+S14 count 4 shows "2": ok
+S14 count 5 shows "3": ok
+S14 count 6 shows "4": ok
+S14 playing (beat one passed): ok
+S16 on beat one: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} cursor {"left":52.1484375,"right":64.4140625,"top":404,"bottom":451.296875}
+S16 cursor shown inside the score, below the line and dots: ok keys lit: ok chart inside the panel under the score: ok score and chart where they were when idle: ok line full: ok
+[playing, line full] panel {"left":34.59,"right":325.41,"top":345.11,"bottom":554.55,"width":290.81,"height":209.44} radius 6px 6px 6px 6px overflow visible padding-top 16px
+[playing, line full] track {"left":34.59,"right":325.41,"top":345.11,"bottom":349.11,"width":290.81,"height":4} css height 4px radius 0px 0px 0px 0px overflow visible bg rgb(214, 205, 240)
+[playing, line full] fill  {"left":34.59,"right":325.41,"top":345.11,"bottom":349.11,"width":290.81,"height":4} css height 4px radius 0px 0px 0px 0px width style 100% bg rgb(91, 63, 168)
+S9 [playing, line full] thickness about 4 px: ok ok | square ends (radius 0 on track and fill): ok | not clipped, not transformed: ok | fill inside the track from its left end: ok
+S10 [playing, line full] line on the panel's top edge: ok left: ok right: ok | width 290.81 vs panel 290.81 ok | panel corners still rounded: ok 6px 6px 6px 6px
+S11 [playing, line full] dots: 6 12x12 r=50% centre(0.00, 2.00) at 0.0000 | 12x12 r=50% centre(72.71, 2.00) at 0.2500 | 12x12 r=50% centre(145.41, 2.00) at 0.5000 | 12x12 r=50% centre(181.75, 2.00) at 0.6250 | 12x12 r=50% centre(218.11, 2.00) at 0.7500 | 12x12 r=50% centre(254.46, 2.00) at 0.8750
+S11 [playing, line full] six dots: ok round: ok larger than the line: ok centre on the line's centre: ok centre on its click (panel-left + stop x panel-width): ok max offset px 0.007
+S12 [playing, line full] first dot: left 28.59 vs panel left 34.59 (hangs 6.00 px outside), box left 16, box padding 17.6px, box overflow visible
+S12 [playing, line full] every dot on top at its centre and four edges: ok | no clipping ancestor: ok | inside the viewport: ok | first dot inside the outer box: ok | page sideways overflow 0 0 can scroll sideways by 0 ok | overlaps a control: ok | ancestors that clip but do not reach a dot: ["html overflow-x hidden"] | under the dots: ["div.drills-count-in-fill","div.drills-count-in","section.drills","article","div.course-main","div.course-layout","body","html","div.drills-panel"]
+S13 [playing, line full] top row starts below the dots: ok gap 8.00
+S9/S10 [full] right end, from the capture's pixels (91,63,168): 16 device rows = 4 px thick, drawn from y 345 to 349 (measured box 345.11 to 349.11); every row ends at x 325; the white panel's right edge is drawn at x 325 (measured box right 325.41; the browser snaps drawing to the pixel grid) ok line ends on the panel's drawn right edge: ok
+S9 [full] fill is the track's whole width: ok
+S14 after Stop: ok
+   cue after Stop {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 after the end of a 1x run: ok
+   cue at end {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+S14 at the self-assessment question (panel and everything in it): ok
+   cue at question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok | box height idle 993.9 at question 1387.5 (the question adds its own lines under the controls, as before this change)
+page errors []
+
+FAILS 0

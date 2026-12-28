@@ -1,0 +1,34 @@
+
+== S17 stop in mid count-in, second and third runs, end of run, question
+idle {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"","status":"","cursorHidden":true,"lit":0,"error":null} ok
+mid count-in {"state":"playing","block":"-1","n":"1","passed":3,"stops":6,"bar":"55.5%","status":"Count-in","cursorHidden":true,"lit":0,"error":null} ok
+stopped in mid count-in {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+1.5 s later {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+second run ok {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[9,9,9,11,9,11],"fullAfterBeatOneMs":9,"pianoOnset":4,"lastBeforeFull":99.767,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":19} ok
+exercise playing {"state":"playing","block":"1","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 1","cursorHidden":false,"lit":5,"error":null} ok
+ended (1x) {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+third run {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[9,9,20,0,9,0],"fullAfterBeatOneMs":20,"pianoOnset":4,"lastBeforeFull":99.967,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":242,"maxFrameGapMs":18} ok
+ended 4x, at the question {"state":"assess","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+run after answering {"first":2,"clicks":6,"clickTimes":[0,0.498,1,1.25,1.5,1.75],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[20,21,20,21,19,1],"fullAfterBeatOneMs":20,"pianoOnset":2,"lastBeforeFull":99.933,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":121,"maxFrameGapMs":18} ok
+Play then Stop at once {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+run after that {"first":8,"clicks":6,"clickTimes":[0,2,4,5,6,7],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[1,1,1,1,12,12],"fullAfterBeatOneMs":12,"pianoOnset":8,"lastBeforeFull":99.883,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":482,"maxFrameGapMs":26} ok
+page errors []
+
+== S18 backing muted before Play and during the count-in
+muted before Play: note "Drums muted" | gains during the count-in [1,1] | after beat one [1,0] | {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[12,12,12,11,12,11],"fullAfterBeatOneMs":9,"pianoOnset":4,"lastBeforeFull":99.767,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":18} ok
+muted during Play: note "Drums muted" | gains during the count-in [1,0,1,1] | after beat one [1,0,1,0] | {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[1,1,1,0,1,0],"fullAfterBeatOneMs":1,"pianoOnset":4,"lastBeforeFull":99.5,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":19} ok
+page errors []
+
+== S19 failed audio, and Stop while loading
+failed {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":"The drill's audio could not be loaded. Please try again."} ok | panel unchanged: ok
+loading {"state":"loading","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"Preparing the audio…","cursorHidden":true,"lit":0,"error":null} ok
+stopped while loading, after its audio arrived {"state":"idle","block":null,"n":"","passed":0,"stops":6,"bar":"0%","status":"","cursorHidden":true,"lit":0,"error":null} ok
+next run {"first":4,"clicks":6,"clickTimes":[0,1,2,2.5,3,3.5],"passed":"1,2,3,4,5,6","numbers":"1 2 1 2 3 4","cueMinusClickMs":[9,9,9,11,9,11],"fullAfterBeatOneMs":9,"pianoOnset":4,"lastBeforeFull":99.767,"numberAtFull":"","maxBarError":0,"shownBeforeFirstClick":0,"sameStart":true,"frames":241,"maxFrameGapMs":19} ok
+page errors (the failed request is logged to the console by the page, not thrown) []
+
+== S4/S21 frames and recording, 60 then 90 bpm, desktop
+60 bpm: number at each capture 1 2 1 2 3 4 (empty) | every value the number took, in order: ["1","2","1","2","3","4",""] ok
+90 bpm: number at each capture 1 2 1 2 3 4 (empty) | every value the number took, in order: ["1","2","1","2","3","4",""] ok
+video C:\Users\amyvp\jazzjam-workbench\.scratch\pqa-147-r3\ev\video\page@ff7c3d9341da95218f05572d32fdda54.webm
+
+FAILS 0

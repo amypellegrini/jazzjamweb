@@ -1,0 +1,139 @@
+[WebServer] [11ty] Server at http://localhost:8091/
+
+Running 68 tests using 3 workers
+
+  ✓   1 [chromium] › tests\keyboards.spec.ts:22:7 › keyboard charts for the sheet music examples › reads one slot per chord, both hands together (10ms)
+  ✓   4 [chromium] › tests\keyboards.spec.ts:38:7 › keyboard charts for the sheet music examples › spans the notes with one white key to spare on each side (4ms)
+  ✓   5 [chromium] › tests\keyboards.spec.ts:48:7 › keyboard charts for the sheet music examples › finds each key's rect: white keys first, then black keys, edge key included (3ms)
+
+  ✓   2 [chromium] › tests\drills-playback.spec.ts:91:7 › Drills playback › says it is playing a stand-in, not the real render (1.1s)
+
+  ✓   3 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 1: Building block chords has a Drills box of its own exercise (2.1s)
+
+  ✓   7 [chromium] › tests\drills-playback.spec.ts:96:7 › Drills playback › asks for the selected key, tempo and repeats (2.1s)
+  ✓   8 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 2: Harmonising the sixth-diminished scale has a Drills box of its own exercise (1.1s)
+
+  ✓  10 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 3: Diminished passing tones has a Drills box of its own exercise (1.2s)
+
+  ✓  11 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 4: Diatonic passing tones has a Drills box of its own exercise (1.0s)
+
+  ✓  12 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 5: Chromatic passing tones has a Drills box of its own exercise (1.1s)
+
+  ✓  13 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 6: 2 5 1 passing tones has a Drills box of its own exercise (1.1s)
+
+  ✓  14 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 7: Building the minor 7th block chords has a Drills box of its own exercise (967ms)
+
+  ✓  15 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 8: The minor 7th group of 7 has a Drills box of its own exercise (1.0s)
+
+  ✓   9 [chromium] › tests\drills-playback.spec.ts:111:7 › Drills playback › counts in for eight beats, then moves the cursor block by block on the audio's clock (7.3s)
+
+  ✓  16 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 9: Diminished passing tones for the minor 7th has a Drills box of its own exercise (1.0s)
+
+  ✓  18 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 10: Diatonic passing tones for the minor 7th has a Drills box of its own exercise (1.1s)
+
+  ✓  19 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 11: Chromatic passing tones for the minor 7th has a Drills box of its own exercise (994ms)
+
+  ✓  20 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 12: Building the dominant block chords has a Drills box of its own exercise (959ms)
+
+  ✓  21 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 13: The dominant group of 7 has a Drills box of its own exercise (1.1s)
+
+  ✓  22 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 14: Diminished passing tones for the dominant has a Drills box of its own exercise (1.1s)
+
+  ✓  23 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 15: Diatonic passing tones for the dominant has a Drills box of its own exercise (1.0s)
+
+  ✓  24 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 16: Chromatic passing tones for the dominant has a Drills box of its own exercise (1.1s)
+
+  ✓  25 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 17: Building the 2 5 1 block chords has a Drills box of its own exercise (1.3s)
+
+  ✓  17 [chromium] › tests\drills-playback.spec.ts:183:9 › Drills playback › shows the count-in at 60 bpm: a stop passed on each click, the bar full on beat one (9.7s)
+
+  ✓  26 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 18: The 2 5 1 scales has a Drills box of its own exercise (1.2s)
+
+  ✓  28 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 19: Diminished passing tones on a 2 5 1 has a Drills box of its own exercise (1.3s)
+
+  ✓  29 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 20: Diatonic passing tones on a 2 5 1 has a Drills box of its own exercise (1.2s)
+
+  ✓  30 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 21: Chromatic passing tones on a 2 5 1 has a Drills box of its own exercise (1.3s)
+
+  ✓  31 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 22: The 2 5 1 block chords (descending) has a Drills box of its own exercise (1.1s)
+
+  ✓  27 [chromium] › tests\drills-playback.spec.ts:183:9 › Drills playback › shows the count-in at 120 bpm: a stop passed on each click, the bar full on beat one (5.6s)
+
+  ✓  32 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 23: The 2 5 1 scales (descending) has a Drills box of its own exercise (1.1s)
+
+  ✓  34 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 24: Diminished passing tones on a 2 5 1 (descending) has a Drills box of its own exercise (1.2s)
+
+  ✓  35 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 25: Diatonic passing tones on a 2 5 1 (descending) has a Drills box of its own exercise (1.1s)
+
+  ✓  36 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 26: Chromatic passing tones on a 2 5 1 (descending) has a Drills box of its own exercise (1.2s)
+
+  ✓  37 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 27: 2 5 1 passing tones on the 1 chord has a Drills box of its own exercise (1.2s)
+
+  ✓  38 [chromium] › tests\drills-every-lesson.spec.ts:40:7 › Exercise 28: 2 5 1 passing tones on the 1 chord (descending) has a Drills box of its own exercise (1.1s)
+
+  ✓  33 [chromium] › tests\drills-playback.spec.ts:265:11 › Drills playback › shows the count-in as the top edge of the sheet music box, 1280px wide: /courses/block-chords/building-block-chords/ (9.0s)
+
+  ✓  39 [chromium] › tests\drills-every-lesson.spec.ts:107:5 › the cursor follows a four-bar drill from its first line to its second (5.9s)
+
+  ✓  40 [chromium] › tests\drills-playback.spec.ts:265:11 › Drills playback › shows the count-in as the top edge of the sheet music box, 390px wide: /courses/block-chords/building-block-chords/ (9.0s)
+
+  ✓  42 [chromium] › tests\drills-playback.spec.ts:265:11 › Drills playback › shows the count-in as the top edge of the sheet music box, 360px wide: /courses/block-chords/building-block-chords/ (9.0s)
+
+  ✓  41 [chromium] › tests\drills-every-lesson.spec.ts:129:5 › a Dm7 drill's progress is stored under the chord root of its key button (16.2s)
+
+  ✓  43 [chromium] › tests\drills-playback.spec.ts:265:11 › Drills playback › shows the count-in as the top edge of the sheet music box, 1280px wide: /courses/block-chords/two-five-one-block-chords/ (9.0s)
+
+  ✓  44 [chromium] › tests\drills-playback.spec.ts:265:11 › Drills playback › shows the count-in as the top edge of the sheet music box, 390px wide: /courses/block-chords/two-five-one-block-chords/ (9.1s)
+
+  ✓  45 [chromium] › tests\drills-playback.spec.ts:265:11 › Drills playback › shows the count-in as the top edge of the sheet music box, 360px wide: /courses/block-chords/two-five-one-block-chords/ (9.0s)
+
+  ✓  46 [chromium] › tests\drills-playback.spec.ts:316:7 › Drills playback › plays the chosen number of repeats, then stops on its own (16.2s)
+
+  ✓  47 [chromium] › tests\drills-playback.spec.ts:340:7 › Drills playback › locks key, tempo and repeats while it plays, and frees them when stopped (689ms)
+
+  ✓  48 [chromium] › tests\drills-playback.spec.ts:366:7 › Drills playback › silences the piano and keeps the backing going when Piano is off (7.1s)
+
+  ✓  49 [chromium] › tests\drills-playback.spec.ts:389:7 › Drills playback › silences the backing when Backing is off, after the count-in, which is always heard (4.0s)
+
+  ✓  50 [chromium] › tests\drills-playback.spec.ts:432:7 › Drills playback › stops the Exercise box's player when a drill starts, and the drill when that player starts (691ms)
+
+  ✓  51 [chromium] › tests\drills-playback.spec.ts:452:7 › Drills playback › stops the read-along narration when a drill starts, and the drill when the narration starts (694ms)
+
+  ✓  52 [chromium] › tests\drills-playback.spec.ts:485:7 › Drills playback › the Listen button follows an example resumed on its own player after a drill paused it (917ms)
+
+  ✓  53 [chromium] › tests\drills-playback.spec.ts:506:7 › Drills playback › the Listen button follows an example paused and resumed on its own player during read-along (440ms)
+
+  ✓  54 [chromium] › tests\drills-playback.spec.ts:524:7 › Drills playback › shows the cursor once the score's positions arrive, even part-way through a run (4.1s)
+
+  ✓  55 [chromium] › tests\drills-playback.spec.ts:541:7 › Drills playback › asks again for the score's positions on Play when they failed to load (4.0s)
+
+  ✓  56 [chromium] › tests\drills-playback.spec.ts:554:7 › Drills playback › wakes the audio inside the click that starts a drill, not once it has loaded (1.8s)
+
+  ✓  57 [chromium] › tests\drills-playback.spec.ts:585:7 › Drills playback › says which sounds are muted, in space kept for it, so nothing moves (4.4s)
+
+  ✓  58 [chromium] › tests\drills-playback.spec.ts:618:7 › Drills playback › keeps the progress tracker in place before, during and after a run (9.6s)
+
+  ✓  59 [chromium] › tests\drills-playback.spec.ts:645:7 › Drills playback › plays on a phone, with nothing spilling sideways (4.3s)
+
+  ✓  60 [chromium] › tests\drills-playback.spec.ts:731:7 › Drills playback against a render endpoint › fetches the render and both stems from the configured endpoint, and follows its timing (3.9s)
+
+  ✓  61 [chromium] › tests\drills-playback.spec.ts:757:7 › Drills playback against a render endpoint › draws no cursor when the render's blocks are not the score's (4.2s)
+
+  ✓  62 [chromium] › tests\drills-playback.spec.ts:770:7 › Drills playback against a render endpoint › waits for a slow render with the controls locked, and starts the clock only once it has both stems (3.3s)
+
+  ✓  63 [chromium] › tests\drills-playback.spec.ts:791:7 › Drills playback against a render endpoint › shows a small spinner while it waits, announced to assistive technology, with nothing moving (3.5s)
+
+  ✓  64 [chromium] › tests\drills-playback.spec.ts:821:7 › Drills playback against a render endpoint › holds the spinner still for anyone who asks for less motion (405ms)
+
+  ✓  65 [chromium] › tests\drills-playback.spec.ts:833:7 › Drills playback against a render endpoint › says a long wait is expected the first time (4.8s)
+
+  ✓  66 [chromium] › tests\drills-playback.spec.ts:843:7 › Drills playback against a render endpoint › does not start a drill that was stopped while it loaded (3.2s)
+
+  ✓  67 [chromium] › tests\drills-playback.spec.ts:855:7 › Drills playback against a render endpoint › keeps the playing run's count-in when a stopped run's render lands after it started (4.2s)
+
+  ✓  68 [chromium] › tests\drills-playback.spec.ts:893:7 › Drills playback against a render endpoint › says so, and frees the controls, when the endpoint refuses (572ms)
+
+  ✓   6 [chromium] › tests\keyboards.spec.ts:70:7 › keyboard charts for the sheet music examples › lights the same keys the CLI highlights, for every chord (3.8m)
+
+  68 passed (3.8m)
+exit 0

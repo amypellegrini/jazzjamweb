@@ -1,0 +1,18 @@
+Repo suites run in the QA worktree at bc933499c77e798815309d1b48a8b04264bc8ccb (Windows, Node 24.12.0). Supporting evidence only.
+
+npm run test:worker   196 tests, 196 pass, 0 fail
+npm run test:unit     870 tests, 867 pass, 3 fail
+
+The 3 unit failures are in code this PR does not touch and are a known Windows-only quirk
+(they pass in CI on this SHA, job "test"):
+  - naming examples draws only their keyboards        (keyboard CLI)
+  - naming no example draws every keyboard            (keyboard CLI)
+  - unit/registry-guard/check-registry.test.mjs       (registry guard test file)
+
+CI on the tested SHA: test, migrations, registry-guard, no-hand-edits all pass
+(an earlier no-hand-edits run on the same head shows as cancelled, superseded by the passing one).
+
+drive.log is the first and only attempt: no driver expectation had to be corrected in this pass.
+control-check.log is a harness control, not a product scenario: an empty answer sent straight to the
+stand-in database for an UPPER-case id empties the lower-case account's rows, as Postgres does, so
+"rows unchanged" in 1.14 and 1.17 comes from the Worker not syncing, not from the stand-in.

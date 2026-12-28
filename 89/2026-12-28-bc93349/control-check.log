@@ -1,0 +1,1 @@
+control: sync for the lower-case id -> "synced", rows ["block_chords"]; empty answer sent straight to the database for the UPPER-case id -> "synced", rows []

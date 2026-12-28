@@ -1,0 +1,1106 @@
+[
+ {
+  "size": "320x568",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 226.8,
+   "keyboard": {
+    "width": 226.8,
+    "height": 38.2,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 320,
+   "scoreHeight": 65.7,
+   "keyboard": {
+    "width": 320,
+    "height": 53.9,
+    "left": 0,
+    "right": 0,
+    "belowScore": true
+   },
+   "playTop": 567.8,
+   "playInView": false,
+   "native": true,
+   "boxScrollHeight": 962
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "320x568",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 226.8,
+   "keyboard": {
+    "width": 226.8,
+    "height": 38.2,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 320,
+   "scoreHeight": 65.7,
+   "keyboard": {
+    "width": 320,
+    "height": 53.9,
+    "left": 0,
+    "right": 0,
+    "belowScore": true
+   },
+   "playTop": 567.8,
+   "playInView": false,
+   "native": false,
+   "boxScrollHeight": 962
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "568x320",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 474.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 72,
+    "right": 70,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 568,
+   "scoreHeight": 116.6,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 88,
+    "right": 88,
+    "belowScore": true
+   },
+   "playTop": 540.5,
+   "playInView": false,
+   "native": true,
+   "boxScrollHeight": 915
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "568x320",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 474.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 72,
+    "right": 70,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 568,
+   "scoreHeight": 116.6,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 88,
+    "right": 88,
+    "belowScore": true
+   },
+   "playTop": 540.5,
+   "playInView": false,
+   "native": false,
+   "boxScrollHeight": 915
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "375x667",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 281.8,
+   "keyboard": {
+    "width": 281.8,
+    "height": 47.4,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 375,
+   "scoreHeight": 77,
+   "keyboard": {
+    "width": 375,
+    "height": 63.1,
+    "left": 0,
+    "right": 0,
+    "belowScore": true
+   },
+   "playTop": 524.7,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 919
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "375x667",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 281.8,
+   "keyboard": {
+    "width": 281.8,
+    "height": 47.4,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 375,
+   "scoreHeight": 77,
+   "keyboard": {
+    "width": 375,
+    "height": 63.1,
+    "left": 0,
+    "right": 0,
+    "belowScore": true
+   },
+   "playTop": 524.7,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 919
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "667x375",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 573.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 121.5,
+    "right": 119.5,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 667,
+   "scoreHeight": 136.9,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 137.5,
+    "right": 137.5,
+    "belowScore": true
+   },
+   "playTop": 523.2,
+   "playInView": false,
+   "native": true,
+   "boxScrollHeight": 747
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "667x375",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 573.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 121.5,
+    "right": 119.5,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 667,
+   "scoreHeight": 136.9,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 137.5,
+    "right": 137.5,
+    "belowScore": true
+   },
+   "playTop": 523.2,
+   "playInView": false,
+   "native": false,
+   "boxScrollHeight": 747
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "820x1180",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 820,
+   "scoreHeight": 168.4,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 214,
+    "right": 214,
+    "belowScore": true
+   },
+   "playTop": 554.6,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 1180
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "820x1180",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 820,
+   "scoreHeight": 168.4,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 214,
+    "right": 214,
+    "belowScore": true
+   },
+   "playTop": 554.6,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 1180
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1180x820",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 1180,
+   "scoreHeight": 242.3,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 394,
+    "right": 394,
+    "belowScore": true
+   },
+   "playTop": 628.5,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 820
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1180x820",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 1180,
+   "scoreHeight": 242.3,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 394,
+    "right": 394,
+    "belowScore": true
+   },
+   "playTop": 628.5,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 820
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1280x800",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 1280,
+   "scoreHeight": 262.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 444,
+    "right": 444,
+    "belowScore": true
+   },
+   "playTop": 649.1,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 800
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1280x800",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 1280,
+   "scoreHeight": 262.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 444,
+    "right": 444,
+    "belowScore": true
+   },
+   "playTop": 649.1,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 800
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1920x1080",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 1920,
+   "scoreHeight": 394.2,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 764,
+    "right": 764,
+    "belowScore": true
+   },
+   "playTop": 780.5,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 1080
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1920x1080",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "scoreSide": [
+    0,
+    0
+   ],
+   "scoreWidth": 1920,
+   "scoreHeight": 394.2,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 764,
+    "right": 764,
+    "belowScore": true
+   },
+   "playTop": 780.5,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 1080
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ }
+]

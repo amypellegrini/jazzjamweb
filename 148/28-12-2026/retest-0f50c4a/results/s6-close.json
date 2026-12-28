@@ -1,0 +1,644 @@
+{
+ "S6": [
+  {
+   "size": "375x667",
+   "native": true,
+   "how": "button",
+   "pos": "top",
+   "openedAt": 0,
+   "whole": true,
+   "closedAt": 0,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": true,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": true,
+   "how": "button",
+   "pos": "half-way",
+   "openedAt": 333,
+   "whole": true,
+   "closedAt": 333,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": true,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": true,
+   "how": "Escape",
+   "pos": "top",
+   "openedAt": 0,
+   "whole": true,
+   "closedAt": 0,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": true,
+   "how": "Escape",
+   "pos": "half-way",
+   "openedAt": 333,
+   "whole": true,
+   "closedAt": 333,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": true,
+   "how": "browser",
+   "pos": "top",
+   "openedAt": 0,
+   "whole": true,
+   "closedAt": 0,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": true,
+   "how": "browser",
+   "pos": "half-way",
+   "openedAt": 333,
+   "whole": true,
+   "closedAt": 333,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": false,
+   "how": "button",
+   "pos": "top",
+   "openedAt": 0,
+   "whole": true,
+   "closedAt": 0,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": true,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": false,
+   "how": "button",
+   "pos": "half-way",
+   "openedAt": 333,
+   "whole": true,
+   "closedAt": 333,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": true,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": false,
+   "how": "Escape",
+   "pos": "top",
+   "openedAt": 0,
+   "whole": true,
+   "closedAt": 0,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "375x667",
+   "native": false,
+   "how": "Escape",
+   "pos": "half-way",
+   "openedAt": 333,
+   "whole": true,
+   "closedAt": 333,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "how": "button",
+   "pos": "top",
+   "openedAt": 0.5,
+   "whole": true,
+   "closedAt": 0.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": true,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "how": "button",
+   "pos": "half-way",
+   "openedAt": 400.5,
+   "whole": true,
+   "closedAt": 400.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": true,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "how": "Escape",
+   "pos": "top",
+   "openedAt": 0.5,
+   "whole": true,
+   "closedAt": 0.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "how": "Escape",
+   "pos": "half-way",
+   "openedAt": 400.5,
+   "whole": true,
+   "closedAt": 400.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "how": "browser",
+   "pos": "top",
+   "openedAt": 0.5,
+   "whole": true,
+   "closedAt": 0.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "how": "browser",
+   "pos": "half-way",
+   "openedAt": 400.5,
+   "whole": true,
+   "closedAt": 400.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": false,
+   "how": "button",
+   "pos": "top",
+   "openedAt": 0.5,
+   "whole": true,
+   "closedAt": 0.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": true,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": false,
+   "how": "button",
+   "pos": "half-way",
+   "openedAt": 400.5,
+   "whole": true,
+   "closedAt": 400.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": true,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": false,
+   "how": "Escape",
+   "pos": "top",
+   "openedAt": 0.5,
+   "whole": true,
+   "closedAt": 0.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  },
+  {
+   "size": "1280x800",
+   "native": false,
+   "how": "Escape",
+   "pos": "half-way",
+   "openedAt": 400.5,
+   "whole": true,
+   "closedAt": 400.5,
+   "settings": {
+    "key": "Eb",
+    "chord": "E♭6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/Eb.svg",
+    "state": "idle"
+   },
+   "ok": true,
+   "focusOnControl": false,
+   "scrolls": {
+    "toTop": true,
+    "backTo": true,
+    "answers": true
+   }
+  }
+ ],
+ "S7": [
+  {
+   "size": "375x667",
+   "native": true,
+   "tops": [
+    {
+     "top": 222,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    },
+    {
+     "top": 222,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    },
+    {
+     "top": 222,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    }
+   ],
+   "start": 222,
+   "ok": true
+  },
+  {
+   "size": "375x667",
+   "native": false,
+   "tops": [
+    {
+     "top": 222,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    },
+    {
+     "top": 222,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    },
+    {
+     "top": 222,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    }
+   ],
+   "start": 222,
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "tops": [
+    {
+     "top": 266.5,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    },
+    {
+     "top": 266.5,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    },
+    {
+     "top": 266.5,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    }
+   ],
+   "start": 266.5,
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "native": false,
+   "tops": [
+    {
+     "top": 266.5,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    },
+    {
+     "top": 266.5,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    },
+    {
+     "top": 266.5,
+     "whole": true,
+     "inert": 0,
+     "locked": false
+    }
+   ],
+   "start": 266.5,
+   "ok": true
+  }
+ ],
+ "S10": [
+  {
+   "size": "375x667",
+   "closedAt": 120,
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "1280x800",
+   "closedAt": 120.5,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

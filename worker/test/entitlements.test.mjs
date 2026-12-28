@@ -316,6 +316,30 @@ quietly("events about nobody on jazzjam.app are acknowledged without asking Reve
   assert.equal(revenuecat.calls.length, 0);
 });
 
+// To RevenueCat an id in capitals is another customer; to Postgres it is the same account.
+for (const [where, fields] of [
+  ["app_user_id", (id) => ({ app_user_id: id })],
+  ["original_app_user_id", (id) => ({ app_user_id: undefined, original_app_user_id: id })],
+  ["aliases", (id) => ({ app_user_id: undefined, aliases: [id] })],
+  ["transferred_from", (id) => ({ app_user_id: undefined, transferred_from: [id] })],
+  ["transferred_to", (id) => ({ app_user_id: undefined, transferred_to: [id] })],
+]) {
+  quietly(`a student's id in capitals in ${where} is another customer, and leaves the student's rows alone`, async () => {
+    const { ann, revenuecat, supabase, event, stored } = billing();
+    revenuecat.buy(ann, COURSE);
+    revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+    await event("INITIAL_PURCHASE", fields(ann));
+    assert.deepEqual(stored(), ["all_access", "block_chords"]);
+    const before = structuredClone(supabase.entitlements);
+    revenuecat.calls.length = 0;
+
+    assert.equal((await event("EXPIRATION", fields(ann.toUpperCase()))).status, 200);
+
+    assert.deepEqual(supabase.entitlements, before);
+    assert.equal(revenuecat.calls.length, 0);
+  });
+}
+
 quietly("an account deleted since is acknowledged, so RevenueCat does not keep trying", async () => {
   const { revenuecat, supabase, event } = billing();
   const gone = "4f8b1c1e-7c1d-4f0e-9d0a-2f5a0c3b9e11";

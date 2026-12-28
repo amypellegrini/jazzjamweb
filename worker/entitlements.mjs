@@ -23,8 +23,10 @@ const STUDENT_TIMEOUT = 3_000;
 const RENEWAL_WAIT = 60 * 60 * 1000;
 
 // A student's app user id is their Supabase user id. Everyone else in the RevenueCat project,
-// the mobile app's customers above all, has another kind of id and no account here.
-const SUPABASE_USER_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+// the mobile app's customers above all, has another kind of id and no account here. Lower case
+// only, as Supabase writes it: to RevenueCat the same id in capitals is a different customer, but
+// Postgres would store that customer's answer on the student.
+const SUPABASE_USER_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 // The products behind each entitlement, live and sandbox (docs/billing-setup.md). RevenueCat names
 // only one purchase per entitlement, whichever ends last, so a sandbox purchase can stand in front

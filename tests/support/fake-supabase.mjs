@@ -250,7 +250,8 @@ export function createFakeSupabase({
       if (request.headers.get("apikey") !== FAKE_SECRET_KEY) {
         return json({ code: "42501", message: "permission denied for function sync_entitlements" }, 401);
       }
-      const { p_user_id, p_environment, p_as_of, p_entitlements } = await body(request);
+      const { p_user_id: given, p_environment, p_as_of, p_entitlements } = await body(request);
+      const p_user_id = given.toLowerCase(); // Postgres reads a uuid in either case as the same one
       if (![...users.values()].some((user) => user.id === p_user_id)) return json("unknown_user");
       const account = `${p_user_id} ${p_environment}`;
       if (entitlementSyncs.get(account) > p_as_of) return json("stale");

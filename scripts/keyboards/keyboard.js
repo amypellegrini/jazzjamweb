@@ -4,10 +4,13 @@
 // audio (the chord timings are the example's <k>.cursor.json, one entry per chord).
 //
 //   node scripts/keyboards/keyboard.js block-chords [<k> ...]   every example, or just these
+//   node scripts/keyboards/keyboard.js block-chords drills      every drill, in every key
+//   node scripts/keyboards/keyboard.js block-chords drill:<score> ...   just these drills
 //
 // Reads  src/assets/articles/<slug>/<k>.musicxml + <k>.cursor.json   (from scripts/sheet-music)
 // Writes src/assets/articles/<slug>/<k>.keyboard.svg                  (piano-chord-charts CLI)
 //        src/assets/articles/<slug>/<k>.keys.json  {layout, chords: [[rect index, ...], ...]}
+// A drill's are the same files per key, in src/assets/courses/<slug>/drills/<score>/<key>.*
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -74,8 +77,13 @@ function rectIndex(midi, layout) {
   return i < 0 ? -1 : whites.length + i;
 }
 
-function render(slug, keys = [], dir = path.join(__dirname, "..", "..", "src", "assets", "articles", slug)) {
-  const cli = path.join(__dirname, "..", "..", "node_modules", ".bin", "piano-chord-charts");
+const ASSETS = path.join(__dirname, "..", "..", "src", "assets");
+// The CLI's entry, run with node itself: its .bin shim is a shell script on Windows, which
+// execFileSync cannot spawn.
+const CLI = path.join(__dirname, "..", "..", "node_modules", "piano-chord-charts", "dist", "cli.js");
+
+/** Draws the keyboards of the scores named (all by default) among the MusicXML files of a folder. */
+function renderFolder(dir, keys = []) {
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".musicxml"))) {
     const k = file.replace(/\.musicxml$/, "");
     if (keys.length && !keys.includes(k)) continue;
@@ -84,7 +92,8 @@ function render(slug, keys = [], dir = path.join(__dirname, "..", "..", "src", "
     if (slots.length !== cursor.length)
       throw new Error(`${k}: ${slots.length} chords in the score, ${cursor.length} in the cursor`);
     const layout = layoutFor(slots.flat());
-    execFileSync(cli, [
+    execFileSync(process.execPath, [
+      CLI,
       "--format", "compact",
       "--size", String(layout.size),
       "--startFrom", layout.startFrom,
@@ -93,8 +102,23 @@ function render(slug, keys = [], dir = path.join(__dirname, "..", "..", "src", "
     ]);
     const chords = slots.map((notes) => [...new Set(notes.map((m) => rectIndex(m, layout)))]);
     fs.writeFileSync(path.join(dir, `${k}.keys.json`), JSON.stringify({ layout, chords }));
-    console.log("keyboard", k);
+    console.log("keyboard", path.basename(dir), k);
   }
+}
+
+/** What the command line names: examples, `drill:<score>` or `drills`; with nothing, every example. */
+function render(
+  slug,
+  names = [],
+  dir = path.join(ASSETS, "articles", slug),
+  drillsDir = path.join(ASSETS, "courses", slug, "drills"),
+) {
+  const examples = names.filter((n) => n !== "drills" && !n.startsWith("drill:"));
+  const drills = names.includes("drills")
+    ? fs.readdirSync(drillsDir)
+    : names.filter((n) => n.startsWith("drill:")).map((n) => n.slice("drill:".length));
+  if (examples.length || !names.length) renderFolder(dir, examples);
+  for (const score of drills) renderFolder(path.join(drillsDir, score));
 }
 
 if (require.main === module) render(process.argv[2] || "block-chords", process.argv.slice(3));

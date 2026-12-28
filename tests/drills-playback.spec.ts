@@ -59,11 +59,12 @@ async function record(page: Page) {
     ).observe(el, { attributes: true, attributeFilter: ["data-state", "data-block", "data-repeat"] });
   });
 }
-/** Waits for the selected key's sheet music, so the score has its final size. */
+/** Waits for the selected key's sheet music and keyboard chart, so the panel has its final size. */
 async function scoreLoaded(page: Page) {
   await expect
     .poll(() => box(page).locator(".drills-score img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
     .toBeGreaterThan(0);
+  await expect(box(page).locator(".keyboard svg")).toBeVisible();
 }
 
 /** Where the transport row, the progress tracker and the score sit on the page, to the pixel. */

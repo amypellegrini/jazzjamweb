@@ -5,7 +5,7 @@ name: Render Assets
 #   - sheet music: scripts/sheet-music/block-chords.py -> MusicXML, SVG, MP3 and cursor timings
 #     (MuseScore 4) of the examples a lesson shows, and its drilled exercises in every key (named
 #     in src/courses/**/*.11tydata.json), then scripts/keyboards/keyboard.js -> a keyboard chart +
-#     the keys of each chord (piano-chord-charts)
+#     the keys of each chord (piano-chord-charts), for examples and drills alike
 #   - narration: each lesson's built page -> per-block MP3 + word timings (Kokoro TTS)
 # and commits the results back to the branch. scripts/render-assets/plan.mjs decides what: a push
 # renders only the lessons it edited, and only their examples and drills whose source changed,

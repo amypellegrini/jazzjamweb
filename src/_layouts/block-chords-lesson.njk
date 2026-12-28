@@ -611,19 +611,11 @@
           keyboard.className = "keyboard";
           wrap.after(keyboard);
           let keys = [];
-          Promise.all([
-            fetch(src.replace(/\.svg$/, ".keys.json")).then((r) => r.json()),
-            fetch(src.replace(/\.svg$/, ".keyboard.svg")).then((r) => r.text()),
-          ])
-            .then(([data, text]) => {
-              const svg = new DOMParser().parseFromString(
-                text,
-                "image/svg+xml",
-              ).documentElement;
-              svg.setAttribute("aria-hidden", "true"); // the score carries the description
-              keyboard.append(svg);
-              const rects = svg.querySelectorAll("rect");
-              keys = data.chords.map((chord) => chord.map((j) => rects[j]));
+          import("/assets/js/keyboard-chart.mjs")
+            .then((m) => m.loadKeyboardChart(src.replace(/\.svg$/, "")))
+            .then((chart) => {
+              keyboard.append(chart.svg);
+              keys = chart.keys;
             })
             .catch(() => keyboard.remove());
           let lit = -1;

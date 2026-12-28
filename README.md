@@ -62,8 +62,9 @@ the chord is written with sharps (the D♭ and G♭ buttons read C♯ and F♯ o
 The Render Assets
 workflow (`scripts/sheet-music/block-chords.py`) writes each drill in each of `drills.keys` to
 `src/assets/courses/block-chords/drills/<score>/`: `<key>.musicxml`, the `<key>.svg` MuseScore
-engraves from that very file, and `<key>.cursor.json` (where each block sits on the SVG). All
-three are generated; adding a drill is a data change and a re-render.
+engraves from that very file, and `<key>.cursor.json` (where each block sits on the SVG). From
+those, `scripts/keyboards/keyboard.js` draws the box's keyboard chart as it does an example's:
+`<key>.keyboard.svg` and `<key>.keys.json` (the keys each block lights). All five are generated; adding a drill is a data change and a re-render.
 
 The audio is rendered on demand by an endpoint outside this repo
 (amypellegrini/musicpracticepro#859, contract v2). The page asks it for

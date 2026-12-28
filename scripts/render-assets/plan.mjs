@@ -11,7 +11,7 @@
 //   lessons    the lessons rendered in any way
 //   examples   example keys for scripts/sheet-music/block-chords.py
 //   drills     drill scores for the same script (`drill:<score>`)
-//   keyboards  example keys for scripts/keyboards/keyboard.js
+//   keyboards  example keys and drills (`drill:<score>`) for scripts/keyboards/keyboard.js
 //   narration  slugs of the lessons, and the introduction, to narrate from their built page
 //
 // On a push, an example or drill is rendered only when it is out of date: its MusicXML as the
@@ -62,6 +62,7 @@ export function plan({ changed = [], courseBefore, courseAfter, pages, stale, on
   const examplesOf = (slugs) => [...new Set(slugs.flatMap((s) => lessonExamples(pages[s] || "")))];
   const drillsOf = (slugs) =>
     courseAfter.exercises.filter((e) => slugs.includes(e.lesson)).map(drillScore);
+  const keyboardsOf = (examples, drills) => [...examples, ...drills.map((score) => `drill:${score}`)];
   const inOrder = (slugs) => narratable.filter((s) => slugs.has(s));
 
   if (only) {
@@ -69,11 +70,12 @@ export function plan({ changed = [], courseBefore, courseAfter, pages, stale, on
     for (const s of slugs) if (!narratable.includes(s)) throw new Error(`no lesson "${s}" in ${DATA}`);
     const lessons = inOrder(new Set(slugs));
     const examples = sheet ? examplesOf(lessons.filter((s) => s !== INTRO)) : [];
+    const drills = sheet ? drillsOf(lessons) : [];
     return {
       lessons,
       examples,
-      keyboards: examples,
-      drills: sheet ? drillsOf(lessons) : [],
+      keyboards: keyboardsOf(examples, drills),
+      drills,
       narration: narration ? lessons : [],
     };
   }
@@ -96,14 +98,14 @@ export function plan({ changed = [], courseBefore, courseAfter, pages, stale, on
   const staleDrills = new Set(stale.drills);
   const examples = restyled ? examplesOf(all) : examplesOf(sheetScope).filter((k) => staleExamples.has(k));
   const drills = restyled ? drillsOf(all) : drillsOf(sheetScope).filter((k) => staleDrills.has(k));
-  const keyboards = anyChange(KEYBOARDS) ? examplesOf(all) : examples;
+  const keyboards = anyChange(KEYBOARDS) ? keyboardsOf(examplesOf(all), drillsOf(all)) : keyboardsOf(examples, drills);
   const narrated = anyChange(NARRATOR) ? narratable : inOrder(edited);
 
   const touched = new Set(narrated);
   for (const s of all) {
     const shown = lessonExamples(pages[s] || "");
     if (shown.some((k) => examples.includes(k) || keyboards.includes(k))) touched.add(s);
-    if (drillsOf([s]).some((k) => drills.includes(k))) touched.add(s);
+    if (drillsOf([s]).some((k) => drills.includes(k) || keyboards.includes(`drill:${k}`))) touched.add(s);
   }
   return { lessons: inOrder(touched), examples, keyboards, drills, narration: narrated };
 }

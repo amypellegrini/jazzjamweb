@@ -77,8 +77,11 @@ h3 {
 }
 
 /* Footer: same as the home page (src/index.html), stretched to the full viewport
-   width since this page's body is a narrow reading column. */
-footer {
+   width since this page's body is a narrow reading column. Written against the footer's
+   class, never the bare element: the RevenueCat checkout is drawn inside the page and has a
+   <footer> of its own, which a `footer` rule would dress as this one
+   (tests/checkout-styles.spec.ts). */
+.site-footer {
   background: #0a1420;
   border-top: 1px solid rgba(74, 144, 196, 0.1);
   padding: 2rem 0;
@@ -87,12 +90,12 @@ footer {
   margin: auto 0 -4rem calc(50% - 50vw);
 }
 
-footer .container {
+.site-footer .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
-footer a {
+.site-footer a {
   font-family: "Outfit", sans-serif;
   color: #6a8faa;
   text-decoration: none;
@@ -100,7 +103,7 @@ footer a {
   font-size: 0.9rem;
   transition: color 0.2s;
 }
-footer a:hover {
+.site-footer a:hover {
   color: #c4d8ea;
   text-decoration: underline;
 }

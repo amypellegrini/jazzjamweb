@@ -47,7 +47,9 @@ GENERATED — edit the sources, never the outputs:
 - Keyboard charts: those MusicXML + cursor timings → `scripts/keyboards/keyboard.js <slug>` →
   `src/assets/articles/<slug>/*.keyboard.svg|keys.json` (compact keyboards from the
   `piano-chord-charts` CLI; `keys.json` lists the keys each chord lights). Re-run it after
-  re-rendering the examples; it needs no MuseScore, so it runs anywhere `npm ci` does.
+  re-rendering the examples; it needs no MuseScore, so it runs anywhere `npm ci` does. The Drills
+  box has the same charts, one per drill and key, beside its scores (below): `keyboard.js
+  block-chords drills` draws them all, `drill:<score>` one.
 - Drill scores: every exercise in all twelve keys, for the Drills box under it. An exercise added to
   `exercises` in `src/courses/block-chords/block-chords.11tydata.json` is drilled with no further
   data: what its keys mean comes from its part (`parts[].drill`), its title from its lesson

@@ -1,9 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { onsets } from "../../src/assets/js/drills/musicxml.mjs";
 import { drillScore } from "../../scripts/drills/drill-of.mjs";
+
+const { parseSlots, layoutFor, rectIndex } = createRequire(import.meta.url)("../../scripts/keyboards/keyboard.js");
 
 // The published drill scores (amypellegrini/jazzjamweb#112, contract v2 on
 // amypellegrini/musicpracticepro#859). The site publishes one MusicXML per key beside the SVG
@@ -35,4 +38,19 @@ for (const score of scores)
       const positions = JSON.parse(readFileSync(path.join(folder(score), `${key}.cursor.json`), "utf8"));
       const found = onsets(readFileSync(xml, "utf8"));
       assert.equal(found.length, positions.length, `${found.length} onsets, ${positions.length} cursor positions`);
+    });
+
+// The keyboard chart under the score (amypellegrini/jazzjamweb#145), drawn from the same file. That
+// rectIndex finds the right key is checked against the chart's own generator in tests/keyboards.spec.ts.
+for (const score of scores)
+  for (const key of course.drills.keys)
+    test(`${score} in ${key}: the keyboard chart lights the notes of the published MusicXML`, { skip: unrendered(score) }, () => {
+      const read = (ext) => readFileSync(path.join(folder(score), `${key}.${ext}`), "utf8");
+      const slots = parseSlots(read("musicxml"));
+      const { layout, chords } = JSON.parse(read("keys.json"));
+      assert.deepEqual(layout, layoutFor(slots.flat()));
+      assert.deepEqual(chords, slots.map((notes) => [...new Set(notes.map((m) => rectIndex(m, layout)))]));
+      assert.ok(chords.flat().every((rect) => rect >= 0), "every note is on the keyboard");
+      assert.equal(chords.length, JSON.parse(read("cursor.json")).length);
+      assert.ok(read("keyboard.svg").includes(`viewBox="0 0 ${layout.size * 23} 65"`));
     });

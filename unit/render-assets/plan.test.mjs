@@ -59,7 +59,7 @@ test("editing one lesson narrates that lesson only", () => {
 test("editing one lesson renders only that lesson's out-of-date examples", () => {
   const p = planFor({ changed: [LESSON("two")], stale: allStale });
   assert.deepEqual(p.examples, ["b", "ex-two"]);
-  assert.deepEqual(p.keyboards, ["b", "ex-two"]);
+  assert.deepEqual(p.keyboards, ["b", "ex-two", "drill:ex-two"]);
   assert.deepEqual(p.drills, ["ex-two"]);
 });
 
@@ -70,9 +70,10 @@ test("editing a lesson's text alone renders no sheet music", () => {
   assert.deepEqual(p.keyboards, []);
 });
 
-test("an edited lesson's out-of-date drill is rendered with it", () => {
-  const p = planFor({ changed: [LESSON("one")], stale: allStale });
+test("an edited lesson's out-of-date drill is rendered with it, keyboards included", () => {
+  const p = planFor({ changed: [LESSON("one")], stale: { examples: [], drills: ["ex-one"] } });
   assert.deepEqual(p.drills, ["ex-one"]);
+  assert.deepEqual(p.keyboards, ["drill:ex-one"]);
 });
 
 test("a sheet music change renders the out-of-date examples of every lesson, not their narration", () => {
@@ -163,7 +164,11 @@ test("a style sheet change re-renders every lesson's examples", () => {
 
 test("a keyboard script change redraws every lesson's keyboards and nothing else", () => {
   const p = planFor({ changed: ["scripts/keyboards/keyboard.js"] });
-  assert.deepEqual(p.keyboards, ["a", "ex-one", "shared", "b", "ex-two", "c", "ex-three"]);
+  assert.deepEqual(p.keyboards, [
+    "a", "ex-one", "shared", "b", "ex-two", "c", "ex-three",
+    "drill:ex-one", "drill:ex-two", "drill:ex-three-drill",
+  ]);
+  assert.deepEqual(p.drills, []);
   assert.deepEqual(p.examples, []);
   assert.deepEqual(p.narration, []);
 });
@@ -182,7 +187,7 @@ test("a change to the workflow alone renders nothing that is up to date", () => 
 test("a run by hand renders the lessons it names in full", () => {
   const p = planFor({ only: ["two"] });
   assert.deepEqual(p.examples, ["b", "ex-two"]);
-  assert.deepEqual(p.keyboards, ["b", "ex-two"]);
+  assert.deepEqual(p.keyboards, ["b", "ex-two", "drill:ex-two"]);
   assert.deepEqual(p.narration, ["two"]);
   assert.deepEqual(p.drills, ["ex-two"]);
 });

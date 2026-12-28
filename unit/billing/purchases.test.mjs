@@ -16,7 +16,9 @@ const OFFERINGS = {
 };
 
 // The slice of @revenuecat/purchases-js the site uses, recording what it is asked.
-function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, userId, driftsTo } = {}) {
+// entitlements: what RevenueCat says the student holds, as { id: { isSandbox } }, or an
+// Error for a RevenueCat that cannot be asked.
+function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, userId, driftsTo, entitlements = {} } = {}) {
   // purchasedAs: the app user id of the instance each checkout was opened on.
   const calls = { configure: [], purchase: [], purchasedAs: [] };
   const Purchases = {
@@ -27,6 +29,10 @@ function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, us
         getAppUserId: () => current,
         isAnonymous: () => anonymous,
         isSandbox: () => sandbox,
+        getCustomerInfo: async () => {
+          if (entitlements instanceof Error) throw entitlements;
+          return { entitlements: { active: entitlements } };
+        },
         getOfferings: async () => {
           // Something else on the page changing the SDK's user while a purchase is being set up.
           if (driftsTo) current = driftsTo;
@@ -336,4 +342,73 @@ test("asking for something RevenueCat does not offer is refused, not swapped for
 
 test("the SDK is the copy this site serves, not a third party's", () => {
   assert.equal(SDK_URL, "/assets/vendor/revenuecat/purchases.es.js");
+});
+
+// The buy page (src/assets/js/billing/buy-page.mjs) sends a signed-out visitor to sign in
+// and back to the plan they pressed, which is not the address they were on.
+test("a purchase can say where to come back to after signing in", async () => {
+  const { billing, visited } = harness({ status: 401, body: { error: "signed_out" } });
+  const returnTo = "/courses/block-chords/buy/?plan=lifetime#plans";
+  assert.equal(await refusal(billing.startPurchase({ returnTo })), "signed_out");
+  assert.deepEqual(visited, [`/account/sign-in/?next=${encodeURIComponent(returnTo)}`]);
+});
+
+test("entitlements() lists what the signed-in student holds", async () => {
+  const sdk = fakeSdk({ entitlements: { block_chords: { isSandbox: false }, all_access: { isSandbox: false } } });
+  const { billing } = harness({ sdk, body: { ...CONFIG, environment: "production" } });
+  assert.deepEqual(await billing.entitlements(), ["block_chords", "all_access"]);
+  assert.deepEqual(await harness().billing.entitlements(), []);
+});
+
+// Sandbox and live purchases grant the same entitlements (docs/billing-setup.md), so on
+// the live site one bought with a test card is not something the student owns.
+test("on the live site an entitlement from a sandbox purchase does not count; in sandbox it does", async () => {
+  const held = { block_chords: { isSandbox: true }, all_access: { isSandbox: false } };
+  const live = harness({ sdk: fakeSdk({ entitlements: held }), body: { ...CONFIG, environment: "production" } });
+  assert.deepEqual(await live.billing.entitlements(), ["all_access"]);
+  const sandbox = harness({ sdk: fakeSdk({ entitlements: held }) });
+  assert.deepEqual(await sandbox.billing.entitlements(), ["block_chords", "all_access"]);
+});
+
+test("signed out, entitlements() is refused, loads no SDK and sends nobody anywhere", async () => {
+  const { billing, visited, loads } = harness({ status: 401, body: { error: "signed_out" } });
+  assert.equal(await refusal(billing.entitlements()), "signed_out");
+  assert.equal(loads(), 0);
+  assert.deepEqual(visited, []);
+});
+
+test("a student who already holds one of the named entitlements is not sold it again", async () => {
+  for (const id of ["block_chords", "all_access"]) {
+    const sdk = fakeSdk({ entitlements: { [id]: { isSandbox: false } } });
+    const { billing } = harness({ sdk });
+    const attempt = billing.startPurchase({ unlessEntitledTo: ["block_chords", "all_access"] });
+    assert.equal(await refusal(attempt), "already_owned");
+    assert.deepEqual(sdk.calls.purchase, []);
+  }
+});
+
+test("holding some other entitlement, or none, does not stop the purchase", async () => {
+  for (const entitlements of [{}, { something_else: { isSandbox: false } }]) {
+    const sdk = fakeSdk({ entitlements });
+    const { billing } = harness({ sdk });
+    await billing.startPurchase({ unlessEntitledTo: ["block_chords", "all_access"] });
+    assert.equal(sdk.calls.purchase.length, 1);
+  }
+});
+
+// Not knowing is not a no: selling the course twice is worse than asking to try again.
+test("when RevenueCat cannot say what the student holds, no checkout opens", async () => {
+  const down = new Error("RevenueCat is down");
+  const sdk = fakeSdk({ entitlements: down });
+  const { billing } = harness({ sdk });
+  await assert.rejects(billing.startPurchase({ unlessEntitledTo: ["block_chords"] }), down);
+  assert.deepEqual(sdk.calls.purchase, []);
+});
+
+// The student changed between the check and the checkout: what was checked was not theirs.
+test("what a student holds is asked of the SDK the checkout then opens on", async () => {
+  const sdk = fakeSdk({ driftsTo: OTHER_ID });
+  const { billing } = page(CONFIG, sdk);
+  assert.equal(await refusal(billing.startPurchase({ unlessEntitledTo: ["block_chords"] })), "unavailable");
+  assert.deepEqual(sdk.calls.purchase, []);
 });

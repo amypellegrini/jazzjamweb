@@ -11,6 +11,7 @@ import { createPlayer } from "./player.mjs";
 import { positionAt } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
+import { loadKeyboardChart } from "../keyboard-chart.mjs";
 import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
 // A run of at least this many completed repeats asks the student how it went (#118).
@@ -43,6 +44,7 @@ function initDrillsBox(box) {
     note: $(".drills-note"),
     score: $(".drills-score img"),
     cursor: $(".drills-cursor"),
+    keyboard: $(".keyboard"),
     play: $(".drills-play"),
     steps: $$(".drills-step"),
     tempo: $(".drills-tempo-value"),
@@ -86,6 +88,10 @@ function initDrillsBox(box) {
   let positions = []; // where each block of the selected key sits on its score, once loaded
   let positionsKey = null; // the key those positions are for, or are being fetched for
   let positionsLoad = null; // the fetch in flight, if any
+  let chart = []; // chart[i] = the keyboard chart's keys that block i plays, once loaded
+  let chartKey = null; // the key that chart is for, or is being fetched for
+  let chartLoad = null; // the fetch in flight, if any
+  let lit = []; // the keys lit on the chart
   let run = 0; // every Play and Stop starts a new run, so a slow load cannot start a stopped one
   let frame = 0;
   let perPass = 0; // blocks a pass in the playing render
@@ -135,6 +141,33 @@ function initDrillsBox(box) {
     })());
   };
 
+  // Puts the key's keyboard chart under the score in place of the last one: like the positions,
+  // unless it is there or on its way, and tried again on the next Play if it failed.
+  const loadChart = (key) => {
+    if (key === chartKey && (chart.length || chartLoad)) return;
+    chartKey = key;
+    chart = [];
+    const attempt = (chartLoad = (async () => {
+      try {
+        const { svg, keys } = await loadKeyboardChart(`${config.scores}${key}`);
+        if (attempt !== chartLoad) return;
+        el.keyboard.replaceChildren(svg);
+        chart = keys;
+      } catch {
+        if (attempt === chartLoad) el.keyboard.replaceChildren(); // never another key's chart
+      } finally {
+        if (attempt === chartLoad) chartLoad = null;
+      }
+    })());
+  };
+
+  // Lights the keys block `index` plays, and no others; none for -1.
+  const light = (index) => {
+    for (const key of lit) key.classList.remove("sounding");
+    lit = chart[index] ?? [];
+    for (const key of lit) key.classList.add("sounding");
+  };
+
   const showControls = () => {
     const locked = state.mode !== "idle";
     box.dataset.state = state.mode;
@@ -172,14 +205,15 @@ function initDrillsBox(box) {
     el.score.src = `${config.scores}${state.key}.svg`;
     el.score.alt = `Sheet music for the ${chord} drill`;
     loadPositions(state.key);
+    loadChart(state.key);
   };
 
   // Called every frame; touches the page only when the drill has moved on to another block.
   const showPosition = (position) => {
     lastPosition = position;
     el.fill.style.width = `${Math.round(position.progress * 1000) / 10}%`;
-    // The positions can arrive part-way through a run: that is a change to show, too.
-    const block = `${position.repeat}:${position.index}:${positions.length}`;
+    // The positions and the chart can arrive part-way through a run: a change to show, too.
+    const block = `${position.repeat}:${position.index}:${positions.length}:${chart.length}`;
     if (block === shown) return;
     shown = block;
     // The cursor needs the score and the render to be the same exercise, block for block.
@@ -198,6 +232,7 @@ function initDrillsBox(box) {
       el.cursor.style.top = at.top == null ? "" : `${at.top}%`;
       el.cursor.style.bottom = at.bottom == null ? "" : `${100 - at.bottom}%`;
     }
+    light(position.phase === "playing" && perPass === chart.length ? position.index : -1);
     box.dataset.repeat = position.repeat;
     box.dataset.block = position.index;
     el.status.textContent =
@@ -229,6 +264,7 @@ function initDrillsBox(box) {
     state.mode = assessing ? "assess" : "idle";
     shown = "";
     el.cursor.hidden = true;
+    light(-1);
     box.removeAttribute("data-block");
     box.removeAttribute("data-repeat");
     el.status.textContent = "";
@@ -261,6 +297,7 @@ function initDrillsBox(box) {
     el.fill.style.width = "0";
     showControls();
     loadPositions(state.key);
+    loadChart(state.key);
     // One player at a time on the page: the lesson's examples and read-along narration stop
     // when a drill starts.
     for (const audio of document.querySelectorAll("audio")) audio.pause();
@@ -422,8 +459,10 @@ function initDrillsBox(box) {
     return who === "signed-in";
   })();
 
-  if (state.key === config.home) loadPositions(state.key);
-  else showKey(); // the page is served showing the home key
+  if (state.key === config.home) {
+    loadPositions(state.key);
+    loadChart(state.key);
+  } else showKey(); // the page is served showing the home key
   showControls();
 }
 

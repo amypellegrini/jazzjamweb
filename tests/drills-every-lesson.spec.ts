@@ -59,7 +59,7 @@ for (const exercise of course.exercises) {
     await expect(key(page, "Db")).toHaveAttribute("aria-label", `${part.dFlat}, not started`);
     await expect(key(page, "Gb")).toHaveAttribute("aria-label", `${part.gFlat}, not started`);
     for (const name of course.drills.keys)
-      for (const type of ["svg", "musicxml", "cursor.json"])
+      for (const type of ["svg", "musicxml", "cursor.json", "keyboard.svg", "keys.json"])
         expect((await request.get(`${DRILLS}/${score}/${name}.${type}`)).status(), `${name}.${type}`).toBe(200);
 
     // Every control of the box, on a phone, with nothing spilling sideways.
@@ -69,6 +69,20 @@ for (const exercise of course.exercises) {
     await expect(box(page).locator(".drills-assess")).toBeHidden();
     await expect(page.locator(".signin-alert")).toHaveCount(1);
     expect(await overflows(page)).toBe(false);
+
+    // One keyboard chart under the score, as under the exercise's own (#145), whole and big enough
+    // to read: a white key is never drawn narrower than 12 pixels.
+    const chart = box(page).locator(".keyboard svg");
+    await expect(chart).toHaveCount(1);
+    await expect(chart).toBeVisible();
+    const fit = await box(page).evaluate((el) => {
+      const panel = el.querySelector(".drills-panel")!.getBoundingClientRect();
+      const svg = el.querySelector(".keyboard svg")!.getBoundingClientRect();
+      const white = el.querySelector(".keyboard rect")!.getBoundingClientRect();
+      return { inside: svg.left >= panel.left && svg.right <= panel.right, white: white.width };
+    });
+    expect(fit.inside).toBe(true);
+    expect(fit.white).toBeGreaterThanOrEqual(12);
 
     // Another key plays that key's score, a block for every cursor position.
     await key(page, "Gb").click();

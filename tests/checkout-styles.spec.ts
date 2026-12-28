@@ -10,12 +10,15 @@ import { test, expect, type Page } from "@playwright/test";
 // No test can open the real checkout (it needs RevenueCat and Paddle), so this draws the
 // elements the SDK's checkout is made of, under the class names it gives them, at the end of
 // <body> where the SDK puts them, and expects each to be styled exactly as it is on a page
-// with no site styles at all.
+// with no site styles at all. Only the container is given a style, the position the SDK's own
+// has: a font or colour set here would hide what the checkout inherits from the page.
 const CHECKOUT_MARKUP = `
-  <div class="rcb-ui-root" data-checkout-probe
-       style="position: fixed; inset: 0; font: 16px/1.2 sans-serif; color: rgb(0, 0, 0); text-align: left;">
-    <div class="rcb-ui-container fullscreen">
+  <div class="rcb-ui-root" data-checkout-probe>
+    <div class="rcb-ui-container fullscreen" style="position: fixed; inset: 0;">
       <section class="rcb-modal-section" data-probe="section">
+        <h1 data-probe="h1">Checkout</h1>
+        <h2 data-probe="h2">Order summary</h2>
+        <h3 data-probe="h3">Payment</h3>
         <p data-probe="p">Subtotal</p>
         <hr data-probe="hr" />
         <a href="#" data-probe="a">Terms</a>
@@ -53,6 +56,8 @@ const PROPERTIES = [
   "fontFamily",
   "fontSize",
   "fontWeight",
+  "fontStyle",
+  "lineHeight",
   "cursor",
 ];
 

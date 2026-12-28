@@ -5,11 +5,13 @@ title: Privacy Policy
 
 # Privacy Policy for Jazz Jam Studio
 
-Last Updated: December 25, 2026
+Last Updated: December 27, 2026
 
 ## Introduction
 
 Welcome to Jazz Jam Studio. We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we handle your information when you use our mobile application ("App") and website ("Website").
+
+Jazz Jam Studio is the trading name of Vicente Saraco ("we", "us", or "our"), who is the data controller: the person responsible for the personal data described in this policy, except where it says another company is responsible, such as Paddle at checkout.
 
 ## Information We Collect
 
@@ -171,7 +173,7 @@ We may update this privacy policy from time to time. We will notify you of any c
 
 ## Contact Us
 
-For any questions about this privacy policy or our privacy practices, please contact us at support@jazzjam.app.
+For any questions about this privacy policy or our privacy practices, please contact Vicente Saraco, trading as Jazz Jam Studio, at support@jazzjam.app.
 
 ## App Permissions
 

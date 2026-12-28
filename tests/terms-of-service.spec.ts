@@ -15,7 +15,43 @@ test.describe("Terms of Service", () => {
 
   test("includes a last updated date", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 22, 2026"
+      "Last Updated: December 27, 2026"
+    );
+  });
+
+  // Jazz Jam Studio is not a registered company, so the terms name the person behind it
+  // (amypellegrini/jazzjamweb#194). Paddle can show that name to buyers.
+  test("names the person who trades as Jazz Jam Studio", async ({ page }) => {
+    const main = page.locator("main");
+    await expect(main).toContainText(
+      'operated by Vicente Saraco, trading as Jazz Jam Studio ("we", "us", or "our")'
+    );
+    await expect(main).toContainText(
+      "Jazz Jam Studio is a trading name, not a registered company"
+    );
+  });
+
+  // Spain's e-commerce law (LSSI, article 10) asks a site that sells for all of these.
+  test("gives the owner's tax id, address and email", async ({ page }) => {
+    const main = page.locator("main");
+    for (const detail of [
+      "Legal name: Vicente Saraco",
+      "Trading name: Jazz Jam Studio",
+      "Tax ID (NIF): Z0045710Z",
+      "Address: Rambla del Poblenou 99, 1ro 1ra, 08005, Barcelona, Spain",
+    ]) {
+      await expect(main.getByRole("listitem").filter({ hasText: detail })).toBeVisible();
+    }
+    await expect(
+      main.getByRole("listitem").getByRole("link", { name: "support@jazzjam.app" }).last()
+    ).toHaveAttribute("href", "mailto:support@jazzjam.app");
+  });
+
+  test("says which names a buyer may see at checkout and on the receipt", async ({
+    page,
+  }) => {
+    await expect(page.locator("main")).toContainText(
+      "may show the name Vicente Saraco or Jazz Jam Studio"
     );
   });
 

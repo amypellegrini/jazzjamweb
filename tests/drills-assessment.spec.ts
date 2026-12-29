@@ -440,6 +440,48 @@ test.describe("Drills self-assessment", () => {
       await expect(question(page)).not.toBeInViewport();
     });
 
+    // On a tablet the lesson's column, and the box with it, is as wide both ways up.
+    for (const [width, height] of [[768, 1024], [820, 1180], [834, 1194], [1024, 1366]])
+      test(`stays on a ${width}x${height} tablet as it is turned either way, in the lesson`, async ({ page }) => {
+        await asked(page, "in the lesson", width, height);
+        for (const [from, to] of [[[width, height], [height, width]], [[height, width], [width, height]]])
+          // Where the question is before the turn: above the Listen button, half-way, at the top.
+          for (const place of ["low", "half-way", "high"]) {
+            await resize(page, from[0], from[1]);
+            await question(page).evaluate((el, place) => {
+              const { top, height } = el.getBoundingClientRect();
+              const free = innerHeight - height;
+              const to = { low: free - 80, "half-way": free / 2, high: 16 }[place]!;
+              window.scrollBy({ top: top - to, behavior: "instant" });
+            }, place);
+            await test.step(`${from.join("x")}, ${place}`, async () => {
+              await expectQuestionOnScreen(page);
+              await resize(page, to[0], to[1]);
+              await expectQuestionOnScreen(page);
+            });
+          }
+      });
+
+    test("leaves a student reading elsewhere in the lesson when a tablet is turned", async ({ page }) => {
+      await asked(page, "in the lesson", 820, 1180);
+      for (const [width, height] of [[1180, 820], [820, 1180]]) {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        await expect(question(page)).not.toBeInViewport();
+        await resize(page, width, height);
+        expect(await page.evaluate(() => scrollY)).toBe(0);
+      }
+    });
+
+    for (const [width, height] of [[390, 844], [820, 1180]])
+      test(`moves nothing at the foot of a ${width}x${height} screen when only the height changes`, async ({ page }) => {
+        await asked(page, "in the lesson", width, height);
+        const before = await questionTop(page);
+        await resize(page, width, height - 100);
+        expect(await questionTop(page)).toBe(before);
+        await resize(page, width, height);
+        expect(await questionTop(page)).toBe(before);
+      });
+
     // Something else played on the page ends the run, too. The student is there, not at the drill.
     test("waits without moving the page when the student has started an example", async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 667 });

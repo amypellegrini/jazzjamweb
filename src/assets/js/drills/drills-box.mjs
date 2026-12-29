@@ -547,19 +547,23 @@ function initDrillsBox(box) {
   const fullScreen = $(".drills-full-screen"); // a demo has none
   if (fullScreen) initFullScreen(box, fullScreen);
 
-  // An open question stays on the screen when the box takes another width: full screen opened or
-  // closed, the phone turned. Another height alone is a phone's address bar coming and going under
-  // a student who scrolls, and moves nothing. In the lesson, neither does a question they had
-  // scrolled away from. The browser reports sizes before what they brought into view, so `inView`
-  // is still how it was at the old width.
+  // An open question stays on the screen when the box or the page takes another width: full screen
+  // opened or closed, the device turned. Both, as a tablet's lesson is one width whichever way up it
+  // is. Another height alone is a phone's address bar coming and going under a student who scrolls,
+  // and moves nothing. In the lesson, neither does a question they had scrolled away from. The
+  // browser reports sizes before what they brought into view, so `inView` is still how it was at
+  // the old width.
   let inView = false;
   new IntersectionObserver((seen) => (inView = seen.at(-1).isIntersecting)).observe(el.assess);
-  let boxWidth = box.offsetWidth;
-  new ResizeObserver(() => {
-    if (box.offsetWidth === boxWidth) return;
-    boxWidth = box.offsetWidth;
+  const page = document.documentElement;
+  const widths = () => `${box.offsetWidth} in ${page.clientWidth}`;
+  let shownAt = widths();
+  const resized = new ResizeObserver(() => {
+    if (widths() === shownAt) return;
+    shownAt = widths();
     if (assessing && !config.demo && (inView || box.hasAttribute("data-full-screen"))) reveal(el.assess);
-  }).observe(box);
+  });
+  for (const sized of [box, page]) resized.observe(sized);
 
   if (state.key === config.home) {
     loadPositions(state.key);

@@ -1,0 +1,7 @@
+# grep -ril 'coming soon' over built HTML (_site, _gated)
+(no file)
+# buy page: coming soon / not open / aria-disabled
+0
+# links to the buy page across the site, with their text
+     48 <a href="/courses/block-chords/buy/">Pricing
+      1 <a href="/courses/block-chords/buy/">buy page

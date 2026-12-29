@@ -1,0 +1,157 @@
+[
+  {
+    "id": "AC5-1@1280",
+    "verdict": "pass",
+    "observed": "comingSoon/notOpen=false; note=true; buttons={\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}; labels=[\"LIFETIME:\\nBUY NOW|Lifetime: Buy now\",\"MONTHLY SUBSCRIPTION:\\nBUY NOW|Monthly subscription: Buy now\"]; horizontal overflow=false; SDK requested=0"
+  },
+  {
+    "id": "AC5-1@375",
+    "verdict": "pass",
+    "observed": "comingSoon/notOpen=false; note=true; buttons={\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}; labels=[\"LIFETIME:\\nBUY NOW|Lifetime: Buy now\",\"MONTHLY SUBSCRIPTION:\\nBUY NOW|Monthly subscription: Buy now\"]; horizontal overflow=false; SDK requested=0"
+  },
+  {
+    "id": "AC2-1",
+    "verdict": "pass",
+    "observed": "checkouts=[{\"offering\":\"block_chords\",\"package\":\"$rc_lifetime\",\"appUserId\":\"5625a133-a041-4b52-b022-199f1fc1976a\",\"customerEmail\":\"qa98-1798544581558-1@example.com\"}]; expected {\"offering\":\"block_chords\",\"package\":\"$rc_lifetime\",\"appUserId\":\"5625a133-a041-4b52-b022-199f1fc1976a\",\"customerEmail\":\"qa98-1798544581558-1@example.com\"}; buttons while open={\"lifetime\":\"disabled\",\"monthly\":\"disabled\"}"
+  },
+  {
+    "id": "AC2-4",
+    "verdict": "pass",
+    "observed": "after scripted clicks on both (disabled) buttons with a checkout open: 1 checkout(s); buttons={\"lifetime\":\"disabled\",\"monthly\":\"disabled\"}"
+  },
+  {
+    "id": "AC1-1",
+    "verdict": "pass",
+    "observed": "after pay: owned=\"Thank you: your payment is complete, and the course is on your account. Go to the course\", link=/courses/block-chords/, buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}; after reload: owned=\"You already have this course on the account you are signed in with, so there is nothing more to buy. Go to the course\", buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}; requests to RevenueCat/Paddle=0"
+  },
+  {
+    "id": "AC2-2",
+    "verdict": "pass",
+    "observed": "checkouts=[{\"offering\":\"all-access\",\"package\":\"$rc_monthly\",\"appUserId\":\"aaf5a6ce-cec9-446c-b4f7-5f44127a4496\",\"customerEmail\":\"qa98-1798544583735-2@example.com\"}]; expected {\"offering\":\"all-access\",\"package\":\"$rc_monthly\",\"appUserId\":\"aaf5a6ce-cec9-446c-b4f7-5f44127a4496\",\"customerEmail\":\"qa98-1798544583735-2@example.com\"}; buttons while open={\"lifetime\":\"disabled\",\"monthly\":\"disabled\"}"
+  },
+  {
+    "id": "AC1-2",
+    "verdict": "pass",
+    "observed": "after pay: owned=\"Thank you: your payment is complete, and the course is on your account. Go to the course\", link=/courses/block-chords/, buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}; after reload: owned=\"You already have this course on the account you are signed in with, so there is nothing more to buy. Go to the course\", buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}; requests to RevenueCat/Paddle=0"
+  },
+  {
+    "id": "AC1-3",
+    "verdict": "pass",
+    "observed": "status=\"We couldn't confirm your purchase, and your payment may have gone through, so please don't buy again. We are checking whether the course has reached your account, and this page will say when it does. If nothing changes in a few minutes, email support@jazzjam.app and we will sort it out.\"; buttons={\"lifetime\":\"disabled\",\"monthly\":\"disabled\"}; checkouts after pressing again=1; once landed: owned=\"Thank you: your payment is complete, and the course is on your account. Go to the course\", status=null, buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}"
+  },
+  {
+    "id": "AC1-4",
+    "verdict": "pass",
+    "observed": "owned=\"Thank you: your payment is complete, and the course is on your account. Go to the course\", status=null, buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}"
+  },
+  {
+    "id": "AC1-5",
+    "verdict": "pass",
+    "observed": "after cancel: owned=null, status=null, buttons={\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}; a later press opens a new checkout (2 in all, second=$rc_lifetime); console errors=1"
+  },
+  {
+    "id": "AC2-3",
+    "verdict": "pass",
+    "observed": "Enter on the focused Monthly button: checkouts=[\"$rc_monthly\"]"
+  },
+  {
+    "id": "AC2-5",
+    "verdict": "pass",
+    "observed": "status=\"We couldn't open the checkout, and you have not been charged. Try again in a few minutes, or email support@jazzjam.app for help.\"; checkouts=0; buttons={\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}; pressing again once the Worker answers: 1 checkout, status cleared=true"
+  },
+  {
+    "id": "AC2-6",
+    "verdict": "pass",
+    "observed": "status=\"We couldn't open the checkout, and you have not been charged. Try again in a few minutes, or email support@jazzjam.app for help.\"; checkouts=0; buttons={\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}"
+  },
+  {
+    "id": "AC2-7",
+    "verdict": "pass",
+    "observed": "real SDK file: {\"status\":200,\"type\":\"application/javascript\",\"bytes\":1326339,\"configure\":\"function\"}; requests to RevenueCat/Paddle on import=0"
+  },
+  {
+    "id": "AC3-1",
+    "verdict": "pass",
+    "observed": "landed on http://localhost:8791/account/sign-in/?next=%2Fcourses%2Fblock-chords%2Fbuy%2F%3Fplan%3Dmonthly%23plans (h1 \"Sign in\"); SDK requests=0"
+  },
+  {
+    "id": "AC3-2",
+    "verdict": "pass",
+    "observed": "after signing in: url=/courses/block-chords/buy/#plans; checkouts=[[\"block_chords\",\"$rc_lifetime\",\"same email\"]]; buttons={\"lifetime\":\"disabled\",\"monthly\":\"disabled\"}"
+  },
+  {
+    "id": "AC3-3",
+    "verdict": "pass",
+    "observed": "after closing: status=null, buttons={\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}; after reload: url=/courses/block-chords/buy/#plans, checkouts opened=0"
+  },
+  {
+    "id": "AC3-4",
+    "verdict": "pass",
+    "observed": "sign-up page kept next (?next=%2Fcourses%2Fblock-chords%2Fbuy%2F%3Fplan%3Dmonthly%23plans); after confirming the email: url=/courses/block-chords/buy/#plans; checkouts=[[\"all-access\",\"$rc_monthly\"]]"
+  },
+  {
+    "id": "AC3-5",
+    "verdict": "pass",
+    "observed": "buttons while the lookup is pending={\"lifetime\":\"disabled\",\"monthly\":\"disabled\"}; checkouts after pressing Monthly meanwhile=[\"$rc_lifetime\"]; buttons with the checkout open={\"lifetime\":\"disabled\",\"monthly\":\"disabled\"}"
+  },
+  {
+    "id": "AC3-6",
+    "verdict": "pass",
+    "observed": "first /billing/config answered 503 (2 requests in all); checkouts=[[\"all-access\",\"$rc_monthly\"]]; url=/courses/block-chords/buy/#plans; status=null"
+  },
+  {
+    "id": "AC3-7",
+    "verdict": "pass",
+    "observed": "status=\"We couldn't open the checkout, and you have not been charged. Try again in a few minutes, or email support@jazzjam.app for help.\"; checkouts=0; buttons={\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}; url=/courses/block-chords/buy/#plans"
+  },
+  {
+    "id": "AC3-8",
+    "verdict": "pass",
+    "observed": "signed out ?plan=lifetime: url=/courses/block-chords/buy/#plans, checkouts=0, status=null; signed in ?plan=constructor: url=/courses/block-chords/buy/, checkouts=0, status=null"
+  },
+  {
+    "id": "AC4-1@1280",
+    "verdict": "fail",
+    "observed": "on /courses/block-chords/buy/: 23 probed elements × every computed property: 23 differences from a page with no site styles (section.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h1.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h2.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h3.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; p.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; p2.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; …); checkout footer background=rgba(0, 0, 0, 0), margin-left=0px, width=1280px"
+  },
+  {
+    "id": "AC4-1@375",
+    "verdict": "fail",
+    "observed": "on /courses/block-chords/buy/: 23 probed elements × every computed property: 23 differences from a page with no site styles (section.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h1.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h2.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h3.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; p.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; p2.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; …); checkout footer background=rgba(0, 0, 0, 0), margin-left=0px, width=375px"
+  },
+  {
+    "id": "AC4-2@1280",
+    "verdict": "fail",
+    "observed": "on /account/: 23 probed elements × every computed property: 23 differences from a page with no site styles (section.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h1.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h2.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h3.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; p.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; p2.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; …); checkout footer background=rgba(0, 0, 0, 0), margin-left=0px, width=1280px"
+  },
+  {
+    "id": "AC4-2@375",
+    "verdict": "fail",
+    "observed": "on /account/: 23 probed elements × every computed property: 23 differences from a page with no site styles (section.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h1.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h2.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; h3.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; p.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; p2.-webkit-locale: site \"\"en\"\" vs bare \"auto\"; …); checkout footer background=rgba(0, 0, 0, 0), margin-left=0px, width=375px"
+  },
+  {
+    "id": "AC4-4",
+    "verdict": "pass",
+    "observed": "site footer: [{\"path\":\"/courses/block-chords/buy/\",\"cls\":\"site-footer\",\"bg\":\"rgb(10, 20, 32)\",\"width\":1280,\"window\":1280},{\"path\":\"/courses/block-chords/\",\"cls\":\"site-footer\",\"bg\":\"rgb(10, 20, 32)\",\"width\":1280,\"window\":1280}]"
+  },
+  {
+    "id": "AC6-1",
+    "verdict": "pass",
+    "observed": "holding block_chords: owned=\"You already have this course on the account you are signed in with, so there is nothing more to buy. Go to the course\", link=/courses/block-chords/, buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}; checkouts after scripted clicks on the hidden buttons=0"
+  },
+  {
+    "id": "AC6-2",
+    "verdict": "pass",
+    "observed": "holding all_access: owned=\"You already have this course on the account you are signed in with, so there is nothing more to buy. Go to the course\", link=/courses/block-chords/, buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}; checkouts after scripted clicks on the hidden buttons=0"
+  },
+  {
+    "id": "AC6-3",
+    "verdict": "pass",
+    "observed": "page opened before the purchase (buttons {\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}); pressing Lifetime once the account holds all_access: owned=\"You already have this course on the account you are signed in with, so there is nothing more to buy. Go to the course\", buttons={\"lifetime\":\"hidden\",\"monthly\":\"hidden\"}, checkouts=0"
+  },
+  {
+    "id": "AC6-4",
+    "verdict": "pass",
+    "observed": "nothing bought: owned=null, status=null, buttons={\"lifetime\":\"enabled\",\"monthly\":\"enabled\"}"
+  }
+]

@@ -1,0 +1,5 @@
+PASS  AC4-1@1280 — on /courses/block-chords/buy/: 23 probed elements × every computed property: 0 differences from a page with no site styles; checkout footer background=rgba(0, 0, 0, 0), margin-left=0px, width=1280px
+PASS  AC4-1@375 — on /courses/block-chords/buy/: 23 probed elements × every computed property: 0 differences from a page with no site styles; checkout footer background=rgba(0, 0, 0, 0), margin-left=0px, width=375px
+PASS  AC4-2@1280 — on /account/: 23 probed elements × every computed property: 0 differences from a page with no site styles; checkout footer background=rgba(0, 0, 0, 0), margin-left=0px, width=1280px
+PASS  AC4-2@375 — on /account/: 23 probed elements × every computed property: 0 differences from a page with no site styles; checkout footer background=rgba(0, 0, 0, 0), margin-left=0px, width=375px
+PASS  AC4-4 — site footer: [{"path":"/courses/block-chords/buy/","cls":"site-footer","bg":"rgb(10, 20, 32)","width":1280,"window":1280},{"path":"/courses/block-chords/","cls":"site-footer","bg":"rgb(10, 20, 32)","width":1280,"window":1280}]

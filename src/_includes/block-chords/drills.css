@@ -175,8 +175,11 @@
         border-radius: 6px;
         background: #fff;
       }
+      /* The chord name and the muted note share what the number leaves, half each, so the number is
+         in the middle of the panel however wide either is. */
       .drills-panel-head {
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         align-items: baseline;
         gap: 0.75rem;
         min-height: 1.5rem;
@@ -190,7 +193,6 @@
       .drills-note {
         display: grid;
         justify-items: end;
-        margin-left: auto;
         font-size: 0.8rem;
         font-weight: 600;
         color: var(--drills-primary);
@@ -235,10 +237,10 @@
         background: var(--drills-primary);
       }
       /* Big enough to read from the piano, in the room the row has anyway. It keeps its width
-         while it is empty, so the note beside it stays where it is. */
+         while it is empty, so nothing beside it moves. */
       .drills-count-in-number {
-        flex: 0 0 1.25rem;
         align-self: center;
+        width: 1.25rem;
         height: 1.5rem;
         font-size: 1.75rem;
         font-weight: 700;
@@ -247,13 +249,23 @@
         color: var(--drills-primary);
         font-variant-numeric: tabular-nums;
       }
-      /* On a small phone the number takes some of the longest note's room: tighten the row for it. */
-      @media (max-width: 380px) {
+      /* On a phone the longest note is wider than its half of the row: its two sounds go one above
+         the other, without the dot between them, in two lines as high together as the row. */
+      @media (max-width: 40rem) {
         .drills-panel-head {
           gap: 0.4rem;
         }
         .drills-note {
+          align-self: center;
+          align-items: center;
           font-size: 0.72rem;
+          line-height: 0.75rem;
+        }
+        .drills-note-sound {
+          display: block;
+        }
+        .drills-note-dot {
+          display: none;
         }
       }
       .drills-score {

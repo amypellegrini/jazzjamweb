@@ -152,7 +152,7 @@ test.describe("Drills playback", () => {
   });
 
   // The count-in's visual cue (#147): the top edge of the sheet music box is a straight line
-  // with a dot on each click, and the number being counted is beside the chord name.
+  // with a dot on each click, and the number being counted is in the middle of the row under it.
   type Frame = { at: number; number: string; passed: number; bar: number };
   /** Plays a drill and reads the cue on every frame until the exercise has started. */
   const watchCountIn = async (page: Page) => {
@@ -224,7 +224,7 @@ test.describe("Drills playback", () => {
       el.querySelector(".drills-panel")!.scrollIntoView({ block: "center", behavior: "instant" });
       const from = el.getBoundingClientRect();
       const px = (n: number) => Math.round(n * 10) / 10;
-      const rect = (target: Element) => {
+      const rect = (target: Element | Range) => {
         const r = target.getBoundingClientRect();
         return {
           left: px(r.left - from.left),
@@ -236,6 +236,12 @@ test.describe("Drills playback", () => {
         };
       };
       const of = (selector: string) => rect(el.querySelector(selector)!);
+      /** Where an element's words are, which its own box may not say: the note's every wording. */
+      const words = (selector: string) => {
+        const range = document.createRange();
+        range.selectNodeContents(el.querySelector(selector)!);
+        return rect(range);
+      };
       /** Whether the middle and all four sides of a dot are on screen: not cut off, nor covered. */
       const whole = (dot: Element) => {
         const { left, right, top, bottom } = dot.getBoundingClientRect();
@@ -252,9 +258,9 @@ test.describe("Drills playback", () => {
         bar: of(".drills-count-in"),
         stops: [...el.querySelectorAll(".drills-count-in-stop")].map(rect),
         head: of(".drills-panel-head"),
-        chord: of(".drills-chord"),
+        chord: words(".drills-chord"),
         number: of(".drills-count-in-number"),
-        note: of(".drills-note"),
+        note: words(".drills-note"),
         score: of(".drills-score"),
       };
     });
@@ -266,6 +272,10 @@ test.describe("Drills playback", () => {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(lesson);
         await expect(box(page)).toHaveAttribute("data-state", "idle");
+        // D♭ has the widest chord name of every drill.
+        await box(page).locator('.drills-keys [data-key="Db"]').click();
+        await expect(box(page).locator(".drills-chord")).toContainText("D♭");
+        await expect(box(page).locator(".drills-score img")).toHaveAttribute("src", /Db\.svg$/);
         await scoreLoaded(page);
         const idle = await countInLayout(page);
 
@@ -291,16 +301,23 @@ test.describe("Drills playback", () => {
         });
         expect(idle.stopsWhole).toEqual(Array(6).fill(true));
 
-        // The number is on the chord name's line, between it and the muted note, and there is no
-        // other row before the sheet music.
+        // The number is in the middle of the box, on the chord name's line, clear of that name and
+        // of every wording of the muted note. The row is one line high, whatever the note needs,
+        // and there is no other before the sheet music.
+        const across = (r: { left: number; right: number }) => (r.left + r.right) / 2;
+        expect(Math.abs(across(idle.number) - across(idle.panel)), "number in the middle").toBeLessThan(1);
         expect(idle.head.top).toBeGreaterThanOrEqual(idle.stops[0].bottom);
         expect(idle.number.top).toBeLessThan(idle.chord.bottom);
         expect(idle.number.bottom).toBeGreaterThan(idle.chord.top);
-        expect(idle.number.left).toBeGreaterThanOrEqual(idle.chord.right);
-        expect(idle.number.right).toBeLessThanOrEqual(idle.note.left);
+        expect(idle.number.left - idle.chord.right, "chord name to number").toBeGreaterThanOrEqual(4);
+        expect(idle.note.left - idle.number.right, "number to note").toBeGreaterThanOrEqual(4);
+        expect(idle.note.right).toBeLessThanOrEqual(idle.head.right + 1);
+        expect(idle.note.top).toBeGreaterThanOrEqual(idle.stops[0].bottom);
+        expect(idle.note.bottom).toBeLessThanOrEqual(idle.score.top + 1);
+        expect(idle.head.height).toBeLessThanOrEqual(24);
         expect(idle.score.top - idle.head.bottom).toBeLessThan(1);
 
-        // Nothing moves as the number comes and goes, whatever the note beside it says.
+        // Nothing moves as the number comes and goes, whatever the note says.
         await button(page, "Piano").click();
         await button(page, "Backing").click();
         await button(page, "Play").click();

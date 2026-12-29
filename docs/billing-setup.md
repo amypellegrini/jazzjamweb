@@ -166,18 +166,31 @@ where the course is bought (#98). Each plan on it has a button, and
 - **Signed out**, pressing a plan leads to the sign-in page and back to
   `/courses/block-chords/buy/?plan=<id>#plans`, where the checkout for that plan opens by
   itself. The `plan` is then taken out of the address, so a reload opens nothing, and it
-  opens nothing for a visitor who is still signed out.
-- **An account that already has the course is not sold it again.** The page asks
+  opens nothing for a visitor who is still signed out. The buttons wait until that checkout
+  opens, and only one purchase runs on the page at a time.
+- **An account that already has the course is not offered it again.** The page asks
   RevenueCat what the account holds (`entitlements()`) when it opens, and
   `startPurchase({ unlessEntitledTo })` asks again when a plan is pressed, so a page left
-  open cannot sell twice. Either entitlement takes both buttons away: a lifetime owner is
+  open since before the purchase opens no checkout. The check knows only what has reached
+  RevenueCat: a payment made moments ago, whose entitlement has not landed yet, does not
+  stop a second one from another tab or after a reload. Either entitlement takes both buttons away: a lifetime owner is
   not offered the subscription, nor a subscriber the lifetime plan. If RevenueCat cannot
   say, no checkout opens. On the live site an entitlement that came from a sandbox purchase
   does not count.
+- **A purchase that cannot be confirmed.** The SDK can fail after the card was charged: it
+  polls RevenueCat for the outcome of the payment, and gives up on a network error or after
+  enough tries, with the same error codes as a checkout that never started. So any failure
+  once the checkout has opened, other than the student closing it, is a
+  `PurchaseUnconfirmedError`: the page says the payment may have gone through and asks the
+  buyer not to buy again, keeps the buttons disabled, and looks for the course on the
+  account for about four minutes. It says "you have not been charged" only of a failure
+  from before the checkout. To settle one that support is asked about, look the customer up
+  in RevenueCat and Paddle.
 - **The checkout is drawn inside the page**, in a `<div>` the SDK appends to `<body>`, with
   no shadow root. A site rule written against a bare element reaches it: the course pages'
   `footer { … }` rule once covered its order summary. Style classes, never bare elements,
-  on any page that opens it (`tests/checkout-styles.spec.ts`).
+  on any page that opens it. The type and headings in `block-chords/base.css` are the
+  exception, and leave `.rcb-ui-root` out (`tests/checkout-styles.spec.ts`).
 - **After paying**, the page says the course is on the account. Where the buyer goes next
   is #100.
 

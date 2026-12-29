@@ -7,7 +7,11 @@
 //   - Signed out, pressing a plan leads to sign-in and back here with ?plan=<id>, and the
 //     checkout for that plan then opens by itself.
 //   - An account that already has the course is shown that in place of the buttons, when
-//     the page opens and again when a plan is pressed, so a page left open cannot sell it twice.
+//     the page opens and again when a plan is pressed. That catches what has reached
+//     RevenueCat, not a payment whose entitlement is still on its way.
+//   - One purchase at a time. A checkout that fails once it has opened may have been paid
+//     for, so the page never says otherwise: it keeps the buttons disabled and looks for
+//     the course on the account.
 //   - After a completed payment the page says so. Where a buyer should land next is
 //     amypellegrini/jazzjamweb#100.
 import { COURSE_ENTITLEMENTS, checkoutFor } from "./course-plans.mjs";

@@ -165,6 +165,16 @@ test.describe("Drill usage tracking", () => {
     await button(page, "Stop").click();
   });
 
+  test("reports a held tempo button as one change, to the tempo it ended on (#149)", async ({ page }) => {
+    const posts = await open(page);
+    await button(page, "Faster").click({ delay: 1000 });
+    const held = Number(await box(page).locator(".drills-tempo-value").textContent());
+    expect(held).toBeGreaterThan(65);
+    await expect
+      .poll(() => sent(posts).map(({ at, ...rest }) => rest))
+      .toEqual([{ type: "setting_changed", score: scoreOf("C"), setting: "tempo", value: held }]);
+  });
+
   test("reports a visitor who gives up waiting for the audio, and how long they waited", async ({ page }) => {
     const posts = await open(page, { status: 200, afterMs: 3000 });
     await button(page, "Play").click();

@@ -382,6 +382,64 @@ test.describe("Drills self-assessment", () => {
       await expectQuestionOnScreen(page);
     });
 
+    /** Turns the device. Playwright's own setViewportSize cannot resize a window in full screen. */
+    async function resize(page: Page, width: number, height: number) {
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+      await expect.poll(() => page.evaluate(() => [innerWidth, innerHeight])).toEqual([width, height]);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    }
+    /** The end of a run on a phone of this size, in the lesson or in full screen of either kind. */
+    async function asked(page: Page, where: string, width: number, height: number) {
+      if (where === "covering the page")
+        await page.addInitScript(() => {
+          delete (Element.prototype as any).requestFullscreen;
+        });
+      await page.setViewportSize({ width, height });
+      await ready(page);
+      if (where !== "in the lesson") {
+        await button(page, "Full screen").click();
+        const native = where === "in the browser's full screen";
+        await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(native);
+      }
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+      await expectQuestionOnScreen(page);
+    }
+    const questionTop = (page: Page) => question(page).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+
+    for (const where of ["in the lesson", "covering the page", "in the browser's full screen"]) {
+      for (const [width, height] of [[390, 844], [375, 667], [320, 568]])
+        test(`stays on a ${width}x${height} screen as it is turned and turned back, ${where}`, async ({ page }) => {
+          await asked(page, where, width, height);
+          await resize(page, height, width);
+          await expectQuestionOnScreen(page);
+          await resize(page, width, height);
+          await expectQuestionOnScreen(page);
+        });
+
+      // A phone's address bar comes and goes as the student scrolls, which changes the height alone.
+      test(`leaves a student who has scrolled away when only the height changes, ${where}`, async ({ page }) => {
+        await asked(page, where, 667, 375);
+        await box(page).evaluate((el) => {
+          for (const scroller of [el, document.documentElement]) scroller.scrollTo({ top: 0, behavior: "instant" });
+        });
+        await expect(question(page)).not.toBeInViewport();
+        const before = await questionTop(page);
+        await resize(page, 667, 330);
+        expect(await questionTop(page)).toBe(before);
+      });
+    }
+
+    // In full screen the drill is all there is; in the lesson the student may be reading.
+    test("leaves a student reading elsewhere in the lesson when the phone is turned", async ({ page }) => {
+      await asked(page, "in the lesson", 390, 844);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await expect(question(page)).not.toBeInViewport();
+      await resize(page, 844, 390);
+      await expect(question(page)).not.toBeInViewport();
+    });
+
     // Something else played on the page ends the run, too. The student is there, not at the drill.
     test("waits without moving the page when the student has started an example", async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 667 });

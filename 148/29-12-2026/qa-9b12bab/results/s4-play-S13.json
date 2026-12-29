@@ -1,0 +1,99 @@
+{
+ "S4": [],
+ "S5": [],
+ "S13": [
+  {
+   "size": "375x667",
+   "whole": true,
+   "cursor": [
+    67,
+    67,
+    104,
+    104,
+    142,
+    142,
+    181,
+    217
+   ],
+   "lit": 5,
+   "on": [
+    0.649,
+    0.601
+   ],
+   "pianoMuted": [
+    0,
+    0.341
+   ],
+   "closedAt": 60.1,
+   "before": {
+    "key": "G",
+    "chord": "G7",
+    "tempo": "60",
+    "repeats": "4×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/G.svg",
+    "state": "idle"
+   },
+   "after": {
+    "key": "Db",
+    "chord": "D♭7",
+    "tempo": "65",
+    "repeats": "4×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/Db.svg",
+    "state": "idle"
+   },
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "whole": true,
+   "cursor": [
+    197,
+    197,
+    335,
+    473,
+    473,
+    473,
+    618,
+    748
+   ],
+   "lit": 5,
+   "on": [
+    0.649,
+    0.601
+   ],
+   "pianoMuted": [
+    0,
+    0.354
+   ],
+   "closedAt": 60.3,
+   "before": {
+    "key": "G",
+    "chord": "G7",
+    "tempo": "60",
+    "repeats": "4×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/G.svg",
+    "state": "idle"
+   },
+   "after": {
+    "key": "Db",
+    "chord": "D♭7",
+    "tempo": "65",
+    "repeats": "4×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/Db.svg",
+    "state": "idle"
+   },
+   "ok": true
+  }
+ ],
+ "S15": [],
+ "S16": [],
+ "S17": []
+}

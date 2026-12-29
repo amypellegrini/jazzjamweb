@@ -1,0 +1,501 @@
+{
+ "S4": [
+  {
+   "size": "375x667",
+   "mode": "lesson",
+   "set": {
+    "key": "F",
+    "chord": "F6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.svg",
+    "state": "idle"
+   },
+   "cursor": [
+    74,
+    74,
+    74,
+    74,
+    96,
+    96,
+    96,
+    120,
+    120,
+    120,
+    141,
+    141
+   ],
+   "keysLockedWhilePlaying": true,
+   "note": "piano",
+   "levels": {
+    "bothOn": [
+     0.648,
+     0.366
+    ],
+    "pianoMuted": [
+     0,
+     0.354
+    ],
+    "bothMuted": [
+     0,
+     0
+    ],
+    "backingMuted": [
+     0.039,
+     0
+    ],
+    "bothOnAgain": [
+     0.649,
+     0.539
+    ]
+   },
+   "wholeWhilePlaying": null,
+   "afterStop": {
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0,
+    "cursorHidden": true
+   },
+   "fastest": "240",
+   "wholeAtQuestion": null,
+   "controlsGone": true,
+   "answered": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "controlsBack": true,
+   "afterClose": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "afterReload": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "375x667",
+   "mode": "native",
+   "set": {
+    "key": "F",
+    "chord": "F6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.svg",
+    "state": "idle"
+   },
+   "cursor": [
+    50,
+    50,
+    50,
+    77,
+    77,
+    77,
+    77,
+    106,
+    106,
+    106,
+    131,
+    131
+   ],
+   "keysLockedWhilePlaying": true,
+   "note": "piano",
+   "levels": {
+    "bothOn": [
+     0.648,
+     0.341
+    ],
+    "pianoMuted": [
+     0,
+     0.354
+    ],
+    "bothMuted": [
+     0,
+     0
+    ],
+    "backingMuted": [
+     0.031,
+     0
+    ],
+    "bothOnAgain": [
+     0.649,
+     0.539
+    ]
+   },
+   "wholeWhilePlaying": true,
+   "afterStop": {
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0,
+    "cursorHidden": true
+   },
+   "fastest": "240",
+   "wholeAtQuestion": true,
+   "controlsGone": true,
+   "answered": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "controlsBack": true,
+   "afterClose": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "afterReload": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "375x667",
+   "mode": "page",
+   "set": {
+    "key": "F",
+    "chord": "F6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.svg",
+    "state": "idle"
+   },
+   "cursor": [
+    50,
+    50,
+    50,
+    50,
+    77,
+    77,
+    77,
+    106,
+    106,
+    106,
+    131,
+    131
+   ],
+   "keysLockedWhilePlaying": true,
+   "note": "piano",
+   "levels": {
+    "bothOn": [
+     0.648,
+     0.341
+    ],
+    "pianoMuted": [
+     0,
+     0.354
+    ],
+    "bothMuted": [
+     0,
+     0
+    ],
+    "backingMuted": [
+     0.04,
+     0
+    ],
+    "bothOnAgain": [
+     0.649,
+     0.539
+    ]
+   },
+   "wholeWhilePlaying": true,
+   "afterStop": {
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0,
+    "cursorHidden": true
+   },
+   "fastest": "240",
+   "wholeAtQuestion": true,
+   "controlsGone": true,
+   "answered": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "controlsBack": true,
+   "afterClose": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "afterReload": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "1280x800",
+   "mode": "lesson",
+   "set": {
+    "key": "F",
+    "chord": "F6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.svg",
+    "state": "idle"
+   },
+   "cursor": [
+    381,
+    381,
+    381,
+    381,
+    432,
+    432,
+    432,
+    487,
+    487,
+    487,
+    534,
+    534
+   ],
+   "keysLockedWhilePlaying": true,
+   "note": "piano",
+   "levels": {
+    "bothOn": [
+     0.649,
+     0.601
+    ],
+    "pianoMuted": [
+     0,
+     0.354
+    ],
+    "bothMuted": [
+     0,
+     0
+    ],
+    "backingMuted": [
+     0.043,
+     0
+    ],
+    "bothOnAgain": [
+     0.649,
+     0.539
+    ]
+   },
+   "wholeWhilePlaying": null,
+   "afterStop": {
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0,
+    "cursorHidden": true
+   },
+   "fastest": "240",
+   "wholeAtQuestion": null,
+   "controlsGone": true,
+   "answered": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "controlsBack": true,
+   "afterClose": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "afterReload": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "1280x800",
+   "mode": "native",
+   "set": {
+    "key": "F",
+    "chord": "F6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.svg",
+    "state": "idle"
+   },
+   "cursor": [
+    138,
+    138,
+    138,
+    237,
+    237,
+    237,
+    237,
+    343,
+    343,
+    343,
+    434,
+    434
+   ],
+   "keysLockedWhilePlaying": true,
+   "note": "piano",
+   "levels": {
+    "bothOn": [
+     0.648,
+     0.341
+    ],
+    "pianoMuted": [
+     0,
+     0.354
+    ],
+    "bothMuted": [
+     0,
+     0
+    ],
+    "backingMuted": [
+     0.032,
+     0
+    ],
+    "bothOnAgain": [
+     0.649,
+     0.539
+    ]
+   },
+   "wholeWhilePlaying": true,
+   "afterStop": {
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0,
+    "cursorHidden": true
+   },
+   "fastest": "240",
+   "wholeAtQuestion": true,
+   "controlsGone": true,
+   "answered": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "controlsBack": true,
+   "afterClose": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "afterReload": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "1280x800",
+   "mode": "page",
+   "set": {
+    "key": "F",
+    "chord": "F6",
+    "tempo": "65",
+    "repeats": "8×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/c6-positions/F.svg",
+    "state": "idle"
+   },
+   "cursor": [
+    138,
+    138,
+    138,
+    138,
+    237,
+    237,
+    237,
+    343,
+    343,
+    343,
+    434,
+    434
+   ],
+   "keysLockedWhilePlaying": true,
+   "note": "piano",
+   "levels": {
+    "bothOn": [
+     0.649,
+     0.601
+    ],
+    "pianoMuted": [
+     0,
+     0.354
+    ],
+    "bothMuted": [
+     0,
+     0
+    ],
+    "backingMuted": [
+     0.046,
+     0
+    ],
+    "bothOnAgain": [
+     0.649,
+     0.539
+    ]
+   },
+   "wholeWhilePlaying": true,
+   "afterStop": {
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0,
+    "cursorHidden": true
+   },
+   "fastest": "240",
+   "wholeAtQuestion": true,
+   "controlsGone": true,
+   "answered": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "controlsBack": true,
+   "afterClose": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "afterReload": {
+    "label": "F6, in progress at 240 bpm",
+    "status": "progress",
+    "fill": "rgb(220, 210, 245)"
+   },
+   "ok": true,
+   "errors": []
+  }
+ ],
+ "S5": [],
+ "S13": [],
+ "S15": [],
+ "S16": [],
+ "S17": []
+}

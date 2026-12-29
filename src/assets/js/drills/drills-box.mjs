@@ -550,18 +550,21 @@ function initDrillsBox(box) {
   // An open question stays on the screen when the box or the page takes another width: full screen
   // opened or closed, the device turned. Both, as a tablet's lesson is one width whichever way up it
   // is. Another height alone is a phone's address bar coming and going under a student who scrolls,
-  // and moves nothing. In the lesson, neither does a question they had scrolled away from. The
-  // browser reports sizes before what they brought into view, so `inView` is still how it was at
-  // the old width.
+  // and moves nothing. In the lesson, neither does a question they had scrolled away from; not so on
+  // the way out of full screen, where they may have scrolled only to reach the button. The browser
+  // reports sizes before what they brought into view, so `inView` is still how it was before.
   let inView = false;
   new IntersectionObserver((seen) => (inView = seen.at(-1).isIntersecting)).observe(el.assess);
   const page = document.documentElement;
   const widths = () => `${box.offsetWidth} in ${page.clientWidth}`;
   let shownAt = widths();
+  let wasFull = false;
   const resized = new ResizeObserver(() => {
     if (widths() === shownAt) return;
     shownAt = widths();
-    if (assessing && !config.demo && (inView || box.hasAttribute("data-full-screen"))) reveal(el.assess);
+    const full = box.hasAttribute("data-full-screen");
+    if (assessing && !config.demo && (inView || full || wasFull)) reveal(el.assess);
+    wasFull = full;
   });
   for (const sized of [box, page]) resized.observe(sized);
 

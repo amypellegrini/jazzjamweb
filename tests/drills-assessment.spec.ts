@@ -482,6 +482,23 @@ test.describe("Drills self-assessment", () => {
         expect(await questionTop(page)).toBe(before);
       });
 
+    for (const where of ["covering the page", "in the browser's full screen"])
+      for (const [width, height] of [[390, 844], [820, 1180]])
+        test(`stays on a ${width}x${height} screen turned between opening and closing, ${where}`, async ({ page }) => {
+          await asked(page, where, width, height);
+          await resize(page, height, width);
+          await expectQuestionOnScreen(page);
+          // On a phone's side the button is above the screen: reaching it takes the question off.
+          await button(page, "Close full screen").click();
+          await expect(button(page, "Full screen")).toBeAttached();
+          await expectQuestionOnScreen(page);
+          await button(page, "Full screen").click();
+          await resize(page, width, height);
+          await button(page, "Close full screen").click();
+          await expect(button(page, "Full screen")).toBeAttached();
+          await expectQuestionOnScreen(page);
+        });
+
     // Something else played on the page ends the run, too. The student is there, not at the drill.
     test("waits without moving the page when the student has started an example", async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 667 });

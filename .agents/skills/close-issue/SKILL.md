@@ -51,5 +51,5 @@ acting. Both Claude and Codex use its acceptance, Blocked and same-head rules.
 
 After a verified merge and Done, follow the workbench `docs/board-columns.md`
 close-issue row: bump the workbench pointer to the merged child main commit in a
-separate authorized commit, then take the next Todo item. If stopped at a gate,
+separate authorized commit. If stopped at a gate,
 report the actual state and the missing review, QA, or human acceptance step.

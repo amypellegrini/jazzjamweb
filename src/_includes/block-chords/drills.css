@@ -216,14 +216,21 @@
         opacity: 1; /* the key being played stays readable while the others are locked */
       }
       .drills-panel {
+        --drills-count-in-line: 4px;
+        --drills-count-in-dot: 12px;
+        /* What the count-in takes from the panel's top padding: down to the bottom of its dots. */
+        --drills-count-in-room: calc((var(--drills-count-in-line) + var(--drills-count-in-dot)) / 2);
+        position: relative;
         margin-top: 1rem;
-        padding: 0.75rem;
+        padding: calc(var(--drills-count-in-room) + 0.5rem) 0.75rem 0.75rem;
         border-radius: 6px;
         background: #fff;
       }
+      /* The chord name and the muted note share what the number leaves, half each, so the number is
+         in the middle of the panel however wide either is. */
       .drills-panel-head {
-        display: flex;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         align-items: baseline;
         gap: 0.75rem;
         min-height: 1.5rem;
@@ -250,6 +257,67 @@
       .drills-note[data-muted="backing"] > [data-when="backing"],
       .drills-note[data-muted="both"] > [data-when="both"] {
         visibility: visible;
+      }
+      /* The count-in: a straight line along the panel's top edge, its square ends over the panel's
+         rounded corners. Never clipped, because its dots are bigger than it is. */
+      .drills-count-in {
+        position: absolute;
+        inset: 0 0 auto;
+        height: var(--drills-count-in-line);
+        background: #d6cdf0;
+      }
+      .drills-count-in-fill {
+        width: 0;
+        height: 100%;
+        background: #5b3fa8;
+      }
+      /* Centred on its click, so the first one is on the line's very end, half outside the panel. */
+      .drills-count-in-stop {
+        position: absolute;
+        top: 50%;
+        width: var(--drills-count-in-dot);
+        height: var(--drills-count-in-dot);
+        box-sizing: border-box;
+        transform: translate(-50%, -50%);
+        border: 2px solid var(--drills-control);
+        border-radius: 50%;
+        background: #fff;
+      }
+      .drills-count-in-stop[data-passed] {
+        border-color: var(--drills-primary);
+        background: var(--drills-primary);
+      }
+      /* Big enough to read from the piano, in the room the row has anyway. It keeps its width
+         while it is empty, so nothing beside it moves. */
+      .drills-count-in-number {
+        align-self: center;
+        width: 1.25rem;
+        height: 1.5rem;
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.5rem;
+        text-align: center;
+        color: var(--drills-primary);
+        font-variant-numeric: tabular-nums;
+      }
+      /* On a phone the longest note is wider than its half of the row: its two sounds go one above
+         the other, without the dot between them, in two lines as high together as the row. */
+      @media (max-width: 40rem) {
+        .drills-panel-head {
+          gap: 0.4rem;
+        }
+        .drills-note {
+          align-self: center;
+          align-items: center;
+          font-size: 0.72rem;
+          line-height: 0.75rem;
+        }
+        .drills-note-sound {
+          display: block;
+        }
+        .drills-note-dot {
+          display: none;
+        }
       }
       .drills-score {
         position: relative;

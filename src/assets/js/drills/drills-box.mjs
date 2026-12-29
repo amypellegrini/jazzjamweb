@@ -8,7 +8,7 @@
 
 import { fetchRender, DrillRenderError } from "./render-api.mjs";
 import { createPlayer } from "./player.mjs";
-import { positionAt } from "./timeline.mjs";
+import { COUNT_IN_STOPS, countInAt, positionAt } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
 import { loadKeyboardChart } from "../keyboard-chart.mjs";
@@ -53,6 +53,14 @@ function initDrillsBox(box) {
     cursor: $(".drills-cursor"),
     keyboard: $(".keyboard"),
     controls: $(".drills-controls"),
+    count: $(".drills-count-in-number"),
+    countFill: $(".drills-count-in-fill"),
+    countStops: COUNT_IN_STOPS.map((stop) => {
+      const mark = document.createElement("span");
+      mark.className = "drills-count-in-stop";
+      mark.style.left = `${stop * 100}%`;
+      return $(".drills-count-in").appendChild(mark);
+    }),
     play: $(".drills-play"),
     steps: $$(".drills-step"),
     tempo: $(".drills-tempo-value"),
@@ -108,6 +116,7 @@ function initDrillsBox(box) {
   let perPass = 0; // blocks a pass in the playing render
   let warned = false; // whether this run has said its render and score do not match
   let shown = ""; // the repeat and block the page is showing
+  let counted = ""; // the count-in stops and number the page is showing
   let waiting = 0; // the timer behind the "still preparing" message
   let waitStarted = 0; // when the visitor pressed Play, for how long they waited for the audio
 
@@ -229,6 +238,16 @@ function initDrillsBox(box) {
     loadChart(state.key);
   };
 
+  // The count-in's bar, stops and number. With nothing to count, it is back at its start.
+  const showCountIn = (count) => {
+    const { passed, number, progress } = count ?? { passed: 0, number: null, progress: 0 };
+    el.countFill.style.width = `${progress * 100}%`;
+    if (`${passed}:${number}` === counted) return;
+    counted = `${passed}:${number}`;
+    el.count.textContent = number ?? "";
+    el.countStops.forEach((stop, i) => stop.toggleAttribute("data-passed", i < passed));
+  };
+
   // Called every frame; touches the page only when the drill has moved on to another block.
   const showPosition = (position) => {
     lastPosition = position;
@@ -291,6 +310,7 @@ function initDrillsBox(box) {
     box.removeAttribute("data-repeat");
     el.status.textContent = "";
     el.fill.style.width = "0";
+    showCountIn(null);
     showControls();
     if (assessing) swapped = performance.now();
     if (assessing && !elsewhere) {
@@ -302,10 +322,13 @@ function initDrillsBox(box) {
   };
 
   const follow = () => {
-    const position = positionAt(render, player.position());
+    const seconds = player.position();
+    const position = positionAt(render, seconds);
     // The run is over when the render says the music is, on the audio's own clock.
     if (position.phase === "ended") return stop({ ringOut: true });
     showPosition(position);
+    // Nothing is counted until the stems sound: the first number comes with the first click.
+    if (player.sounding()) showCountIn(countInAt(render, seconds));
     frame = requestAnimationFrame(follow);
   };
 

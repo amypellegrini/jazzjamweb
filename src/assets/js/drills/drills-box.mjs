@@ -47,11 +47,13 @@ function initDrillsBox(box) {
     score: $(".drills-score img"),
     cursor: $(".drills-cursor"),
     keyboard: $(".keyboard"),
+    controls: $(".drills-controls"),
     play: $(".drills-play"),
     steps: $$(".drills-step"),
     tempo: $(".drills-tempo-value"),
     repeats: $$(".drills-repeats button"),
     stems: $$(".drills-sound button"),
+    progress: $(".drills-progress"),
     fill: $(".drills-progress-fill"),
     status: $(".drills-status-text"),
     error: $(".drills-error"),
@@ -195,10 +197,20 @@ function initDrillsBox(box) {
     const { piano, backing } = state.muted;
     el.note.dataset.muted = piano && backing ? "both" : piano ? "piano" : backing ? "backing" : "";
     el.play.textContent = state.mode === "idle" || state.mode === "assess" ? "Play" : "Stop";
-    // Until the student answers, the run is not over: nothing else starts.
-    el.play.disabled = state.mode === "assess";
-    el.assess.hidden = state.mode !== "assess";
+    // Until the student answers, the run is not over and nothing else starts: the question stands
+    // where the controls were.
+    const asking = state.mode === "assess";
+    el.play.disabled = asking;
+    el.controls.hidden = el.progress.hidden = asking;
+    el.assess.hidden = !asking;
     if (assessing) el.assessTempo.textContent = assessing.tempo;
+  };
+
+  // Brings a part of the box onto the screen, scrolling the page, or the box in full screen, no
+  // further than that takes. One taller than the screen is shown from its top.
+  const reveal = (part) => {
+    const tall = part.getBoundingClientRect().height > window.innerHeight;
+    part.scrollIntoView({ block: tall ? "start" : "nearest", behavior: "instant" });
   };
 
   const showKey = () => {
@@ -244,8 +256,9 @@ function initDrillsBox(box) {
   };
 
   // The end of a run. Stopped by hand, the sound stops with it; at the end of the music the
-  // stems are left to ring out, as they were rendered.
-  const stop = ({ ringOut = false, finished = ringOut } = {}) => {
+  // stems are left to ring out, as they were rendered. `elsewhere` says the student has started
+  // something else on the page: a question then waits in the box, without calling them back to it.
+  const stop = ({ ringOut = false, finished = ringOut, elsewhere = false } = {}) => {
     // Repeats played through: every repeat of the render when the music reached its end, else
     // those before the one the run was in. Only a run that was playing has any.
     const completed =
@@ -272,6 +285,12 @@ function initDrillsBox(box) {
     el.status.textContent = "";
     el.fill.style.width = "0";
     showControls();
+    if (assessing && !elsewhere) {
+      // The focus was on Stop, most likely, which is gone. On the question rather than on its first
+      // answer, so that a second press of the key that stopped the run answers nothing.
+      el.assess.focus({ preventScroll: true });
+      reveal(el.assess);
+    }
   };
 
   const follow = () => {
@@ -383,6 +402,8 @@ function initDrillsBox(box) {
     answered.add(run.key);
     state.mode = "idle";
     showControls();
+    el.play.focus({ preventScroll: true }); // the answer that had the focus is gone
+    reveal(el.controls);
     store(run, assessment);
   };
 
@@ -441,7 +462,7 @@ function initDrillsBox(box) {
     "play",
     (event) => {
       if (!(event.target instanceof HTMLMediaElement)) return;
-      if (state.mode === "loading" || state.mode === "playing") stop();
+      if (state.mode === "loading" || state.mode === "playing") stop({ elsewhere: true });
       else player?.stop(); // a finished run that is still ringing out
     },
     true,
@@ -485,7 +506,8 @@ function initDrillsBox(box) {
   })();
 
   const fullScreen = $(".drills-full-screen"); // a demo has none
-  if (fullScreen) initFullScreen(box, fullScreen);
+  // An open question stays on the screen through opening and closing.
+  if (fullScreen) initFullScreen(box, fullScreen, () => state.mode === "assess" && reveal(el.assess));
 
   if (state.key === config.home) {
     loadPositions(state.key);

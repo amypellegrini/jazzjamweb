@@ -410,11 +410,17 @@
         font-size: 0.85rem;
         color: #a3262a;
       }
+      /* Room left around whichever of the two is scrolled into view as it takes the other's place;
+         in the lesson, enough for the Listen button floating over the foot of the page. */
+      .drills-controls,
       .drills-assess {
-        margin-top: 0.85rem;
-        padding: 0.75rem;
-        border-radius: 6px;
-        background: #fff;
+        scroll-margin: 1rem 0 4.75rem;
+      }
+      .drills[data-full-screen] :is(.drills-controls, .drills-assess) {
+        scroll-margin: 1rem 0;
+      }
+      .drills-assess:focus {
+        outline: none; /* no control: it has the focus so that Tab goes on to its answers */
       }
       .drills p.drills-assess-question {
         margin: 0 0 0.6rem;

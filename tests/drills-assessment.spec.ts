@@ -1,4 +1,5 @@
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+import { openWholeLessons } from "./support/whole-lessons";
 
 // Recording proficiency (amypellegrini/jazzjamweb#118): after a run of four or more completed
 // repeats the Drills box asks the student how it went, and the key shows its latest answer in
@@ -79,19 +80,16 @@ test.describe("Drills self-assessment", () => {
     }
   });
 
-  test("keeps key, tempo, repeats and Play locked until the student answers", async ({ page }) => {
+  test("locks the keys until the student answers, and shows no other control", async ({ page }) => {
     await open(page);
     await playFour(page, "C");
-    for (const control of await box(page)
-      .locator(".drills-keys button, .drills-step, .drills-repeats button, .drills-play")
-      .all())
-      await expect(control).toBeDisabled();
-    await expect(button(page, "Piano")).toBeEnabled();
+    for (const control of await box(page).locator(".drills-keys button").all()) await expect(control).toBeDisabled();
+    await expect(box(page).locator("button:enabled:visible")).toHaveCount(ANSWERS.length + 1); // and Full screen
 
     await question(page).getByRole("button", { name: YES, exact: true }).click();
     await expect(box(page)).toHaveAttribute("data-state", "idle");
     await expect(question(page)).toBeHidden();
-    await expect(button(page, "Play")).toBeEnabled();
+    for (const control of ["Play", "Slower", "4×", "Piano", "Backing"]) await expect(button(page, control)).toBeEnabled();
   });
 
   test("asks after a run stopped once four repeats were complete", async ({ page }) => {
@@ -159,6 +157,137 @@ test.describe("Drills self-assessment", () => {
       .locator(".drills-swatch")
       .evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
     expect(swatches).toEqual(["rgb(76, 47, 150)", "rgb(220, 210, 245)", "rgb(251, 233, 200)", "rgb(255, 255, 255)"]);
+  });
+
+  // The question takes the place of the controls until it is answered (#148, owner 29-12-2026).
+  test.describe("in place of the controls", () => {
+    const part = (page: Page, name: string) => box(page).locator(`.drills-${name}`);
+    const place = (page: Page, name: string) =>
+      part(page, name).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const block = el.closest(".drills-transport")!.getBoundingClientRect();
+        return [r.left, r.top - block.top, r.width].map(Math.round);
+      });
+
+    /** Runs the audio's clock forty times as fast: these tests are about what follows a run. */
+    const hurry = (page: Page) =>
+      page.addInitScript(() => {
+        const clock = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, "currentTime")!;
+        Object.defineProperty(BaseAudioContext.prototype, "currentTime", {
+          ...clock,
+          get() {
+            return clock.get!.call(this) * 40;
+          },
+        });
+      });
+
+    async function ready(page: Page, path = LESSON) {
+      await openWholeLessons(page);
+      await hurry(page);
+      await open(page, path);
+      await expect(box(page).locator(".keyboard svg")).toBeVisible();
+      await expect
+        .poll(() => box(page).locator(".drills-score img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+
+    /** Whole, bar a fraction of a pixel. */
+    async function expectQuestionOnScreen(page: Page) {
+      await expect(part(page, "assess-question")).toBeInViewport({ ratio: 0.99 });
+      for (const answer of await question(page).getByRole("button").all())
+        await expect(answer).toBeInViewport({ ratio: 0.99 });
+      // Clear of the lesson's Listen button, which floats over the foot of the page.
+      const covered = await question(page).evaluate((el) => {
+        const last = [...el.querySelectorAll("button")].at(-1)!.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(last.right - 8, last.bottom - 8)) ? "" : "covered";
+      });
+      expect(covered).toBe("");
+    }
+
+    for (const [name, path] of [
+      ["one line", LESSON],
+      ["several lines", "/courses/block-chords/diatonic-passing-tones/"],
+    ])
+      for (const { width, height } of [
+        { width: 375, height: 667 },
+        { width: 390, height: 844 },
+        { width: 667, height: 375 },
+        { width: 1280, height: 800 },
+      ])
+        for (const fullScreen of [false, true])
+          test(`is whole on a ${width}x${height} screen, ${fullScreen ? "in full screen" : "in the lesson"}, with ${name} of music`, async ({
+            page,
+          }) => {
+            await page.setViewportSize({ width, height });
+            await ready(page, path);
+            if (fullScreen) await button(page, "Full screen").click();
+            const controls = await place(page, "controls");
+            // The student has Play at the bottom edge, and as much of the music in view as fits.
+            await button(page, "Play").evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
+            await button(page, "Play").click();
+            await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+
+            await expectQuestionOnScreen(page);
+            for (const gone of ["controls", "progress"]) await expect(part(page, gone)).toBeHidden();
+            expect(await place(page, "assess")).toEqual(controls);
+
+            await question(page).getByRole("button", { name: ALMOST, exact: true }).click();
+            await expect(question(page)).toBeHidden();
+            for (const back of ["controls", "progress"]) await expect(part(page, back)).toBeVisible();
+            await expect(button(page, "Play")).toBeInViewport({ ratio: 0.99 });
+            expect(await place(page, "controls")).toEqual(controls);
+          });
+
+    test("hands the keyboard from Stop to the question, and from the answer to Play", async ({ page }) => {
+      await ready(page);
+      await button(page, "8×").click();
+      await button(page, "Play").focus();
+      await page.keyboard.press("Enter");
+      await expect(part(page, "status")).toHaveText(/^Repeat [5-8] of 8$/, { timeout: 30_000 });
+      await page.keyboard.press("Enter");
+      await expect(box(page)).toHaveAttribute("data-state", "assess");
+      // On the question, which is what a screen reader then says, and on no answer yet.
+      await expect(question(page)).toBeFocused();
+      await expect(question(page)).toHaveAccessibleName(QUESTION(60));
+      await page.keyboard.press("Enter");
+      await expect(box(page)).toHaveAttribute("data-state", "assess");
+
+      await page.keyboard.press("Tab");
+      await expect(question(page).getByRole("button", { name: YES, exact: true })).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(box(page)).toHaveAttribute("data-state", "idle");
+      await expect(button(page, "Play")).toBeFocused();
+    });
+
+    test("stays on the screen when full screen is opened and closed", async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 667 });
+      await ready(page);
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+      await button(page, "Full screen").click();
+      await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+      await expectQuestionOnScreen(page);
+      await button(page, "Close full screen").click();
+      await expect(button(page, "Full screen")).toBeAttached();
+      await expectQuestionOnScreen(page);
+    });
+
+    // Something else played on the page ends the run, too. The student is there, not at the drill.
+    test("waits without moving the page when the student has started an example", async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 667 });
+      await ready(page);
+      await button(page, "8×").click();
+      await button(page, "Play").click();
+      await expect(part(page, "status")).toHaveText(/^Repeat [5-8] of 8$/, { timeout: 30_000 });
+      const before = await page.evaluate(() => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        document.querySelector<HTMLAudioElement>("article > figure audio")!.play();
+        return scrollY;
+      });
+      await expect(box(page)).toHaveAttribute("data-state", "assess");
+      expect(await page.evaluate(() => scrollY)).toBe(before);
+      await expect(question(page)).not.toBeFocused();
+    });
   });
 
   test.describe("signed in", () => {

@@ -4,8 +4,10 @@
 // The styles do the work (.drills[data-full-screen] in drills.css): the box covers the page's
 // viewport. Where the browser has a full screen of its own, it is asked for too, which takes the
 // browser's bars away. iPhone browsers have none for a page's elements, and any browser may refuse.
+//
+// `resized` is called each time the box has taken its new size, open or closed.
 
-export function initFullScreen(box, button) {
+export function initFullScreen(box, button, resized) {
   let open = false;
   let top = 0; // where the box was in the viewport, to put it back there
   let width = 0; // how wide the page was then: another width on closing means the device was turned
@@ -30,9 +32,10 @@ export function initFullScreen(box, button) {
         }
     show(true);
     box.scrollTop = 0;
+    resized();
     box
       .requestFullscreen?.()
-      .then(() => open || document.exitFullscreen()) // closed before the browser got there
+      .then(() => (open ? resized() : document.exitFullscreen())) // or closed before the browser got there
       .catch(() => {}); // refused: the box covers the page all the same
   };
 
@@ -45,6 +48,7 @@ export function initFullScreen(box, button) {
     // height alone says nothing: a phone browser's address bar changes it as it comes and goes.
     const turned = document.documentElement.clientWidth !== width;
     window.scrollBy({ top: box.getBoundingClientRect().top - (turned ? 0 : top), behavior: "instant" });
+    resized();
   };
 
   // The browser's full screen ends first, so the page has its own size again when the box returns.

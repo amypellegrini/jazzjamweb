@@ -28,7 +28,7 @@ Spec: <https://www.conventionalcommits.org/en/v1.0.0/>
 | `feat` | New user-visible capability |
 | `fix` | Bug fix |
 | `chore` | Maintenance, tooling, deps; no production behavior change |
-| `docs` | Documentation only (`README`, `SPEC`, `AGENTS.md`, skills) |
+| `docs` | Documentation only (`README`, `AGENTS.md`, skills) |
 | `test` | Tests only |
 | `refactor` | Internal restructure with no behavior change |
 | `build` | Build system, package config (`tsconfig.json`, `package.json` deps) |
@@ -53,7 +53,7 @@ Good:
 
 - `feat: add metronome mute toggle`
 - `fix: handle missing package.json in version banner`
-- `docs: clarify the three-step setup in SPEC`
+- `docs: clarify the three-step setup in README`
 - `test: add smoke test for built binary`
 - `chore(deps): bump typescript to 5.7`
 

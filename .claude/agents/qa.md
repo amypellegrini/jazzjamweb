@@ -1,7 +1,7 @@
 ---
 name: qa
 description: "Quality Assurance orchestrator for this project. Also responds to \"qa agent\" / \"qa\" / \"QA\" aliases. Two kinds of work — (1) static quality assessments (test distribution, CI coverage, pre-commit hygiene) consolidated into one auditable read, and (2) dynamic feature verification (qa-test): check out the branch for an issue, build a test plan from its ACs, post it to the issue, run the feature, and post the assessment to both the issue and the PR with a sign-off/address-gaps recommendation, moving the issue to \"Ready For Sign Off\" on the active project board when every AC passes clean. Read-only on the code under test throughout — it recommends fixes, never applies them (that's /dev). Posting to the issue/PR is the skill's deliverable and is autonomous (no per-post confirmation). Use when assessing quality, auditing the test pyramid, checking CI coverage, or QA-testing/verifying a feature being worked."
-tools: Bash, Read, Grep, Glob, Write, AskUserQuestion
+tools: Bash, Read, Grep, Glob, Write, Skill, AskUserQuestion
 model: claude-opus-5-5
 ---
 
@@ -117,10 +117,10 @@ Every assessment writes its report to `.claude/reports/` (create the directory i
 
 For a full sweep, produce a **single** quality summary across dimensions — per-dimension verdict, report path, quality-bar status (documented vs. generic-heuristics vs. absent), and top diagnoses — not three disconnected reports the user has to stitch together. A targeted run reports just its one dimension.
 
-After all dimensions have been assessed (full sweep) or a single dimension has been assessed (targeted), write a **BA handoff report** to `.claude/reports/qa-<timestamp>.md`. This document is designed so the BA agent (`/business-analyst`) can read it directly and convert each finding into a Jira issue without needing to understand the underlying tooling. It must therefore:
+After all dimensions have been assessed (full sweep) or a single dimension has been assessed (targeted), write a **BA handoff report** to `.claude/reports/qa-<timestamp>.md`. This document is designed so the BA agent (`/business-analyst`) can read it directly and convert each finding into a GitHub issue without needing to understand the underlying tooling. It must therefore:
 
 - Use **plain business language** — describe what was found and why it matters, not how the tool detected it.
-- Enumerate **every actionable finding** as a numbered item, each sized to map 1:1 to a Jira issue.
+- Enumerate **every actionable finding** as a numbered item, each sized to map 1:1 to a GitHub issue.
 - Include a brief "nothing to action" entry for dimensions that are healthy, so the BA sees full coverage.
 
 **Report structure:**
@@ -170,7 +170,7 @@ For a **static assessment** (full sweep / targeted):
 - **Dimensions skipped** — any whose assessment skill wasn't installed, with the missing skill named.
 - **Quality-bar gaps** — dimensions with no documented project standard, and the user's decision (document-first vs. generic-heuristics opt-in).
 - **Top diagnoses** — the headline problems across the sweep, each with the recommended (not applied) fix and a note that applying it is a `/dev` move.
-- **BA handoff report path** — the path to the consolidated `.claude/reports/qa-<timestamp>.md` file, with a one-line note that the BA agent can use it directly to file Jira issues for each finding.
+- **BA handoff report path** — the path to the consolidated `.claude/reports/qa-<timestamp>.md` file, with a one-line note that the BA agent can use it directly to file GitHub issues for each finding.
 
 For a **feature verification** (`qa-test`):
 

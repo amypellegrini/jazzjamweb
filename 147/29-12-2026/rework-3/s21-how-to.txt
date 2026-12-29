@@ -1,0 +1,26 @@
+
+==== S20 how-to page 1280px
+boxes 2 [{"id":"drill-c6-positions","demo":false},{"id":"drill-c6-positions-demo","demo":true}]
+drill-c6-positions (playable) {"state":"idle","playDisabled":false,"passed":0,"number":"","numberOffCentre":0,"rowHeight":24,"numberOnChordLine":true} | line 666.81x4 at panel top/left/right offsets 0.00/0.00/0.00, radius 0px, panel radius 6px | dots 6 of 12 px at 0.000 0.250 0.500 0.625 0.750 0.875 | first dot hangs 6.00 px left of the panel, box left 288 | sideways overflow 0 | fill 0 ok
+drill-c6-positions-demo (demo) {"state":"assess","playDisabled":true,"passed":0,"number":"","numberOffCentre":0,"rowHeight":24,"numberOnChordLine":true} | line 666.81x4 at panel top/left/right offsets 0.00/0.00/0.00, radius 0px, panel radius 6px | dots 6 of 12 px at 0.000 0.250 0.500 0.625 0.750 0.875 | first dot hangs 6.00 px left of the panel, box left 288 | sideways overflow 0 | fill 0 ok
+demo after an answer {"passed":0,"n":"","fill":""} ok
+playable box on the how-to page counted: 1 2 1 2 3 4 ok | demo box meanwhile {"passed":0,"n":""} ok
+page errors []
+
+==== S20 how-to page 390px
+boxes 2 [{"id":"drill-c6-positions","demo":false},{"id":"drill-c6-positions-demo","demo":true}]
+drill-c6-positions (playable) {"state":"idle","playDisabled":false,"passed":0,"number":"","numberOffCentre":0,"rowHeight":24,"numberOnChordLine":true} | line 320.81x4 at panel top/left/right offsets 0.00/0.00/0.00, radius 0px, panel radius 6px | dots 6 of 12 px at 0.000 0.250 0.500 0.625 0.750 0.875 | first dot hangs 6.00 px left of the panel, box left 16 | sideways overflow 0 | fill 0 ok
+drill-c6-positions-demo (demo) {"state":"assess","playDisabled":true,"passed":0,"number":"","numberOffCentre":0,"rowHeight":24,"numberOnChordLine":true} | line 320.81x4 at panel top/left/right offsets 0.00/0.00/0.00, radius 0px, panel radius 6px | dots 6 of 12 px at 0.000 0.250 0.500 0.625 0.750 0.875 | first dot hangs 6.00 px left of the panel, box left 16 | sideways overflow 0 | fill 0 ok
+demo after an answer {"passed":0,"n":"","fill":""} ok
+playable box on the how-to page counted: 1 2 1 2 3 4 ok | demo box meanwhile {"passed":0,"n":""} ok
+page errors []
+
+==== S20 how-to page 360px
+boxes 2 [{"id":"drill-c6-positions","demo":false},{"id":"drill-c6-positions-demo","demo":true}]
+drill-c6-positions (playable) {"state":"idle","playDisabled":false,"passed":0,"number":"","numberOffCentre":0,"rowHeight":24,"numberOnChordLine":true} | line 290.81x4 at panel top/left/right offsets 0.00/0.00/0.00, radius 0px, panel radius 6px | dots 6 of 12 px at 0.000 0.250 0.500 0.625 0.750 0.875 | first dot hangs 6.00 px left of the panel, box left 16 | sideways overflow 0 | fill 0 ok
+drill-c6-positions-demo (demo) {"state":"assess","playDisabled":true,"passed":0,"number":"","numberOffCentre":0,"rowHeight":24,"numberOnChordLine":true} | line 290.81x4 at panel top/left/right offsets 0.00/0.00/0.00, radius 0px, panel radius 6px | dots 6 of 12 px at 0.000 0.250 0.500 0.625 0.750 0.875 | first dot hangs 6.00 px left of the panel, box left 16 | sideways overflow 0 | fill 0 ok
+demo after an answer {"passed":0,"n":"","fill":""} ok
+playable box on the how-to page counted: 1 2 1 2 3 4 ok | demo box meanwhile {"passed":0,"n":""} ok
+page errors []
+
+FAILS 0

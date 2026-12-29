@@ -1,0 +1,19 @@
+page errors []
+page errors []
+page errors []
+S15 combinations measured 10752 lessons 28 different chord names 48
+1280px: number off centre at most 0.00 px | smallest gap name-number 216.6 (2 5 1 in D♭) | smallest gap number-note 108.6 (Piano muted · Drums muted) | row height 24 | note lines Piano muted: 1; Piano muted · Drums muted: 1; Drums muted: 1 | bad 0
+768px: number off centre at most 0.00 px | smallest gap name-number 216.6 (2 5 1 in D♭) | smallest gap number-note 108.6 (Piano muted · Drums muted) | row height 24 | note lines Piano muted: 1; Piano muted · Drums muted: 1; Drums muted: 1 | bad 0
+641px: number off centre at most 0.00 px | smallest gap name-number 169.1 (2 5 1 in D♭) | smallest gap number-note 61.1 (Piano muted · Drums muted) | row height 24 | note lines Piano muted: 1; Piano muted · Drums muted: 1; Drums muted: 1 | bad 0
+640px: number off centre at most 0.00 px | smallest gap name-number 168.6 (2 5 1 in D♭) | smallest gap number-note 175.3 (Piano muted · Drums muted) | row height 24 | note lines Piano muted: 1; Piano muted · Drums muted: 2; Drums muted: 1 | bad 0
+414px: number off centre at most 0.00 px | smallest gap name-number 55.6 (2 5 1 in D♭) | smallest gap number-note 62.3 (Piano muted · Drums muted) | row height 24 | note lines Piano muted: 1; Piano muted · Drums muted: 2; Drums muted: 1 | bad 0
+390px: number off centre at most 0.00 px | smallest gap name-number 43.6 (2 5 1 in D♭) | smallest gap number-note 50.3 (Piano muted · Drums muted) | row height 24 | note lines Piano muted: 1; Piano muted · Drums muted: 2; Drums muted: 1 | bad 0
+360px: number off centre at most 0.00 px | smallest gap name-number 28.6 (2 5 1 in D♭) | smallest gap number-note 35.3 (Piano muted · Drums muted) | row height 24 | note lines Piano muted: 1; Piano muted · Drums muted: 2; Drums muted: 1 | bad 0
+320px: number off centre at most 0.00 px | smallest gap name-number 8.6 (2 5 1 in D♭) | smallest gap number-note 15.3 (Piano muted · Drums muted) | row height 24 | note lines Piano muted: 1; Piano muted · Drums muted: 2; Drums muted: 1 | bad 0 (320 px is extra, recorded only)
+S16 resized to 641 at count 2: shows "2", off centre 0.00, note lines 1, dot inline, row 24, dots on their clicks ok
+S16 resized to 640 at count 3: shows "1", off centre 0.00, note lines 2, dot none, row 24, dots on their clicks ok
+S16 resized to 641 at count 4: shows "2", off centre 0.00, note lines 1, dot inline, row 24, dots on their clicks ok
+S16 resized to 390 at count 5: shows "3", off centre 0.00, note lines 2, dot none, row 24, dots on their clicks ok
+S16 resized to 1280 at count 6: shows "4", off centre 0.00, note lines 1, dot inline, row 24, dots on their clicks ok
+S16 beat one reached: {"state":"playing","block":"0","n":"","passed":6,"stops":6,"bar":"100%","status":"Repeat 1 of 4","cursorHidden":false,"lit":5,"error":null}
+FAILS 0

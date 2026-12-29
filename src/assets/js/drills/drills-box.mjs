@@ -13,6 +13,7 @@ import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
 import { loadKeyboardChart } from "../keyboard-chart.mjs";
 import { initFullScreen } from "./full-screen.mjs";
+import { holdToRepeat } from "./hold.mjs";
 import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
 // A run of at least this many completed repeats asks the student how it went (#118).
@@ -282,6 +283,7 @@ function initDrillsBox(box) {
   };
 
   const play = async () => {
+    for (const hold of holds) hold.end(); // a tempo button still held: its change comes first
     const mine = ++run;
     waitStarted = performance.now();
     state.mode = "loading";
@@ -384,6 +386,28 @@ function initDrillsBox(box) {
     store(run, assessment);
   };
 
+  /** Moves the tempo one step, and says whether another step that way is left. */
+  const stepTempo = (direction) => {
+    if (state.mode !== "idle") return false;
+    const { min, max, step } = config.tempo;
+    state.tempo = Math.max(min, Math.min(max, state.tempo + direction * step));
+    showControls();
+    return state.tempo !== (direction < 0 ? min : max);
+  };
+
+  // Holding − or + keeps stepping (#149). A short press is an ordinary click, handled below. The
+  // whole hold is one change of tempo in the usage report, not one for each step on the way.
+  const holds = el.steps.map((button) => {
+    let from;
+    return holdToRepeat(button, {
+      start: () => (from = state.tempo),
+      step: () => stepTempo(Number(button.dataset.step)),
+      end: () => {
+        if (state.tempo !== from) report("setting_changed", { setting: "tempo", value: state.tempo });
+      },
+    });
+  });
+
   box.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || button.disabled) return;
@@ -402,8 +426,7 @@ function initDrillsBox(box) {
       state.key = button.dataset.key;
       showKey();
     } else if (button.dataset.step) {
-      const next = state.tempo + Number(button.dataset.step) * config.tempo.step;
-      state.tempo = Math.max(config.tempo.min, Math.min(config.tempo.max, next));
+      stepTempo(Number(button.dataset.step));
     } else if (button.dataset.repeats) {
       state.repeats = Number(button.dataset.repeats);
     }
@@ -432,6 +455,7 @@ function initDrillsBox(box) {
   window.addEventListener("pagehide", () => {
     if (state.mode === "loading") stop();
     else reportEnd(false);
+    for (const hold of holds) hold.end();
     tracker.flush();
   });
   document.addEventListener("visibilitychange", () => {

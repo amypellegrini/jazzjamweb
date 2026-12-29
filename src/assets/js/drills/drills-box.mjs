@@ -19,6 +19,11 @@ import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status
 // A run of at least this many completed repeats asks the student how it went (#118).
 const ASSESS_AFTER = 4;
 
+// The controls and the question about the run take each other's place at once, under a pointer or a
+// finger that may be on its way down. For this long after, a press was aimed at what was there
+// before: a double click on Stop, a tap on Piano as the run ends, Enter twice on an answer.
+const SWAP_MS = 500;
+
 // The error the box shows, named for the usage report: a fixed word, never the message itself.
 const errorCode = (error) =>
   !(error instanceof DrillRenderError)
@@ -56,6 +61,7 @@ function initDrillsBox(box) {
     progress: $(".drills-progress"),
     fill: $(".drills-progress-fill"),
     status: $(".drills-status-text"),
+    transport: $(".drills-transport"),
     error: $(".drills-error"),
     assess: $(".drills-assess"),
     assessTempo: $(".drills-assess-tempo"),
@@ -80,6 +86,7 @@ function initDrillsBox(box) {
   };
   let lastPosition = null; // where the playing run last was, to count its completed repeats
   let assessing = null; // the run being asked about: { key, tempo, repeats }
+  let swapped = -Infinity; // when the question last took the controls' place, or gave it back
   if (config.demo) {
     // A demo is always at the question, about the run its settings describe (drills-box.njk).
     state.mode = "assess";
@@ -285,6 +292,7 @@ function initDrillsBox(box) {
     el.status.textContent = "";
     el.fill.style.width = "0";
     showControls();
+    if (assessing) swapped = performance.now();
     if (assessing && !elsewhere) {
       // The focus was on Stop, most likely, which is gone. On the question rather than on its first
       // answer, so that a second press of the key that stopped the run answers nothing.
@@ -402,6 +410,7 @@ function initDrillsBox(box) {
     answered.add(run.key);
     state.mode = "idle";
     showControls();
+    swapped = performance.now();
     el.play.focus({ preventScroll: true }); // the answer that had the focus is gone
     reveal(el.controls);
     store(run, assessment);
@@ -432,6 +441,9 @@ function initDrillsBox(box) {
   box.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || button.disabled) return;
+    // Meant for what stood here before the swap. When it was made is what counts, not when a busy
+    // page gets to it.
+    if (event.timeStamp - swapped < SWAP_MS && el.transport.contains(button)) return;
     if (button.dataset.assessment) return state.mode === "assess" && answer(button.dataset.assessment);
     if (button === el.play) return state.mode === "idle" ? play() : stop();
     if (button.dataset.stem) {
@@ -455,6 +467,10 @@ function initDrillsBox(box) {
       if (state[setting] !== before[setting]) report("setting_changed", { setting, value: state[setting] });
     showControls();
   });
+
+  // Enter held down on an answer goes on to press Play, which has the focus next: a key repeating
+  // starts and stops nothing.
+  el.play.addEventListener("keydown", (event) => event.repeat && event.key === "Enter" && event.preventDefault());
 
   // …and a drill stops when anything else on the page starts playing. Media events do not
   // bubble, so this listens on the way down.

@@ -1,5 +1,6 @@
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
 import { openWholeLessons } from "./support/whole-lessons";
+import { deliberately } from "./support/deliberately";
 
 // Recording proficiency (amypellegrini/jazzjamweb#118): after a run of four or more completed
 // repeats the Drills box asks the student how it went, and the key shows its latest answer in
@@ -35,12 +36,13 @@ async function fastest(page: Page, repeats: string) {
   await button(page, repeats).click();
 }
 
-/** Plays four repeats at 240 bpm in the given key, to the end. */
+/** Plays four repeats at 240 bpm in the given key, to the end, and reads the question. */
 async function playFour(page: Page, keyName: string) {
   await key(page, keyName).click();
   await fastest(page, "4×");
   await button(page, "Play").click();
   await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+  await deliberately(page);
 }
 
 // Signs the browser in the way a finished sign-in leaves it: the Worker's two cookies.
@@ -133,6 +135,7 @@ test.describe("Drills self-assessment", () => {
     await expect(key(page, "Eb")).toHaveCSS("color", "rgb(255, 255, 255)");
     await expect(key(page, "C")).toHaveAttribute("aria-label", "C6, not started");
 
+    await deliberately(page);
     await playFour(page, "Eb");
     await question(page).getByRole("button", { name: CANT, exact: true }).click();
     await expect(key(page, "Eb")).toHaveAttribute("data-status", "attempted");
@@ -140,6 +143,7 @@ test.describe("Drills self-assessment", () => {
     await expect(key(page, "Eb").locator(".drills-key-tempo")).toHaveText("↓ 240");
     await expect(key(page, "Eb")).toHaveCSS("background-color", "rgb(251, 233, 200)");
 
+    await deliberately(page);
     await playFour(page, "Eb");
     await question(page).getByRole("button", { name: ALMOST, exact: true }).click();
     await expect(key(page, "Eb")).toHaveAttribute("data-status", "progress");
@@ -231,6 +235,7 @@ test.describe("Drills self-assessment", () => {
             for (const gone of ["controls", "progress"]) await expect(part(page, gone)).toBeHidden();
             expect(await place(page, "assess")).toEqual(controls);
 
+            await deliberately(page);
             await question(page).getByRole("button", { name: ALMOST, exact: true }).click();
             await expect(question(page)).toBeHidden();
             for (const back of ["controls", "progress"]) await expect(part(page, back)).toBeVisible();
@@ -254,9 +259,114 @@ test.describe("Drills self-assessment", () => {
 
       await page.keyboard.press("Tab");
       await expect(question(page).getByRole("button", { name: YES, exact: true })).toBeFocused();
+      await deliberately(page);
+      // Twice on the answer is one answer, and no new run.
       await page.keyboard.press("Enter");
-      await expect(box(page)).toHaveAttribute("data-state", "idle");
+      await page.keyboard.press("Enter");
       await expect(button(page, "Play")).toBeFocused();
+      await expect(key(page, "C")).toHaveAttribute("data-status", "done");
+      await deliberately(page);
+      await expect(box(page)).toHaveAttribute("data-state", "idle");
+      await page.keyboard.press("Enter");
+      await expect(button(page, "Stop")).toBeFocused();
+    });
+
+    test("starts no run while the key that answered is held down", async ({ page }) => {
+      await ready(page);
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+      await deliberately(page);
+      await question(page).getByRole("button", { name: YES, exact: true }).focus();
+      await page.keyboard.down("Enter");
+      await expect(button(page, "Play")).toBeFocused();
+      await deliberately(page);
+      await page.keyboard.down("Enter"); // the key repeating
+      await page.waitForTimeout(100);
+      await page.keyboard.up("Enter");
+      await expect(box(page)).toHaveAttribute("data-state", "idle");
+      await expect(button(page, "Play")).toBeVisible();
+    });
+
+    // The answers stand where the controls were, so a press aimed at a control can land on one.
+    // Where that control is once the student has scrolled it to that part of the screen.
+    const centre = async (page: Page, name: string, block: "center" | "end") => {
+      await button(page, name).evaluate((el, block) => el.scrollIntoView({ block, behavior: "instant" }), block);
+      const r = (await button(page, name).boundingBox())!;
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    };
+    /** Presses whatever is at that point this long after the question appears. */
+    const pressAfter = (page: Page, at: { x: number; y: number }, ms: number) =>
+      box(page).evaluate(
+        (el, { at, ms }) =>
+          new MutationObserver((_, observer) => {
+            if (el.dataset.state !== "assess") return;
+            observer.disconnect();
+            setTimeout(() => {
+              const hit = document.elementFromPoint(at.x, at.y)!.closest<HTMLElement>("button");
+              hit?.click();
+              (window as any).pressed = hit?.dataset.assessment ?? "no answer";
+            }, ms);
+          }).observe(el, { attributes: true, attributeFilter: ["data-state"] }),
+        { at, ms },
+      );
+    /** The press landed on an answer, which was not taken; the same answer, meant, is. */
+    async function expectNotTaken(page: Page) {
+      const pressed = () => page.evaluate(() => (window as any).pressed);
+      await expect.poll(pressed, { timeout: 30_000 }).toMatch(/^(done|progress|attempted)$/);
+      await expect(box(page)).toHaveAttribute("data-state", "assess");
+      await expect(key(page, "C")).not.toHaveAttribute("data-status");
+      await deliberately(page);
+      await question(page).locator(`[data-assessment="${await pressed()}"]`).click();
+      await expect(key(page, "C")).toHaveAttribute("data-status", await pressed());
+    }
+
+    for (const [width, height] of [[1280, 800], [375, 667], [320, 568], [844, 390]])
+      for (const gap of [120, 300])
+        test(`takes no answer from a double click on Stop, ${gap}ms apart, at ${width}x${height}`, async ({ page }) => {
+          await page.setViewportSize({ width, height });
+          await ready(page);
+          await button(page, "Full screen").click();
+          await button(page, "8×").click();
+          await button(page, "Play").click();
+          await expect(part(page, "status")).toHaveText(/^Repeat [5-8] of 8$/, { timeout: 30_000 });
+          const stop = await centre(page, "Stop", "end");
+          await pressAfter(page, stop, gap);
+          await page.mouse.click(stop.x, stop.y);
+          await expectNotTaken(page);
+        });
+
+    for (const { name, control, size, fullScreen } of [
+      { name: "Stop in full screen", control: "Stop", size: { width: 1280, height: 800 }, fullScreen: true },
+      { name: "Piano in full screen", control: "Piano", size: { width: 375, height: 667 }, fullScreen: true },
+      { name: "Piano in the lesson", control: "Piano", size: { width: 390, height: 844 }, fullScreen: false },
+    ])
+      test(`takes no answer from a press meant for ${name} as the run ends by itself`, async ({ page }) => {
+        await page.setViewportSize(size);
+        await ready(page);
+        if (fullScreen) await button(page, "Full screen").click();
+        await button(page, "Play").click();
+        await expect(button(page, "Stop")).toBeVisible();
+        await pressAfter(page, await centre(page, control, "center"), 100);
+        await expectNotTaken(page);
+      });
+
+    test("changes no control with a double click on an answer", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await ready(page);
+      await button(page, "Full screen").click();
+      const settings = () => part(page, "controls").evaluate((el) => el.outerHTML);
+      const before = await settings();
+      for (const name of ANSWERS) {
+        await button(page, "Play").click();
+        await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+        await deliberately(page);
+        // Near its top right corner, where +, 8× and Backing come back.
+        const { width } = (await question(page).getByRole("button", { name, exact: true }).boundingBox())!;
+        await question(page).getByRole("button", { name, exact: true }).dblclick({ position: { x: width - 30, y: 10 } });
+        await deliberately(page);
+        await expect(box(page)).toHaveAttribute("data-state", "idle");
+        expect(await settings()).toBe(before);
+      }
     });
 
     test("stays on the screen when full screen is opened and closed", async ({ page }) => {

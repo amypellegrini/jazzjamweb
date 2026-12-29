@@ -1,5 +1,6 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
 import { createHash } from "node:crypto";
+import { deliberately } from "./support/deliberately";
 
 // The course's introduction (amypellegrini/jazzjamweb#178): what each element of a lesson is and
 // how to use it, with a score and keyboard to try. It opens the course without being one of its
@@ -403,6 +404,7 @@ test.describe("Block chords course introduction drill", () => {
     await drillButton(page, "Piano").click();
     await expect(drillButton(page, "Piano")).toHaveAttribute("aria-pressed", "false");
     await expect(drills(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+    await deliberately(page);
     await drills(page).locator('[data-assessment="progress"]').click();
     await expect(drills(page).locator('[data-key="F"]')).toHaveAttribute("data-status", "progress");
   }

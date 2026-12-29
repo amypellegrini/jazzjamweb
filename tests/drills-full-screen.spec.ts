@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { openWholeLessons } from "./support/whole-lessons";
+import { deliberately } from "./support/deliberately";
 
 // Full screen on the Drills box (amypellegrini/jazzjamweb#148): the box over the whole screen,
 // with the sheet music's panel from edge to edge and everything in the box on the same two side
@@ -267,6 +268,7 @@ test.describe("Drills full screen", () => {
       await expect(button(page, "Piano")).toHaveAttribute("aria-pressed", "false");
       await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
       await expectWholeScreen(page);
+      await deliberately(page);
       await box(page).locator('[data-assessment="done"]').click();
       await expect(box(page).locator('[data-key="F"]')).toHaveAttribute("aria-label", "F6, done at 240 bpm");
       await leave(page);

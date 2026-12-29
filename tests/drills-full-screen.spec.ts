@@ -144,6 +144,25 @@ test.describe("Drills full screen", () => {
         expect(await scoreWidth(page)).toBe(inPage);
       });
 
+  // The count-in's line is the panel's top edge (#147), so here it runs from one edge of the screen
+  // to the other, and its first dot, centred on the line's end, would be cut in half.
+  for (const size of [SIZES[0], SIZES[3]])
+    test(`shows the count-in whole on a ${size.name}`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await open(page);
+      await enter(page);
+      const { line, dots } = await box(page).evaluate((el) => {
+        const sides = (part: Element) => [part.getBoundingClientRect().left, el.clientWidth - part.getBoundingClientRect().right];
+        return {
+          line: sides(el.querySelector(".drills-count-in")!),
+          dots: [...el.querySelectorAll(".drills-count-in-stop")].map((dot) => Math.min(...sides(dot))),
+        };
+      });
+      expect(line).toEqual([0, 0]);
+      expect(dots).toHaveLength(6);
+      for (const room of dots) expect(room).toBeGreaterThanOrEqual(0);
+    });
+
   test("fills a 320px phone, with every control reachable", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await withoutNative(page);

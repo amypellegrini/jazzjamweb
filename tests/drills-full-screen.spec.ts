@@ -4,8 +4,9 @@ import path from "node:path";
 import { openWholeLessons } from "./support/whole-lessons";
 
 // Full screen on the Drills box (amypellegrini/jazzjamweb#148): the box over the whole screen,
-// with the sheet music from edge to edge, and back to the lesson where it was. iPhone browsers
-// have no full screen for a page's elements, so everything here has to hold without it, too.
+// with the sheet music's panel from edge to edge and everything in the box on the same two side
+// margins, and back to the lesson where it was. iPhone browsers have no full screen for a page's
+// elements, so everything here has to hold without it, too.
 const course = JSON.parse(
   readFileSync(path.join(__dirname, "../src/courses/block-chords/block-chords.11tydata.json"), "utf8"),
 );
@@ -93,12 +94,34 @@ async function expectWholeScreen(page: Page) {
     .toEqual({ edges: [0, 0, 0, 0], frame: ["0px", "0px", "0px", "0px"], outside: 0, spills: false });
 }
 
-/** The sheet music runs from one side of the box to the other, bar a scrollbar. */
-const sheetMargins = (page: Page) =>
-  box(page).evaluate((el) => {
-    const img = el.querySelector(".drills-score img")!.getBoundingClientRect();
-    return [img.left, el.clientWidth - img.right].map(Math.round);
+/**
+ * The sheet music's white panel runs from one side of the box to the other, bar a scrollbar. The
+ * staff inside it keeps a margin: the one the keys and the audio controls have, which are in no
+ * box of their own (owner, 29-12-2026).
+ */
+async function expectOneMargin(page: Page) {
+  const { panel, transport, ...margins } = await box(page).evaluate((el) => {
+    const sides = (selector: string) => {
+      const r = el.querySelector(selector)!.getBoundingClientRect();
+      return [r.left, el.clientWidth - r.right].map(Math.round);
+    };
+    const { borderTopWidth, paddingTop, backgroundColor } = getComputedStyle(el.querySelector(".drills-transport")!);
+    return {
+      panel: sides(".drills-panel"),
+      transport: [borderTopWidth, paddingTop, backgroundColor],
+      keys: sides(".drills-keys"),
+      chord: sides(".drills-panel-head"),
+      staff: sides(".drills-score img"),
+      controls: sides(".drills-controls"),
+      progress: sides(".drills-progress"),
+    };
   });
+  expect(panel).toEqual([0, 0]);
+  expect(transport).toEqual(["0px", "0px", "rgba(0, 0, 0, 0)"]);
+  expect(margins.keys[0]).toBeGreaterThanOrEqual(16);
+  expect(margins.keys[1]).toBe(margins.keys[0]);
+  for (const [name, sides] of Object.entries(margins)) expect(sides, name).toEqual(margins.keys);
+}
 
 test.describe("Drills full screen", () => {
   for (const size of SIZES)
@@ -112,7 +135,7 @@ test.describe("Drills full screen", () => {
         await enter(page);
         await expect.poll(() => native(page)).toBe(offered ? "drills" : null);
         await expectWholeScreen(page);
-        expect(await sheetMargins(page)).toEqual([0, 0]);
+        await expectOneMargin(page);
         expect(await scoreWidth(page)).toBeGreaterThan(inPage);
 
         await leave(page);
@@ -124,11 +147,14 @@ test.describe("Drills full screen", () => {
     await page.setViewportSize({ width: 320, height: 568 });
     await withoutNative(page);
     await open(page);
+    const inPage = await scoreWidth(page);
     await enter(page);
     await expectWholeScreen(page);
+    await expectOneMargin(page);
+    expect(await scoreWidth(page)).toBeGreaterThan(inPage);
     for (const control of await box(page).getByRole("button").all()) {
       await control.scrollIntoViewIfNeeded();
-      await expect(control).toBeInViewport({ ratio: 1 });
+      await expect(control).toBeInViewport({ ratio: 0.99 }); // whole, bar a fraction of a pixel
       expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
   });
@@ -229,6 +255,14 @@ test.describe("Drills full screen", () => {
       await button(page, "Play").click();
       await expect(box(page)).toHaveAttribute("data-block", /^[1-9]$/, { timeout: 20_000 });
       await expect(box(page).locator(".drills-cursor")).toBeVisible();
+      // On its block of the staff, margin and all: its place is a share of the staff's own width.
+      const off = await box(page).evaluate((el) => {
+        const cursor = el.querySelector<HTMLElement>(".drills-cursor")!;
+        const band = cursor.getBoundingClientRect();
+        const staff = el.querySelector(".drills-score img")!.getBoundingClientRect();
+        return band.left + band.width / 2 - (staff.left + (staff.width * parseFloat(cursor.style.left)) / 100);
+      });
+      expect(Math.abs(off)).toBeLessThan(1);
       await button(page, "Piano").click();
       await expect(button(page, "Piano")).toHaveAttribute("aria-pressed", "false");
       await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
@@ -316,7 +350,7 @@ test.describe("Drills full screen on every exercise", () => {
         const inPage = await scoreWidth(page);
         await enter(page);
         await expectWholeScreen(page);
-        expect(await sheetMargins(page)).toEqual([0, 0]);
+        await expectOneMargin(page);
         expect(await scoreWidth(page)).toBeGreaterThan(inPage);
         await leave(page);
       }

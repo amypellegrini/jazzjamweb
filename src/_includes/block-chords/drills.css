@@ -66,7 +66,8 @@
         display: none;
       }
       /* Full screen (/assets/js/drills/full-screen.mjs): the box over everything else, without its
-         frame, and the sheet music from one side of the screen to the other. */
+         frame. The sheet music's panel runs from one side of the screen to the other; all that is
+         in the box, the staff included, keeps the box's own side padding and no other. */
       .drills[data-full-screen] {
         position: fixed;
         inset: 0;
@@ -79,12 +80,17 @@
         overscroll-behavior: contain;
       }
       .drills[data-full-screen] .drills-panel {
-        margin-inline: -1.1rem; /* the box's own side padding */
-        padding-inline: 0;
+        margin-inline: -1.1rem; /* the box's own side padding… */
+        padding-inline: 1.1rem; /* …and back in, for what is on the panel */
         border-radius: 0;
       }
-      .drills[data-full-screen] .drills-panel-head {
-        padding-inline: 1.1rem;
+      .drills[data-full-screen] .drills-transport {
+        padding: 0;
+        border: 0;
+        background: none;
+      }
+      .drills[data-full-screen] .drills-progress-track {
+        background: #d6cdf0; /* straight on the box's tint, where the lesson's paler one is lost */
       }
       .drills-full-screen-open {
         overflow: hidden;

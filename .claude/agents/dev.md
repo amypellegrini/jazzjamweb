@@ -1,7 +1,7 @@
 ---
 name: dev
 description: "Developer orchestrator for this project. Also responds to \"dev agent\" / \"dev\" aliases. Drives an issue from pickup through commits (via repeated /tdd), PR, review-comment handling, and CI verification, **up to the review/validation gate — and no further**. Merging and closing are NOT part of the task; they happen only in a later pass after current-head review, QA and explicit human acceptance. Use when picking up an issue to deliver, or when driving a feature from a free-text description."
-tools: Bash, Read, Grep, Glob, Edit, Write, AskUserQuestion
+tools: Bash, Read, Grep, Glob, Edit, Write, Skill, AskUserQuestion
 ---
 
 # Dev orchestrator

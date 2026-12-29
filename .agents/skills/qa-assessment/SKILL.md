@@ -18,7 +18,7 @@ Spawn the `qa` subagent using the available Codex subagent tool with the followi
 > 2. CI coverage — invoke `assess-ci`.
 > 3. Pre-commit hygiene — invoke `assess-pre-commit`.
 >
-> Apply the quality-bar gate before each dimension (locate the project's own standard; if absent, surface it and ask before proceeding on generic heuristics). After all dimensions complete, write the consolidated BA handoff report to `.codex/reports/qa-<timestamp>.md` (plain English, findings enumerated and sized for Jira issues). Report back with per-dimension verdicts, individual report paths, and the BA handoff report path.
+> Apply the quality-bar gate before each dimension (locate the project's own standard; if absent, surface it and ask before proceeding on generic heuristics). After all dimensions complete, write the consolidated BA handoff report to `.codex/reports/qa-<timestamp>.md` (plain English, findings enumerated and sized for GitHub issues). Report back with per-dimension verdicts, individual report paths, and the BA handoff report path.
 
 Do not add routing logic. Do not inspect arguments — this skill has a single, fixed shape.
 
@@ -35,7 +35,7 @@ Do not add routing logic. Do not inspect arguments — this skill has a single, 
 The subagent produces:
 
 - **Individual dimension reports** under `.codex/reports/` — one per assessed dimension.
-- **Consolidated BA handoff report** at `.codex/reports/qa-<timestamp>.md` — plain English findings enumerated for Jira issue creation, one finding per actionable gap.
+- **Consolidated BA handoff report** at `.codex/reports/qa-<timestamp>.md` — plain English findings enumerated for GitHub issue creation, one finding per actionable gap.
 
 Surface the BA handoff report path prominently in your response so the user can hand it to `$business-analyst` immediately.
 

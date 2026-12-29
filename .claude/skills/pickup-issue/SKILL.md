@@ -1,3 +1,8 @@
+---
+name: pickup-issue
+description: "Use whenever the user asks to start work on an existing GitHub issue in this repo (\"pick up #42\", \"start issue #42\"). Checks the issue with the user, creates the feature branch, moves the board item to In Progress, and stops for approval of the implementation plan before any code."
+---
+
 # Pickup Issue
 
 1. Fetch the specified GitHub issue with `gh issue view`

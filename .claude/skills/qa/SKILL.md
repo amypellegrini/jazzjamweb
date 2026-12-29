@@ -29,7 +29,3 @@ If the argument is genuinely ambiguous, ask the user via AskUserQuestion before 
 ## Why the split
 
 The agent definition is the canonical behavioural spec. Both invocation paths — `/qa …` and natural-language ("QA agent, please assess the test pyramid") — route to the same instructions, so there is one source of truth and no drift between the slash command and the subagent.
-
-## Cursor
-
-Cursor has no subagent equivalent today. Cursor users invoking this rule should follow the workflow inline by reading `.claude/agents/qa.md` — same composition, same gates, but executed by the primary agent rather than spawned into its own context.

@@ -1,0 +1,210 @@
+[
+ {
+  "case": "turned-during-run",
+  "native": true,
+  "openedAt": 332.984375,
+  "stateOpen": "playing",
+  "stateClosed": "playing",
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "turned-during-run",
+  "native": false,
+  "openedAt": 332.984375,
+  "stateOpen": "playing",
+  "stateClosed": "playing",
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "lesson": "dominant-seventh-chromatic-passing-tones",
+  "from": "390x844",
+  "to": "844x390",
+  "native": true,
+  "openedAt": 422.28125,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": 0.4,
+   "showing": 390,
+   "boxHeight": 806,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "lesson": "dominant-seventh-chromatic-passing-tones",
+  "from": "390x844",
+  "to": "844x390",
+  "native": false,
+  "openedAt": 422.28125,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": 0.4,
+   "showing": 390,
+   "boxHeight": 806,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "lesson": "dominant-seventh-chromatic-passing-tones",
+  "from": "844x390",
+  "to": "390x844",
+  "native": true,
+  "openedAt": 195.40625,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.3,
+   "showing": 844,
+   "boxHeight": 982,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "lesson": "dominant-seventh-chromatic-passing-tones",
+  "from": "844x390",
+  "to": "390x844",
+  "native": false,
+  "openedAt": 195.40625,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.3,
+   "showing": 844,
+   "boxHeight": 982,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "lesson": "two-five-one-passing-tones-on-the-one-chord-descending",
+  "from": "390x844",
+  "to": "844x390",
+  "native": true,
+  "openedAt": 422.03125,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": 0.5,
+   "showing": 390,
+   "boxHeight": 801,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "lesson": "two-five-one-passing-tones-on-the-one-chord-descending",
+  "from": "390x844",
+  "to": "844x390",
+  "native": false,
+  "openedAt": 422.03125,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": 0.5,
+   "showing": 390,
+   "boxHeight": 801,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "lesson": "two-five-one-passing-tones-on-the-one-chord-descending",
+  "from": "844x390",
+  "to": "390x844",
+  "native": true,
+  "openedAt": 195.453125,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0,
+   "showing": 844,
+   "boxHeight": 969,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "lesson": "two-five-one-passing-tones-on-the-one-chord-descending",
+  "from": "844x390",
+  "to": "390x844",
+  "native": false,
+  "openedAt": 195.453125,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0,
+   "showing": 844,
+   "boxHeight": 969,
+   "buttonInView": true,
+   "fullScreen": false,
+   "inert": 0
+  },
+  "ok": true
+ }
+]

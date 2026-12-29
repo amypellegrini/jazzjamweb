@@ -1,0 +1,50 @@
+[
+ {
+  "size": "1280x800",
+  "scrollbar": 15,
+  "panel": [
+   0,
+   0
+  ],
+  "staff": [
+   17.6,
+   17.6
+  ],
+  "controls": [
+   17.6,
+   17.6
+  ],
+  "spills": false,
+  "edges": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ok": true
+ },
+ {
+  "size": "1920x1080",
+  "scrollbar": 15,
+  "panel": [
+   0,
+   0
+  ],
+  "staff": [
+   17.6,
+   17.6
+  ],
+  "controls": [
+   17.6,
+   17.6
+  ],
+  "spills": false,
+  "edges": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ok": true
+ }
+]

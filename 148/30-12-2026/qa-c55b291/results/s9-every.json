@@ -1,0 +1,3192 @@
+[
+ {
+  "exercise": 1,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/c6-positions/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.5,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 631.3,
+  "scrollHeight": 800,
+  "closeInViewAtEnd": true,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 1,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/c6-positions/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 501,
+  "scrollHeight": 881,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 2,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-scale-chord-tones/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.1,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 589.3,
+  "scrollHeight": 969,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": "intro",
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/c6-positions/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 501,
+  "scrollHeight": 881,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": "intro",
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/c6-positions/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 631.3,
+  "scrollHeight": 800,
+  "closeInViewAtEnd": true,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 2,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-scale-chord-tones/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 4,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-diatonic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.6,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 570.9,
+  "scrollHeight": 951,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 3,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-diminished/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 4,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-diatonic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 3,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-diminished/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.9,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 570.9,
+  "scrollHeight": 951,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 5,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-chromatic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.5,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 570.9,
+  "scrollHeight": 951,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 5,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-chromatic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.8,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 6,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-two-five-one/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.6,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 570.9,
+  "scrollHeight": 951,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 6,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-two-five-one/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.1,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 7,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/m7-positions/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 519.3,
+  "scrollHeight": 899,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 7,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/m7-positions/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 630.8,
+  "scrollHeight": 800,
+  "closeInViewAtEnd": true,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 9,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-m7-diminished/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.5,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 60.8,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 592.7,
+  "scrollHeight": 972,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 8,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-m7-group-chord-tones/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 60.8,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 575.4,
+  "scrollHeight": 955,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 8,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-m7-group-chord-tones/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.5,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 369,
+   "height": 66,
+   "left": 455.5,
+   "right": 455.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 890.9,
+  "scrollHeight": 1018,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 9,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-m7-diminished/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 369,
+   "height": 66,
+   "left": 455.5,
+   "right": 455.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 886.9,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 10,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-m7-diatonic/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 60.8,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 592.7,
+  "scrollHeight": 972,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 10,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-m7-diatonic/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.8,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 369,
+   "height": 66,
+   "left": 455.5,
+   "right": 455.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 886.9,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 11,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-m7-chromatic/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 369,
+   "height": 66,
+   "left": 455.5,
+   "right": 455.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 886.9,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 11,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-m7-chromatic/",
+  "home": "D",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 60.8,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 592.7,
+  "scrollHeight": 972,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 12,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/dom7-positions/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.5,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 57.2,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 524.1,
+  "scrollHeight": 904,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 13,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-dom7-group-chord-tones/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 60.8,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 578.9,
+  "scrollHeight": 959,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 12,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/dom7-positions/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 392,
+   "height": 66,
+   "left": 444,
+   "right": 444,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 648.4,
+  "scrollHeight": 800,
+  "closeInViewAtEnd": true,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 13,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-dom7-group-chord-tones/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 369,
+   "height": 66,
+   "left": 455.5,
+   "right": 455.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 903.6,
+  "scrollHeight": 1031,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 14,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-dom7-diminished/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.9,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 60.8,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 597.3,
+  "scrollHeight": 977,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 14,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-dom7-diminished/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.7,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 369,
+   "height": 66,
+   "left": 455.5,
+   "right": 455.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 903.6,
+  "scrollHeight": 1031,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 15,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-dom7-diatonic/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 60.8,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 597.3,
+  "scrollHeight": 977,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 15,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-dom7-diatonic/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 369,
+   "height": 66,
+   "left": 455.5,
+   "right": 455.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 903.6,
+  "scrollHeight": 1031,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 16,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.1,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 60.8,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 597.3,
+  "scrollHeight": 977,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 17,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-chord-tones/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 580.7,
+  "scrollHeight": 960,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 16,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/",
+  "home": "G",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 369,
+   "height": 66,
+   "left": 455.5,
+   "right": 455.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 903.6,
+  "scrollHeight": 1031,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 17,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-chord-tones/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 18,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-scales/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.4,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 890.9,
+  "scrollHeight": 1018,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 18,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-scales/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.1,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 563.3,
+  "scrollHeight": 943,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 19,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-diminished/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.7,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 19,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-diminished/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.6,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 580.7,
+  "scrollHeight": 960,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 20,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-diatonic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.8,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 580.7,
+  "scrollHeight": 960,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 21,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-chromatic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.5,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 20,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-diatonic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.7,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 21,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-chromatic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.5,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 580.7,
+  "scrollHeight": 960,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 22,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-chord-tones/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.9,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 582.5,
+  "scrollHeight": 962,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 22,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-chord-tones/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.9,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 893.6,
+  "scrollHeight": 1021,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 23,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-scales/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 564.1,
+  "scrollHeight": 944,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 23,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-scales/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.2,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 893.6,
+  "scrollHeight": 1021,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 24,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-diminished/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.4,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 582.5,
+  "scrollHeight": 962,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 24,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-diminished/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 893.6,
+  "scrollHeight": 1021,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 25,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-diatonic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.4,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 583.3,
+  "scrollHeight": 963,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 25,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-diatonic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 896.7,
+  "scrollHeight": 1024,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 26,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-chromatic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.5,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 582.5,
+  "scrollHeight": 962,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 27,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-two-five-one/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 562.3,
+  "scrollHeight": 942,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 26,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-chromatic/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 893.6,
+  "scrollHeight": 1021,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 27,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-two-five-one/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 59.9,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 887.3,
+  "scrollHeight": 1014,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 28,
+  "size": "375x667",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-two-five-one/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.4,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   281.8,
+   339.8
+  ],
+  "keyboard": {
+   "width": 339.8,
+   "height": 48.6,
+   "left": 17.6,
+   "right": 17.6,
+   "belowScore": true
+  },
+  "playInView": true,
+  "playTop": 582.5,
+  "scrollHeight": 962,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ },
+ {
+  "exercise": 28,
+  "size": "1280x800",
+  "boxes": 1,
+  "demoHasControl": 0,
+  "scores": "/assets/courses/block-chords/drills/exercise-progression-descending-two-five-one/",
+  "home": "C",
+  "control": {
+   "label": "Full screen",
+   "w": 44,
+   "h": 44,
+   "visible": true
+  },
+  "chartOwn": true,
+  "chartReachable": true,
+  "closedAt": 60.3,
+  "whole": true,
+  "margins": {
+   "panel": [
+    0,
+    0
+   ],
+   "staff": [
+    17.6,
+    17.6
+   ],
+   "keys": [
+    17.6,
+    17.6
+   ],
+   "controls": [
+    17.6,
+    17.6
+   ]
+  },
+  "widths": [
+   642.8,
+   1244.8
+  ],
+  "keyboard": {
+   "width": 461,
+   "height": 66,
+   "left": 409.5,
+   "right": 409.5,
+   "belowScore": true
+  },
+  "playInView": false,
+  "playTop": 893.6,
+  "scrollHeight": 1021,
+  "closeInViewAtEnd": false,
+  "closed": true,
+  "errors": [],
+  "S9": true,
+  "S18": true
+ }
+]

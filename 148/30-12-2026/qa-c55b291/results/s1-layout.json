@@ -1,0 +1,1822 @@
+[
+ {
+  "size": "320x568",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 226.8,
+   "keyboard": {
+    "width": 226.8,
+    "height": 38.2,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 284.8,
+   "scoreHeight": 58.5,
+   "keyboard": {
+    "width": 284.8,
+    "height": 48,
+    "left": 17.6,
+    "right": 17.6,
+    "belowScore": true
+   },
+   "playTop": 544,
+   "playInView": false,
+   "native": false,
+   "boxScrollHeight": 924
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "568x320",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 474.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 72,
+    "right": 70,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 532.8,
+   "scoreHeight": 109.4,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 88,
+    "right": 88,
+    "belowScore": true
+   },
+   "playTop": 522.7,
+   "playInView": false,
+   "native": false,
+   "boxScrollHeight": 902
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "320x568",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 226.8,
+   "keyboard": {
+    "width": 226.8,
+    "height": 38.2,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 284.8,
+   "scoreHeight": 58.5,
+   "keyboard": {
+    "width": 284.8,
+    "height": 48,
+    "left": 17.6,
+    "right": 17.6,
+    "belowScore": true
+   },
+   "playTop": 544,
+   "playInView": false,
+   "native": true,
+   "boxScrollHeight": 924
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "568x320",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 474.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 72,
+    "right": 70,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 532.8,
+   "scoreHeight": 109.4,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 88,
+    "right": 88,
+    "belowScore": true
+   },
+   "playTop": 522.7,
+   "playInView": false,
+   "native": true,
+   "boxScrollHeight": 902
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "375x667",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 281.8,
+   "keyboard": {
+    "width": 281.8,
+    "height": 47.4,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 339.8,
+   "scoreHeight": 69.8,
+   "keyboard": {
+    "width": 339.8,
+    "height": 57.2,
+    "left": 17.6,
+    "right": 17.6,
+    "belowScore": true
+   },
+   "playTop": 501,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 881
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "667x375",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 573.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 121.5,
+    "right": 119.5,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 631.8,
+   "scoreHeight": 129.7,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 137.5,
+    "right": 137.5,
+    "belowScore": true
+   },
+   "playTop": 505.4,
+   "playInView": false,
+   "native": false,
+   "boxScrollHeight": 632
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "375x667",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 281.8,
+   "keyboard": {
+    "width": 281.8,
+    "height": 47.4,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 339.8,
+   "scoreHeight": 69.8,
+   "keyboard": {
+    "width": 339.8,
+    "height": 57.2,
+    "left": 17.6,
+    "right": 17.6,
+    "belowScore": true
+   },
+   "playTop": 501,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 881
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "667x375",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 573.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 121.5,
+    "right": 119.5,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 631.8,
+   "scoreHeight": 129.7,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 137.5,
+    "right": 137.5,
+    "belowScore": true
+   },
+   "playTop": 505.4,
+   "playInView": false,
+   "native": true,
+   "boxScrollHeight": 632
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "390x844",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 296.8,
+   "keyboard": {
+    "width": 296.8,
+    "height": 50,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 354.8,
+   "scoreHeight": 72.8,
+   "keyboard": {
+    "width": 354.8,
+    "height": 59.7,
+    "left": 17.6,
+    "right": 17.6,
+    "belowScore": true
+   },
+   "playTop": 506.6,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 886
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "390x844",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 296.8,
+   "keyboard": {
+    "width": 296.8,
+    "height": 50,
+    "left": 30.6,
+    "right": 28.6,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 354.8,
+   "scoreHeight": 72.8,
+   "keyboard": {
+    "width": 354.8,
+    "height": 59.7,
+    "left": 17.6,
+    "right": 17.6,
+    "belowScore": true
+   },
+   "playTop": 506.6,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 886
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "844x390",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 808.8,
+   "scoreHeight": 166.1,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 226,
+    "right": 226,
+    "belowScore": true
+   },
+   "playTop": 541.7,
+   "playInView": false,
+   "native": true,
+   "boxScrollHeight": 669
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "844x390",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 808.8,
+   "scoreHeight": 166.1,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 226,
+    "right": 226,
+    "belowScore": true
+   },
+   "playTop": 541.7,
+   "playInView": false,
+   "native": false,
+   "boxScrollHeight": 669
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "820x1180",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 784.8,
+   "scoreHeight": 161.1,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 214,
+    "right": 214,
+    "belowScore": true
+   },
+   "playTop": 536.8,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 1180
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "820x1180",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 784.8,
+   "scoreHeight": 161.1,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 214,
+    "right": 214,
+    "belowScore": true
+   },
+   "playTop": 536.8,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 1180
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1180x820",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 1144.8,
+   "scoreHeight": 235,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 394,
+    "right": 394,
+    "belowScore": true
+   },
+   "playTop": 610.7,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 820
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1180x820",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 1144.8,
+   "scoreHeight": 235,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 394,
+    "right": 394,
+    "belowScore": true
+   },
+   "playTop": 610.7,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 820
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1280x800",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 1244.8,
+   "scoreHeight": 255.6,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 444,
+    "right": 444,
+    "belowScore": true
+   },
+   "playTop": 631.3,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 800
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1280x800",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 1244.8,
+   "scoreHeight": 255.6,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 444,
+    "right": 444,
+    "belowScore": true
+   },
+   "playTop": 631.3,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 800
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1920x1080",
+  "native": false,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 1884.8,
+   "scoreHeight": 387,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 764,
+    "right": 764,
+    "belowScore": true
+   },
+   "playTop": 762.7,
+   "playInView": true,
+   "native": false,
+   "boxScrollHeight": 1080
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ },
+ {
+  "size": "1920x1080",
+  "native": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S19": true,
+  "S14": true,
+  "restored": true,
+  "inPage": {
+   "margin": [
+    "28px",
+    "0px",
+    "28px",
+    "0px"
+   ],
+   "border": "1px",
+   "scoreSide": [
+    30.6,
+    28.6
+   ],
+   "scoreWidth": 642.8,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 156,
+    "right": 154,
+    "belowScore": true
+   }
+  },
+  "full": {
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "outside": 0,
+   "margin": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+   ],
+   "border": "0px",
+   "panelSide": [
+    0,
+    0
+   ],
+   "keysSide": [
+    17.6,
+    17.6
+   ],
+   "controlsSide": [
+    17.6,
+    17.6
+   ],
+   "progressSide": [
+    17.6,
+    17.6
+   ],
+   "transportCard": {
+    "border": "0px",
+    "padding": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+   },
+   "scoreSide": [
+    17.6,
+    17.6
+   ],
+   "scoreWidth": 1884.8,
+   "scoreHeight": 387,
+   "keyboard": {
+    "width": 392,
+    "height": 66,
+    "left": 764,
+    "right": 764,
+    "belowScore": true
+   },
+   "playTop": 762.7,
+   "playInView": true,
+   "native": true,
+   "boxScrollHeight": 1080
+  },
+  "chartSeen": {
+   "inViewport": true,
+   "hit": true,
+   "tallerThanScreen": false
+  },
+  "errors": []
+ }
+]

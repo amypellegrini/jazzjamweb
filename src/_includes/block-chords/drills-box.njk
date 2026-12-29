@@ -33,14 +33,21 @@
   </div>
 {% include "block-chords/drills-legend.njk" %}
   <div class="drills-panel">
+    {#- The count-in, to see as well as hear: the panel's top edge is a line that passes a dot on
+        each click and is full on beat one, and the number being counted is in the middle of the
+        row under it. The script places the dots. Both are always there, like the progress tracker,
+        so nothing moves. Hidden from screen readers: the status says "Count-in". -#}
+    <div class="drills-count-in" aria-hidden="true"><div class="drills-count-in-fill"></div></div>
     <div class="drills-panel-head">
       <div class="drills-chord">{{ firstChord }}</div>
+      <span class="drills-count-in-number" aria-hidden="true"></span>
       {#- Every wording sits in the same cell and only the one that applies is visible, so the
-          note keeps the room of its longest wording and muting a sound moves nothing. -#}
+          note keeps the room of its longest wording and muting a sound moves nothing. On a phone
+          the longest one is two lines. -#}
       <div class="drills-note" data-muted="">
         <span data-when="piano">Piano muted</span>
         <span data-when="backing">Drums muted</span>
-        <span data-when="both">Piano muted · Drums muted</span>
+        <span data-when="both"><span class="drills-note-sound">Piano muted</span><span class="drills-note-dot"> · </span><span class="drills-note-sound">Drums muted</span></span>
       </div>
     </div>
     <div class="drills-score">

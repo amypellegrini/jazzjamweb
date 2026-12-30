@@ -19,6 +19,13 @@
 const STEMS = ["piano", "backing"];
 const LEAD_SECONDS = 0.1; // time to schedule both stems before either sounds
 
+/** Fetches and decodes one stem of a render. */
+export async function fetchStem(context, fetch, url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`A drill stem failed to load (${response.status})`);
+  return context.decodeAudioData(await response.arrayBuffer());
+}
+
 /**
  * @param context an AudioContext (created in the click that starts playback)
  * @param fetch   how to fetch a stem
@@ -41,12 +48,6 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
     if (holding) gain.setValueAtTime(0, firstBlock);
   };
 
-  const fetchStem = async (url) => {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`A drill stem failed to load (${response.status})`);
-    return context.decodeAudioData(await response.arrayBuffer());
-  };
-
   // A clock that is not running is resumed; iOS Safari honours that only inside a user gesture.
   const wake = () => {
     if (context.state !== "running") context.resume().catch(() => {});
@@ -61,7 +62,7 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
 
     /** Fetches and decodes both stems of a render, and returns them as a track for start(). */
     async load(render) {
-      const [piano, backing] = await Promise.all(STEMS.map((stem) => fetchStem(render.stems[stem])));
+      const [piano, backing] = await Promise.all(STEMS.map((stem) => fetchStem(context, fetch, render.stems[stem])));
       return { buffers: { piano, backing }, countIn: render.blocks?.[0]?.startSeconds ?? 0 };
     },
 

@@ -98,3 +98,35 @@ test("a malformed cookie elsewhere on the site does not break the auth routes", 
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { signedIn: false });
 });
+
+// A browser can be left with the access token alone, and an outage says nothing about it.
+for (const status of [500, 503, 429]) {
+  test(`a ${status} from Supabase keeps a student who has only an access token signed in`, async () => {
+    const { request, jar, supabase, session } = setup();
+    supabase.addUser("student@example.com", "correct horse");
+    await request("/auth/sign-in", { method: "POST", form: { email: "student@example.com", password: "correct horse" } });
+    jar.delete("jj_rt");
+    const { fetch } = supabase;
+    supabase.fetch = async () => new Response("{}", { status });
+    assert.deepEqual(await session(), { signedIn: false });
+    supabase.fetch = fetch;
+    assert.deepEqual(await session(), { signedIn: true, user: { email: "student@example.com" } });
+  });
+}
+
+test("no answer from Supabase keeps a student who has only an access token signed in", async () => {
+  const { request, jar, env } = setup();
+  jar.set("jj_at", "some-access");
+  env.SUPABASE_URL = "https://down.supabase.test"; // the test fetch throws for any other host
+  const response = await request("/auth/session");
+  assert.deepEqual(await response.json(), { signedIn: false });
+  assert.equal(jar.get("jj_at"), "some-access");
+});
+
+test("an access token Supabase turns down, with no refresh token, is cleared", async () => {
+  const { request, jar } = setup();
+  jar.set("jj_at", "revoked-access");
+  const response = await request("/auth/session");
+  assert.deepEqual(await response.json(), { signedIn: false });
+  assert.equal(jar.has("jj_at"), false);
+});

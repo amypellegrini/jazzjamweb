@@ -196,7 +196,6 @@ export async function currentUser(supabase, cookies) {
     }
     failure = result;
   }
-  let rejected = Boolean(access) && !refresh;
   // With no session, a key left behind is nobody's.
   if (!access && !refresh && cookies[COOKIES.student]) {
     return { user: null, access: null, setCookies: [clearCookie(COOKIES.student)], unavailable: false };
@@ -211,16 +210,16 @@ export async function currentUser(supabase, cookies) {
         unavailable: false,
       };
     }
-    // Only Supabase turning the token down ends the session; an outage (no answer,
-    // or a 5xx) or a rate limit (429) leaves the cookies for the next visit to try again.
-    rejected = TOKEN_REJECTED.has(result.status);
     failure = result;
   }
+  // Only Supabase turning the token down ends the session; an outage (no answer,
+  // or a 5xx) or a rate limit (429) leaves the cookies for the next visit to try again.
+  const rejected = failure !== null && TOKEN_REJECTED.has(failure.status);
   return {
     user: null,
     access: null,
     setCookies: rejected ? clearSessionCookies() : [],
-    unavailable: failure !== null && !TOKEN_REJECTED.has(failure.status),
+    unavailable: failure !== null && !rejected,
   };
 }
 

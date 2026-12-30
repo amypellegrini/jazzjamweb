@@ -37,6 +37,11 @@ const PRODUCTS = {
   all_access: ["pri_01mapjmmrdc7cfbqxadj07pb45", "pri_01mapfst0t5kbhgs83gshc9dhr"],
 };
 
+// Where the mobile app's purchases are paid for. They stay in the app stores, and the account page
+// does not show them (#90).
+const APP_STORES = new Set(["app_store", "mac_app_store", "play_store", "amazon"]);
+const inTheApp = (store) => APP_STORES.has(String(store).toLowerCase());
+
 const time = (value) => (value ? Date.parse(value) : null);
 
 // When what RevenueCat dates this way ends; Infinity when it never does. While a failed renewal
@@ -66,27 +71,63 @@ function purchasesOf(product, subscriber, entitlement, now) {
 // A refund counts until the product is paid for again.
 const refunded = ({ refunded_at, purchase_date }) => refunded_at && !(time(refunded_at) < time(purchase_date));
 
+// Every purchase that can grant an entitlement, live and sandbox alike.
+function purchasesFor(id, subscriber, now) {
+  const entitlement = subscriber.entitlements[id];
+  return [...new Set([entitlement?.product_identifier, ...(PRODUCTS[id] ?? [])])]
+    .flatMap((product) => purchasesOf(product, subscriber, entitlement ?? {}, now))
+    .filter(({ is_sandbox }) => typeof is_sandbox === "boolean");
+}
+
+const madeIn = (environment) => (purchase) => purchase.is_sandbox === (environment === "sandbox");
+
+// The purchase that keeps access open longest, of those that still do.
+const lastHeld = (purchases, now) =>
+  purchases
+    .filter((purchase) => purchase.ends > now && !refunded(purchase))
+    .sort((a, b) => (a.ends < b.ends ? 1 : -1))[0];
+
+const isoOrNull = (ends) => (ends === Infinity ? null : new Date(ends).toISOString());
+
 // What a RevenueCat customer holds in one environment, as rows of public.entitlements. Only that
 // environment's own purchases count, and only for an entitlement RevenueCat lists.
 function heldEntitlements(subscriber, environment, now) {
   const held = [];
   for (const [id, entitlement] of Object.entries(subscriber.entitlements)) {
     const named = entitlement.product_identifier;
-    const purchases = [...new Set([named, ...(PRODUCTS[id] ?? [])])]
-      .flatMap((product) => purchasesOf(product, subscriber, entitlement, now))
-      .filter(({ is_sandbox }) => typeof is_sandbox === "boolean");
+    const purchases = purchasesFor(id, subscriber, now);
     if (endOf(entitlement) > now && !purchases.some(({ product }) => product === named)) {
       console.error(JSON.stringify({ message: "entitlement_without_purchase", entitlement: id, product: named }));
     }
-
-    const [last] = purchases
-      .filter((purchase) => purchase.is_sandbox === (environment === "sandbox") && purchase.ends > now && !refunded(purchase))
-      .sort((a, b) => (a.ends < b.ends ? 1 : -1));
-    if (!last) continue;
-    const expires_at = last.ends === Infinity ? null : new Date(last.ends).toISOString();
-    held.push({ entitlement_id: id, product_id: last.product, expires_at });
+    const last = lastHeld(purchases.filter(madeIn(environment)), now);
+    if (last) held.push({ entitlement_id: id, product_id: last.product, expires_at: isoOrNull(last.ends) });
   }
   return held;
+}
+
+// How the account page describes a purchase that is held. The renewal date is the end of the period
+// paid for, without the time allowed for the renewal to arrive; the others are when access stops.
+function statusOf({ ends, expires_date, unsubscribe_detected_at, billing_issues_detected_at }) {
+  if (ends === Infinity) return { status: "active", ends_at: null };
+  if (unsubscribe_detected_at) return { status: "cancelled", ends_at: isoOrNull(ends) };
+  if (billing_issues_detected_at) return { status: "payment_failed", ends_at: isoOrNull(ends) };
+  return { status: "active", ends_at: isoOrNull(time(expires_date)) };
+}
+
+// What the account page shows (#90), as rows of public.account_purchases: the plans sold on
+// jazzjam.app, one row each, held or refunded. refundedIds are the entitlements an event says were
+// refunded, since RevenueCat's answer leaves a refunded one-time purchase out altogether.
+function shownPurchases(subscriber, environment, now, refundedIds) {
+  const shown = [];
+  for (const id of Object.keys(PRODUCTS)) {
+    const purchases = purchasesFor(id, subscriber, now).filter(madeIn(environment)).filter(({ store }) => !inTheApp(store));
+    const last = subscriber.entitlements[id] && lastHeld(purchases, now);
+    if (last) shown.push({ entitlement_id: id, ...statusOf(last) });
+    else if (refundedIds.includes(id) || purchases.some(refunded)) {
+      shown.push({ entitlement_id: id, status: "refunded", ends_at: null });
+    }
+  }
+  return shown;
 }
 
 async function askRevenueCat(userId, { key, fetch }) {
@@ -100,9 +141,9 @@ async function askRevenueCat(userId, { key, fetch }) {
   return { now, subscriber };
 }
 
-// Makes the account's stored entitlements for one environment what RevenueCat says they are.
-// Throws when it could not, leaving what is stored as it was.
-async function syncEntitlements(userId, env, { fetch, environment, timeout }) {
+// Makes the account's stored entitlements and purchases for one environment what RevenueCat says
+// they are. Throws when it could not, leaving what is stored as it was.
+async function syncEntitlements(userId, env, { fetch, environment, timeout, refundedIds = [] }) {
   const { key, error } = revenueCatKey(env);
   if (error) throw new Error(`the RevenueCat key is ${error}`);
   if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) throw new Error("SUPABASE_URL or SUPABASE_SECRET_KEY is not set");
@@ -112,7 +153,8 @@ async function syncEntitlements(userId, env, { fetch, environment, timeout }) {
   const { now, subscriber } = await askRevenueCat(userId, { key, fetch: timed });
   const held = heldEntitlements(subscriber, environment, now);
   const admin = createSupabaseAdmin({ url: env.SUPABASE_URL, secretKey: env.SUPABASE_SECRET_KEY, fetch: timed });
-  const result = await admin.syncEntitlements({ userId, environment, asOf: new Date(now).toISOString(), held });
+  const purchases = shownPurchases(subscriber, environment, now, refundedIds);
+  const result = await admin.syncPurchases({ userId, environment, asOf: new Date(now).toISOString(), held, purchases });
   if (!result.ok) throw new Error(`Supabase answered ${result.status} to the entitlement sync`);
   return { outcome: result.data, held: held.map((row) => row.entitlement_id) };
 }
@@ -125,15 +167,25 @@ function studentsIn({ type, appUserId, originalAppUserId, aliases, raw }) {
   return [...new Set(ids.filter((id) => typeof id === "string" && SUPABASE_USER_ID.test(id)))];
 }
 
+// The entitlements a refund event is about. Real refunds of both plans arrive as this event
+// (docs/billing-setup.md). It is only believed about something RevenueCat says is not held.
+function refundedIn({ type, cancelReason, productId, entitlementIds, raw }) {
+  if (type !== "CANCELLATION" || cancelReason !== "CUSTOMER_SUPPORT" || inTheApp(raw.store)) return [];
+  return Object.keys(PRODUCTS).filter((id) => entitlementIds.includes(id) || PRODUCTS[id].includes(productId));
+}
+
 // What happens to a verified RevenueCat event. Throws when an account could not be synced, so
 // that RevenueCat sends the event again. Sandbox events arrive here too: they update only the
 // sandbox rows, which the live site never reads.
 export async function syncBillingEvent(event, env, { fetch }) {
   await logBillingEvent(event);
   const environment = event.environment === "SANDBOX" ? "sandbox" : "production";
+  const refundedIds = refundedIn(event);
   const syncs = studentsIn(event).map(async (appUserId) => {
-    const result = await syncEntitlements(appUserId, env, { fetch, environment, timeout: WEBHOOK_TIMEOUT });
+    const result = await syncEntitlements(appUserId, env, { fetch, environment, timeout: WEBHOOK_TIMEOUT, refundedIds });
     console.log(JSON.stringify({ message: "entitlements_synced", appUserId, environment, ...result }));
+    // Nothing but this event says a one-time purchase was refunded, so have it sent again.
+    if (result.outcome === "stale" && refundedIds.length) throw new Error("a newer answer was stored before the refund");
   });
   const failed = (await Promise.allSettled(syncs)).find(({ status }) => status === "rejected");
   if (failed) throw failed.reason;
@@ -185,4 +237,33 @@ export async function holdsEntitlement({ env, fetch, access }, entitlementId) {
   // A newer answer than this one was stored in the meantime.
   const { held, unavailable } = await read();
   return { held, unavailable };
+}
+
+// What the signed-in student bought on jazzjam.app, for the account page (#90): { purchases }, each
+// with the entitlement it grants, its status and the date that goes with it, or { unavailable: true }
+// when nobody knows.
+//
+// RevenueCat is asked first, so a purchase or a cancellation shows even if its event never came. When
+// it cannot be asked, what is stored is shown, unless that could be wrong: nothing stored may be a
+// purchase not heard of yet, and a date gone by says a subscription has since renewed or ended.
+export async function accountPurchases({ env, fetch, user, access }) {
+  const environment = billingEnvironment(env);
+  let current = true;
+  try {
+    await syncEntitlements(user.id, env, { fetch, environment, timeout: STUDENT_TIMEOUT });
+  } catch (error) {
+    console.error(JSON.stringify({ message: "account_purchases_sync_failed", error: String(error) }));
+    current = false;
+  }
+  const data = createSupabaseData({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, fetch });
+  const { ok, data: rows } = await data.listAccountPurchases(access, { environment });
+  if (!ok || !Array.isArray(rows)) return { unavailable: true };
+  const outdated = ({ ends_at }) => ends_at !== null && Date.parse(ends_at) <= Date.now();
+  if (!current && (!rows.length || rows.some(outdated))) return { unavailable: true };
+  const plans = Object.keys(PRODUCTS);
+  return {
+    purchases: rows
+      .map(({ entitlement_id, status, ends_at }) => ({ entitlement: entitlement_id, status, endsAt: ends_at }))
+      .sort((a, b) => plans.indexOf(a.entitlement) - plans.indexOf(b.entitlement)),
+  };
 }

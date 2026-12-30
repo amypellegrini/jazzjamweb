@@ -4,10 +4,12 @@
 // lesson-read API (#140): a lesson the student has read is posted here and stored in
 // public.lesson_reads; GET returns the lessons they have read. Every Supabase call
 // carries the student's own access token, so row-level security keeps each student to
-// their own rows. Nothing is stored or read for a visitor who is not signed in.
+// their own rows. Nothing is stored or read for a visitor who is not signed in. What the
+// student bought (#90) is served here too, for the account page (worker/entitlements.mjs).
 import course from "../src/courses/block-chords/block-chords.11tydata.json" with { type: "json" };
 import { crossSite, currentUser, json, studentKey } from "./auth.mjs";
 import { parseCookies } from "./cookies.mjs";
+import { accountPurchases } from "./entitlements.mjs";
 import { practiceStanding } from "./practice-standing.mjs";
 import { createSupabaseAuth, createSupabaseData } from "./supabase.mjs";
 
@@ -81,6 +83,11 @@ const routes = {
     if (!result.ok) return json({ error: "unavailable" }, { status: 503 });
     return json({ student: await studentKey(user), lessons: result.data.map((row) => row.lesson_id) });
   },
+
+  "GET /api/purchases": async ({ env, fetch, access, user }) => {
+    const { purchases, unavailable } = await accountPurchases({ env, fetch, user, access });
+    return unavailable ? json({ error: "unavailable" }, { status: 503 }) : json({ purchases });
+  },
 };
 
 export async function handleApi(request, env, { fetch }) {
@@ -97,6 +104,6 @@ export async function handleApi(request, env, { fetch }) {
   // Supabase could not say who this is: an outage, not someone signed out.
   if (unavailable) return withCookies(json({ error: "unavailable" }, { status: 503 }), setCookies);
   if (!user) return withCookies(json({ error: "signed_out" }, { status: 401 }), setCookies);
-  const response = await route({ request, data: createSupabaseData(config), access, user });
+  const response = await route({ request, env, fetch, data: createSupabaseData(config), access, user });
   return withCookies(response, setCookies);
 }

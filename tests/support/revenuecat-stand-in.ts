@@ -9,7 +9,7 @@ export const AUTH_ORIGIN = `http://localhost:${process.env.PLAYWRIGHT_AUTH_PORT 
 export const FAKE = `${AUTH_ORIGIN}/__fake-supabase`;
 export const SDK = "/assets/vendor/revenuecat/purchases.es.js";
 
-export type Plan = { id: string; name: string };
+export type Plan = { id: string; name: string; price: string };
 export const plans: Plan[] = JSON.parse(
   readFileSync(join(__dirname, "..", "..", "src", "_data", "shared.json"), "utf8"),
 ).web.plans;

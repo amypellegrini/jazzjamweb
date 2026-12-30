@@ -12,6 +12,8 @@ const PASSWORD = "correct horse";
 const DAY = 24 * 60 * 60 * 1000;
 const HOUR = DAY / 24;
 const LIFETIME = { entitlement: "block_chords", status: "active", endsAt: null };
+const monthly = (status, endsAt = null) => ({ entitlement: "all_access", status, endsAt });
+const now = () => new Date().toISOString();
 
 // The Worker logs what it does; these tests stay quiet.
 const original = { log: console.log, warn: console.warn, error: console.error };
@@ -88,13 +90,28 @@ test("a cancelled subscription says so, with the date access stops", async () =>
   ]);
 });
 
-test("a failed renewal payment is not called a renewal: access ends with the grace period", async () => {
+// RevenueCat dates the end of Paddle's grace period, but not to say when access ends.
+test("a failed renewal payment is not called a renewal, and no date is given for the end", async () => {
   const { ann, revenuecat, purchases, subscription } = await student();
   revenuecat.buy(ann, SUBSCRIPTION, { days: -1 });
   const until = new Date(Date.now() + 3 * DAY).toISOString();
-  Object.assign(subscription(), { billing_issues_detected_at: new Date().toISOString(), grace_period_expires_date: until });
-  revenuecat.customer(ann).entitlements.all_access.grace_period_expires_date = until;
-  assert.deepEqual(await purchases(), [{ entitlement: "all_access", status: "payment_failed", endsAt: until }]);
+  Object.assign(subscription(), { billing_issues_detected_at: now(), grace_period_expires_date: until });
+  assert.deepEqual(await purchases(), [monthly("payment_failed")]);
+  // RevenueCat counts a failed payment as a cancellation, so the date of one may be there as well.
+  subscription().unsubscribe_detected_at = now();
+  assert.deepEqual(await purchases(), [monthly("payment_failed")]);
+});
+
+test("a failed payment is still shown when no grace period is left, until the subscription is paid", async () => {
+  const { ann, revenuecat, purchases, subscription } = await student();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: -3 });
+  subscription().billing_issues_detected_at = now();
+  assert.deepEqual(await purchases(), [monthly("unpaid")]);
+  subscription().grace_period_expires_date = new Date(Date.now() - DAY).toISOString();
+  assert.deepEqual(await purchases(), [monthly("unpaid")]);
+
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+  assert.deepEqual(await purchases(), [monthly("active", subscription().expires_date)]);
 });
 
 test("a refunded course shows as refunded, and stays so on later visits", async () => {
@@ -109,9 +126,6 @@ test("a refunded course shows as refunded, and stays so on later visits", async 
   assert.deepEqual(await purchases(), refunded);
   assert.deepEqual(await purchases(), refunded);
 });
-
-const monthly = (status, endsAt = null) => ({ entitlement: "all_access", status, endsAt });
-const now = () => new Date().toISOString();
 
 test("a refunded subscription that was not cancelled shows when it renews, beside the course", async () => {
   const { ann, revenuecat, purchases, refundEvent, subscription } = await student();

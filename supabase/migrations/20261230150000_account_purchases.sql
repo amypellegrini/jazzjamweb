@@ -7,7 +7,7 @@ create table public.account_purchases (
   environment text not null check (environment in ('production', 'sandbox')),
   entitlement_id text not null,
   status text not null check (
-    status in ('active', 'cancelled', 'payment_failed', 'refunded', 'refunded_not_cancelled')
+    status in ('active', 'cancelled', 'payment_failed', 'unpaid', 'refunded', 'refunded_not_cancelled')
   ),
   -- The date to show: when a subscription renews, or when access stops. null: no end, or not known.
   ends_at timestamptz,

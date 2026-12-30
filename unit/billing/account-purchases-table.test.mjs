@@ -76,6 +76,16 @@ test("a refund that was not cancelled gives way to whatever RevenueCat says next
   assert.deepEqual(await shown(ann), []);
 });
 
+test("a payment that failed can be stored with no date, and goes once RevenueCat stops saying so", async () => {
+  const { ann, sync, shown } = await setup();
+  for (const status of ["payment_failed", "unpaid"]) {
+    await sync(ann, [{ ...MONTHLY, status, ends_at: null }]);
+    assert.deepEqual(await shown(ann), [{ ...MONTHLY, status, ends_at: null }]);
+  }
+  await sync(ann, [], { asOf: T2 });
+  assert.deepEqual(await shown(ann), []);
+});
+
 test("an older answer that lands late changes nothing", async () => {
   const { ann, sync, shown } = await setup();
   await sync(ann, [REFUNDED], { asOf: T2 });

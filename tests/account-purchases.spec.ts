@@ -10,7 +10,7 @@ const LIFETIME = { entitlement: "block_chords", status: "active", endsAt: null }
 const monthly = (status: string) => ({
   entitlement: "all_access",
   status,
-  endsAt: status === "refunded" ? null : "2027-01-30T12:00:00+00:00",
+  endsAt: ["refunded", "payment_failed", "unpaid"].includes(status) ? null : "2027-01-30T12:00:00+00:00",
 });
 
 test.use({ baseURL: AUTH_ORIGIN, timezoneId: "Europe/London" });
@@ -48,7 +48,8 @@ test("a Lifetime buyer sees the Block Chords course, Lifetime, with no end date"
 for (const [status, text] of [
   ["active", "Renews on 30 January 2027"],
   ["cancelled", "Cancelled, ends on 30 January 2027"],
-  ["payment_failed", "The last payment failed. Ends on 30 January 2027 unless it goes through"],
+  ["payment_failed", "The last payment failed. The subscription ends unless it goes through"],
+  ["unpaid", "The last payment failed. The subscription has ended, or ends unless it goes through"],
   ["refunded", "Refunded"],
   ["refunded_not_cancelled", "Refunded, but not cancelled. It still renews on 30 January 2027"],
 ]) {
@@ -57,6 +58,7 @@ for (const [status, text] of [
     await expect(items(page)).toHaveCount(1);
     await expect(items(page).getByText("Monthly subscription", { exact: true })).toBeVisible();
     await expect(items(page).getByText(text, { exact: true })).toBeVisible();
+    await expect(nothing(page)).toBeHidden();
   });
 }
 

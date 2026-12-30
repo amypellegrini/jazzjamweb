@@ -11,7 +11,9 @@ const day = (date) =>
 const STATUS = {
   active: (endsAt) => (endsAt ? `Renews on ${day(endsAt)}` : "No end date"),
   cancelled: (endsAt) => `Cancelled, ends on ${day(endsAt)}`,
-  payment_failed: (endsAt) => `The last payment failed. Ends on ${day(endsAt)} unless it goes through`,
+  payment_failed: () => "The last payment failed. The subscription ends unless it goes through",
+  // The period is over, and nobody can tell whether the payment is still being tried.
+  unpaid: () => "The last payment failed. The subscription has ended, or ends unless it goes through",
   refunded: () => "Refunded",
   refunded_not_cancelled: (endsAt) =>
     `Refunded, but not cancelled. It ${endsAt ? `still renews on ${day(endsAt)}` : "may still renew"}`,

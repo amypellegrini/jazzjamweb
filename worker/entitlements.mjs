@@ -106,11 +106,15 @@ function heldEntitlements(subscriber, environment, now) {
 }
 
 // How the account page describes a purchase that is held. The renewal date is the end of the period
-// paid for, without the time allowed for the renewal to arrive; the others are when access stops.
+// paid for, without the time allowed for the renewal to arrive; a cancelled one's is when access
+// stops. After a failed payment there is none to give: access stops when Paddle gives up, and
+// RevenueCat's grace period end is not that date for Paddle
+// (https://www.revenuecat.com/docs/subscription-guidance/how-grace-periods-work#paddle). RevenueCat
+// counts a failed payment as a cancellation, so that is asked about first.
 function statusOf({ ends, expires_date, unsubscribe_detected_at, billing_issues_detected_at }) {
   if (ends === Infinity) return { status: "active", ends_at: null };
+  if (billing_issues_detected_at) return { status: "payment_failed", ends_at: null };
   if (unsubscribe_detected_at) return { status: "cancelled", ends_at: isoOrNull(ends) };
-  if (billing_issues_detected_at) return { status: "payment_failed", ends_at: isoOrNull(ends) };
   return { status: "active", ends_at: isoOrNull(time(expires_date)) };
 }
 
@@ -125,8 +129,9 @@ function refundedStatusOf({ ends, expires_date, unsubscribe_detected_at, billing
 }
 
 // What the account page shows (#90), as rows of public.account_purchases: the plans sold on
-// jazzjam.app, one row each, held or refunded. refundedIds are the entitlements an event says were
-// refunded, since RevenueCat's answer leaves a refunded one-time purchase out altogether.
+// jazzjam.app, one row each: held, refunded, or ended with its last payment failed. refundedIds are
+// the entitlements an event says were refunded, since RevenueCat's answer leaves a refunded one-time
+// purchase out altogether.
 function shownPurchases(subscriber, environment, now, refundedIds) {
   const shown = [];
   for (const id of Object.keys(PRODUCTS)) {
@@ -136,6 +141,10 @@ function shownPurchases(subscriber, environment, now, refundedIds) {
     if (last) shown.push({ entitlement_id: id, ...statusOf(last) });
     else if (refund) shown.push({ entitlement_id: id, ...refundedStatusOf(refund, now) });
     else if (refundedIds.includes(id)) shown.push({ entitlement_id: id, status: "refunded", ends_at: null });
+    // The period is over, but RevenueCat's answer does not say whether Paddle has given up yet.
+    else if (purchases.some((purchase) => purchase.expires_date && purchase.billing_issues_detected_at)) {
+      shown.push({ entitlement_id: id, status: "unpaid", ends_at: null });
+    }
   }
   return shown;
 }

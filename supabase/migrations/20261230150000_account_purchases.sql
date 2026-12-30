@@ -6,8 +6,10 @@ create table public.account_purchases (
   user_id uuid not null references auth.users (id) on delete cascade,
   environment text not null check (environment in ('production', 'sandbox')),
   entitlement_id text not null,
-  status text not null check (status in ('active', 'cancelled', 'payment_failed', 'refunded')),
-  -- The date to show: when an active subscription renews, or when access stops. null: no end.
+  status text not null check (
+    status in ('active', 'cancelled', 'payment_failed', 'refunded', 'refunded_not_cancelled')
+  ),
+  -- The date to show: when a subscription renews, or when access stops. null: no end, or not known.
   ends_at timestamptz,
   primary key (user_id, environment, entitlement_id)
 );

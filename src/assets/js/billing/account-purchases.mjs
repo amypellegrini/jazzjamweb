@@ -13,6 +13,8 @@ const STATUS = {
   cancelled: (endsAt) => `Cancelled, ends on ${day(endsAt)}`,
   payment_failed: (endsAt) => `The last payment failed. Ends on ${day(endsAt)} unless it goes through`,
   refunded: () => "Refunded",
+  refunded_not_cancelled: (endsAt) =>
+    `Refunded, but not cancelled. It ${endsAt ? `still renews on ${day(endsAt)}` : "may still renew"}`,
 };
 
 async function load() {

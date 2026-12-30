@@ -110,12 +110,50 @@ test("a refunded course shows as refunded, and stays so on later visits", async 
   assert.deepEqual(await purchases(), refunded);
 });
 
-test("a refunded subscription shows as refunded even if no event said so, beside the course", async () => {
-  const { ann, revenuecat, purchases, subscription } = await student();
+const monthly = (status, endsAt = null) => ({ entitlement: "all_access", status, endsAt });
+const now = () => new Date().toISOString();
+
+test("a refunded subscription that was not cancelled shows when it renews, beside the course", async () => {
+  const { ann, revenuecat, purchases, refundEvent, subscription } = await student();
   revenuecat.buy(ann, COURSE);
   revenuecat.buy(ann, SUBSCRIPTION, { days: 20 });
-  subscription().refunded_at = new Date().toISOString();
-  assert.deepEqual(await purchases(), [LIFETIME, { entitlement: "all_access", status: "refunded", endsAt: null }]);
+  subscription().refunded_at = now();
+  await refundEvent({ product_id: SUBSCRIPTION.product });
+  const renews = subscription().expires_date;
+  assert.deepEqual(await purchases(), [LIFETIME, monthly("refunded_not_cancelled", renews)]);
+});
+
+test("once the refunded subscription is cancelled too, it only shows as refunded", async () => {
+  const { ann, revenuecat, purchases, subscription } = await student();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 20 });
+  subscription().refunded_at = now();
+  await purchases();
+  subscription().unsubscribe_detected_at = now();
+  assert.deepEqual(await purchases(), [monthly("refunded")]);
+});
+
+test("a refunded subscription whose period has ended gives no renewal date, but only a cancelled one is over", async () => {
+  const { ann, revenuecat, purchases, subscription } = await student();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: -1 / 2 });
+  subscription().refunded_at = now();
+  assert.deepEqual(await purchases(), [monthly("refunded_not_cancelled")]);
+  subscription().unsubscribe_detected_at = now();
+  assert.deepEqual(await purchases(), [monthly("refunded")]);
+});
+
+test("a refunded subscription whose next payment failed may still renew, on no known date", async () => {
+  const { ann, revenuecat, purchases, subscription } = await student();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 3 });
+  // RevenueCat counts a failed payment as a cancellation, so the date of one may be there as well.
+  Object.assign(subscription(), { refunded_at: now(), billing_issues_detected_at: now(), unsubscribe_detected_at: now() });
+  assert.deepEqual(await purchases(), [monthly("refunded_not_cancelled")]);
+});
+
+test("a refunded subscription that has renewed since is simply active", async () => {
+  const { ann, revenuecat, purchases, subscription } = await student();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+  subscription().refunded_at = new Date(Date.now() - 10 * DAY).toISOString();
+  assert.deepEqual(await purchases(), [monthly("active", subscription().expires_date)]);
 });
 
 test("a course bought again after a refund is simply owned, even if the refund event comes again", async () => {

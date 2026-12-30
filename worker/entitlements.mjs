@@ -114,6 +114,16 @@ function statusOf({ ends, expires_date, unsubscribe_detected_at, billing_issues_
   return { status: "active", ends_at: isoOrNull(time(expires_date)) };
 }
 
+// How it describes one that was refunded. Refunding a subscription does not cancel it, so unless it
+// was cancelled as well the student can still be charged. A failed payment counts as a cancellation
+// to RevenueCat, but Paddle goes on trying it. The date is only known while the period runs.
+function refundedStatusOf({ ends, expires_date, unsubscribe_detected_at, billing_issues_detected_at }, now) {
+  const cancelled = unsubscribe_detected_at && !billing_issues_detected_at;
+  if (!expires_date || cancelled) return { status: "refunded", ends_at: null };
+  const renews = ends > now && !billing_issues_detected_at;
+  return { status: "refunded_not_cancelled", ends_at: renews ? isoOrNull(time(expires_date)) : null };
+}
+
 // What the account page shows (#90), as rows of public.account_purchases: the plans sold on
 // jazzjam.app, one row each, held or refunded. refundedIds are the entitlements an event says were
 // refunded, since RevenueCat's answer leaves a refunded one-time purchase out altogether.
@@ -122,10 +132,10 @@ function shownPurchases(subscriber, environment, now, refundedIds) {
   for (const id of Object.keys(PRODUCTS)) {
     const purchases = purchasesFor(id, subscriber, now).filter(madeIn(environment)).filter(({ store }) => !inTheApp(store));
     const last = subscriber.entitlements[id] && lastHeld(purchases, now);
+    const refund = purchases.find(refunded);
     if (last) shown.push({ entitlement_id: id, ...statusOf(last) });
-    else if (refundedIds.includes(id) || purchases.some(refunded)) {
-      shown.push({ entitlement_id: id, status: "refunded", ends_at: null });
-    }
+    else if (refund) shown.push({ entitlement_id: id, ...refundedStatusOf(refund, now) });
+    else if (refundedIds.includes(id)) shown.push({ entitlement_id: id, status: "refunded", ends_at: null });
   }
   return shown;
 }

@@ -66,6 +66,16 @@ test("a refund stays until the plan is bought again, though later syncs do not m
   assert.deepEqual(await shown(ann), [COURSE]);
 });
 
+test("a refund that was not cancelled gives way to whatever RevenueCat says next", async () => {
+  const { ann, sync, shown } = await setup();
+  const renewing = { ...MONTHLY, status: "refunded_not_cancelled" };
+  await sync(ann, [renewing]);
+  assert.deepEqual(await shown(ann), [{ ...renewing, ends_at: new Date(NEXT_MONTH) }]);
+
+  await sync(ann, [], { asOf: T2 });
+  assert.deepEqual(await shown(ann), []);
+});
+
 test("an older answer that lands late changes nothing", async () => {
   const { ann, sync, shown } = await setup();
   await sync(ann, [REFUNDED], { asOf: T2 });

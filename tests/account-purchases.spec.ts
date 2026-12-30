@@ -50,6 +50,7 @@ for (const [status, text] of [
   ["cancelled", "Cancelled, ends on 30 January 2027"],
   ["payment_failed", "The last payment failed. Ends on 30 January 2027 unless it goes through"],
   ["refunded", "Refunded"],
+  ["refunded_not_cancelled", "Refunded, but not cancelled. It still renews on 30 January 2027"],
 ]) {
   test(`a Monthly subscription that is ${status} says "${text}"`, async ({ page, context }) => {
     await openWith(page, context, [monthly(status)]);
@@ -58,6 +59,14 @@ for (const [status, text] of [
     await expect(items(page).getByText(text, { exact: true })).toBeVisible();
   });
 }
+
+test("a refund that was not cancelled, with no renewal date known, says it may still renew", async ({ page, context }) => {
+  await openWith(page, context, [LIFETIME, { ...monthly("refunded_not_cancelled"), endsAt: null }]);
+  await expect(items(page)).toHaveText([
+    /Lifetime\s+No end date\s*$/,
+    /Monthly subscription\s+Refunded, but not cancelled\. It may still renew\s*$/,
+  ]);
+});
 
 test("a refunded course shows as refunded beside the subscription that is still held", async ({ page, context }) => {
   await openWith(page, context, [{ ...LIFETIME, status: "refunded" }, monthly("active")]);

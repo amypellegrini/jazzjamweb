@@ -216,7 +216,8 @@ which continues at the first lesson not read (`src/assets/js/course-progress.mjs
   comes back to it sees the confirmation again.
 - **It never tells a buyer that they have not paid.** The course can take a moment to appear,
   and RevenueCat can be unreachable: the page says which, asks them not to buy again, and
-  keeps looking for about four minutes.
+  keeps looking for a few minutes. A look that is not answered within 10 seconds counts as
+  RevenueCat being unreachable.
 
 ## Sandbox and live
 

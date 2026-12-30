@@ -178,6 +178,30 @@ test.describe("Someone who has paid is never told they have not", () => {
     await expect(heading(page)).toHaveText("Your purchase is confirmed", LATER);
   });
 
+  for (const [what, stall] of [
+    ["RevenueCat", (page: Page) => standInForRevenueCat(page, { held: ["block_chords"], customerInfoStalls: true })],
+    ["the Worker", (page: Page) => page.route("**/billing/config", () => {})],
+  ] as const) {
+    test(`a check ${what} never answers says so, and does not go on for ever`, async ({ page, context }) => {
+      await signIn(context);
+      await standInForRevenueCat(page, { held: ["block_chords"] });
+      await stall(page);
+      await page.goto(PAGE);
+      await expect(heading(page)).toHaveText("We couldn't check your purchase", LATER);
+      const text = await shown(page);
+      expect(text).not.toMatch(CLAIMS);
+      expect(text).toContain("don't buy the course again");
+      expect(text).toContain("support@jazzjam.app");
+
+      // It has not given up: the next look that is answered confirms the purchase.
+      await page.unroute("**/billing/config");
+      await page.evaluate(() => {
+        (window as unknown as { __stand: { customerInfoStalls: boolean } }).__stand.customerInfoStalls = false;
+      });
+      await expect(heading(page)).toHaveText("Your purchase is confirmed", { timeout: 25_000 });
+    });
+  }
+
   test("an outage that cannot say who is signed in is not taken for signed out", async ({ page, context }) => {
     await signIn(context);
     await page.route("**/billing/config", (route) => route.fulfill({ status: 503, json: { error: "unavailable" } }));

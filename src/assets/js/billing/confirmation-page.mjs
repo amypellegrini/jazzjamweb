@@ -12,6 +12,8 @@ import { PurchaseUnavailableError, entitlements } from "./purchases.mjs";
 
 // How long to wait before each look at the account, in seconds.
 const LOOK_AFTER = [0, 2, 5, 15, 30, 60, 120];
+// How long each look may take, in milliseconds. One that takes longer counts as no answer.
+const LOOK_LIMIT = 10_000;
 
 const views = [...document.querySelectorAll("[data-view]")];
 function show(name) {
@@ -21,7 +23,7 @@ function show(name) {
 // "confirmed", "missing", "signed-out", or "unknown" when there is no answer.
 async function look() {
   try {
-    const held = await entitlements();
+    const held = await entitlements({ within: LOOK_LIMIT });
     return COURSE_ENTITLEMENTS.some((id) => held.includes(id)) ? "confirmed" : "missing";
   } catch (error) {
     if (error instanceof PurchaseUnavailableError && error.code === "signed_out") return "signed-out";
@@ -31,12 +33,15 @@ async function look() {
 }
 
 async function open() {
+  const opened = Date.now();
   for (const [index, seconds] of LOOK_AFTER.entries()) {
     await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
     const found = await look();
     const settled = found === "confirmed" || found === "signed-out";
-    // The first look is often just too early, so on its own it is no reason to worry a buyer.
-    if (settled || index > 0) show(found);
+    // The first look is often just too early, so on its own it is no reason to worry a buyer,
+    // unless they have been kept waiting for it.
+    const waited = Date.now() - opened >= LOOK_LIMIT;
+    if (settled || index > 0 || waited) show(found);
     if (settled) return;
   }
 }

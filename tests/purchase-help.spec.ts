@@ -96,6 +96,17 @@ test.describe("Purchase help", () => {
     await expect(after).toContainText("we'll look into it");
   });
 
+  test("points app buyers in the EEA and the UK to Google's separate refund rules", async ({ page }) => {
+    const line = section(page, "Purchases in the app")
+      .getByRole("paragraph")
+      .filter({ hasText: "European Economic Area or the UK" });
+    await expect(line).toContainText("Google has separate refund rules");
+    await expect(line.getByRole("link", { name: "Google's refund page for the EEA and the UK" })).toHaveAttribute(
+      "href",
+      "https://support.google.com/googleplay/answer/15575720",
+    );
+  });
+
   test("names no price", async ({ page }) => {
     await expect(page.locator("main")).not.toContainText(/[$€£]\s?\d/);
   });

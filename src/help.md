@@ -76,6 +76,8 @@ If that doesn't work, email [support@jazzjam.app](mailto:support@jazzjam.app) wi
 
 ### Get a refund for an app purchase
 
+If you're in the European Economic Area or the UK, Google has separate refund rules. Read [Google's refund page for the EEA and the UK](https://support.google.com/googleplay/answer/15575720) first.
+
 - **Within 48 hours of buying:** ask [Google Play](https://support.google.com/googleplay/answer/15574897) for the refund. Google decides, under its own refund policy.
 - **After 48 hours:** Google asks you to contact the app's developer, which is us. Email [support@jazzjam.app](mailto:support@jazzjam.app) with your Google Play receipt and we'll look into it.
 

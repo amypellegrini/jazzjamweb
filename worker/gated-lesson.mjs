@@ -16,7 +16,7 @@ const NOT_STORED = "private, no-store";
 
 // The teaser of a lesson that has to be bought asks the reader to buy the course, and carries, in
 // a comment, what to say in place of that when nobody can tell whether they already have
-// (the paywall, amypellegrini/jazzjamweb#96, publishes both).
+// (src/_includes/block-chords/buy-prompt.njk has both).
 const BUY_OR_TRY_AGAIN = /<!-- prompt: buy -->[\s\S]*?<!-- prompt: try again([\s\S]*?)-->/;
 export const askToTryAgain = (teaser) => teaser.replace(BUY_OR_TRY_AGAIN, (_, tryAgain) => tryAgain.trim());
 

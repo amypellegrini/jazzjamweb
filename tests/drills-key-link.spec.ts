@@ -1,9 +1,13 @@
 import { test, expect, type Page } from "@playwright/test";
+import { openWholeLessons } from "./support/whole-lessons";
 
 // A link to one key of one drill (amypellegrini/jazzjamweb#117): ?key=<key>#drill-<score> opens the
 // lesson at that drill with the key selected. The dashboard's keys link this way.
 const LESSON = "/courses/block-chords/minor-seventh-block-chords/"; // opens on D without a link
 const DRILL = "drill-m7-positions";
+
+// The link is for a student who can read the lesson.
+test.beforeEach(({ page }) => openWholeLessons(page));
 
 const box = (page: Page) => page.locator("article section.drills");
 const pressed = (page: Page) => box(page).locator('.drills-keys button[aria-pressed="true"]');

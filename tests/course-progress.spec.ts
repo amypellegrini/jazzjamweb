@@ -27,10 +27,16 @@ const INTRO = `${BASE}how-to-use-this-course/`;
 let counter = 0;
 const uniqueEmail = () => `course-progress-${Date.now()}-${process.pid}-${++counter}@example.com`;
 
+// Every account here has the course, unless a test says otherwise: without it the lessons from the
+// third on are teasers, which nobody reads (tests/paywall.spec.ts).
+const own = (context: BrowserContext, email: string, held = ["block_chords"]) =>
+  context.request.post(`${FAKE}/__control/entitlements`, { data: { email, held } });
+
 // Signs the browser in through the Worker, with whatever cookies it sets.
-async function signIn(context: BrowserContext, email = uniqueEmail()) {
+async function signIn(context: BrowserContext, email = uniqueEmail(), held?: string[]) {
   // Makes the account, with the fake's own password, if there is none yet.
   await context.request.post(`${FAKE}/__control/sessions`, { data: { email } });
+  await own(context, email, held);
   const response = await context.request.post(`${AUTH_ORIGIN}/auth/sign-in`, {
     form: { email, password: "password" },
     maxRedirects: 0,
@@ -48,6 +54,7 @@ async function signIn(context: BrowserContext, email = uniqueEmail()) {
 async function signInWithoutKey(context: BrowserContext, email = uniqueEmail()) {
   const response = await context.request.post(`${FAKE}/__control/sessions`, { data: { email } });
   const session = await response.json();
+  await own(context, email);
   await context.addCookies([
     { name: "jj_at", value: session.access_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
     { name: "jj_rt", value: session.refresh_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
@@ -973,16 +980,27 @@ test.describe("A lesson shown only as its teaser", () => {
       expect(await stored(context)).toEqual([idOf(gated)]);
     });
 
-  // No last lesson needs a login yet: this gives it the page tag a real teaser has.
-  test("a last lesson that is only a teaser is not read by opening it", async ({ page, context }) => {
-    await signIn(context);
-    const tag = (await teaser()).match(/<html[^>]*>/)![0];
-    await page.route(`**${lessons[last].url}`, async (route) => {
-      const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replace(/<html[^>]*>/, tag) });
-    });
+  test("without the course, moving on from a paid lesson leaves it unread", async ({ page, context }) => {
+    await signIn(context, undefined, []);
+    await markRead(context, 0, 1);
+    const nothingRecorded = watchRecords(page);
+    await open(page, lessons[2].url);
+    await expect(page.locator(".buy-prompt")).toBeVisible();
+    await expect(readStations(page)).toHaveCount(2);
+    await next(page).click();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[3].url}`);
+    await page.waitForLoadState("networkidle");
+    await nothingRecorded(2);
+    await open(page, BASE);
+    await expect(cta(page)).toHaveAttribute("href", lessons[2].url);
+    expect(await stored(context)).toEqual([idOf(0), idOf(1)]);
+  });
+
+  test("without the course, the last lesson is not read by opening it", async ({ page, context }) => {
+    await signIn(context, undefined, []);
     const nothingRecorded = watchRecords(page);
     await open(page, lessons[last].url);
+    await expect(page.locator(".buy-prompt")).toBeVisible();
     await page.waitForLoadState("networkidle");
     await nothingRecorded(last);
     expect(await stored(context)).toEqual([]);
@@ -1097,10 +1115,8 @@ test("a signed-out visitor sees the original button, and nothing they open is re
   await open(page, lessons[0].url);
   await next(page).click();
   await expect(page).toHaveURL(`${AUTH_ORIGIN}${lessons[1].url}`);
-  // Opening the last lesson offers it to the Worker, which turns a signed-out visitor down.
-  const refused = page.waitForResponse((r) => isRecord(r.request()));
+  // The last lesson, read when it opens, is only a teaser to them.
   await open(page, lessons[last].url);
-  expect((await refused).status()).toBe(401);
   await open(page, BASE);
   await page.waitForLoadState("networkidle");
   await expect(cta(page)).toHaveText(START);

@@ -12,6 +12,8 @@
 //   POST /__control/expire-access-tokens {email}  that user's access tokens stop working
 //   POST /__control/sessions {email}      a session for a (new or existing) user
 //   POST /__control/users {email,password} a confirmed email-and-password account
+//   POST /__control/entitlements {email,held,unavailable}  what that account has bought, in the
+//                                         sandbox; unavailable: nobody can read it for now
 const encoder = new TextEncoder();
 
 async function sha256Base64Url(value) {
@@ -47,6 +49,7 @@ export function createFakeSupabase({
   let practiceSessionId = 0;
   const lessonReads = []; // rows of public.lesson_reads
   const entitlements = []; // rows of public.entitlements
+  const entitlementOutages = new Set(); // ids of the users whose entitlements cannot be read
   const entitlementSyncs = new Map(); // `${user_id} ${environment}` -> as_of
   let counter = 0;
   const next = (prefix) => `${prefix}-${++counter}-${Math.random().toString(36).slice(2, 10)}`;
@@ -265,6 +268,7 @@ export function createFakeSupabase({
     "GET /rest/v1/entitlements": async (request, url) => {
       const email = accessTokens.get(bearer(request));
       if (!email) return json({ code: "PGRST301", message: "JWT expired" }, 401);
+      if (entitlementOutages.has(users.get(email).id)) return json({ message: "upstream error" }, 500);
       const wanted = (column) => url.searchParams.get(column)?.replace(/^eq\./, "");
       return json(
         entitlements
@@ -288,6 +292,17 @@ export function createFakeSupabase({
     "POST /__control/users": async (request) => {
       const { email, password } = await body(request);
       createUser(email, password, true);
+      return new Response(null, { status: 204 });
+    },
+
+    "POST /__control/entitlements": async (request) => {
+      const { email, held, unavailable = false } = await body(request);
+      const user_id = users.get(email).id;
+      const kept = entitlements.filter((row) => row.user_id !== user_id);
+      const rows = held.map((entitlement_id) => ({ user_id, environment: "sandbox", entitlement_id, expires_at: null }));
+      entitlements.splice(0, entitlements.length, ...kept, ...rows);
+      if (unavailable) entitlementOutages.add(user_id);
+      else entitlementOutages.delete(user_id);
       return new Response(null, { status: 204 });
     },
 

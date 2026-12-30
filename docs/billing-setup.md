@@ -113,7 +113,8 @@ To watch events arrive: `npx wrangler@4.158.0 tail jazzjamweb`, then make the pu
 - **Asking.** `holdsEntitlement({ env, fetch, access }, "block_chords")` answers
   `{ held, unavailable }` for the account behind `access`, the token `currentUser()`
   returns. It is about that entitlement alone: a page that both the course and the
-  subscription open asks about each.
+  subscription open asks about each, with `holdsAnyEntitlement()`. The lessons that need the
+  course bought do (`worker/gated-lesson.mjs`, described in the [README](../README.md)).
 - **RevenueCat makes a customer of every student who signs in**, since asking about an
   unknown id creates one. It is sent the user id and nothing else.
 

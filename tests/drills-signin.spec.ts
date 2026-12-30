@@ -1,4 +1,5 @@
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+import { openWholeLessons } from "./support/whole-lessons";
 
 // "Log in to save your progress" before the Drills box (amypellegrini/jazzjamweb#139). A signed-out
 // student is invited to sign in, in a red "Alert" box laid out like a lesson note, between Exercise 1
@@ -121,6 +122,7 @@ test.describe("Log in to save your progress", () => {
 
   test("leaves the lesson notes as they were, and keeps the box out of the narration", async ({ page }) => {
     // A lesson with notes of its own.
+    await openWholeLessons(page);
     await page.goto("/courses/block-chords/diminished-passing-tones/");
     const note = page.locator("article aside.note").first();
     await expect(note).toBeVisible();

@@ -18,8 +18,8 @@ Accounts need no service-role (secret) key: every such call the Worker makes is 
 browser could make. Storing what a student has bought is the one exception, and has its own
 `SUPABASE_SECRET_KEY` ([billing-setup.md](billing-setup.md#what-a-student-owns-entitlements-on-the-account)).
 Until both are set, the site still deploys and works; the header shows
-everyone as signed out, the account forms say accounts are unavailable, and the lesson that
-needs a login (issue #198) shows everyone only its opening.
+everyone as signed out, the account forms say accounts are unavailable, and the lessons
+that need a login (issue #198) or the course bought (issue #96) show everyone only their opening.
 
 The same Supabase project is meant to be reused later by the app and the MCP server
 (amypellegrini/musicpracticepro#824), so name it for JazzJam rather than for the website.

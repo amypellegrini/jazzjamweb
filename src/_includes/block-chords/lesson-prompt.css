@@ -1,0 +1,47 @@
+.lesson-prompt {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+.lesson-prompt h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+.lesson-prompt p {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.lesson-prompt-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.lesson-prompt-ways a {
+  flex: 1 1 11rem;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d4ed8;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.lesson-prompt-ways a.lesson-prompt-primary {
+  background: #2563eb;
+  color: #fff;
+}
+.lesson-prompt-ways a:hover {
+  text-decoration: underline;
+}
+.lesson-prompt-ways a:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}

@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 import http from "node:http";
 import course from "../../src/courses/block-chords/block-chords.11tydata.json" with { type: "json" };
 import { handleRequest } from "../../worker/index.mjs";
+import { gatedLessons as gatedIn } from "../../scripts/login-gate.mjs";
 import { createFakeSupabase, FAKE_ANON_KEY } from "./fake-supabase.mjs";
 
 const PORT = Number(process.env.AUTH_HARNESS_PORT ?? 8788);
@@ -42,17 +43,16 @@ const env = {
   },
 };
 
-// The lessons that need a login, whole, as the Eleventy build left them (worker/main.mjs has
+// The lessons not open to everyone, whole, as the Eleventy build left them (worker/main.mjs has
 // them built in). Read when asked for: Eleventy rebuilds them as their source changes.
 const gatedLessons = {};
-for (const { url, access } of course.lessons)
-  if (access === "login")
-    gatedLessons[url] = {
-      access,
-      get html() {
-        return readFileSync(new URL(`../../_gated${url}index.html`, import.meta.url), "utf8");
-      },
-    };
+for (const { url, access } of gatedIn(course.lessons))
+  gatedLessons[url] = {
+    access,
+    get html() {
+      return readFileSync(new URL(`../../_gated${url}index.html`, import.meta.url), "utf8");
+    },
+  };
 
 // The Worker's own calls to the fake stay in-process.
 const workerFetch = (input, init) => {

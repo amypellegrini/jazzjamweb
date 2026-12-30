@@ -151,11 +151,11 @@ test("a lesson added to the course data gets its Drills box on its page, with no
     writeFileSync(path.join(dir, DATA), JSON.stringify(extended));
     writeFileSync(
       path.join(dir, "src/courses/block-chords/made-up-lesson.html"),
-      `---\nlesson: 29\n---\n<h1>A made-up lesson</h1>\n<details class="exercise"><summary>A made-up exercise</summary></details>\n`,
+      `---\nlesson: 29\n---\n<h1>A made-up lesson</h1>\n<p>Its opening.</p>\n<details class="exercise"><summary>A made-up exercise</summary></details>\n`,
     );
     const build = spawnSync("node", ["node_modules/@11ty/eleventy/cmd.cjs", "--quiet"], { cwd: dir, encoding: "utf8" });
     assert.equal(build.status, 0, build.stderr + build.stdout);
-    // A lesson that needs a login is whole only in _gated/ (scripts/login-gate.mjs).
+    // A lesson that is not open to everyone is whole only in _gated/ (scripts/login-gate.mjs).
     const page = (slug) => {
       const [whole, published] = ["_gated", "_site"].map((d) => path.join(dir, d, "courses/block-chords", slug, "index.html"));
       return readFileSync(existsSync(whole) ? whole : published, "utf8");

@@ -14,8 +14,37 @@
     "directory": "./_site",
     "binding": "ASSETS",
     // A published page is served without running the Worker, which would leave a signed-in
-    // student on the teaser of a lesson that needs a login. Only the teaser is published, so
+    // student on the teaser of a lesson they may read: every lesson from the second on needs a
+    // login or the course bought (scripts/login-gate.mjs). Only the teaser is published, so
     // an address this list misses shows less of the lesson, never more (worker/gated-lesson.mjs).
-    "run_worker_first": ["/courses/block-chords/sixth-diminished-scale/"]
+    "run_worker_first": [
+      "/courses/block-chords/sixth-diminished-scale/",
+      "/courses/block-chords/diminished-passing-tones/",
+      "/courses/block-chords/diatonic-passing-tones/",
+      "/courses/block-chords/chromatic-passing-tones/",
+      "/courses/block-chords/two-five-one-passing-tones/",
+      "/courses/block-chords/minor-seventh-block-chords/",
+      "/courses/block-chords/minor-seventh-group-of-7/",
+      "/courses/block-chords/minor-seventh-diminished-passing-tones/",
+      "/courses/block-chords/minor-seventh-diatonic-passing-tones/",
+      "/courses/block-chords/minor-seventh-chromatic-passing-tones/",
+      "/courses/block-chords/dominant-seventh-block-chords/",
+      "/courses/block-chords/dominant-seventh-group-of-7/",
+      "/courses/block-chords/dominant-seventh-diminished-passing-tones/",
+      "/courses/block-chords/dominant-seventh-diatonic-passing-tones/",
+      "/courses/block-chords/dominant-seventh-chromatic-passing-tones/",
+      "/courses/block-chords/two-five-one-block-chords/",
+      "/courses/block-chords/two-five-one-scales/",
+      "/courses/block-chords/two-five-one-diminished-passing-tones/",
+      "/courses/block-chords/two-five-one-diatonic-passing-tones/",
+      "/courses/block-chords/two-five-one-chromatic-passing-tones/",
+      "/courses/block-chords/two-five-one-block-chords-descending/",
+      "/courses/block-chords/two-five-one-scales-descending/",
+      "/courses/block-chords/two-five-one-diminished-passing-tones-descending/",
+      "/courses/block-chords/two-five-one-diatonic-passing-tones-descending/",
+      "/courses/block-chords/two-five-one-chromatic-passing-tones-descending/",
+      "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/",
+      "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/"
+    ]
   }
 }

@@ -1,0 +1,26 @@
+{#- What a reader who has not bought the course is shown in place of the rest of a lesson that needs
+    it (#96). Only the lesson's teaser has it (scripts/login-gate.mjs). The second section stays in
+    its comment, so it is no part of the page: the Worker puts it in place of the first when it
+    cannot tell whether the reader has bought the course (worker/gated-lesson.mjs). No price here:
+    the buy page alone shows them. Sections, so the read-along leaves them out. -#}
+<style>
+{% include "block-chords/lesson-prompt.css" %}
+</style>
+<!-- prompt: buy -->
+<section class="lesson-prompt buy-prompt" aria-labelledby="buy-prompt-title">
+  <h2 id="buy-prompt-title">Get the course to continue this lesson</h2>
+  <p>The rest of this lesson, with its exercise and its drills in all twelve keys, is part of the full course.</p>
+  <p>Already bought it? Sign in with the account you used and you can read on.</p>
+  <div class="lesson-prompt-ways">
+    <a class="lesson-prompt-primary" href="/courses/block-chords/buy/">Get the full course</a>
+  </div>
+</section>
+<!-- prompt: try again
+<section class="lesson-prompt try-again-prompt" aria-labelledby="try-again-prompt-title">
+  <h2 id="try-again-prompt-title">We can't open the rest of this lesson right now</h2>
+  <p>We couldn't check whether your account has the course. Please try again in a few minutes.</p>
+  <div class="lesson-prompt-ways">
+    <a class="lesson-prompt-primary" href="{{ page.url }}">Try again</a>
+  </div>
+</section>
+-->

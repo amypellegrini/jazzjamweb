@@ -72,6 +72,9 @@ test.describe("Privacy Policy", () => {
     await expect(page.locator("body")).toContainText(
       "Each time you sign in, we also ask RevenueCat what your account has bought"
     );
+    await expect(page.locator("body")).toContainText(
+      "We ask again each time you open your account page while signed in"
+    );
   });
 
   test("discloses RevenueCat in-app purchase data collection", async ({
@@ -142,7 +145,7 @@ test.describe("Privacy Policy", () => {
 
   test("shows when the policy was last updated", async ({ page }) => {
     await expect(page.locator("body")).toContainText(
-      "Last Updated: December 28, 2026"
+      "Last Updated: December 30, 2026"
     );
   });
 
@@ -422,6 +425,9 @@ test.describe("Privacy Policy", () => {
       page.locator("li").filter({ hasText: /^Payment details for purchases on the Website/ })
     ).toContainText(
       "Records of those purchases are held by Paddle and RevenueCat, and what they give your account access to is stored by Supabase"
+    );
+    await expect(page.locator("body")).toContainText(
+      "whether a purchase was cancelled or refunded or its last payment failed"
     );
   });
 

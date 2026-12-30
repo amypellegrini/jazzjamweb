@@ -27,6 +27,16 @@ function apiError(status, errorCode, msg) {
   return json({ code: status, error_code: errorCode, msg }, status);
 }
 
+// GoTrue's checkPasswordStrength: the upper limit is bcrypt's, in bytes, and comes back
+// under the same code as a malformed email address.
+function passwordError(password) {
+  if (encoder.encode(password).length > 72) {
+    return apiError(400, "validation_failed", "Password cannot be longer than 72 characters");
+  }
+  if (password.length < 6) return apiError(422, "weak_password", "Password should be at least 6 characters.");
+  return null;
+}
+
 export const FAKE_ANON_KEY = "fake-anon-key";
 export const FAKE_SECRET_KEY = "sb_secret_fake";
 
@@ -98,9 +108,9 @@ export function createFakeSupabase({
     "POST /auth/v1/signup": async (request, url) => {
       const { email, password } = await body(request);
       if (!email || !email.includes("@")) return apiError(400, "email_address_invalid", "Invalid email");
-      if (!password || password.length < 6) {
-        return apiError(422, "weak_password", "Password should be at least 6 characters.");
-      }
+      if (!password) return apiError(400, "validation_failed", "Signup requires a valid password");
+      const refused = passwordError(password);
+      if (refused) return refused;
       const existing = users.get(email);
       if (existing?.confirmed) return apiError(422, "user_already_exists", "User already registered");
       const user = existing ?? createUser(email, password, !confirmEmail);
@@ -182,9 +192,10 @@ export function createFakeSupabase({
       const email = accessTokens.get(bearer(request));
       if (!email) return apiError(401, "bad_jwt", "invalid JWT");
       const { password } = await body(request);
-      if (!password || password.length < 6) {
-        return apiError(422, "weak_password", "Password should be at least 6 characters.");
-      }
+      // As Supabase does: a request that names no password is a success that changes nothing.
+      if (password === undefined) return json(publicUser(users.get(email)));
+      const refused = passwordError(password);
+      if (refused) return refused;
       users.get(email).password = password;
       return json(publicUser(users.get(email)));
     },

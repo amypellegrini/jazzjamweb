@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type CDPSession, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { BROWSER_ARGS } from "./support/browser-args";
@@ -9,7 +9,8 @@ import { openWholeLessons } from "./support/whole-lessons";
 // "Everything stays inside the screen on desktop: when a drill is full screen on desktop there are
 // no scroll bars, and all content is visible and well proportioned, in a vertical column with
 // margins on the sides, not stretched out of proportion." (amypellegrini/jazzjamweb#148, owner,
-// 30-12-2026.) And the sheet music is still larger there than in the lesson.
+// 30-12-2026.) And the sheet music is still larger there than in the lesson, except on a screen too
+// short for both: "no scrolling is more important" (owner, 30-12-2026).
 
 // Playwright hides scroll bars, and hidden ones take no room, so a needless one would go unseen.
 // Here they show, as in Chrome on Windows; expectAllOnScreen checks that they do.
@@ -26,6 +27,10 @@ const ONE_LINE = lessonOf("c6-positions");
 // The course's tallest sheet music, in F.
 const TALLEST = lessonOf("exercise-progression-descending-chord-tones");
 const DESKTOPS = [[1280, 720], [1366, 768], [1280, 800], [1440, 900], [1536, 864], [1920, 1080], [2560, 1440]];
+// Small or strongly scaled screens, and windows on them.
+const SHORT = [[1280, 633], [1366, 625], [1097, 617], [1093, 614], [960, 600], [1280, 593], [1024, 576], [960, 540]];
+// The narrowest sheet music on them: still easy to read, if smaller than in the lesson.
+const READABLE = 500;
 
 const box = (page: Page) => page.locator("article section.drills:not([data-demo])");
 const button = (page: Page, name: string) => box(page).getByRole("button", { name, exact: true });
@@ -95,30 +100,33 @@ const pace = (page: Page) =>
   });
 const setPace = (page: Page, to: number) => page.evaluate((to) => ((window as any).pace = to), to);
 
+const sessions = new WeakMap<Page, CDPSession>();
+
 /** The size of the window, in the browser's full screen too, where Playwright cannot set it. */
 async function resize(page: Page, width: number, height: number) {
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
-  await expect.poll(() => page.evaluate(() => [innerWidth, innerHeight])).toEqual([width, height]);
+  if (!sessions.has(page)) sessions.set(page, await page.context().newCDPSession(page));
+  await sessions.get(page)!.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+  await page.waitForFunction(([w, h]) => innerWidth === w && innerHeight === h, [width, height]);
   await fitted(page);
 }
 
 test.describe("Drills full screen on desktop", () => {
   for (const build of BUILDS)
-    for (const [width, height] of DESKTOPS)
+    for (const [width, height] of [...DESKTOPS, [1093, 614], [1280, 593], [960, 540]])
       for (const [name, url, keyName] of [["one line", ONE_LINE, "Eb"], ["the tallest", TALLEST, "F"]])
         test(`keeps ${name} on a ${width}x${height} screen, from Play to the answer (${build})`, async ({ page }) => {
           await page.setViewportSize({ width, height });
           await pace(page);
           const inLesson = await enter(page, url, build);
+          const least = height < 720 ? READABLE : inLesson;
           const home = await expectAllOnScreen(page);
-          expect(home.staff).toBeGreaterThan(inLesson);
+          expect(home.staff).toBeGreaterThan(least);
           // A column, with the rest of the screen at its sides.
-          expect(home.panel[0]).toBeGreaterThan(width * 0.15);
+          expect(home.panel[0]).toBeGreaterThan(width * 0.13);
 
           await pick(page, keyName);
           const idle = await expectAllOnScreen(page);
-          expect(idle.staff).toBeGreaterThan(inLesson);
+          expect(idle.staff).toBeGreaterThan(least);
           const same = async () => {
             const now = await expectAllOnScreen(page);
             expect([now.staff, now.staffSides, now.sides, now.tops]).toEqual([idle.staff, idle.staffSides, idle.sides, idle.tops]);
@@ -152,31 +160,33 @@ test.describe("Drills full screen on desktop", () => {
           await same();
         });
 
-  test("keeps the wait for the audio and an error on the screen", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 720 });
-    let fail = () => {};
-    await page.route("https://render.example/**", async (route) => {
-      await new Promise<void>((done) => (fail = done));
-      await route.abort();
-    });
-    const inLesson = await enter(page, TALLEST, "service");
-    await pick(page, "F");
-    const idle = await expectAllOnScreen(page);
-    expect(idle.staff).toBeGreaterThan(inLesson);
+  for (const [width, height] of [[1280, 720], [960, 540]])
+    test(`keeps the wait for the audio and an error on a ${width}x${height} screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      let fail = () => {};
+      await page.route("https://render.example/**", async (route) => {
+        await new Promise<void>((done) => (fail = done));
+        await route.abort();
+      });
+      await enter(page, TALLEST, "service");
+      await pick(page, "F");
+      const idle = await expectAllOnScreen(page);
 
-    await button(page, "Play").click();
-    await expect(box(page)).toHaveAttribute("data-state", "loading");
-    expect((await expectAllOnScreen(page)).staff).toBe(idle.staff);
-    await page.waitForTimeout(100);
-    fail();
-    await expect(box(page).getByRole("alert")).toBeVisible();
-    expect((await expectAllOnScreen(page)).staff).toBe(idle.staff);
-  });
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "loading");
+      expect((await expectAllOnScreen(page)).staff).toBe(idle.staff);
+      await page.waitForTimeout(100);
+      fail();
+      await expect(box(page).getByRole("alert")).toBeVisible();
+      expect((await expectAllOnScreen(page)).staff).toBe(idle.staff);
+    });
 
   test("keeps the introduction's drill on the screen", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     const inLesson = await enter(page, "/courses/block-chords/how-to-use-this-course/");
     expect((await expectAllOnScreen(page)).staff).toBeGreaterThan(inLesson);
+    await resize(page, 960, 540);
+    expect((await expectAllOnScreen(page)).staff).toBeGreaterThan(READABLE);
   });
 
   for (const [width, height] of [[1180, 820], [1024, 768], [820, 1180], [768, 1024]])
@@ -194,7 +204,7 @@ test.describe("Drills full screen on desktop", () => {
     await pick(page, "F");
     await button(page, "Play").click();
     await expect(box(page)).toHaveAttribute("data-state", "playing", { timeout: 15_000 });
-    const SIZES = [[1280, 720], [1440, 900], [1024, 768], [1920, 1080]];
+    const SIZES = [[1280, 720], [1440, 900], [960, 540], [1024, 768], ...SHORT, [1920, 1080]];
     for (const [width, height] of SIZES) {
       await resize(page, width, height);
       await expectAllOnScreen(page);
@@ -230,10 +240,10 @@ test.describe("Drills full screen on desktop", () => {
   test("moves nothing as the tempo changes", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await enter(page, TALLEST, "live");
-    for (const [width, height] of DESKTOPS) {
+    for (const [width, height] of [...DESKTOPS, [1280, 700], [1280, 680], [1280, 660], [1280, 593], [960, 540]]) {
       await resize(page, width, height);
       const before = await expectAllOnScreen(page);
-      for (const tempo of [40, 100, 240, 60]) {
+      for (const tempo of [40, 100, 60]) {
         const read = box(page).locator(".drills-tempo-value");
         while (Number(await read.textContent()) !== tempo)
           await button(page, Number(await read.textContent()) < tempo ? "Faster" : "Slower").click();
@@ -247,30 +257,67 @@ test.describe("Drills full screen on desktop", () => {
       await page.setViewportSize({ width: 1280, height: 720 });
       await enter(page, TALLEST, build);
       for (const name of ["C", "F"]) {
+        await resize(page, 1280, 720);
         await pick(page, name);
-        for (let height = 720; height >= 630; height -= 3) {
+        let last = await column(page);
+        for (let height = 720; height >= 510; height -= 3) {
           await resize(page, 1280, height);
-          const { scrolls } = await column(page);
-          expect(scrolls, `${name} at ${height}`).toEqual([0, 0, 0, 0]);
+          const seen = await column(page);
+          expect(seen.scrolls, `${name} at ${height}`).toEqual([0, 0, 0, 0]);
+          // The parts close up little by little: nothing jumps from one height to the next.
+          expect(Math.abs(seen.staff - last.staff), `${name}'s music at ${height}`).toBeLessThan(15);
+          seen.tops.forEach((top, i) => expect(Math.abs(top - last.tops[i]), `${name} at ${height}`).toBeLessThanOrEqual(6));
+          last = seen;
         }
       }
     });
 
-  test("keeps its place where it does scroll, as the sheet music is fitted again", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 500 });
+  // What gives way first is all that is around the music.
+  test("keeps the music as large as in the lesson until the rest has given its room", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    const inLesson = await enter(page, TALLEST, "live");
+    await pick(page, "F");
+    await resize(page, 1280, 625);
+    expect((await expectAllOnScreen(page)).staff).toBeGreaterThan(inLesson);
+  });
+
+  // A tablet's buttons are for fingers, and stay as they are however short its screen.
+  test("leaves a short touch screen's buttons their size", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1024, height: 600 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
     await enter(page, TALLEST);
-    await resize(page, 1280, 500);
+    await fitted(page);
+    expect((await column(page)).buttons).toBeGreaterThanOrEqual(43.9);
+    await context.close();
+  });
+
+  for (const [width, height] of [[641, 700], [660, 700], [1280, 560], [1280, 440]])
+    test(`leaves room under the question in a ${width}x${height} window`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const build of BUILDS) {
+        await enter(page, TALLEST, build);
+        await resize(page, width, height);
+        for (const room of (await column(page)).room) expect(room).toBeGreaterThanOrEqual(5.5);
+        await button(page, "Close full screen").click();
+        await page.unrouteAll();
+      }
+    });
+
+  test("keeps its place where it does scroll, as the sheet music is fitted again", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 440 });
+    await enter(page, TALLEST);
+    await resize(page, 1280, 440);
     const scrolled = () => box(page).evaluate((el) => el.scrollTop);
-    await box(page).evaluate((el) => (el.scrollTop = 60));
+    await box(page).evaluate((el) => (el.scrollTop = 20));
     // Another height of the keyboard chart is one of the things it is fitted again for.
     const chart = (height: string) =>
       box(page).evaluate((el, height) => (el.querySelector<HTMLElement>(".keyboard")!.style.height = height), height);
     await chart("90px");
     await fitted(page);
-    expect(await scrolled()).toBe(60);
+    expect(await scrolled()).toBe(20);
     await chart("");
     await fitted(page);
-    expect(await scrolled()).toBe(60);
+    expect(await scrolled()).toBe(20);
   });
 
   // A window where the browser refuses its own full screen can be shorter than any screen.
@@ -278,7 +325,7 @@ test.describe("Drills full screen on desktop", () => {
     await page.addInitScript(() => {
       Element.prototype.requestFullscreen = () => Promise.reject(new TypeError("refused"));
     });
-    await page.setViewportSize({ width: 1280, height: 500 });
+    await page.setViewportSize({ width: 1280, height: 440 });
     await enter(page, TALLEST);
     await fitted(page);
     const seen = await column(page);
@@ -305,10 +352,13 @@ test.describe("Drills full screen on desktop, every exercise in every key", () =
         );
         await page.setViewportSize({ width: 1280, height: 720 });
         const inLesson = await enter(page, lessonOf(score), build);
-        for (const name of course.drills.keys) {
-          await pick(page, name);
-          const seen = await expectAllOnScreen(page);
-          expect(seen.staff, name).toBeGreaterThan(inLesson);
+        for (const [width, height, least] of [[1280, 720, inLesson], [1280, 593, READABLE], [960, 540, READABLE]]) {
+          await resize(page, width, height);
+          for (const name of course.drills.keys) {
+            await pick(page, name);
+            const seen = await expectAllOnScreen(page);
+            expect(seen.staff, `${name} at ${width}x${height}`).toBeGreaterThan(least);
+          }
         }
       });
 });

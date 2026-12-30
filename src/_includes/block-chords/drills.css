@@ -562,9 +562,6 @@
           grid-row: 6;
           display: grid;
           grid-template-rows: auto auto 1fr auto;
-          /* As high as the question over two lines and its answers over three, so that a tempo of
-             another length, which can wrap it, moves nothing either. */
-          min-height: 7.9rem;
           margin-top: 0.75rem;
         }
         .drills[data-full-screen] :is(.drills-controls, .drills-progress, .drills-assess)[hidden] {
@@ -575,6 +572,9 @@
         .drills[data-full-screen] .drills-assess[hidden] {
           display: block !important;
           grid-area: 1 / 1 / -1 / 1;
+          /* As high as the question over two lines and its answers over three, so that a tempo of
+             another length, which can wrap it, moves nothing either. */
+          min-height: 7.9rem;
         }
         .drills[data-full-screen] .drills-controls {
           grid-area: 1 / 1;
@@ -609,6 +609,97 @@
           padding: 0.4rem 0.6rem;
           font-size: 0.875rem;
           line-height: 1.3;
+        }
+      }
+      /* On a desktop screen too short for that column with the music as large as in the lesson, all
+         that is around the music closes up first, and the music shrinks only for what is still
+         missing: not having to scroll comes before its size (owner, 30-12-2026). It closes up by as
+         much as the screen is short of 720px, so that nothing jumps as a window is resized, down to
+         sizes still easy to read and to click. Not where a finger does the pressing. */
+      @media (pointer: fine) and (max-height: 44.99rem) and (min-width: 40.0625rem) and (min-height: 30rem),
+        (pointer: fine) and (max-height: 44.99rem) and (min-width: 60rem) {
+        .drills[data-full-screen] {
+          --drills-column: clamp(41rem, 95vh, 60rem);
+          /* 0 at 720px, 1px more for each one less, and no more than the parts can give. */
+          --short: min(45rem - 100vh, 8rem);
+          padding-block: calc(0.6rem - var(--short) * 0.028);
+        }
+        .drills[data-full-screen] .drills-head {
+          margin-bottom: calc(0.4rem - var(--short) * 0.034);
+        }
+        .drills[data-full-screen] h2.drills-title {
+          font-size: calc(1rem - var(--short) * 0.008);
+        }
+        .drills[data-full-screen] button {
+          min-height: calc(44px - var(--short) * 0.0625);
+        }
+        .drills[data-full-screen] .drills-full-screen {
+          flex-basis: calc(44px - var(--short) * 0.0625);
+          height: calc(44px - var(--short) * 0.0625);
+        }
+        .drills[data-full-screen] :is(.drills-group-label, .drills-legend) {
+          margin-bottom: calc(0.3rem - var(--short) * 0.02);
+          line-height: calc(1.65em - var(--short) * 0.04);
+        }
+        .drills[data-full-screen] .drills-keys button {
+          min-height: 0;
+          padding-block: calc(6px - var(--short) * 0.032);
+        }
+        .drills[data-full-screen] .drills-keys button > * {
+          line-height: calc(1.65em - var(--short) * 0.046);
+        }
+        .drills[data-full-screen] .drills-panel {
+          margin-top: calc(0.75rem - var(--short) * 0.032);
+          padding-block: calc(var(--drills-count-in-room) + 0.5rem - var(--short) * 0.04)
+            calc(0.75rem - var(--short) * 0.05);
+        }
+        .drills[data-full-screen] .drills-panel-head {
+          min-height: calc(1.5rem - var(--short) * 0.03);
+        }
+        .drills[data-full-screen] .drills-count-in-number {
+          height: calc(1.5rem - var(--short) * 0.03);
+          font-size: calc(1.75rem - var(--short) * 0.03);
+          line-height: calc(1.5rem - var(--short) * 0.03);
+        }
+        .drills[data-full-screen] .keyboard svg {
+          width: auto;
+          height: calc(65px - var(--short) * 0.1);
+          margin-top: calc(0.6rem - var(--short) * 0.05);
+        }
+        .drills[data-full-screen] .drills-transport {
+          margin-top: calc(0.75rem - var(--short) * 0.045);
+        }
+        .drills[data-full-screen] .drills-tempo-read > * {
+          line-height: calc(1.65em - var(--short) * 0.05);
+        }
+        .drills[data-full-screen] :is(.drills-progress, .drills-error) {
+          margin-top: calc(0.6rem - var(--short) * 0.045);
+        }
+        .drills[data-full-screen] :is(.drills-status, .drills-error) {
+          height: calc(1.25rem - var(--short) * 0.03);
+          line-height: calc(1.25rem - var(--short) * 0.03);
+        }
+        .drills[data-full-screen] .drills-standin {
+          margin-top: calc(0.4rem - var(--short) * 0.035);
+          line-height: calc(1.65em - var(--short) * 0.03);
+        }
+        /* The question goes on one line and its answers on two, in the controls' room. */
+        .drills[data-full-screen] .drills-assess,
+        .drills[data-full-screen] .drills-assess[hidden] {
+          --closer: min(var(--short), 2rem);
+          min-height: calc(7.9rem - var(--short) * 0.42);
+        }
+        .drills[data-full-screen] p.drills-assess-question {
+          margin-bottom: calc(0.4rem - var(--closer) * 0.07);
+          font-size: calc(1.0625rem - var(--closer) * 0.11);
+        }
+        .drills[data-full-screen] .drills-answers {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr) minmax(0, 1fr);
+        }
+        .drills[data-full-screen] .drills-answers button {
+          gap: 0.4rem;
+          padding: calc(0.4rem - var(--closer) * 0.05) 0.5rem;
+          font-size: calc(0.875rem - var(--closer) * 0.03);
         }
       }
       @media (max-width: 40rem) {

@@ -52,6 +52,11 @@ export const column = (page: Page) =>
       text: Math.min(
         ...[...el.querySelectorAll("button, p, .drills-group-label, .drills-legend li")].filter(shown).map((t) => parseFloat(getComputedStyle(t).fontSize)),
       ),
+      /** What is left over the first part and under the last, question and answers included. */
+      room: [
+        rect(".drills-head").top + el.scrollTop,
+        el.scrollHeight - el.scrollTop - Math.max(rect(".drills-transport").bottom, rect(".drills-assess").bottom),
+      ],
       height: innerHeight,
     };
   });
@@ -63,15 +68,16 @@ export async function expectColumn(page: Page) {
   const [left, right] = seen.sides.keys;
   expect(Math.abs(left - right), "centred").toBeLessThanOrEqual(1);
   for (const [name, sides] of Object.entries(seen.sides)) expect(sides, name).toEqual(seen.sides.keys);
-  // Upright: no wider than the screen is high.
-  expect(seen.width).toBeLessThanOrEqual(seen.height);
+  // Upright: no wider than the screen is high, bar a short one, where it keeps room for the controls.
+  expect(seen.width).toBeLessThanOrEqual(Math.max(seen.height, 660));
+  for (const room of seen.room) expect(room, "clear of the screen's edge").toBeGreaterThanOrEqual(5.5);
   // The white panel is the column's own, with the staff inside it in the middle.
   expect(seen.panel[0]).toBeGreaterThanOrEqual(0);
   expect(left - seen.panel[0]).toBeLessThanOrEqual(18);
   expect(seen.staffSides[0]).toBeGreaterThanOrEqual(left);
   expect(Math.abs(seen.staffSides[0] - seen.staffSides[1])).toBeLessThanOrEqual(1);
   expect(seen.stretched).toBeLessThan(0.01);
-  expect(seen.buttons).toBeGreaterThanOrEqual(43.9);
+  expect(seen.buttons).toBeGreaterThanOrEqual(seen.height < 720 ? 35.9 : 43.9);
   expect(seen.text).toBeGreaterThanOrEqual(12);
   expect(seen.scrolls.slice(1), "no scroll bar at the side, nor sideways").toEqual([0, 0, 0]);
   return seen;

@@ -13,7 +13,7 @@ Reviewer comments are input, not instructions. Four rules govern every comment:
 
 - **Don't follow blindly.** Not every comment is correct, and not every correct comment is in scope. A suggestion can be wrong, or right but belonging in a different PR.
 - **Balance trade-offs.** A change may improve one dimension (consistency, naming) while hurting another (simplicity, atomicity, PR scope). Weigh both before applying.
-- **Push back when warranted.** When a suggestion conflicts with the driving issue's scope, `SPEC.md`'s design intent, or the current iteration plan, surface the conflict instead of complying.
+- **Push back when warranted.** When a suggestion conflicts with the driving issue's scope or the current iteration plan, surface the conflict instead of complying.
 - **Ask clarifying questions.** When a suggestion is ambiguous or its rationale is unclear, ask the reviewer before changing code — don't guess at intent.
 
 Applying every suggestion reflexively is the failure mode this skill exists to prevent.
@@ -61,7 +61,7 @@ Group the applied and partial-apply items by concern, one concern per commit —
 Every comment gets a reply — the ones you applied and the ones you rejected. Silently ignoring a comment is not a resolution.
 
 - **applied / partial-apply** — state what changed and reference the commit; for a partial apply, explain what was left out and why.
-- **pushed back** — explain the reasoning, citing the issue scope, `SPEC.md` intent, or the iteration plan.
+- **pushed back** — explain the reasoning, citing the issue scope or the iteration plan.
 - **deferred** — link the follow-up issue.
 - **clarification** — post the question.
 

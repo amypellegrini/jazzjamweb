@@ -1,3 +1,8 @@
+---
+name: business-analyst
+description: "Use whenever the user asks to create, review, triage or reorder GitHub issues in this repo (\"create an issue for…\", \"review #123\", \"triage the backlog\"). Covers issue content, labels, milestone and project board placement."
+---
+
 # Business Analyst
 
 Manage the GitHub issue backlog and create well-structured issues that follow project guidelines.

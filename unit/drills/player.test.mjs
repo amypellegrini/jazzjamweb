@@ -92,6 +92,18 @@ test("reads the position off that clock, from the instant the stems start", asyn
   assert.equal(player.position(), 4.25);
 });
 
+test("is sounding from the instant the stems start, not from when they are scheduled", async () => {
+  const context = fakeContext();
+  const player = createPlayer(context, { fetch });
+  assert.equal(player.sounding(), false);
+  player.start(await player.load(render));
+  assert.equal(player.sounding(), false);
+  context.currentTime = context.sources[0].startedAt;
+  assert.equal(player.sounding(), true);
+  player.stop();
+  assert.equal(player.sounding(), false);
+});
+
 test("mutes one stem without touching the other or the clock", async () => {
   const context = fakeContext();
   const player = createPlayer(context, { fetch });

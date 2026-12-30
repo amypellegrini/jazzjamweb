@@ -8,10 +8,11 @@
 
 import { fetchRender, DrillRenderError } from "./render-api.mjs";
 import { createPlayer } from "./player.mjs";
-import { positionAt } from "./timeline.mjs";
+import { COUNT_IN_STOPS, countInAt, positionAt } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
 import { loadKeyboardChart } from "../keyboard-chart.mjs";
+import { holdToRepeat } from "./hold.mjs";
 import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
 // A run of at least this many completed repeats asks the student how it went (#118).
@@ -45,6 +46,14 @@ function initDrillsBox(box) {
     score: $(".drills-score img"),
     cursor: $(".drills-cursor"),
     keyboard: $(".keyboard"),
+    count: $(".drills-count-in-number"),
+    countFill: $(".drills-count-in-fill"),
+    countStops: COUNT_IN_STOPS.map((stop) => {
+      const mark = document.createElement("span");
+      mark.className = "drills-count-in-stop";
+      mark.style.left = `${stop * 100}%`;
+      return $(".drills-count-in").appendChild(mark);
+    }),
     play: $(".drills-play"),
     steps: $$(".drills-step"),
     tempo: $(".drills-tempo-value"),
@@ -97,6 +106,7 @@ function initDrillsBox(box) {
   let perPass = 0; // blocks a pass in the playing render
   let warned = false; // whether this run has said its render and score do not match
   let shown = ""; // the repeat and block the page is showing
+  let counted = ""; // the count-in stops and number the page is showing
   let waiting = 0; // the timer behind the "still preparing" message
   let waitStarted = 0; // when the visitor pressed Play, for how long they waited for the audio
 
@@ -208,6 +218,16 @@ function initDrillsBox(box) {
     loadChart(state.key);
   };
 
+  // The count-in's bar, stops and number. With nothing to count, it is back at its start.
+  const showCountIn = (count) => {
+    const { passed, number, progress } = count ?? { passed: 0, number: null, progress: 0 };
+    el.countFill.style.width = `${progress * 100}%`;
+    if (`${passed}:${number}` === counted) return;
+    counted = `${passed}:${number}`;
+    el.count.textContent = number ?? "";
+    el.countStops.forEach((stop, i) => stop.toggleAttribute("data-passed", i < passed));
+  };
+
   // Called every frame; touches the page only when the drill has moved on to another block.
   const showPosition = (position) => {
     lastPosition = position;
@@ -269,18 +289,23 @@ function initDrillsBox(box) {
     box.removeAttribute("data-repeat");
     el.status.textContent = "";
     el.fill.style.width = "0";
+    showCountIn(null);
     showControls();
   };
 
   const follow = () => {
-    const position = positionAt(render, player.position());
+    const seconds = player.position();
+    const position = positionAt(render, seconds);
     // The run is over when the render says the music is, on the audio's own clock.
     if (position.phase === "ended") return stop({ ringOut: true });
     showPosition(position);
+    // Nothing is counted until the stems sound: the first number comes with the first click.
+    if (player.sounding()) showCountIn(countInAt(render, seconds));
     frame = requestAnimationFrame(follow);
   };
 
   const play = async () => {
+    for (const hold of holds) hold.end(); // a tempo button still held: its change comes first
     const mine = ++run;
     waitStarted = performance.now();
     state.mode = "loading";
@@ -383,6 +408,28 @@ function initDrillsBox(box) {
     store(run, assessment);
   };
 
+  /** Moves the tempo one step, and says whether another step that way is left. */
+  const stepTempo = (direction) => {
+    if (state.mode !== "idle") return false;
+    const { min, max, step } = config.tempo;
+    state.tempo = Math.max(min, Math.min(max, state.tempo + direction * step));
+    showControls();
+    return state.tempo !== (direction < 0 ? min : max);
+  };
+
+  // Holding − or + keeps stepping (#149). A short press is an ordinary click, handled below. The
+  // whole hold is one change of tempo in the usage report, not one for each step on the way.
+  const holds = el.steps.map((button) => {
+    let from;
+    return holdToRepeat(button, {
+      start: () => (from = state.tempo),
+      step: () => stepTempo(Number(button.dataset.step)),
+      end: () => {
+        if (state.tempo !== from) report("setting_changed", { setting: "tempo", value: state.tempo });
+      },
+    });
+  });
+
   box.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || button.disabled) return;
@@ -401,8 +448,7 @@ function initDrillsBox(box) {
       state.key = button.dataset.key;
       showKey();
     } else if (button.dataset.step) {
-      const next = state.tempo + Number(button.dataset.step) * config.tempo.step;
-      state.tempo = Math.max(config.tempo.min, Math.min(config.tempo.max, next));
+      stepTempo(Number(button.dataset.step));
     } else if (button.dataset.repeats) {
       state.repeats = Number(button.dataset.repeats);
     }
@@ -431,6 +477,7 @@ function initDrillsBox(box) {
   window.addEventListener("pagehide", () => {
     if (state.mode === "loading") stop();
     else reportEnd(false);
+    for (const hold of holds) hold.end();
     tracker.flush();
   });
   document.addEventListener("visibilitychange", () => {

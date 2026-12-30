@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 // A Paddle reviewer has to be able to find the prices, the terms, the privacy policy and the
 // refund policy from the site itself (amypellegrini/jazzjamweb#174), so every page's footer
-// links to all four, and each link leads to a page that is really there. "Pricing" is the
+// links to all of these, and each link leads to a page that is really there. "Pricing" is the
 // course's buy page: the prices live where buying starts.
 const REQUIRED = [
   {
@@ -25,6 +25,12 @@ const REQUIRED = [
     href: "/refund-policy/",
     heading: "Refund Policy for Jazz Jam Studio",
   },
+  // A buyer with a problem looks here, not in the legal pages (amypellegrini/jazzjamweb#101).
+  {
+    name: "Help",
+    href: "/help/",
+    heading: "Help with your purchase",
+  },
 ];
 
 const PAGES = [
@@ -37,12 +43,14 @@ const PAGES = [
   "/privacy-policy/",
   "/refund-policy/",
   "/license/",
+  "/help/",
+  "/account/",
   "/dashboard/",
 ];
 
 test.describe("Footer links to the pricing and policy pages", () => {
   for (const path of PAGES) {
-    test(`${path} links to pricing, terms, privacy and refunds`, async ({
+    test(`${path} links to pricing, terms, privacy, refunds and help`, async ({
       page,
     }) => {
       await page.goto(path);

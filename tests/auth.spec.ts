@@ -16,6 +16,7 @@ const PAGES = [
   "/privacy-policy/",
   "/terms-of-service/",
   "/refund-policy/",
+  "/help/",
   "/courses/block-chords/buy/",
   "/license/",
   "/dashboard/",

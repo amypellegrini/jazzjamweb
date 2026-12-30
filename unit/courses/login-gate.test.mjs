@@ -95,6 +95,17 @@ test("the built site", { timeout: 120_000 }, async (t) => {
     assert.doesNotMatch(full, /login-prompt|login-gate:|<html[^>]* data-teaser/);
   });
 
+  // A buyer with a problem is one click from help on every page, whatever footer it has
+  // (amypellegrini/jazzjamweb#101). Checked here because this is where every page is built.
+  await t.test("links to the help page from every page's footer", () => {
+    const html = pages.filter((p) => p.outputPath.endsWith(".html"));
+    assert.ok(html.length > 30, `${html.length} pages`);
+    const linked = (content) => /<a href="\/help\/">Help<\/a>/.test(content.match(/<footer[\s\S]*?<\/footer>/g)?.at(-1) ?? "");
+    assert.deepEqual(html.filter((p) => !linked(p.content)).map((p) => p.url), []);
+    assert.ok(linked(read(`_gated${LESSON}index.html`)), "the whole gated lesson");
+    assert.ok(html.some((p) => p.url === "/help/"), "the help page itself");
+  });
+
   await t.test("leaves every other lesson whole", () => {
     for (const lesson of course.lessons.filter((l) => l.url !== LESSON)) {
       const { content } = pages.find((p) => p.url === lesson.url);

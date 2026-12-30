@@ -7,7 +7,7 @@ import sixthDiminishedScale from "../_gated/courses/block-chords/sixth-diminishe
 import { handleRequest } from "./index.mjs";
 
 const gatedLessons = {
-  "/courses/block-chords/sixth-diminished-scale/": sixthDiminishedScale,
+  "/courses/block-chords/sixth-diminished-scale/": { html: sixthDiminishedScale, access: "login" },
 };
 
 export default {

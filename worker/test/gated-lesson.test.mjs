@@ -9,8 +9,9 @@ import { ORIGIN, setup, SUPABASE_URL } from "./helpers.mjs";
 const LESSON = "/courses/block-chords/sixth-diminished-scale/";
 const FULL = "<h1>The whole lesson</h1>";
 const TEASER = "<h1>The teaser</h1>";
+const GATED = { [LESSON]: { html: FULL, access: "login" } };
 
-function open(browser, path = LESSON, { method = "GET", headers = {}, env = {}, gatedLessons = { [LESSON]: FULL } } = {}) {
+function open(browser, path = LESSON, { method = "GET", headers = {}, env = {}, gatedLessons = GATED } = {}) {
   const assets = [];
   const cookie = [...browser.jar].map(([name, value]) => `${name}=${value}`).join("; ");
   const request = new Request(new URL(path, ORIGIN), { method, headers: { cookie, ...headers } });

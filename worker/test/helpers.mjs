@@ -24,6 +24,7 @@ export function setup(fakeOptions = {}, supabase = createFakeSupabase({ basePath
     return supabase.fetch(input, init);
   };
   const jar = new Map();
+  const gatedLessons = {}; // as handleRequest takes them; a test fills it in
 
   function cookieHeader() {
     return [...jar].map(([name, value]) => `${name}=${value}`).join("; ");
@@ -51,7 +52,7 @@ export function setup(fakeOptions = {}, supabase = createFakeSupabase({ basePath
       init.headers["content-type"] = "application/x-www-form-urlencoded";
       init.headers.origin ??= ORIGIN;
     }
-    const response = await handleRequest(new Request(new URL(path, ORIGIN), init), env, { fetch });
+    const response = await handleRequest(new Request(new URL(path, ORIGIN), init), env, { fetch, gatedLessons });
     storeCookies(response);
     return response;
   }
@@ -74,7 +75,7 @@ export function setup(fakeOptions = {}, supabase = createFakeSupabase({ basePath
     return request(action, { method: "POST", form: fields });
   }
 
-  return { supabase, revenuecat, env, fetch, jar, request, session, followEmailLink };
+  return { supabase, revenuecat, env, fetch, jar, gatedLessons, request, session, followEmailLink };
 }
 
 export function location(response) {

@@ -153,7 +153,7 @@ export async function syncOnSignIn(user, env, { fetch }) {
 // Does the signed-in account hold this entitlement ("block_chords", "all_access")? access is the
 // access token currentUser() (worker/auth.mjs) found behind the request, or null when nobody is
 // signed in. The answer is about that entitlement alone: a page the course and the subscription
-// both open must ask about each.
+// both open must ask about each (holdsAnyEntitlement).
 //
 // Almost always this only reads the account's row. When the row's end date has passed, the
 // subscription has either ended or renewed without the event being here yet, so RevenueCat is asked
@@ -185,4 +185,12 @@ export async function holdsEntitlement({ env, fetch, access }, entitlementId) {
   // A newer answer than this one was stored in the meantime.
   const { held, unavailable } = await read();
   return { held, unavailable };
+}
+
+// Does the account hold at least one of these? For what more than one purchase opens. Holding one
+// settles it, so unavailable is true only when none is known to be held and one could not be checked.
+export async function holdsAnyEntitlement(session, entitlementIds) {
+  const answers = await Promise.all(entitlementIds.map((id) => holdsEntitlement(session, id)));
+  const held = answers.some((answer) => answer.held);
+  return { held, unavailable: !held && answers.some((answer) => answer.unavailable) };
 }

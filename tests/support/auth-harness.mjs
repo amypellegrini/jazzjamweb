@@ -47,9 +47,12 @@ const env = {
 const gatedLessons = {};
 for (const { url, access } of course.lessons)
   if (access === "login")
-    Object.defineProperty(gatedLessons, url, {
-      get: () => readFileSync(new URL(`../../_gated${url}index.html`, import.meta.url), "utf8"),
-    });
+    gatedLessons[url] = {
+      access,
+      get html() {
+        return readFileSync(new URL(`../../_gated${url}index.html`, import.meta.url), "utf8");
+      },
+    };
 
 // The Worker's own calls to the fake stay in-process.
 const workerFetch = (input, init) => {

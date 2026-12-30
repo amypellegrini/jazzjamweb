@@ -1,0 +1,130 @@
+{
+ "close": [
+  {
+   "size": "375x667",
+   "atTop": {
+    "close": true,
+    "play": true
+   },
+   "atScore": {
+    "close": false,
+    "play": true
+   },
+   "atPlay": {
+    "close": false,
+    "play": true
+   },
+   "atEnd": {
+    "close": false,
+    "play": true
+   }
+  },
+  {
+   "size": "667x375",
+   "atTop": {
+    "close": true,
+    "play": false
+   },
+   "atScore": {
+    "close": false,
+    "play": false
+   },
+   "atPlay": {
+    "close": false,
+    "play": true
+   },
+   "atEnd": {
+    "close": false,
+    "play": true
+   }
+  },
+  {
+   "size": "320x568",
+   "atTop": {
+    "close": true,
+    "play": false
+   },
+   "atScore": {
+    "close": false,
+    "play": true
+   },
+   "atPlay": {
+    "close": false,
+    "play": true
+   },
+   "atEnd": {
+    "close": false,
+    "play": true
+   }
+  }
+ ],
+ "listen": [
+  {
+   "control": [
+    296,
+    594,
+    340,
+    638
+   ],
+   "listen": [
+    246,
+    608,
+    359,
+    651
+   ],
+   "coveredShare": 68,
+   "centreIs": "listen",
+   "size": "375x667"
+  },
+  {
+   "control": [
+    311,
+    771,
+    355,
+    815
+   ],
+   "listen": [
+    261,
+    785,
+    374,
+    828
+   ],
+   "coveredShare": 68,
+   "centreIs": "listen",
+   "size": "390x844"
+  },
+  {
+   "control": [
+    922,
+    727,
+    966,
+    771
+   ],
+   "listen": [
+    1136,
+    741,
+    1249,
+    784
+   ],
+   "coveredShare": 0,
+   "centreIs": {},
+   "size": "1280x800"
+  }
+ ],
+ "narration": [
+  {
+   "size": "375x667",
+   "listenLabel": "❚❚ Pause",
+   "narrationGoesOn": true,
+   "pauseButtonCovered": true,
+   "narrationAfterPlay": false
+  },
+  {
+   "size": "1280x800",
+   "listenLabel": "❚❚ Pause",
+   "narrationGoesOn": true,
+   "pauseButtonCovered": true,
+   "narrationAfterPlay": false
+  }
+ ]
+}

@@ -1,0 +1,2048 @@
+[
+ {
+  "case": "turn",
+  "from": "375x667",
+  "to": "667x375",
+  "native": true,
+  "pos": "low",
+  "openedAt": 527,
+  "pressedCentre": true,
+  "turnedViewport": [
+   667,
+   375
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   667,
+   375
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "375x667",
+  "to": "667x375",
+  "native": true,
+  "pos": "half-way",
+  "openedAt": 334,
+  "pressedCentre": true,
+  "turnedViewport": [
+   667,
+   375
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   667,
+   375
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "375x667",
+  "to": "667x375",
+  "native": true,
+  "pos": "top",
+  "openedAt": 0,
+  "pressedCentre": true,
+  "turnedViewport": [
+   667,
+   375
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   667,
+   375
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "375x667",
+  "to": "667x375",
+  "native": false,
+  "pos": "low",
+  "openedAt": 527,
+  "pressedCentre": true,
+  "turnedViewport": [
+   667,
+   375
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   667,
+   375
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "375x667",
+  "to": "667x375",
+  "native": false,
+  "pos": "half-way",
+  "openedAt": 334,
+  "pressedCentre": true,
+  "turnedViewport": [
+   667,
+   375
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   667,
+   375
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "375x667",
+  "to": "667x375",
+  "native": false,
+  "pos": "top",
+  "openedAt": 0,
+  "pressedCentre": true,
+  "turnedViewport": [
+   667,
+   375
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   667,
+   375
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "667x375",
+  "to": "375x667",
+  "native": true,
+  "pos": "low",
+  "openedAt": 234.8,
+  "pressedCentre": true,
+  "turnedViewport": [
+   375,
+   667
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    375,
+    667
+   ],
+   "top": 0,
+   "showing": 667,
+   "boxHeight": 908,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   375,
+   667
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "667x375",
+  "to": "375x667",
+  "native": true,
+  "pos": "half-way",
+  "openedAt": 187.8,
+  "pressedCentre": true,
+  "turnedViewport": [
+   375,
+   667
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    375,
+    667
+   ],
+   "top": 0,
+   "showing": 667,
+   "boxHeight": 908,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   375,
+   667
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "667x375",
+  "to": "375x667",
+  "native": true,
+  "pos": "top",
+  "openedAt": -0.2,
+  "pressedCentre": true,
+  "turnedViewport": [
+   375,
+   667
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    375,
+    667
+   ],
+   "top": 0,
+   "showing": 667,
+   "boxHeight": 908,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   375,
+   667
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "667x375",
+  "to": "375x667",
+  "native": false,
+  "pos": "low",
+  "openedAt": 234.8,
+  "pressedCentre": true,
+  "turnedViewport": [
+   375,
+   667
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    375,
+    667
+   ],
+   "top": 0,
+   "showing": 667,
+   "boxHeight": 908,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   375,
+   667
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "667x375",
+  "to": "375x667",
+  "native": false,
+  "pos": "half-way",
+  "openedAt": 187.8,
+  "pressedCentre": true,
+  "turnedViewport": [
+   375,
+   667
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    375,
+    667
+   ],
+   "top": 0,
+   "showing": 667,
+   "boxHeight": 908,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   375,
+   667
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "667x375",
+  "to": "375x667",
+  "native": false,
+  "pos": "top",
+  "openedAt": -0.2,
+  "pressedCentre": true,
+  "turnedViewport": [
+   375,
+   667
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    375,
+    667
+   ],
+   "top": 0,
+   "showing": 667,
+   "boxHeight": 908,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   375,
+   667
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "390x844",
+  "to": "844x390",
+  "native": true,
+  "pos": "low",
+  "openedAt": 704.1,
+  "pressedCentre": true,
+  "turnedViewport": [
+   844,
+   390
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": -0.4,
+   "showing": 390,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   844,
+   390
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "390x844",
+  "to": "844x390",
+  "native": true,
+  "pos": "half-way",
+  "openedAt": 422.1,
+  "pressedCentre": true,
+  "turnedViewport": [
+   844,
+   390
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": -0.4,
+   "showing": 390,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   844,
+   390
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "390x844",
+  "to": "844x390",
+  "native": true,
+  "pos": "top",
+  "openedAt": 0.1,
+  "pressedCentre": true,
+  "turnedViewport": [
+   844,
+   390
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": -0.4,
+   "showing": 390,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   844,
+   390
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "390x844",
+  "to": "844x390",
+  "native": false,
+  "pos": "low",
+  "openedAt": 704.1,
+  "pressedCentre": true,
+  "turnedViewport": [
+   844,
+   390
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": -0.4,
+   "showing": 390,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   844,
+   390
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "390x844",
+  "to": "844x390",
+  "native": false,
+  "pos": "half-way",
+  "openedAt": 422.1,
+  "pressedCentre": true,
+  "turnedViewport": [
+   844,
+   390
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": -0.4,
+   "showing": 390,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   844,
+   390
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "390x844",
+  "to": "844x390",
+  "native": false,
+  "pos": "top",
+  "openedAt": 0.1,
+  "pressedCentre": true,
+  "turnedViewport": [
+   844,
+   390
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": -0.4,
+   "showing": 390,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   844,
+   390
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "844x390",
+  "to": "390x844",
+  "native": true,
+  "pos": "low",
+  "openedAt": 249.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   390,
+   844
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.1,
+   "showing": 844,
+   "boxHeight": 893,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   390,
+   844
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "844x390",
+  "to": "390x844",
+  "native": true,
+  "pos": "half-way",
+  "openedAt": 194.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   390,
+   844
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.1,
+   "showing": 844,
+   "boxHeight": 893,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   390,
+   844
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "844x390",
+  "to": "390x844",
+  "native": true,
+  "pos": "top",
+  "openedAt": -0.4,
+  "pressedCentre": true,
+  "turnedViewport": [
+   390,
+   844
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.1,
+   "showing": 844,
+   "boxHeight": 893,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   390,
+   844
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "844x390",
+  "to": "390x844",
+  "native": false,
+  "pos": "low",
+  "openedAt": 249.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   390,
+   844
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.1,
+   "showing": 844,
+   "boxHeight": 893,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   390,
+   844
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "844x390",
+  "to": "390x844",
+  "native": false,
+  "pos": "half-way",
+  "openedAt": 194.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   390,
+   844
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.1,
+   "showing": 844,
+   "boxHeight": 893,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   390,
+   844
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "844x390",
+  "to": "390x844",
+  "native": false,
+  "pos": "top",
+  "openedAt": -0.4,
+  "pressedCentre": true,
+  "turnedViewport": [
+   390,
+   844
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.1,
+   "showing": 844,
+   "boxHeight": 893,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   390,
+   844
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "320x568",
+  "to": "568x320",
+  "native": true,
+  "pos": "low",
+  "openedAt": 428,
+  "pressedCentre": true,
+  "turnedViewport": [
+   568,
+   320
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    568,
+    320
+   ],
+   "top": 0.5,
+   "showing": 320,
+   "boxHeight": 922,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   568,
+   320
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "320x568",
+  "to": "568x320",
+  "native": true,
+  "pos": "half-way",
+  "openedAt": 284,
+  "pressedCentre": true,
+  "turnedViewport": [
+   568,
+   320
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    568,
+    320
+   ],
+   "top": 0.5,
+   "showing": 320,
+   "boxHeight": 922,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   568,
+   320
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "320x568",
+  "to": "568x320",
+  "native": true,
+  "pos": "top",
+  "openedAt": 0,
+  "pressedCentre": true,
+  "turnedViewport": [
+   568,
+   320
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    568,
+    320
+   ],
+   "top": 0.5,
+   "showing": 320,
+   "boxHeight": 922,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   568,
+   320
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "320x568",
+  "to": "568x320",
+  "native": false,
+  "pos": "low",
+  "openedAt": 428,
+  "pressedCentre": true,
+  "turnedViewport": [
+   568,
+   320
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    568,
+    320
+   ],
+   "top": 0.5,
+   "showing": 320,
+   "boxHeight": 922,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   568,
+   320
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "320x568",
+  "to": "568x320",
+  "native": false,
+  "pos": "half-way",
+  "openedAt": 284,
+  "pressedCentre": true,
+  "turnedViewport": [
+   568,
+   320
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    568,
+    320
+   ],
+   "top": 0.5,
+   "showing": 320,
+   "boxHeight": 922,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   568,
+   320
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "320x568",
+  "to": "568x320",
+  "native": false,
+  "pos": "top",
+  "openedAt": 0,
+  "pressedCentre": true,
+  "turnedViewport": [
+   568,
+   320
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    568,
+    320
+   ],
+   "top": 0.5,
+   "showing": 320,
+   "boxHeight": 922,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   568,
+   320
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "568x320",
+  "to": "320x568",
+  "native": true,
+  "pos": "low",
+  "openedAt": 180.5,
+  "pressedCentre": true,
+  "turnedViewport": [
+   320,
+   568
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    320,
+    568
+   ],
+   "top": 0,
+   "showing": 568,
+   "boxHeight": 970,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   320,
+   568
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "568x320",
+  "to": "320x568",
+  "native": true,
+  "pos": "half-way",
+  "openedAt": 160.5,
+  "pressedCentre": true,
+  "turnedViewport": [
+   320,
+   568
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    320,
+    568
+   ],
+   "top": 0,
+   "showing": 568,
+   "boxHeight": 970,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   320,
+   568
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "568x320",
+  "to": "320x568",
+  "native": true,
+  "pos": "top",
+  "openedAt": 0.5,
+  "pressedCentre": true,
+  "turnedViewport": [
+   320,
+   568
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    320,
+    568
+   ],
+   "top": 0,
+   "showing": 568,
+   "boxHeight": 970,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   320,
+   568
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "568x320",
+  "to": "320x568",
+  "native": false,
+  "pos": "low",
+  "openedAt": 180.5,
+  "pressedCentre": true,
+  "turnedViewport": [
+   320,
+   568
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    320,
+    568
+   ],
+   "top": 0,
+   "showing": 568,
+   "boxHeight": 970,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   320,
+   568
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "568x320",
+  "to": "320x568",
+  "native": false,
+  "pos": "half-way",
+  "openedAt": 160.5,
+  "pressedCentre": true,
+  "turnedViewport": [
+   320,
+   568
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    320,
+    568
+   ],
+   "top": 0,
+   "showing": 568,
+   "boxHeight": 970,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   320,
+   568
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "568x320",
+  "to": "320x568",
+  "native": false,
+  "pos": "top",
+  "openedAt": 0.5,
+  "pressedCentre": true,
+  "turnedViewport": [
+   320,
+   568
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    320,
+    568
+   ],
+   "top": 0,
+   "showing": 568,
+   "boxHeight": 970,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   320,
+   568
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "820x1180",
+  "to": "1180x820",
+  "native": true,
+  "pos": "low",
+  "openedAt": 1039.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   1180,
+   820
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    1180,
+    820
+   ],
+   "top": -0.4,
+   "showing": 666,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   1180,
+   820
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "820x1180",
+  "to": "1180x820",
+  "native": true,
+  "pos": "half-way",
+  "openedAt": 589.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   1180,
+   820
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    1180,
+    820
+   ],
+   "top": -0.4,
+   "showing": 666,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   1180,
+   820
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "820x1180",
+  "to": "1180x820",
+  "native": true,
+  "pos": "top",
+  "openedAt": 197.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   1180,
+   820
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    1180,
+    820
+   ],
+   "top": -0.4,
+   "showing": 666,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   1180,
+   820
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "820x1180",
+  "to": "1180x820",
+  "native": false,
+  "pos": "low",
+  "openedAt": 1039.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   1180,
+   820
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    1180,
+    820
+   ],
+   "top": -0.4,
+   "showing": 666,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   1180,
+   820
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "820x1180",
+  "to": "1180x820",
+  "native": false,
+  "pos": "half-way",
+  "openedAt": 589.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   1180,
+   820
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    1180,
+    820
+   ],
+   "top": -0.4,
+   "showing": 666,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   1180,
+   820
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "820x1180",
+  "to": "1180x820",
+  "native": false,
+  "pos": "top",
+  "openedAt": 197.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   1180,
+   820
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    1180,
+    820
+   ],
+   "top": -0.4,
+   "showing": 666,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   1180,
+   820
+  ],
+  "ok": true,
+  "atTop": true
+ },
+ {
+  "case": "turn",
+  "from": "1180x820",
+  "to": "820x1180",
+  "native": true,
+  "pos": "low",
+  "openedAt": 679.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   820,
+   1180
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    820,
+    1180
+   ],
+   "top": 196.6,
+   "showing": 667,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": true,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   820,
+   1180
+  ],
+  "ok": true,
+  "atTop": false
+ },
+ {
+  "case": "turn",
+  "from": "1180x820",
+  "to": "820x1180",
+  "native": true,
+  "pos": "half-way",
+  "openedAt": 409.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   820,
+   1180
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    820,
+    1180
+   ],
+   "top": 196.6,
+   "showing": 667,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": true,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   820,
+   1180
+  ],
+  "ok": true,
+  "atTop": false
+ },
+ {
+  "case": "turn",
+  "from": "1180x820",
+  "to": "820x1180",
+  "native": true,
+  "pos": "top",
+  "openedAt": -0.4,
+  "pressedCentre": true,
+  "turnedViewport": [
+   820,
+   1180
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    820,
+    1180
+   ],
+   "top": 196.6,
+   "showing": 667,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": true,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   820,
+   1180
+  ],
+  "ok": true,
+  "atTop": false
+ },
+ {
+  "case": "turn",
+  "from": "1180x820",
+  "to": "820x1180",
+  "native": false,
+  "pos": "low",
+  "openedAt": 679.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   820,
+   1180
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    820,
+    1180
+   ],
+   "top": 196.6,
+   "showing": 667,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": true,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   820,
+   1180
+  ],
+  "ok": true,
+  "atTop": false
+ },
+ {
+  "case": "turn",
+  "from": "1180x820",
+  "to": "820x1180",
+  "native": false,
+  "pos": "half-way",
+  "openedAt": 409.6,
+  "pressedCentre": true,
+  "turnedViewport": [
+   820,
+   1180
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    820,
+    1180
+   ],
+   "top": 196.6,
+   "showing": 667,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": true,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   820,
+   1180
+  ],
+  "ok": true,
+  "atTop": false
+ },
+ {
+  "case": "turn",
+  "from": "1180x820",
+  "to": "820x1180",
+  "native": false,
+  "pos": "top",
+  "openedAt": -0.4,
+  "pressedCentre": true,
+  "turnedViewport": [
+   820,
+   1180
+  ],
+  "wholeScreenAfterTurn": true,
+  "after": {
+   "viewport": [
+    820,
+    1180
+   ],
+   "top": 196.6,
+   "showing": 667,
+   "boxHeight": 667,
+   "buttonInView": true,
+   "atPageEnd": true,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "settingsKept": true,
+  "chartKept": true,
+  "closedIn": [
+   820,
+   1180
+  ],
+  "ok": true,
+  "atTop": false
+ },
+ {
+  "case": "turned-and-back",
+  "native": true,
+  "openedAt": 422.1,
+  "wholeScreen": true,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 422.1,
+   "showing": 422,
+   "boxHeight": 896,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "height-only",
+  "native": true,
+  "openedAt": 422.1,
+  "wholeScreen": true,
+  "after": {
+   "viewport": [
+    390,
+    788
+   ],
+   "top": 422.1,
+   "showing": 366,
+   "boxHeight": 896,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "double-turn-ends-turned",
+  "native": true,
+  "openedAt": 422.1,
+  "wholeScreen": true,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": -0.4,
+   "showing": 390,
+   "boxHeight": 666,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "turned-and-back",
+  "native": false,
+  "openedAt": 422.1,
+  "wholeScreen": true,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 422.1,
+   "showing": 422,
+   "boxHeight": 896,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "height-only",
+  "native": false,
+  "openedAt": 422.1,
+  "wholeScreen": true,
+  "after": {
+   "viewport": [
+    390,
+    788
+   ],
+   "top": 422.1,
+   "showing": 366,
+   "boxHeight": 896,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "double-turn-ends-turned",
+  "native": false,
+  "openedAt": 422.1,
+  "wholeScreen": true,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": -0.4,
+   "showing": 390,
+   "boxHeight": 666,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "turned-during-run",
+  "native": true,
+  "openedAt": 333,
+  "stateOpen": "playing",
+  "stateClosed": "playing",
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "turned-during-run",
+  "native": false,
+  "openedAt": 333,
+  "stateOpen": "playing",
+  "stateClosed": "playing",
+  "after": {
+   "viewport": [
+    667,
+    375
+   ],
+   "top": -0.2,
+   "showing": 375,
+   "boxHeight": 734,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "url": "/courses/block-chords/dominant-seventh-chromatic-passing-tones/",
+  "from": "390x844",
+  "to": "844x390",
+  "openedAt": 704.3,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": 0.4,
+   "showing": 390,
+   "boxHeight": 806,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "url": "/courses/block-chords/dominant-seventh-chromatic-passing-tones/",
+  "from": "844x390",
+  "to": "390x844",
+  "openedAt": 250.4,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0.3,
+   "showing": 844,
+   "boxHeight": 982,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "url": "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/",
+  "from": "390x844",
+  "to": "844x390",
+  "openedAt": 704,
+  "after": {
+   "viewport": [
+    844,
+    390
+   ],
+   "top": 0.5,
+   "showing": 390,
+   "boxHeight": 801,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ },
+ {
+  "case": "other-lesson",
+  "url": "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/",
+  "from": "844x390",
+  "to": "390x844",
+  "openedAt": 250.5,
+  "after": {
+   "viewport": [
+    390,
+    844
+   ],
+   "top": 0,
+   "showing": 844,
+   "boxHeight": 969,
+   "buttonInView": true,
+   "atPageEnd": false,
+   "fullScreen": false,
+   "native": false,
+   "inert": 0,
+   "locked": false
+  },
+  "ok": true
+ }
+]

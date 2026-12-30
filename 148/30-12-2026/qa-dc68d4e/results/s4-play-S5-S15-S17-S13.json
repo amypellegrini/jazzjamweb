@@ -1,0 +1,416 @@
+{
+ "S4": [],
+ "S5": [
+  {
+   "size": "375x667",
+   "native": true,
+   "open": {
+    "state": "playing",
+    "whole": true,
+    "lit": 5,
+    "levels": [
+     0.65,
+     0.307
+    ],
+    "cursor": [
+     101,
+     101,
+     127,
+     127,
+     127,
+     164,
+     164,
+     164
+    ]
+   },
+   "closed": {
+    "state": "playing",
+    "top": 80,
+    "lit": 5,
+    "levels": [
+     0.65,
+     0.354
+    ]
+   },
+   "stopped": {
+    "state": "idle",
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0
+   },
+   "ok": true
+  },
+  {
+   "size": "375x667",
+   "native": false,
+   "open": {
+    "state": "playing",
+    "whole": true,
+    "lit": 5,
+    "levels": [
+     0.65,
+     0.307
+    ],
+    "cursor": [
+     101,
+     101,
+     127,
+     127,
+     127,
+     164,
+     164,
+     164
+    ]
+   },
+   "closed": {
+    "state": "playing",
+    "top": 80,
+    "lit": 5,
+    "levels": [
+     0.65,
+     0.354
+    ]
+   },
+   "stopped": {
+    "state": "idle",
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0
+   },
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "open": {
+    "state": "playing",
+    "whole": true,
+    "lit": 5,
+    "levels": [
+     0.65,
+     0.307
+    ],
+    "cursor": [
+     447,
+     447,
+     505,
+     505,
+     505,
+     588,
+     588,
+     588
+    ]
+   },
+   "closed": {
+    "state": "playing",
+    "top": 79.5,
+    "lit": 5,
+    "levels": [
+     0.65,
+     0.354
+    ]
+   },
+   "stopped": {
+    "state": "idle",
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0
+   },
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "native": false,
+   "open": {
+    "state": "playing",
+    "whole": true,
+    "lit": 5,
+    "levels": [
+     0.65,
+     0.307
+    ],
+    "cursor": [
+     447,
+     447,
+     505,
+     505,
+     505,
+     588,
+     588,
+     588
+    ]
+   },
+   "closed": {
+    "state": "playing",
+    "top": 79.5,
+    "lit": 5,
+    "levels": [
+     0.65,
+     0.354
+    ]
+   },
+   "stopped": {
+    "state": "idle",
+    "levels": [
+     0,
+     0
+    ],
+    "lit": 0
+   },
+   "ok": true
+  }
+ ],
+ "S13": [
+  {
+   "size": "375x667",
+   "whole": true,
+   "cursor": [
+    67,
+    67,
+    104,
+    142,
+    142,
+    142,
+    181,
+    217
+   ],
+   "lit": 5,
+   "on": [
+    0.649,
+    0.601
+   ],
+   "pianoMuted": [
+    0,
+    0.354
+   ],
+   "closedAt": 60.1,
+   "before": {
+    "key": "G",
+    "chord": "G7",
+    "tempo": "60",
+    "repeats": "4×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/G.svg",
+    "state": "idle"
+   },
+   "after": {
+    "key": "Db",
+    "chord": "D♭7",
+    "tempo": "65",
+    "repeats": "4×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/Db.svg",
+    "state": "idle"
+   },
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "whole": true,
+   "cursor": [
+    370,
+    370,
+    454,
+    538,
+    538,
+    538,
+    626,
+    706
+   ],
+   "lit": 5,
+   "on": [
+    0.649,
+    0.601
+   ],
+   "pianoMuted": [
+    0,
+    0.341
+   ],
+   "closedAt": 60.3,
+   "before": {
+    "key": "G",
+    "chord": "G7",
+    "tempo": "60",
+    "repeats": "4×",
+    "piano": "true",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/G.svg",
+    "state": "idle"
+   },
+   "after": {
+    "key": "Db",
+    "chord": "D♭7",
+    "tempo": "65",
+    "repeats": "4×",
+    "piano": "false",
+    "backing": "true",
+    "score": "/assets/courses/block-chords/drills/exercise-dom7-chromatic/Db.svg",
+    "state": "idle"
+   },
+   "ok": true
+  }
+ ],
+ "S15": [
+  {
+   "size": "375x667",
+   "mode": "lesson",
+   "chartC": true,
+   "chartEb": true,
+   "fill": "rgb(160, 198, 232)",
+   "litAfter": 0,
+   "countInEvents": 1,
+   "countInLit": 0,
+   "blocks": 9,
+   "matchesPublished": true,
+   "wholeAfter": null,
+   "litAfterStop": 0,
+   "chartAfterClose": true,
+   "chartWidthAfterClose": 281.8,
+   "ok": true
+  },
+  {
+   "size": "375x667",
+   "mode": "native",
+   "chartC": true,
+   "chartEb": true,
+   "fill": "rgb(160, 198, 232)",
+   "chartOnScreen": true,
+   "litAfter": 0,
+   "countInEvents": 1,
+   "countInLit": 0,
+   "blocks": 9,
+   "matchesPublished": true,
+   "wholeAfter": true,
+   "litAfterStop": 0,
+   "chartAfterClose": true,
+   "chartWidthAfterClose": 281.8,
+   "ok": true
+  },
+  {
+   "size": "375x667",
+   "mode": "page",
+   "chartC": true,
+   "chartEb": true,
+   "fill": "rgb(160, 198, 232)",
+   "chartOnScreen": true,
+   "litAfter": 0,
+   "countInEvents": 1,
+   "countInLit": 0,
+   "blocks": 9,
+   "matchesPublished": true,
+   "wholeAfter": true,
+   "litAfterStop": 0,
+   "chartAfterClose": true,
+   "chartWidthAfterClose": 281.8,
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "mode": "lesson",
+   "chartC": true,
+   "chartEb": true,
+   "fill": "rgb(160, 198, 232)",
+   "litAfter": 0,
+   "countInEvents": 1,
+   "countInLit": 0,
+   "blocks": 9,
+   "matchesPublished": true,
+   "wholeAfter": null,
+   "litAfterStop": 0,
+   "chartAfterClose": true,
+   "chartWidthAfterClose": 415,
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "mode": "native",
+   "chartC": true,
+   "chartEb": true,
+   "fill": "rgb(160, 198, 232)",
+   "chartOnScreen": true,
+   "litAfter": 0,
+   "countInEvents": 1,
+   "countInLit": 0,
+   "blocks": 9,
+   "matchesPublished": true,
+   "wholeAfter": true,
+   "litAfterStop": 0,
+   "chartAfterClose": true,
+   "chartWidthAfterClose": 415,
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "mode": "page",
+   "chartC": true,
+   "chartEb": true,
+   "fill": "rgb(160, 198, 232)",
+   "chartOnScreen": true,
+   "litAfter": 0,
+   "countInEvents": 1,
+   "countInLit": 0,
+   "blocks": 9,
+   "matchesPublished": true,
+   "wholeAfter": true,
+   "litAfterStop": 0,
+   "chartAfterClose": true,
+   "chartWidthAfterClose": 415,
+   "ok": true
+  }
+ ],
+ "S16": [],
+ "S17": [
+  {
+   "size": "375x667",
+   "native": true,
+   "chartsBefore": 0,
+   "whole": true,
+   "asked": 2,
+   "wholeAfter": true,
+   "closedAt": 80,
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "375x667",
+   "native": false,
+   "chartsBefore": 0,
+   "whole": true,
+   "asked": 2,
+   "wholeAfter": true,
+   "closedAt": 80,
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "chartsBefore": 0,
+   "whole": true,
+   "asked": 2,
+   "wholeAfter": true,
+   "closedAt": 79.5,
+   "ok": true,
+   "errors": []
+  },
+  {
+   "size": "1280x800",
+   "native": false,
+   "chartsBefore": 0,
+   "whole": true,
+   "asked": 2,
+   "wholeAfter": true,
+   "closedAt": 79.5,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

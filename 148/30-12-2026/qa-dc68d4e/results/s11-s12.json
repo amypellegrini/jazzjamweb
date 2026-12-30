@@ -1,0 +1,105 @@
+{
+ "S6": [],
+ "S7": [],
+ "S10": [],
+ "S11": [
+  {
+   "size": "375x667",
+   "native": true,
+   "tabOutside": 0,
+   "tabInBox": 57,
+   "lessonFocus": {
+    "tried": 60,
+    "took": 0
+   },
+   "clickBehind": 0,
+   "pageMovedByWheel": 0,
+   "boxScrolledByWheel": 214,
+   "pageMoved": 0,
+   "stillOpen": true,
+   "ok": true
+  },
+  {
+   "size": "375x667",
+   "native": false,
+   "tabOutside": 0,
+   "tabInBox": 57,
+   "lessonFocus": {
+    "tried": 60,
+    "took": 0
+   },
+   "clickBehind": 0,
+   "pageMovedByWheel": 0,
+   "boxScrolledByWheel": 214,
+   "pageMoved": 0,
+   "stillOpen": true,
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "native": true,
+   "tabOutside": 0,
+   "tabInBox": 57,
+   "lessonFocus": {
+    "tried": 60,
+    "took": 0
+   },
+   "clickBehind": 0,
+   "pageMovedByWheel": 0,
+   "boxScrolledByWheel": 0,
+   "pageMoved": 0,
+   "stillOpen": true,
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "native": false,
+   "tabOutside": 0,
+   "tabInBox": 57,
+   "lessonFocus": {
+    "tried": 60,
+    "took": 0
+   },
+   "clickBehind": 0,
+   "pageMovedByWheel": 0,
+   "boxScrolledByWheel": 0,
+   "pageMoved": 0,
+   "stillOpen": true,
+   "ok": true
+  }
+ ],
+ "S12": [
+  {
+   "size": "320x568",
+   "native": true,
+   "controls": 21,
+   "unreachable": [],
+   "spills": false,
+   "ok": true
+  },
+  {
+   "size": "320x568",
+   "native": false,
+   "controls": 21,
+   "unreachable": [],
+   "spills": false,
+   "ok": true
+  },
+  {
+   "size": "568x320",
+   "native": true,
+   "controls": 21,
+   "unreachable": [],
+   "spills": false,
+   "ok": true
+  },
+  {
+   "size": "568x320",
+   "native": false,
+   "controls": 21,
+   "unreachable": [],
+   "spills": false,
+   "ok": true
+  }
+ ]
+}

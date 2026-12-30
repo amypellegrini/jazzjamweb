@@ -1,0 +1,1235 @@
+{
+ "version": "159.0.4402.78",
+ "rows": [
+  {
+   "channel": "msedge",
+   "size": "1280x720",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      720
+     ],
+     "native": true,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      720
+     ],
+     "native": true,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      720
+     ],
+     "native": true,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      720
+     ],
+     "native": true,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1280x720",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      720
+     ],
+     "native": true,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      720
+     ],
+     "native": true,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      720
+     ],
+     "native": true,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      720
+     ],
+     "native": true,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1366x768",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1366,
+      768
+     ],
+     "native": true,
+     "column": 730,
+     "side": 318,
+     "staff": 730,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1366,
+      768
+     ],
+     "native": true,
+     "column": 730,
+     "side": 318,
+     "staff": 730,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1366,
+      768
+     ],
+     "native": true,
+     "column": 730,
+     "side": 318,
+     "staff": 730,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1366,
+      768
+     ],
+     "native": true,
+     "column": 730,
+     "side": 318,
+     "staff": 730,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1366x768",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1366,
+      768
+     ],
+     "native": true,
+     "column": 730,
+     "side": 318,
+     "staff": 730,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1366,
+      768
+     ],
+     "native": true,
+     "column": 730,
+     "side": 318,
+     "staff": 730,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1366,
+      768
+     ],
+     "native": true,
+     "column": 730,
+     "side": 318,
+     "staff": 730,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1366,
+      768
+     ],
+     "native": true,
+     "column": 730,
+     "side": 318,
+     "staff": 730,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1280x800",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      800
+     ],
+     "native": true,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      800
+     ],
+     "native": true,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      800
+     ],
+     "native": true,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      800
+     ],
+     "native": true,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1280x800",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      800
+     ],
+     "native": true,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      800
+     ],
+     "native": true,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      800
+     ],
+     "native": true,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      800
+     ],
+     "native": true,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1440x900",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1440,
+      900
+     ],
+     "native": true,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1440,
+      900
+     ],
+     "native": true,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1440,
+      900
+     ],
+     "native": true,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1440,
+      900
+     ],
+     "native": true,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1440x900",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1440,
+      900
+     ],
+     "native": true,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1440,
+      900
+     ],
+     "native": true,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1440,
+      900
+     ],
+     "native": true,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1440,
+      900
+     ],
+     "native": true,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1536x864",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1536,
+      864
+     ],
+     "native": true,
+     "column": 821,
+     "side": 358,
+     "staff": 821,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1536,
+      864
+     ],
+     "native": true,
+     "column": 821,
+     "side": 358,
+     "staff": 821,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1536,
+      864
+     ],
+     "native": true,
+     "column": 821,
+     "side": 358,
+     "staff": 821,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1536,
+      864
+     ],
+     "native": true,
+     "column": 821,
+     "side": 358,
+     "staff": 821,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1536x864",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1536,
+      864
+     ],
+     "native": true,
+     "column": 821,
+     "side": 358,
+     "staff": 821,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1536,
+      864
+     ],
+     "native": true,
+     "column": 821,
+     "side": 358,
+     "staff": 821,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1536,
+      864
+     ],
+     "native": true,
+     "column": 821,
+     "side": 358,
+     "staff": 821,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1536,
+      864
+     ],
+     "native": true,
+     "column": 821,
+     "side": 358,
+     "staff": 821,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1920x1080",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1920,
+      1080
+     ],
+     "native": true,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1920,
+      1080
+     ],
+     "native": true,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1920,
+      1080
+     ],
+     "native": true,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1920,
+      1080
+     ],
+     "native": true,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1920x1080",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1920,
+      1080
+     ],
+     "native": true,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1920,
+      1080
+     ],
+     "native": true,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1920,
+      1080
+     ],
+     "native": true,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1920,
+      1080
+     ],
+     "native": true,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "2560x1440",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      2560,
+      1440
+     ],
+     "native": true,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      2560,
+      1440
+     ],
+     "native": true,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      2560,
+      1440
+     ],
+     "native": true,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      2560,
+      1440
+     ],
+     "native": true,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "2560x1440",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      2560,
+      1440
+     ],
+     "native": true,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      2560,
+      1440
+     ],
+     "native": true,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      2560,
+      1440
+     ],
+     "native": true,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      2560,
+      1440
+     ],
+     "native": true,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "channel": "msedge",
+   "size": "1093x614",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1093,
+      614
+     ],
+     "native": true,
+     "column": 640,
+     "side": 227,
+     "staff": 640,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1093,
+      614
+     ],
+     "native": true,
+     "column": 640,
+     "side": 227,
+     "staff": 640,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1093,
+      614
+     ],
+     "native": true,
+     "column": 640,
+     "side": 227,
+     "staff": 640,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1093,
+      614
+     ],
+     "native": true,
+     "column": 640,
+     "side": 227,
+     "staff": 640,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": false
+  },
+  {
+   "channel": "msedge",
+   "size": "1093x614",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1093,
+      614
+     ],
+     "native": true,
+     "column": 640,
+     "side": 227,
+     "staff": 424,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1093,
+      614
+     ],
+     "native": true,
+     "column": 640,
+     "side": 227,
+     "staff": 424,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1093,
+      614
+     ],
+     "native": true,
+     "column": 640,
+     "side": 227,
+     "staff": 424,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1093,
+      614
+     ],
+     "native": true,
+     "column": 640,
+     "side": 227,
+     "staff": 424,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": false
+  },
+  {
+   "channel": "msedge",
+   "size": "1280x593",
+   "what": "shortest",
+   "seen": {
+    "idle": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      593
+     ],
+     "native": true,
+     "column": 640,
+     "side": 320,
+     "staff": 640,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      593
+     ],
+     "native": true,
+     "column": 640,
+     "side": 320,
+     "staff": 640,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      593
+     ],
+     "native": true,
+     "column": 640,
+     "side": 320,
+     "staff": 640,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [],
+     "bar": 15,
+     "window": [
+      1280,
+      593
+     ],
+     "native": true,
+     "column": 640,
+     "side": 320,
+     "staff": 640,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "C",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": false
+  },
+  {
+   "channel": "msedge",
+   "size": "1280x593",
+   "what": "tallest",
+   "seen": {
+    "idle": {
+     "wrong": [
+      "scroll bar",
+      "scrolls 19",
+      "off screen drills-transport",
+      "off screen drills-standin",
+      "not centred"
+     ],
+     "bar": 15,
+     "window": [
+      1280,
+      593
+     ],
+     "native": true,
+     "column": 625,
+     "side": 320,
+     "staff": 420,
+     "state": "idle"
+    },
+    "playing": {
+     "wrong": [
+      "scroll bar",
+      "scrolls 19",
+      "off screen drills-transport",
+      "off screen drills-standin",
+      "not centred"
+     ],
+     "bar": 15,
+     "window": [
+      1280,
+      593
+     ],
+     "native": true,
+     "column": 625,
+     "side": 320,
+     "staff": 420,
+     "state": "playing"
+    },
+    "question": {
+     "wrong": [
+      "scroll bar",
+      "scrolls 19",
+      "off screen drills-head",
+      "off screen drills-full-screen",
+      "not centred"
+     ],
+     "bar": 15,
+     "window": [
+      1280,
+      593
+     ],
+     "native": true,
+     "column": 625,
+     "side": 320,
+     "staff": 420,
+     "state": "assess"
+    },
+    "answered": {
+     "wrong": [
+      "scroll bar",
+      "scrolls 19",
+      "off screen drills-head",
+      "off screen drills-full-screen",
+      "not centred"
+     ],
+     "bar": 15,
+     "window": [
+      1280,
+      593
+     ],
+     "native": true,
+     "column": 625,
+     "side": 320,
+     "staff": 420,
+     "state": "idle"
+    }
+   },
+   "lesson": 643,
+   "closed": {
+    "open": false,
+    "key": "F",
+    "bpm": "240"
+   },
+   "errors": [],
+   "ok": false
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "w": 960,
+  "lesson": 642.8125
+ },
+ {
+  "w": 1024,
+  "lesson": 642.8125
+ },
+ {
+  "w": 1093,
+  "lesson": 642.8125
+ },
+ {
+  "w": 1280,
+  "lesson": 642.8125
+ },
+ {
+  "w": 1366,
+  "lesson": 642.8125
+ },
+ {
+  "what": "shortest",
+  "lowestLarger": 677,
+  "lowestWithoutScroll": 517
+ },
+ {
+  "what": "tallest",
+  "lowestLarger": 709,
+  "lowestWithoutScroll": 612
+ }
+]

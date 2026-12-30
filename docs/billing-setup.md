@@ -179,11 +179,18 @@ where the course is bought (#98). Each plan on it has a button, and
   does not count.
 - **A purchase that cannot be confirmed.** The SDK can fail after the card was charged: it
   polls RevenueCat for the outcome of the payment, and gives up on a network error or after
-  enough tries, with the same error codes as a checkout that never started. So any failure
-  once the checkout has opened, other than the student closing it, is a
+  enough tries, with the same error codes as a checkout that never started. It can also say
+  nothing at all: once the payment has succeeded it takes the checkout off the page and asks
+  for the customer once more, and if that request fails `purchase()` never settles. So a
+  checkout that has gone from the page without an answer within 5 seconds counts as a failure
+  too. Closing the checkout is always answered at once, and while a payment is being polled
+  the checkout is still there. `tests/revenuecat-sdk.spec.ts` runs the SDK the site ships
+  through all of these: read it when an SDK update makes it fail.
+
+  Any failure once the checkout has opened, other than the student closing it, is a
   `PurchaseUnconfirmedError`: the page says the payment may have gone through and asks the
   buyer not to buy again, keeps the buttons disabled, and looks for the course on the
-  account for about four minutes. It says "you have not been charged" only of a failure
+  account for a few minutes. It says "you have not been charged" only of a failure
   from before the checkout. To settle one that support is asked about, look the customer up
   in RevenueCat and Paddle.
 - **The checkout is drawn inside the page**, in a `<div>` the SDK appends to `<body>`, with

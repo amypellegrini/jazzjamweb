@@ -40,12 +40,16 @@ export type Stand = {
   // "cancel": the student closes the checkout; otherwise they pay. "unconfirmed": the SDK
   // then gives up asking RevenueCat how the payment went, before the entitlement has landed;
   // "landed": the same, but the entitlement is there by the time the page looks; "open":
-  // the checkout stays open.
-  checkout?: "pay" | "cancel" | "unconfirmed" | "landed" | "open";
+  // the checkout stays open; "stuck": they pay and the checkout goes, but the SDK's last
+  // request for the customer fails, and it never says anything more.
+  checkout?: "pay" | "cancel" | "unconfirmed" | "landed" | "open" | "stuck";
   // RevenueCat answers what the student holds only once the test calls __answer().
   customerInfoWaits?: boolean;
   // RevenueCat cannot be asked what the student holds.
   customerInfoFails?: boolean;
+  // RevenueCat never answers what the student holds, once the checkout has been paid for
+  // when the checkout is "stuck", and from the start otherwise.
+  customerInfoStalls?: boolean;
 };
 
 // The slice of the RevenueCat SDK the site uses. A checkout that is paid for grants the
@@ -87,6 +91,8 @@ export async function standInForRevenueCat(page: Page, stand: Stand = {}) {
               getCustomerInfo: async () => {
                 window.__asked++;
                 await window.__answered;
+                const paid = window.__stand.checkout !== "stuck" || sessionStorage.getItem("__bought");
+                if (window.__stand.customerInfoStalls && paid) await new Promise(() => {});
                 if (window.__stand.customerInfoFails) throw new Error("RevenueCat is down");
                 return info();
               },
@@ -94,7 +100,7 @@ export async function standInForRevenueCat(page: Page, stand: Stand = {}) {
                 current: { identifier: "default", availablePackages: [{ identifier: "$rc_annual", offering: "default" }] },
                 all: Object.fromEntries(Object.values(window.__sells).map((plan) => [plan.offering, offering(plan)])),
               }),
-              purchase: async ({ rcPackage, customerEmail, skipSuccessPage }) => {
+              purchase: ({ rcPackage, customerEmail, skipSuccessPage }) => new Promise((resolve, reject) => {
                 window.__checkouts.push({
                   offering: rcPackage.offering,
                   package: rcPackage.identifier,
@@ -103,18 +109,33 @@ export async function standInForRevenueCat(page: Page, stand: Stand = {}) {
                 });
                 // As the SDK does, so that Back closes an open checkout. It is left there after a payment.
                 history.pushState({ checkoutOpen: true }, "");
-                if (window.__stand.checkout === "cancel") throw Object.assign(new Error("cancelled"), { errorCode: 1 });
-                if (window.__stand.checkout === "open") return new Promise(() => {});
+                // The checkout is drawn in a <div> of its own at the end of <body>, which is emptied when
+                // it closes and never removed. A failure leaves it drawn, with the SDK's error in it.
+                const root = document.createElement("div");
+                root.className = "rcb-ui-root";
+                root.innerHTML = "<div></div>";
+                document.body.append(root);
+                // Back is listened for until it is pressed once, even after a payment.
+                const cancel = () => {
+                  removeEventListener("popstate", cancel);
+                  root.innerHTML = "";
+                  reject(Object.assign(new Error("cancelled"), { errorCode: 1 }));
+                };
+                addEventListener("popstate", cancel);
+                if (window.__stand.checkout === "cancel") return cancel();
+                if (window.__stand.checkout === "open") return;
                 const givesUp = () =>
-                  Object.assign(new Error("Max attempts reached trying to get successful purchase status"), { errorCode: 0 });
-                if (window.__stand.checkout === "unconfirmed") throw givesUp();
+                  reject(Object.assign(new Error("Max attempts reached trying to get successful purchase status"), { errorCode: 0 }));
+                if (window.__stand.checkout === "unconfirmed") return givesUp();
                 window.__held.push(rcPackage.grants);
                 sessionStorage.setItem("__bought", JSON.stringify([rcPackage.grants]));
-                if (window.__stand.checkout === "landed") throw givesUp();
+                if (window.__stand.checkout === "landed") return givesUp();
                 // The SDK's own success page, which waits for the student to press Continue.
-                if (!skipSuccessPage) return new Promise(() => {});
-                return { customerInfo: info() };
-              },
+                if (!skipSuccessPage) return;
+                root.innerHTML = "";
+                if (window.__stand.checkout === "stuck") return;
+                resolve({ customerInfo: info() });
+              }),
             };
           },
         };`,

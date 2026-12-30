@@ -459,3 +459,109 @@ test("a failure before the checkout opens is never mistaken for an unconfirmed p
   await assert.rejects(billing.startPurchase({ unlessEntitledTo: ["block_chords"] }), (error) => error === down);
   assert.deepEqual(sdk.calls.purchase, []);
 });
+
+// After a payment the SDK takes its checkout off the page and asks for the customer once more;
+// if that request fails it never settles (tests/revenuecat-sdk.spec.ts has the real one).
+function paidCheckout(t, purchase) {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const watch = { gone: null, stopped: 0 };
+  const sdk = fakeSdk();
+  const configure = sdk.Purchases.configure;
+  sdk.Purchases.configure = (config) => ({ ...configure(config), purchase });
+  const billing = createBilling({
+    fetch: async () => new Response(JSON.stringify(CONFIG)),
+    loadSdk: async () => ({ Purchases: sdk.Purchases }),
+    location: { pathname: "/", search: "", assign() {} },
+    watchCheckout: (gone) => {
+      watch.gone = gone;
+      return () => watch.stopped++;
+    },
+  });
+  return { billing, watch };
+}
+// Lets everything already under way run, timers aside.
+const soon = () => new Promise((resolve) => setImmediate(resolve));
+
+test("a purchase left unsettled once its checkout has gone is unconfirmed, not waited for for ever", async (t) => {
+  const { billing, watch } = paidCheckout(t, () => new Promise(() => {}));
+  const outcome = billing.startPurchase().catch((error) => error);
+  let ended = false;
+  outcome.then(() => (ended = true));
+  await soon();
+  // An open checkout can stay open for as long as the student likes.
+  t.mock.timers.tick(3_600_000);
+  await soon();
+  assert.equal(ended, false);
+
+  watch.gone();
+  t.mock.timers.tick(0);
+  t.mock.timers.tick(60_000);
+  assert.ok((await outcome) instanceof PurchaseUnconfirmedError);
+  assert.equal(watch.stopped, 1);
+});
+
+test("a purchase that settles soon after its checkout has gone is completed as usual", async (t) => {
+  let settle;
+  const { billing, watch } = paidCheckout(t, () => new Promise((resolve) => (settle = resolve)));
+  const outcome = billing.startPurchase();
+  await soon();
+  watch.gone();
+  t.mock.timers.tick(0);
+  t.mock.timers.tick(1000);
+  settle({ customerInfo: "theirs" });
+  assert.deepEqual(await outcome, { customerInfo: "theirs" });
+  assert.equal(watch.stopped, 1);
+});
+
+// The SDK empties the checkout and rejects in one go when the student closes it, and goes on
+// reporting Back as a cancellation after the checkout has gone for good.
+test("closing the checkout is a cancellation; the same answer after a payment is not", async (t) => {
+  const cancelled = Object.assign(new Error("cancelled"), { errorCode: 1 });
+  let reject;
+  const { billing, watch } = paidCheckout(t, () => new Promise((_, no) => (reject = no)));
+
+  let outcome = billing.startPurchase().catch((error) => error);
+  await soon();
+  watch.gone();
+  reject(cancelled);
+  assert.equal(await outcome, cancelled);
+
+  outcome = billing.startPurchase().catch((error) => error);
+  await soon();
+  watch.gone();
+  t.mock.timers.tick(0);
+  reject(cancelled);
+  const error = await outcome;
+  assert.ok(error instanceof PurchaseUnconfirmedError);
+  assert.equal(error.cause, cancelled);
+});
+
+test("entitlements() can be given a time limit, and one stalled look does not hold up the next", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let stalls = true;
+  const billing = createBilling({
+    fetch: (url, { signal }) =>
+      stalls
+        ? new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)))
+        : Promise.resolve(new Response(JSON.stringify(CONFIG))),
+    loadSdk: async () => ({ Purchases: fakeSdk({ entitlements: { block_chords: {} } }).Purchases }),
+    location: { pathname: "/", search: "", assign() {} },
+  });
+  const first = refusal(billing.entitlements({ within: 5000 }));
+  await soon();
+  t.mock.timers.tick(5000);
+  assert.equal(await first, "unavailable");
+  stalls = false;
+  assert.deepEqual(await billing.entitlements({ within: 5000 }), ["block_chords"]);
+});
+
+test("a time limit holds when RevenueCat is what never answers", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const sdk = fakeSdk();
+  const configure = sdk.Purchases.configure;
+  sdk.Purchases.configure = (config) => ({ ...configure(config), getCustomerInfo: () => new Promise(() => {}) });
+  const outcome = refusal(harness({ sdk }).billing.entitlements({ within: 5000 }));
+  await soon();
+  t.mock.timers.tick(5000);
+  assert.equal(await outcome, "unavailable");
+});

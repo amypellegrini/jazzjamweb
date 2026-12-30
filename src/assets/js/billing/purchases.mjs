@@ -18,6 +18,7 @@
 //   await startPurchase({ offeringId: "…", packageId: "…" });
 //   await startPurchase({ …, returnTo: "/path?after=sign-in", unlessEntitledTo: ["…"] });
 //   await entitlements();                                  // ["block_chords", …]
+//   await entitlements({ within: 10_000 });                // refused if that takes longer
 
 // The SDK as published to npm, copied into the build by .eleventy.js.
 export const SDK_URL = "/assets/vendor/revenuecat/purchases.es.js";
@@ -43,7 +44,8 @@ export class PurchaseUnavailableError extends Error {
 // The checkout had opened when the purchase failed, so the student may have been charged.
 // After a payment the SDK polls RevenueCat for its outcome, and rejects if that breaks or
 // takes too long, with the same error codes it uses for a checkout that never got going.
-// cause is the SDK's own error.
+// It can also never answer at all (LAST_REQUEST, below).
+// cause is the SDK's own error, or says that there was none.
 export class PurchaseUnconfirmedError extends Error {
   constructor(cause) {
     super(`Purchase unconfirmed: ${cause?.message ?? cause}`, { cause });
@@ -54,9 +56,17 @@ export class PurchaseUnconfirmedError extends Error {
 // RevenueCat's ErrorCode.UserCancelledError: the student closed the checkout.
 export const CANCELLED = 1;
 
+// How long the SDK is given to finish once a paid checkout has gone, in milliseconds. It
+// takes the checkout off the page as soon as RevenueCat reports the payment, then asks for
+// the customer once more, and if that request fails purchase() never settles
+// (createCheckoutOnFinishedHandler in @revenuecat/purchases-js 1.83.0).
+const LAST_REQUEST = 5000;
+
 const REFUSALS = new Set(["signed_out", "unavailable", "misconfigured"]);
 
-export function createBilling({ fetch, loadSdk, location }) {
+// watchCheckout(gone) calls gone() when the SDK's checkout leaves the page, and returns how
+// to stop watching.
+export function createBilling({ fetch, loadSdk, location, watchCheckout = () => () => {} }) {
   // The SDK as last configured on this page, and for whom: { instance, apiKey,
   // appUserId }. Only ever reused for the same student, never trusted on its own:
   // who is signed in can change under an open page (a sign-out and another sign-in
@@ -72,11 +82,15 @@ export function createBilling({ fetch, loadSdk, location }) {
     return run;
   }
 
-  async function config() {
+  async function config(signal) {
     let response;
     let body;
     try {
-      response = await fetch(CONFIG_URL, { credentials: "same-origin", headers: { accept: "application/json" } });
+      response = await fetch(CONFIG_URL, {
+        credentials: "same-origin",
+        headers: { accept: "application/json" },
+        signal,
+      });
       body = await response.json();
     } catch {
       throw new PurchaseUnavailableError("unavailable");
@@ -105,11 +119,12 @@ export function createBilling({ fetch, loadSdk, location }) {
   // Asks the Worker who is signed in now, and answers with the SDK configured as
   // exactly that student: the one already here if it is theirs, a fresh one if not.
   // Any refusal drops the SDK left on the page, so it cannot be bought with later.
-  function session() {
+  // signal gives up on a Worker that does not answer, which would hold up every later call.
+  function session(signal) {
     return inTurn(async () => {
       let answer;
       try {
-        answer = await config();
+        answer = await config(signal);
       } catch (error) {
         configured = null;
         throw error;
@@ -147,9 +162,24 @@ export function createBilling({ fetch, loadSdk, location }) {
   }
 
   // What the signed-in student holds, as a list of entitlement ids. Signed out it is
-  // refused like purchases(), and nobody is sent anywhere.
-  async function entitlements() {
-    return held(await session());
+  // refused like purchases(), and nobody is sent anywhere. within is how long to wait for the
+  // answer, in milliseconds: past it, the answer is refused as unavailable.
+  async function entitlements({ within } = {}) {
+    const late = new AbortController();
+    const answer = session(late.signal).then(held);
+    if (!within) return answer;
+    let timer;
+    const expired = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new PurchaseUnavailableError("unavailable"));
+        late.abort();
+      }, within);
+    });
+    try {
+      return await Promise.race([answer, expired]);
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   // Opens the checkout for one package: the current offering's first one unless
@@ -165,7 +195,8 @@ export function createBilling({ fetch, loadSdk, location }) {
   // one RevenueCat cannot answer for, since not knowing is not a no.
   //
   // Closing the checkout rejects with the SDK's own error (errorCode CANCELLED), and any
-  // other failure once it has opened with PurchaseUnconfirmedError. Whatever else this
+  // other failure once it has opened with PurchaseUnconfirmedError. So does a checkout that
+  // has gone from the page without the SDK saying how it ended. Whatever else this
   // rejects with came before the checkout, when nothing can have been charged.
   async function startPurchase({ offeringId, packageId, returnTo, unlessEntitledTo = [] } = {}) {
     let current;
@@ -192,14 +223,50 @@ export function createBilling({ fetch, loadSdk, location }) {
     if (instance.isAnonymous() || instance.getAppUserId() !== appUserId) {
       throw new PurchaseUnavailableError("unavailable");
     }
+    // The SDK takes the checkout away in two cases. The student closed it: it reports that
+    // in the same breath, before any timer can run. Or they have paid: it reports that after
+    // its last request, or never, and still calls it a cancellation if they press Back.
+    let paid = false;
+    let timer;
+    let stopWatching;
+    const abandoned = new Promise((_, reject) => {
+      stopWatching = watchCheckout(() => {
+        timer = setTimeout(() => {
+          paid = true;
+          timer = setTimeout(() => reject(new Error("The checkout closed and the SDK never answered")), LAST_REQUEST);
+        }, 0);
+      });
+    });
     try {
-      return await instance.purchase({ rcPackage, ...(email && { customerEmail: email }), skipSuccessPage: true });
+      return await Promise.race([
+        instance.purchase({ rcPackage, ...(email && { customerEmail: email }), skipSuccessPage: true }),
+        abandoned,
+      ]);
     } catch (error) {
-      throw error?.errorCode === CANCELLED ? error : new PurchaseUnconfirmedError(error);
+      throw error?.errorCode === CANCELLED && !paid ? error : new PurchaseUnconfirmedError(error);
+    } finally {
+      stopWatching();
+      clearTimeout(timer);
     }
   }
 
   return { purchases, entitlements, startPurchase };
+}
+
+// The SDK draws its checkout in a <div class="rcb-ui-root"> it appends to <body>. To take it
+// away it empties that <div> and leaves it there; while the checkout is up it is never empty.
+function watchCheckout(gone) {
+  const observer = new MutationObserver((changes) => {
+    const emptied = changes.some(
+      ({ target, removedNodes }) =>
+        removedNodes.length > 0 && target.matches(".rcb-ui-root") && !target.hasChildNodes(),
+    );
+    if (!emptied) return;
+    observer.disconnect();
+    gone();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  return () => observer.disconnect();
 }
 
 // The page's own: the browser's fetch and address bar, and the SDK loaded only
@@ -207,6 +274,7 @@ export function createBilling({ fetch, loadSdk, location }) {
 const billing = createBilling({
   fetch: (...args) => globalThis.fetch(...args),
   loadSdk: () => import(SDK_URL),
+  watchCheckout,
   location: {
     get pathname() {
       return globalThis.location.pathname;

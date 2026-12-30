@@ -9,8 +9,8 @@
 //   - An account that already has the course is shown that in place of the buttons, when
 //     the page opens and again when a plan is pressed. That catches what has reached
 //     RevenueCat, not a payment whose entitlement is still on its way.
-//   - One purchase at a time. A checkout that fails once it has opened may have been paid
-//     for, so the page never says otherwise: it keeps the buttons disabled and looks for
+//   - One purchase at a time. A checkout that fails once it has opened, or goes without the
+//     SDK saying how it ended, may have been paid for, so the page never says otherwise: it keeps the buttons disabled and looks for
 //     the course on the account.
 //   - After a completed payment the buyer is taken to the confirmation page
 //     (confirmation-page.mjs, amypellegrini/jazzjamweb#100), with nothing to press.
@@ -27,6 +27,8 @@ const CONFIRMATION = "/courses/block-chords/buy/confirmation/";
 const RESUME = "plan";
 // How long to wait before each look for a purchase that could not be confirmed, in seconds.
 const RECHECK_AFTER = [0, 5, 15, 30, 60, 120];
+// How long each of those looks may take, in milliseconds.
+const LOOK_LIMIT = 10_000;
 
 const MESSAGES = {
   unconfirmed:
@@ -79,7 +81,7 @@ async function awaitCourse() {
   for (const seconds of RECHECK_AFTER) {
     await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
     try {
-      if (hasCourse(await entitlements())) return confirmPurchase();
+      if (hasCourse(await entitlements({ within: LOOK_LIMIT }))) return confirmPurchase();
     } catch {
       // Not an answer: ask again next time.
     }

@@ -25,6 +25,9 @@ const CONFIRMATION = `${AUTH_ORIGIN}${BUY}confirmation/`;
 
 test.use({ baseURL: AUTH_ORIGIN });
 
+// The page gives the SDK a moment to finish before it steps in.
+const LATER = { timeout: 15_000 };
+
 const cta = (page: Page, id: string) =>
   page.locator(`[data-plan="${id}"]`).getByRole("button", { name: `${planNamed(id).name}: Buy now`, exact: true });
 
@@ -192,6 +195,71 @@ test.describe("After the checkout", () => {
     await cta(page, "monthly").click();
 
     await expect(page).toHaveURL(CONFIRMATION);
+  });
+
+  // After a payment the SDK takes its checkout away and asks for the customer once more. When
+  // that one request fails it never settles (tests/revenuecat-sdk.spec.ts).
+  test("a paid checkout the SDK never finishes leads to the confirmation page by itself", async ({ page, context }) => {
+    await signIn(context);
+    await standInForRevenueCat(page, { checkout: "stuck" });
+    await page.goto(BUY);
+    await cta(page, "lifetime").click();
+
+    await expect(page).toHaveURL(CONFIRMATION, LATER);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your purchase is confirmed");
+  });
+
+  test("a paid checkout the SDK never finishes, on an account that cannot be looked up, says not to buy again", async ({
+    page,
+    context,
+  }) => {
+    await signIn(context);
+    await standInForRevenueCat(page, { checkout: "stuck", customerInfoStalls: true });
+    await page.goto(BUY);
+    await cta(page, "monthly").click();
+
+    const status = page.locator("[data-buy-status]");
+    await expect(status).toContainText("please don't buy again", LATER);
+    await expect(status).toContainText("support@jazzjam.app");
+    await expect(status).not.toContainText(/try again/i);
+    for (const plan of plans) await expect(cta(page, plan.id)).toBeDisabled();
+
+    // One look that never answers does not stop the next ones.
+    await page.evaluate(() => {
+      (window as unknown as { __stand: { customerInfoStalls: boolean } }).__stand.customerInfoStalls = false;
+    });
+    await expect(page).toHaveURL(CONFIRMATION, { timeout: 25_000 });
+  });
+
+  // The SDK goes on taking Back for the student closing the checkout, even once they have paid.
+  test("Back once a paid checkout has gone does not put the plans back on sale", async ({ page, context }) => {
+    await signIn(context);
+    await standInForRevenueCat(page, { checkout: "stuck", customerInfoStalls: true });
+    await page.goto(BUY);
+    await cta(page, "lifetime").click();
+    await expect(page.locator(".rcb-ui-root")).toBeEmpty();
+    await page.evaluate(() => history.back());
+
+    await expect(page.locator("[data-buy-status]")).toContainText("please don't buy again");
+    for (const plan of plans) await expect(cta(page, plan.id)).toBeDisabled();
+  });
+
+  test("a checkout that is still open is not taken for a paid one", async ({ page, context }) => {
+    await signIn(context);
+    await standInForRevenueCat(page, { checkout: "open" });
+    await page.clock.install();
+    await page.goto(BUY);
+    await cta(page, "lifetime").click();
+    await expect.poll(async () => (await checkouts(page)).length).toBe(1);
+    await page.clock.runFor(120_000);
+
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${BUY}`);
+    await expect(page.locator("[data-buy-status]")).toBeHidden();
+    // Closed without paying after all: the plans are for sale again.
+    await page.evaluate(() => history.back());
+    for (const plan of plans) await expect(cta(page, plan.id)).toBeEnabled();
+    await page.clock.runFor(120_000);
+    await expect(page.locator("[data-buy-status]")).toBeHidden();
   });
 });
 

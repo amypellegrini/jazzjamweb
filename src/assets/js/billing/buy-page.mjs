@@ -12,8 +12,8 @@
 //   - One purchase at a time. A checkout that fails once it has opened may have been paid
 //     for, so the page never says otherwise: it keeps the buttons disabled and looks for
 //     the course on the account.
-//   - After a completed payment the page says so. Where a buyer should land next is
-//     amypellegrini/jazzjamweb#100.
+//   - After a completed payment the buyer is taken to the confirmation page
+//     (confirmation-page.mjs, amypellegrini/jazzjamweb#100), with nothing to press.
 import { COURSE_ENTITLEMENTS, checkoutFor } from "./course-plans.mjs";
 import {
   CANCELLED,
@@ -23,29 +23,26 @@ import {
   startPurchase,
 } from "./purchases.mjs";
 
+const CONFIRMATION = "/courses/block-chords/buy/confirmation/";
 const RESUME = "plan";
 // How long to wait before each look for a purchase that could not be confirmed, in seconds.
 const RECHECK_AFTER = [0, 5, 15, 30, 60, 120];
 
 const MESSAGES = {
-  owned: "You already have this course on the account you are signed in with, so there is nothing more to buy.",
-  purchased: "Thank you: your payment is complete, and the course is on your account.",
   unconfirmed:
-    "We couldn't confirm your purchase, and your payment may have gone through, so please don't buy again. We are checking whether the course has reached your account, and this page will say when it does. If nothing changes in a few minutes, email support@jazzjam.app and we will sort it out.",
+    "We couldn't confirm your purchase, and your payment may have gone through, so please don't buy again. We are checking whether the course has reached your account, and will take you to your confirmation when it has. If nothing changes in a few minutes, email support@jazzjam.app and we will sort it out.",
   failed:
     "We couldn't open the checkout, and you have not been charged. Try again in a few minutes, or email support@jazzjam.app for help.",
 };
 
 const buttons = [...document.querySelectorAll("[data-buy-plan]")];
 const owned = document.querySelector("[data-buy-owned]");
-const ownedText = document.querySelector("[data-buy-owned-text]");
 const status = document.querySelector("[data-buy-status]");
 
 const hasCourse = (held) => COURSE_ENTITLEMENTS.some((id) => held.includes(id));
 
 // The account has the course: say so, and take the buttons away.
-function showOwned(message) {
-  ownedText.textContent = MESSAGES[message];
+function showOwned() {
   owned.hidden = false;
   status.hidden = true;
   for (const button of buttons) button.hidden = true;
@@ -64,13 +61,25 @@ function setBusy(value) {
   for (const button of buttons) button.disabled = value;
 }
 
+// The course is paid for. The confirmation page takes this one's place in the history, so that
+// Back does not lead to a purchase that is over. The buttons stay disabled until it opens.
+let leaving = false;
+function confirmPurchase() {
+  leaving = true;
+  location.replace(CONFIRMATION);
+}
+
+// The SDK adds a history entry of its own for the checkout, so Back can still reach this page,
+// and the browser may bring it back as it was left, with its buttons disabled: start afresh.
+addEventListener("pageshow", (event) => event.persisted && leaving && location.reload());
+
 // The student may have paid: look for the course on the account until it lands. The plan
 // buttons are left disabled meanwhile, and afterwards if it never does.
 async function awaitCourse() {
   for (const seconds of RECHECK_AFTER) {
     await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
     try {
-      if (hasCourse(await entitlements())) return showOwned("purchased");
+      if (hasCourse(await entitlements())) return confirmPurchase();
     } catch {
       // Not an answer: ask again next time.
     }
@@ -89,7 +98,7 @@ async function buy(planId) {
       returnTo: `${location.pathname}?${RESUME}=${encodeURIComponent(planId)}#plans`,
       unlessEntitledTo: COURSE_ENTITLEMENTS,
     });
-    showOwned("purchased");
+    return confirmPurchase();
   } catch (error) {
     if (error instanceof PurchaseUnconfirmedError) {
       console.error(error);
@@ -98,7 +107,7 @@ async function buy(planId) {
     }
     const refusal = error instanceof PurchaseUnavailableError ? error.code : null;
     // signed_out: startPurchase has sent the visitor to sign in, and there is nothing to say.
-    if (refusal === "already_owned") showOwned("owned");
+    if (refusal === "already_owned") showOwned();
     else if (refusal !== "signed_out" && error?.errorCode !== CANCELLED) {
       console.error(error);
       showStatus("failed");
@@ -138,7 +147,7 @@ async function open() {
       return;
     }
   }
-  if (hasCourse(held)) return showOwned("owned");
+  if (hasCourse(held)) return showOwned();
   if (resuming) {
     setBusy(false);
     await buy(resume);

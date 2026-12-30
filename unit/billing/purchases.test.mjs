@@ -154,7 +154,9 @@ test("when the account has changed since the page configured the SDK, the checko
     { apiKey: "pdl_SandboxKey", appUserId: OTHER_ID },
   ]);
   assert.deepEqual(sdk.calls.purchasedAs, [OTHER_ID]);
-  assert.deepEqual(sdk.calls.purchase, [{ rcPackage: monthly, customerEmail: "other@example.com" }]);
+  assert.deepEqual(sdk.calls.purchase, [
+    { rcPackage: monthly, customerEmail: "other@example.com", skipSuccessPage: true },
+  ]);
 });
 
 test("when the account changes between two purchases, the second is never the first student's", async () => {
@@ -321,8 +323,20 @@ test("a refusal is not remembered: signing in and asking again works", async () 
 test("a purchase is of the current offering's first package, in the student's name", async () => {
   const { billing, sdk } = harness();
   const result = await billing.startPurchase();
-  assert.deepEqual(sdk.calls.purchase, [{ rcPackage: monthly, customerEmail: "student@example.com" }]);
+  assert.deepEqual(sdk.calls.purchase, [
+    { rcPackage: monthly, customerEmail: "student@example.com", skipSuccessPage: true },
+  ]);
   assert.equal(result.customerInfo.originalAppUserId, USER_ID);
+});
+
+// The SDK ends a paid checkout on a page of its own, and settles only once the student presses
+// Continue there: a page that has somewhere to take a buyer could not do it by itself.
+test("a paid checkout ends without a page of the SDK's own to press through, email or not", async () => {
+  for (const email of ["student@example.com", null]) {
+    const sdk = fakeSdk();
+    await page({ ...CONFIG, email }, sdk).billing.startPurchase();
+    assert.equal(sdk.calls.purchase[0].skipSuccessPage, true);
+  }
 });
 
 test("a purchase can name its offering and package", async () => {

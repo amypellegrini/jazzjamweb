@@ -18,7 +18,8 @@ description: >-
    /assets/js/billing/buy-page.mjs, through the RevenueCat Web SDK with Paddle as the payment
    provider (docs/billing-setup.md). What a plan id sells is
    /assets/js/billing/course-plans.mjs. A signed-out visitor is sent to sign in and back; an
-   account that already has the course is shown that in place of the buttons.
+   account that already has the course is shown that in place of the buttons. A completed
+   payment leads to the confirmation page (buy-confirmation.njk).
 
    The checkout is drawn inside this page, at the end of <body>, so a rule written against a
    bare element (footer, section, button, a…) would reach it: keep every rule here on a
@@ -447,7 +448,10 @@ description: >-
       <section id="plans" aria-labelledby="buy-plans-heading">
         <h2 id="buy-plans-heading">Choose your plan</h2>
         <div class="buy-owned" data-buy-owned role="status" hidden>
-          <p data-buy-owned-text></p>
+          <p>
+            You already have this course on the account you are signed in with, so there is
+            nothing more to buy.
+          </p>
           <a href="/courses/block-chords/">Go to the course</a>
         </div>
         <div class="buy-plans">

@@ -1,146 +1,41 @@
-import { test, expect, type BrowserContext, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { test, expect, type Page } from "@playwright/test";
+import {
+  AUTH_ORIGIN,
+  FAKE,
+  SDK,
+  SELLS,
+  checkouts,
+  keepOffTheNetwork,
+  planNamed,
+  plans,
+  signIn,
+  standInForRevenueCat,
+} from "./support/revenuecat-stand-in";
 
 // Buying the Block Chords course from its buy page (amypellegrini/jazzjamweb#98): each
 // plan's button opens the RevenueCat checkout for that plan, as the signed-in student.
 //
 // Run against tests/support/auth-harness.mjs: the real Worker in its sandbox billing
-// environment, with a fake Supabase. The RevenueCat SDK is replaced by a stand-in that
-// records the checkouts it is asked to open, so nothing here reaches RevenueCat or Paddle
-// and no payment is ever made. What a real checkout looks like, and that a real payment
+// environment, with a fake Supabase. The RevenueCat SDK is replaced by a stand-in
+// (tests/support/revenuecat-stand-in.ts), so nothing here reaches RevenueCat or Paddle and
+// no payment is ever made. What a real checkout looks like, and that a real payment
 // grants the entitlement, are for the manual verification on the issue.
-const AUTH_ORIGIN = `http://localhost:${process.env.PLAYWRIGHT_AUTH_PORT ?? 8788}`;
-const FAKE = `${AUTH_ORIGIN}/__fake-supabase`;
 const BUY = "/courses/block-chords/buy/";
-const SDK = "/assets/vendor/revenuecat/purchases.es.js";
-
-type Plan = { id: string; name: string };
-const plans: Plan[] = JSON.parse(
-  readFileSync(join(__dirname, "..", "src", "_data", "shared.json"), "utf8"),
-).web.plans;
-const planNamed = (id: string) => plans.find((plan) => plan.id === id)!;
-
-// What each plan sells, as set up in RevenueCat (docs/billing-setup.md).
-const SELLS: Record<string, { offering: string; package: string; grants: string }> = {
-  lifetime: { offering: "block_chords", package: "$rc_lifetime", grants: "block_chords" },
-  monthly: { offering: "all-access", package: "$rc_monthly", grants: "all_access" },
-};
+const CONFIRMATION = `${AUTH_ORIGIN}${BUY}confirmation/`;
 
 test.use({ baseURL: AUTH_ORIGIN });
-
-let counter = 0;
-async function signIn(context: BrowserContext) {
-  const email = `buyer-${Date.now()}-${++counter}@example.com`;
-  const response = await context.request.post(`${FAKE}/__control/sessions`, { data: { email } });
-  const session = await response.json();
-  await context.addCookies([
-    { name: "jj_at", value: session.access_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
-    { name: "jj_rt", value: session.refresh_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
-  ]);
-  return { email, userId: session.user.id as string };
-}
-
-type Checkout = { offering: string; package: string; appUserId: string; customerEmail: string };
-type Stand = {
-  // What RevenueCat says the student holds: entitlement ids.
-  held?: string[];
-  // "cancel": the student closes the checkout; otherwise they pay. "unconfirmed": the SDK
-  // then gives up asking RevenueCat how the payment went, before the entitlement has landed;
-  // "landed": the same, but the entitlement is there by the time the page looks; "open":
-  // the checkout stays open.
-  checkout?: "pay" | "cancel" | "unconfirmed" | "landed" | "open";
-  // RevenueCat answers what the student holds only once the test calls __answer().
-  customerInfoWaits?: boolean;
-  // RevenueCat cannot be asked what the student holds.
-  customerInfoFails?: boolean;
-};
-
-// The slice of the RevenueCat SDK the site uses. A checkout that is paid for grants the
-// entitlement its plan is set up to grant.
-async function standInForRevenueCat(page: Page, stand: Stand = {}) {
-  await page.addInitScript(
-    ({ stand, sells }) => {
-      const w = window as unknown as Record<string, unknown>;
-      w.__stand = stand;
-      w.__sells = sells;
-      w.__checkouts = [];
-      w.__held = [...(stand.held ?? [])];
-      w.__asked = 0;
-      w.__answered = stand.customerInfoWaits
-        ? new Promise<void>((resolve) => (w.__answer = resolve))
-        : Promise.resolve();
-    },
-    { stand, sells: SELLS },
-  );
-  await page.route(`**${SDK}`, (route) =>
-    route.fulfill({
-      contentType: "text/javascript",
-      body: `
-        const info = () => ({
-          entitlements: { active: Object.fromEntries(window.__held.map((id) => [id, { identifier: id, isSandbox: true }])) },
-        });
-        const offering = (plan) => ({
-          identifier: plan.offering,
-          availablePackages: [{ identifier: plan.package, offering: plan.offering, grants: plan.grants }],
-        });
-        export const Purchases = {
-          configure(config) {
-            return {
-              getAppUserId: () => config.appUserId,
-              isAnonymous: () => false,
-              isSandbox: () => true,
-              getCustomerInfo: async () => {
-                window.__asked++;
-                await window.__answered;
-                if (window.__stand.customerInfoFails) throw new Error("RevenueCat is down");
-                return info();
-              },
-              getOfferings: async () => ({
-                current: { identifier: "default", availablePackages: [{ identifier: "$rc_annual", offering: "default" }] },
-                all: Object.fromEntries(Object.values(window.__sells).map((plan) => [plan.offering, offering(plan)])),
-              }),
-              purchase: async ({ rcPackage, customerEmail }) => {
-                window.__checkouts.push({
-                  offering: rcPackage.offering,
-                  package: rcPackage.identifier,
-                  appUserId: config.appUserId,
-                  customerEmail,
-                });
-                if (window.__stand.checkout === "cancel") throw Object.assign(new Error("cancelled"), { errorCode: 1 });
-                if (window.__stand.checkout === "open") return new Promise(() => {});
-                const givesUp = () =>
-                  Object.assign(new Error("Max attempts reached trying to get successful purchase status"), { errorCode: 0 });
-                if (window.__stand.checkout === "unconfirmed") throw givesUp();
-                window.__held.push(rcPackage.grants);
-                if (window.__stand.checkout === "landed") throw givesUp();
-                return { customerInfo: info() };
-              },
-            };
-          },
-        };`,
-    }),
-  );
-}
-
-const checkouts = (page: Page) =>
-  page.evaluate(() => (window as unknown as { __checkouts: Checkout[] }).__checkouts);
 
 const cta = (page: Page, id: string) =>
   page.locator(`[data-plan="${id}"]`).getByRole("button", { name: `${planNamed(id).name}: Buy now`, exact: true });
 
-test.beforeEach(async ({ page }) => {
-  await page.route("https://plausible.io/**", (route) => route.fulfill({ body: "" }));
-  // Nothing may reach RevenueCat or Paddle from a test run.
-  await page.route(/https:\/\/[^/]*(revenuecat|paddle)\.com\//, (route) => route.abort());
-});
+test.beforeEach(({ page }) => keepOffTheNetwork(page));
 
 test.describe("Each plan's button opens the checkout for that plan", () => {
   for (const id of Object.keys(SELLS)) {
     test(`signed in, pressing ${id} opens the checkout for it, as the student`, async ({ page, context }) => {
       expect(planNamed(id)).toBeTruthy();
       const { email, userId } = await signIn(context);
-      await standInForRevenueCat(page);
+      await standInForRevenueCat(page, { checkout: "open" });
       await page.goto(BUY);
 
       await cta(page, id).click();
@@ -180,7 +75,7 @@ test.describe("Each plan's button opens the checkout for that plan", () => {
 
   test("works from the keyboard", async ({ page, context }) => {
     await signIn(context);
-    await standInForRevenueCat(page);
+    await standInForRevenueCat(page, { checkout: "open" });
     await page.goto(BUY);
     await cta(page, "lifetime").focus();
     await page.keyboard.press("Enter");
@@ -190,7 +85,7 @@ test.describe("Each plan's button opens the checkout for that plan", () => {
 
 test.describe("After the checkout", () => {
   for (const id of Object.keys(SELLS)) {
-    test(`a completed payment for ${id} shows the course is now the student's, and sells nothing more`, async ({
+    test(`a completed payment for ${id} leads to the confirmation page by itself, and sells nothing more`, async ({
       page,
       context,
     }) => {
@@ -199,24 +94,47 @@ test.describe("After the checkout", () => {
       await page.goto(BUY);
       await cta(page, id).click();
 
-      const owned = page.locator("[data-buy-owned]");
-      await expect(owned).toBeVisible();
-      await expect(owned).toContainText("Thank you");
-      await expect(owned.getByRole("link", { name: "Go to the course" })).toHaveAttribute(
-        "href",
-        "/courses/block-chords/",
-      );
-      await expect(page.locator("[data-buy-plan]:visible")).toHaveCount(0);
+      await expect(page).toHaveURL(CONFIRMATION);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your purchase is confirmed");
 
-      // Back on the page later, the same account is not sold the course again.
-      await page.addInitScript((grants) => {
-        (window as unknown as { __held: string[] }).__held = [grants];
-      }, SELLS[id].grants);
-      await page.reload();
+      // Back on the buy page later, the same account is not sold the course again.
+      await page.goto(BUY);
       await expect(page.locator("[data-buy-owned]")).toContainText("You already have this course");
       await expect(page.locator("[data-buy-plan]:visible")).toHaveCount(0);
     });
   }
+
+  // The SDK adds a history entry of its own when a checkout opens, so Back reaches the buy page.
+  test("Back from the confirmation page offers nothing more to buy", async ({ page, context }) => {
+    await signIn(context);
+    await standInForRevenueCat(page);
+    await page.goto(BUY);
+    await cta(page, "lifetime").click();
+    await expect(page).toHaveURL(CONFIRMATION);
+    await page.goBack();
+    await expect(page).toHaveURL(`${AUTH_ORIGIN}${BUY}`);
+    await expect(page.locator("[data-buy-owned]")).toContainText("You already have this course");
+    await expect(page.locator("[data-buy-plan]:visible")).toHaveCount(0);
+  });
+
+  // A browser may bring the buy page back exactly as it was left, mid-purchase. Playwright's never
+  // does, so the way out is held shut and the page told that it was brought back.
+  test("the buy page, brought back as it was left, looks at the account again", async ({ page, context }) => {
+    await signIn(context);
+    await standInForRevenueCat(page);
+    await page.route(CONFIRMATION, () => {});
+    await page.addInitScript(() => {
+      setInterval(() => {
+        if (!sessionStorage.getItem("__bought") || sessionStorage.getItem("__back")) return;
+        sessionStorage.setItem("__back", "yes");
+        setTimeout(() => dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })), 300);
+      }, 50);
+    });
+    await page.goto(BUY);
+    await cta(page, "monthly").click();
+    await expect(page.locator("[data-buy-owned]")).toContainText("You already have this course");
+    await expect(page.locator("[data-buy-plan]:visible")).toHaveCount(0);
+  });
 
   test("closing the checkout without paying leaves the plans as they were, with no error", async ({
     page,
@@ -253,17 +171,18 @@ test.describe("After the checkout", () => {
     await expect(page.locator("[data-buy-owned]")).toBeHidden();
     for (const plan of plans) await expect(cta(page, plan.id)).toBeDisabled();
 
+    expect(await checkouts(page)).toHaveLength(1);
+
     // The payment had gone through: the entitlement lands, and the page finds it by itself.
     await page.evaluate(() => {
       (window as unknown as { __held: string[] }).__held.push("block_chords");
+      sessionStorage.setItem("__bought", JSON.stringify(["block_chords"]));
     });
-    await expect(page.locator("[data-buy-owned]")).toContainText("Thank you", { timeout: 15_000 });
-    await expect(status).toBeHidden();
-    await expect(page.locator("[data-buy-plan]:visible")).toHaveCount(0);
-    expect(await checkouts(page)).toHaveLength(1);
+    await expect(page).toHaveURL(CONFIRMATION, { timeout: 15_000 });
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your purchase is confirmed");
   });
 
-  test("a checkout that fails after the course reached the account says the payment went through", async ({
+  test("a checkout that fails after the course reached the account leads to the confirmation page too", async ({
     page,
     context,
   }) => {
@@ -272,9 +191,7 @@ test.describe("After the checkout", () => {
     await page.goto(BUY);
     await cta(page, "monthly").click();
 
-    await expect(page.locator("[data-buy-owned]")).toContainText("Thank you");
-    await expect(page.locator("[data-buy-status]")).toBeHidden();
-    await expect(page.locator("[data-buy-plan]:visible")).toHaveCount(0);
+    await expect(page).toHaveURL(CONFIRMATION);
   });
 });
 
@@ -301,7 +218,7 @@ test.describe("A signed-out visitor is asked to sign in first", () => {
     const email = `returning-${Date.now()}@example.com`;
     const password = "correct horse battery staple";
     await context.request.post(`${FAKE}/__control/users`, { data: { email, password } });
-    await standInForRevenueCat(page);
+    await standInForRevenueCat(page, { checkout: "open" });
     await page.goto(BUY);
     await cta(page, "lifetime").click();
     await expect(page).toHaveURL(/\/account\/sign-in\/\?next=/);
@@ -344,7 +261,7 @@ test.describe("A signed-out visitor is asked to sign in first", () => {
     context,
   }) => {
     await signIn(context);
-    await standInForRevenueCat(page);
+    await standInForRevenueCat(page, { checkout: "open" });
     let refused = 0;
     await page.route("**/billing/config", (route) =>
       refused++ ? route.fallback() : route.fulfill({ status: 503, json: { error: "unavailable" } }),

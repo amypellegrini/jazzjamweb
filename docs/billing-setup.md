@@ -191,8 +191,25 @@ where the course is bought (#98). Each plan on it has a button, and
   `footer { … }` rule once covered its order summary. Style classes, never bare elements,
   on any page that opens it. The type and headings in `block-chords/base.css` are the
   exception, and leave `.rcb-ui-root` out (`tests/checkout-styles.spec.ts`).
-- **After paying**, the page says the course is on the account. Where the buyer goes next
-  is #100.
+- **After paying**, the buyer is taken to the confirmation page by itself. `startPurchase()`
+  asks the SDK to skip its own success page (`skipSuccessPage`), which would otherwise wait
+  for them to press Continue. A purchase that could not be confirmed leads there too, once
+  the course is found on the account.
+
+## The confirmation page
+
+`https://jazzjam.app/courses/block-chords/buy/confirmation/`
+(`src/courses/block-chords/buy-confirmation.njk`, `noindex`) is where a buyer lands (#100). It
+confirms the purchase, says how to get to the lessons, and has the course page's own button,
+which continues at the first lesson not read (`src/assets/js/course-progress.mjs`).
+
+- **It goes by what the account holds**, asked of RevenueCat with `entitlements()`, and never
+  by how the visitor got there. So its address alone claims nothing: signed out it asks for a
+  sign-in, and without the course it says the course is not on the account yet. An owner who
+  comes back to it sees the confirmation again.
+- **It never tells a buyer that they have not paid.** The course can take a moment to appear,
+  and RevenueCat can be unreachable: the page says which, asks them not to buy again, and
+  keeps looking for about four minutes.
 
 ## Sandbox and live
 

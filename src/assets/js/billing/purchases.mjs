@@ -153,7 +153,9 @@ export function createBilling({ fetch, loadSdk, location }) {
   }
 
   // Opens the checkout for one package: the current offering's first one unless
-  // told otherwise. Resolves with the SDK's purchase result. Who is signed in is
+  // told otherwise. Resolves with the SDK's purchase result as soon as the payment is
+  // complete: the SDK's own success page, which waits for the student to press Continue,
+  // is skipped, so saying that it worked is up to the page that called. Who is signed in is
   // checked on every call, and the checkout is only ever opened as the student the
   // Worker just named.
   //
@@ -191,7 +193,7 @@ export function createBilling({ fetch, loadSdk, location }) {
       throw new PurchaseUnavailableError("unavailable");
     }
     try {
-      return await instance.purchase(email ? { rcPackage, customerEmail: email } : { rcPackage });
+      return await instance.purchase({ rcPackage, ...(email && { customerEmail: email }), skipSuccessPage: true });
     } catch (error) {
       throw error?.errorCode === CANCELLED ? error : new PurchaseUnconfirmedError(error);
     }

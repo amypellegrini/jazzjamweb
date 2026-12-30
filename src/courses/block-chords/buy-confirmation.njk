@@ -1,0 +1,107 @@
+---
+layout: false
+permalink: /courses/block-chords/buy/confirmation/
+description: Your purchase of the Piano Block Chords course on jazzjam.app.
+---
+{# Where a buyer lands after paying for the course (amypellegrini/jazzjamweb#100), brought here
+   by the buy page (buy.njk). One view shows at a time, and
+   /assets/js/billing/confirmation-page.mjs picks it by what the signed-in account holds. Only
+   the "confirmed" view may say that anything was paid for: everything else here, the page's
+   title included, is also read by people who have bought nothing.
+
+   The button is the course page's own: /assets/js/course-progress.mjs, which comes with the
+   course outline, makes it continue at the first lesson not read. #}
+<!doctype html>
+<html lang="en">
+  <head>
+    {% set pageTitle = "Your purchase - Jazz Jam Studio" %}
+    {% include "block-chords/head.njk" %}
+    <meta name="robots" content="noindex" />
+    <style>
+{% include "block-chords/base.css" %}
+      .confirmation {
+        margin-bottom: 4rem; /* the footer's own top margin is auto */
+      }
+      .confirmation [hidden] {
+        display: none;
+      }
+      .confirmation h1 {
+        margin-top: 0;
+      }
+      .confirmation-action {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.8rem 1.6rem;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font:
+          600 1.05rem system-ui,
+          -apple-system,
+          sans-serif;
+        text-decoration: none;
+      }
+      .confirmation-action:hover,
+      .confirmation-action:focus-visible {
+        background: #1d4ed8;
+      }
+      .confirmation-action:focus-visible {
+        outline: 2px solid #1d4ed8;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    {% include "block-chords/header.njk" %}
+    <div class="course-layout">
+{% include "block-chords/course-index.njk" %}
+    <main class="confirmation" aria-live="polite">
+      <div data-view="checking">
+        <h1>Checking your purchase</h1>
+        <p>We are looking for the course on your account. This takes a moment.</p>
+        <noscript><p>This page needs JavaScript to look up your account. Turn it on and reload the page.</p></noscript>
+      </div>
+      <div data-view="confirmed" hidden>
+        <h1>Your purchase is confirmed</h1>
+        <p>
+          Thank you! Your payment went through, and the Piano Block Chords course is now on your
+          account. Paddle, our reseller, emails you the receipt.
+        </p>
+        <h2>How to get to your lessons</h2>
+        <p>
+          Your lessons are open whenever you are signed in to this account, on any device. Open
+          them from the <a href="/courses/block-chords/">course page</a>, or go straight to where
+          you are in the course:
+        </p>
+        <a class="confirmation-action course-start" href="{{ collections.blockChordsIntro[0].url }}">Start the course</a>
+      </div>
+      <div data-view="signed-out" hidden>
+        <h1>Sign in to see your purchase</h1>
+        <p>Sign in with the account you use to buy on JazzJam, and this page will look for the course on it.</p>
+        <a class="confirmation-action" href="/account/sign-in/?next={{ page.url | urlencode }}">Sign in</a>
+      </div>
+      <div data-view="missing" hidden>
+        <h1>The course isn't on this account yet</h1>
+        <p>
+          If you have just paid, please don't buy it again: it can take a few minutes to arrive,
+          and this page keeps looking. Check too that you are signed in to the account you
+          bought it with. If nothing changes, email
+          <a href="mailto:support@jazzjam.app">support@jazzjam.app</a> and we will sort it out.
+        </p>
+        <p>Haven't bought the course? <a href="/courses/block-chords/buy/#plans">See the plans</a>.</p>
+      </div>
+      <div data-view="unknown" hidden>
+        <h1>We couldn't check your purchase</h1>
+        <p>
+          We can't look up your account at the moment. If you have paid, please don't buy the
+          course again: this page keeps trying for a few minutes, and you can reload it later.
+          If it still doesn't work, email
+          <a href="mailto:support@jazzjam.app">support@jazzjam.app</a> and we will sort it out.
+        </p>
+      </div>
+    </main>
+    </div>
+    {% include "block-chords/footer.njk" %}
+    <script type="module" src="/assets/js/billing/confirmation-page.mjs"></script>
+  </body>
+</html>

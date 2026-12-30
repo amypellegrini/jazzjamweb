@@ -129,15 +129,29 @@ about a cancellation, and drops what was refunded. So the same sync also stores
 `public.account_purchases` (`20261230150000_account_purchases.sql`), in one transaction with
 the entitlements (`sync_purchases()`). It is only for showing and never decides access.
 
-| Status           | From RevenueCat's answer               | Date shown                                    |
-| ---------------- | -------------------------------------- | --------------------------------------------- |
-| `active`         | Held, none of the below                | When it renews; none for the lifetime course  |
-| `cancelled`      | `unsubscribe_detected_at`              | When access stops                             |
-| `payment_failed` | `billing_issues_detected_at`           | When access stops, any grace period included  |
-| `refunded`       | `refunded_at`, or the refund's event   | None                                          |
+| Status                   | From RevenueCat's answer                                   | Date shown                                   |
+| ------------------------ | ---------------------------------------------------------- | -------------------------------------------- |
+| `active`                 | Held, none of the below                                    | When it renews; none for the lifetime course |
+| `cancelled`              | Held, `unsubscribe_detected_at`                            | When access stops                            |
+| `payment_failed`         | Held, `billing_issues_detected_at`                         | None                                         |
+| `unpaid`                 | No longer held, `billing_issues_detected_at`               | None                                         |
+| `refunded`               | `refunded_at` and cancelled, or the refund's event         | None                                         |
+| `refunded_not_cancelled` | `refunded_at` on a subscription, but no cancellation       | When it renews, while that is known          |
 
 - **The renewal date** is the end of the period paid for. It is not the `expires_at` of
   `public.entitlements`, which can have the hour's wait for a renewal added.
+- **A refund does not cancel a subscription**, so one that was only refunded still says when
+  it renews. Once that date has passed with no renewal, or a payment has failed, no date is
+  known and the page says it may still renew.
+- **No end date after a failed payment.** For Paddle, RevenueCat's grace period end is only
+  the end of the billing period, [not when access
+  ends](https://www.revenuecat.com/docs/subscription-guidance/how-grace-periods-work#paddle):
+  that is when Paddle gives up, and only the `EXPIRATION` event tells.
+- **`unpaid` covers two cases** RevenueCat's documentation gives no way to tell apart in its
+  answer: Paddle still trying the payment, and a subscription that has ended because of it. The
+  page says it is one or the other, never that there is nothing on the account.
+- **A failed payment is looked at before a cancellation.** RevenueCat counts the first as the
+  second, so `unsubscribe_detected_at` may be set for both.
 - **Refunds of the lifetime course come from the event.** RevenueCat stops listing a refunded
   one-time purchase, so only its `CANCELLATION` event with `CUSTOMER_SUPPORT` says it
   happened. It counts only if RevenueCat then says the plan is not held, and is kept until the
@@ -148,7 +162,7 @@ the entitlements (`sync_purchases()`). It is only for showing and never decides 
   or a date among them has passed: either could be wrong, so the page says the purchases
   couldn't be loaded. It never says there is nothing on the account without knowing it.
 - **Not shown:** the other environment's purchases, anything bought in the mobile app (by its
-  `store`), and a subscription that ended.
+  `store`), and a subscription that ended, unless it was refunded or its last payment failed.
 - **A new plan** needs its entitlement in `PRODUCTS` (`worker/entitlements.mjs`) and a row in
   `src/account/index.njk`. Without the row the page says the purchases couldn't be loaded.
 
@@ -532,7 +546,21 @@ Run the site locally in sandbox, signed in as a sandbox test student, and open
 4. Refund the course, and wait for the `CANCELLATION` line in `wrangler tail jazzjamweb`:
    "Refunded", with the subscription unchanged beside it.
 5. As a student who bought nothing: "There's nothing on this account", with the buy page link.
-6. Put a wrong `REVENUECAT_API_KEY_SANDBOX` in `.dev.vars`, restart, and open the page as the
+6. As another student, buy the subscription and refund it in sandbox Paddle **without
+   cancelling it**. After the `CANCELLATION` line: "Refunded, but not cancelled. It still renews
+   on" the next billing date sandbox Paddle shows. If it says "It may still renew", or only
+   "Refunded", look at `refunded_at`, `expires_date` and `unsubscribe_detected_at` in
+   RevenueCat's customer. Then cancel it too: "Refunded".
+7. As another student, make a renewal fail: buy the subscription with Paddle's test card
+   [4000 0027 6000 3184](https://developer.paddle.com/concepts/payment-methods/credit-debit-card),
+   which pays once and is then declined, and [bring its next billing
+   date](https://developer.paddle.com/build/subscriptions/change-billing-dates) forward (more than
+   30 minutes ahead). When sandbox Paddle shows it past due: "The last payment failed. The
+   subscription ends unless it goes through", with no date. If it says "Renews on" or "There's
+   nothing on this account", see whether RevenueCat's customer has `billing_issues_detected_at`.
+   Cancel it at once in sandbox Paddle, so that it has ended, and note what the page says and
+   whether that field is still set: if RevenueCat clears it, the subscription is no longer listed.
+8. Put a wrong `REVENUECAT_API_KEY_SANDBOX` in `.dev.vars`, restart, and open the page as the
    student of step 5: "Your purchases couldn't be loaded". Put the key back.
-7. On <https://jazzjam.app/account/>, the student of steps 1 to 4 has nothing: sandbox
+9. On <https://jazzjam.app/account/>, the student of steps 1 to 4 has nothing: sandbox
    purchases do not show there.

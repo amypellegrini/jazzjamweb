@@ -336,6 +336,8 @@ const routes = {
   "POST /auth/update-password": async ({ request, supabase, cookies }) => {
     const { password } = await form(request);
     if (!supabase) return redirect(withQuery(PAGES.resetPassword, { error: "unavailable" }));
+    // Supabase answers an update that names no password with a success that changes nothing.
+    if (!password) return redirect(withQuery(PAGES.resetPassword, { error: "password_required" }));
     const { user, access, setCookies } = await currentUser(supabase, cookies);
     if (!user) return redirect(withQuery(PAGES.forgotPassword, { error: "link_expired" }), setCookies);
     const result = await supabase.updateUser(access, { password });

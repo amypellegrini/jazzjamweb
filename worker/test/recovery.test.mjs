@@ -88,3 +88,20 @@ test("setting a password without a session sends the visitor to ask for a new li
   assert.equal(location(response).pathname, "/account/forgot-password/");
   assert.equal(location(response).searchParams.get("error"), "link_expired");
 });
+
+for (const [what, form] of [
+  ["no password", {}],
+  ["an empty password", { password: "" }],
+]) {
+  test(`a reset with ${what} asks for one, and never says it was updated`, async () => {
+    const { request, supabase, followEmailLink } = setup();
+    supabase.addUser(EMAIL, "old password");
+    await request("/auth/forgot-password", { method: "POST", form: { email: EMAIL } });
+    await followEmailLink(`/auth/confirm?token_hash=${supabase.latestEmail(EMAIL).token_hash}&type=recovery`);
+    const response = await request("/auth/update-password", { method: "POST", form });
+    assert.equal(location(response).pathname, "/account/reset-password/");
+    assert.equal(location(response).searchParams.get("error"), "password_required");
+    assert.equal(location(response).searchParams.get("notice"), null);
+    assert.equal(supabase.calls.some(({ method }) => method === "PUT"), false);
+  });
+}

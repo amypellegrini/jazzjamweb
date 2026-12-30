@@ -17,6 +17,11 @@ export const column = (page: Page) =>
     const img = el.querySelector<HTMLImageElement>(".drills-score img")!;
     const staff = img.getBoundingClientRect();
     const screen = document.scrollingElement!;
+    const probe = document.createElement("div");
+    probe.style.cssText = "position: absolute; width: 100px; height: 100px; overflow-y: scroll";
+    document.body.append(probe);
+    const bar = probe.offsetWidth - probe.clientWidth;
+    probe.remove();
     return {
       /** What sticks out of the screen, by any amount one could see. */
       outside: [...el.querySelectorAll("*")]
@@ -34,6 +39,10 @@ export const column = (page: Page) =>
         innerWidth - screen.clientWidth,
       ],
       sides: { head: sides(".drills-head"), keys: sides(".drills-keys"), transport: sides(".drills-transport") },
+      /** The room a scroll bar takes in this browser. */
+      bar,
+      /** How far down the screen each part is. */
+      tops: [".drills-head", ".drills-keys", ".drills-panel", ".drills-score", ".keyboard", ".drills-transport"].map((part) => Math.round(rect(part).top)),
       panel: sides(".drills-panel"),
       staffSides: sides(".drills-score img"),
       staff: staff.width,
@@ -71,6 +80,7 @@ export async function expectColumn(page: Page) {
 /** That column, with all of it on the screen. */
 export async function expectAllOnScreen(page: Page) {
   const seen = await expectColumn(page);
+  expect(seen.bar, "scroll bars take up room, or the next line proves nothing").toBeGreaterThan(0);
   expect(seen.outside).toEqual([]);
   expect(seen.scrolls).toEqual([0, 0, 0, 0]);
   return seen;

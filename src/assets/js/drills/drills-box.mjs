@@ -220,7 +220,8 @@ function initDrillsBox(box) {
     el.play.disabled = asking;
     el.controls.hidden = el.progress.hidden = asking;
     el.assess.hidden = !asking;
-    if (assessing) el.assessTempo.textContent = assessing.tempo;
+    // There before it is asked, too: in full screen the hidden question keeps its room (drills.css).
+    el.assessTempo.textContent = (assessing ?? state).tempo;
   };
 
   // Brings a part of the box onto the screen, scrolling the page, or the box in full screen, no

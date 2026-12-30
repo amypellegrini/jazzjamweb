@@ -95,9 +95,9 @@
     <div class="drills-error" role="alert" hidden></div>
     {#- After a run of four or more completed repeats: how did it go? It takes the place of
         the controls until it is answered, and the focus, so a screen reader says it. The answer
-        is the key's new status. The tempo is the run's, filled in by the script. -#}
+        is the key's new status. The script keeps the tempo the student's own. -#}
     <div class="drills-assess" role="group" tabindex="-1" aria-labelledby="drills-assess-{{ boxId }}"{% if not demo %} hidden{% endif %}>
-      <p class="drills-assess-question" id="drills-assess-{{ boxId }}">Were you able to play at least 4 reps at <span class="drills-assess-tempo">{% if demo %}{{ drills.tempo.start }}{% endif %}</span> bpm without committing mistakes?</p>
+      <p class="drills-assess-question" id="drills-assess-{{ boxId }}">Were you able to play at least 4 reps at <span class="drills-assess-tempo">{{ drills.tempo.start }}</span> bpm without committing mistakes?</p>
       <div class="drills-answers">
         <button type="button" data-assessment="done"><span class="drills-swatch" data-status="done" aria-hidden="true"></span>Yes, I can play at least 4 reps without mistakes</button>
         <button type="button" data-assessment="progress"><span class="drills-swatch" data-status="progress" aria-hidden="true"></span>Almost, I had a few mistakes (I need more reps)</button>

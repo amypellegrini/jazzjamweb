@@ -562,6 +562,9 @@
           grid-row: 6;
           display: grid;
           grid-template-rows: auto auto 1fr auto;
+          /* As high as the question over two lines and its answers over three, so that a tempo of
+             another length, which can wrap it, moves nothing either. */
+          min-height: 7.9rem;
           margin-top: 0.75rem;
         }
         .drills[data-full-screen] :is(.drills-controls, .drills-progress, .drills-assess)[hidden] {

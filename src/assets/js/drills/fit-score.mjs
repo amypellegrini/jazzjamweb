@@ -13,8 +13,12 @@ export function fitScore(box) {
   const fit = () => {
     score.style.width = "";
     if (getComputedStyle(box).display !== "grid") return; // the lesson's box, or a phone's
+    // Measured without a scroll bar: one that came up for the unfitted music would narrow the box,
+    // and then stay for that, with nothing left to scroll.
+    box.style.overflowY = "hidden";
     const over = box.scrollHeight - box.clientHeight;
     const { width, height } = img.getBoundingClientRect();
+    box.style.overflowY = "";
     if (over <= 0 || !height) return;
     const fits = Math.floor((height - over) * (width / height));
     score.style.width = `${Math.min(width, Math.max(NARROWEST, fits))}px`;

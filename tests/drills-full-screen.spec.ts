@@ -5,9 +5,9 @@ import { openWholeLessons } from "./support/whole-lessons";
 import { deliberately } from "./support/deliberately";
 
 // Full screen on the Drills box (amypellegrini/jazzjamweb#148): the box over the whole screen,
-// with everything in it on the same two side margins, and back to the lesson where it was. What it
-// is like on a desktop, one column with all of it on the screen, is in drills-desktop-full-screen. iPhone browsers have no full screen for a page's
-// elements, so everything here has to hold without it, too.
+// with everything in it on the same two side margins, and back to the lesson where it was. iPhone
+// browsers have no full screen for a page's elements, so everything here has to hold without it, too.
+// The desktop's one column, with all of it on the screen, is in drills-desktop-full-screen.spec.ts.
 const course = JSON.parse(
   readFileSync(path.join(__dirname, "../src/courses/block-chords/block-chords.11tydata.json"), "utf8"),
 );

@@ -64,20 +64,36 @@ test.describe("Purchase help", () => {
     await expect(cancel).toContainText("until the end of the period you have already paid for");
   });
 
-  test("says app purchases are separate, and how to restore and refund them", async ({ page }) => {
+  test("says app purchases are separate, and how to restore them", async ({ page }) => {
     const app = section(page, "Purchases in the app");
     await expect(app).toContainText("separate from the course");
     await expect(app).toContainText("Restore purchases");
     await expect(app).toContainText("same Google account");
-    await expect(app).toContainText("48 hours");
-    await expect(app.getByRole("link", { name: "Google Play" })).toHaveAttribute(
-      "href",
-      "https://support.google.com/googleplay/answer/15574897",
-    );
     // Once for a restore that fails, once for a refund Google Play no longer handles.
     await expect(app.getByRole("link", { name: "support@jazzjam.app" })).toHaveCount(2);
     // The app is only on Google Play: Apple instructions would send people nowhere.
     await expect(app).not.toContainText(/Apple|iPhone|iOS/);
+  });
+
+  test("sends an app refund to Google Play within 48 hours, and to us after that", async ({ page }) => {
+    const routes = section(page, "Purchases in the app").getByRole("listitem");
+
+    const within = routes.filter({ hasText: /^\s*Within 48 hours of buying:/ });
+    await expect(within).toHaveCount(1);
+    await expect(within.getByRole("link")).toHaveCount(1);
+    await expect(within.getByRole("link", { name: "Google Play" })).toHaveAttribute(
+      "href",
+      "https://support.google.com/googleplay/answer/15574897",
+    );
+
+    const after = routes.filter({ hasText: /^\s*After 48 hours:/ });
+    await expect(after).toHaveCount(1);
+    await expect(after.getByRole("link")).toHaveCount(1);
+    await expect(after.getByRole("link", { name: "support@jazzjam.app" })).toHaveAttribute(
+      "href",
+      "mailto:support@jazzjam.app",
+    );
+    await expect(after).toContainText("we'll look into it");
   });
 
   test("names no price", async ({ page }) => {

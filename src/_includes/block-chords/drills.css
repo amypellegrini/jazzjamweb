@@ -515,6 +515,99 @@
         font-size: 0.75rem;
         color: var(--drills-muted);
       }
+      /* Where the screen has more room than a phone's, on its side included, full screen is one column
+         in the middle of it, never wider than the screen is high, so it stays upright and nothing is
+         stretched. All of it stays on the screen: the parts are closer together than in the lesson,
+         and the sheet music takes the height they leave (/assets/js/drills/fit-score.mjs). */
+      @media (min-width: 40.0625rem) and (min-height: 30rem), (min-width: 60rem) {
+        .drills[data-full-screen] {
+          --drills-column: clamp(40rem, 95vh, 60rem);
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          /* The first and the last share what height is left. */
+          grid-template-rows: minmax(0, 1fr) repeat(5, auto) minmax(0, 1fr);
+          padding: 0.6rem max(1.1rem, (100% - var(--drills-column)) / 2);
+        }
+        .drills[data-full-screen] > * {
+          grid-column: 1 / -1;
+        }
+        .drills[data-full-screen] .drills-head {
+          grid-row: 2;
+          margin-bottom: 0.4rem;
+        }
+        /* The legend goes beside the word Key, over the keys it explains. */
+        .drills[data-full-screen] > .drills-group-label {
+          grid-area: 3 / 1;
+        }
+        .drills[data-full-screen] .drills-legend {
+          grid-area: 3 / 2;
+          justify-content: flex-end;
+          margin: 0 0 0.3rem;
+        }
+        .drills[data-full-screen] .drills-keys {
+          grid-row: 4;
+        }
+        .drills[data-full-screen] .drills-panel {
+          grid-row: 5;
+          margin-top: 0.75rem;
+          /* Square where the column is as wide as the screen, and the panel meets its edges. */
+          border-radius: clamp(0px, (100vw - var(--drills-column) - 2.2rem) * 99, 6px);
+        }
+        .drills[data-full-screen] .drills-score {
+          margin-inline: auto;
+        }
+        /* The question has its room under the controls all along, so that nothing moves or changes
+           size as they take each other's place. */
+        .drills[data-full-screen] .drills-transport {
+          grid-row: 6;
+          display: grid;
+          grid-template-rows: auto auto 1fr auto;
+          margin-top: 0.75rem;
+        }
+        .drills[data-full-screen] :is(.drills-controls, .drills-progress, .drills-assess)[hidden] {
+          display: flex !important;
+          visibility: hidden;
+        }
+        .drills[data-full-screen] .drills-assess,
+        .drills[data-full-screen] .drills-assess[hidden] {
+          display: block !important;
+          grid-area: 1 / 1 / -1 / 1;
+        }
+        .drills[data-full-screen] .drills-controls {
+          grid-area: 1 / 1;
+        }
+        .drills[data-full-screen] .drills-progress {
+          grid-area: 2 / 1;
+          margin-top: 0.6rem;
+        }
+        /* Over the progress, which has nothing to show once a run has failed. */
+        .drills[data-full-screen] .drills-error {
+          grid-area: 2 / 1;
+          margin-top: 0.6rem;
+          line-height: 1.25rem;
+          background: #f4f1fb;
+        }
+        .drills[data-full-screen] .drills-standin {
+          grid-area: 4 / 1;
+          margin-top: 0.4rem;
+        }
+        .drills[data-full-screen] .drills-assess:not([hidden]) ~ .drills-standin {
+          visibility: hidden;
+        }
+        .drills[data-full-screen] p.drills-assess-question {
+          margin-bottom: 0.4rem;
+          line-height: 1.4;
+        }
+        .drills[data-full-screen] .drills-answers {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .drills[data-full-screen] .drills-answers button {
+          gap: 0.5rem;
+          padding: 0.4rem 0.6rem;
+          font-size: 0.875rem;
+          line-height: 1.3;
+        }
+      }
       @media (max-width: 40rem) {
         .drills-keys {
           grid-template-columns: repeat(6, minmax(0, 1fr));

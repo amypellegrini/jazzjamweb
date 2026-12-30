@@ -5,8 +5,8 @@ import { openWholeLessons } from "./support/whole-lessons";
 import { deliberately } from "./support/deliberately";
 
 // Full screen on the Drills box (amypellegrini/jazzjamweb#148): the box over the whole screen,
-// with the sheet music's panel from edge to edge and everything in the box on the same two side
-// margins, and back to the lesson where it was. iPhone browsers have no full screen for a page's
+// with everything in it on the same two side margins, and back to the lesson where it was. What it
+// is like on a desktop, one column with all of it on the screen, is in drills-desktop-full-screen. iPhone browsers have no full screen for a page's
 // elements, so everything here has to hold without it, too.
 const course = JSON.parse(
   readFileSync(path.join(__dirname, "../src/courses/block-chords/block-chords.11tydata.json"), "utf8"),
@@ -96,12 +96,13 @@ async function expectWholeScreen(page: Page) {
 }
 
 /**
- * The sheet music's white panel runs from one side of the box to the other, bar a scrollbar. The
- * staff inside it keeps a margin: the one the keys and the audio controls have, which are in no
- * box of their own (owner, 29-12-2026).
+ * The keys, the sheet music and the audio controls, which are in no box of their own, share one
+ * margin (owner, 29-12-2026). The sheet music's white panel starts before it, so the staff has a
+ * margin inside it: at the edge of a phone or tablet held upright, bar a scrollbar, and beside the
+ * column on a desktop, where the staff may be narrower than the column to keep it on the screen.
  */
 async function expectOneMargin(page: Page) {
-  const { panel, transport, ...margins } = await box(page).evaluate((el) => {
+  const { panel, transport, staff, ...margins } = await box(page).evaluate((el) => {
     const sides = (selector: string) => {
       const r = el.querySelector(selector)!.getBoundingClientRect();
       return [r.left, el.clientWidth - r.right].map(Math.round);
@@ -117,10 +118,18 @@ async function expectOneMargin(page: Page) {
       progress: sides(".drills-progress"),
     };
   });
-  expect(panel).toEqual([0, 0]);
+  const desktop = page.viewportSize()!.width >= 1280;
+  const edge = margins.keys[0] - panel[0];
+  expect(Math.abs(edge - 17.6)).toBeLessThanOrEqual(1);
+  if (desktop) expect(panel[0]).toBeGreaterThan(200);
+  else expect(panel).toEqual([0, 0]);
+  expect(Math.abs(panel[0] - panel[1])).toBeLessThanOrEqual(1);
+  if (desktop) expect(staff[0]).toBeGreaterThanOrEqual(margins.keys[0]);
+  else expect(staff).toEqual(margins.keys);
+  expect(Math.abs(staff[0] - staff[1])).toBeLessThanOrEqual(1);
   expect(transport).toEqual(["0px", "0px", "rgba(0, 0, 0, 0)"]);
   expect(margins.keys[0]).toBeGreaterThanOrEqual(16);
-  expect(margins.keys[1]).toBe(margins.keys[0]);
+  expect(Math.abs(margins.keys[1] - margins.keys[0])).toBeLessThanOrEqual(1);
   for (const [name, sides] of Object.entries(margins)) expect(sides, name).toEqual(margins.keys);
 }
 
@@ -144,21 +153,23 @@ test.describe("Drills full screen", () => {
         expect(await scoreWidth(page)).toBe(inPage);
       });
 
-  // The count-in's line is the panel's top edge (#147), so here it runs from one edge of the screen
-  // to the other, and its first dot, centred on the line's end, would be cut in half.
+  // The count-in's line is the panel's top edge (#147), so on a phone it runs from one edge of the
+  // screen to the other, and its first dot, centred on the line's end, would be cut in half.
   for (const size of [SIZES[0], SIZES[3]])
     test(`shows the count-in whole on a ${size.name}`, async ({ page }) => {
       await page.setViewportSize(size);
       await open(page);
       await enter(page);
-      const { line, dots } = await box(page).evaluate((el) => {
+      const { line, panel, dots } = await box(page).evaluate((el) => {
         const sides = (part: Element) => [part.getBoundingClientRect().left, el.clientWidth - part.getBoundingClientRect().right];
         return {
           line: sides(el.querySelector(".drills-count-in")!),
+          panel: sides(el.querySelector(".drills-panel")!),
           dots: [...el.querySelectorAll(".drills-count-in-stop")].map((dot) => Math.min(...sides(dot))),
         };
       });
-      expect(line).toEqual([0, 0]);
+      expect(line).toEqual(panel);
+      if (size === SIZES[0]) expect(line).toEqual([0, 0]);
       expect(dots).toHaveLength(6);
       for (const room of dots) expect(room).toBeGreaterThanOrEqual(0);
     });

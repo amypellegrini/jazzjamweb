@@ -13,6 +13,7 @@ import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
 import { loadKeyboardChart } from "../keyboard-chart.mjs";
 import { initFullScreen } from "./full-screen.mjs";
+import { fitScore } from "./fit-score.mjs";
 import { holdToRepeat } from "./hold.mjs";
 import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
@@ -545,7 +546,10 @@ function initDrillsBox(box) {
   })();
 
   const fullScreen = $(".drills-full-screen"); // a demo has none
-  if (fullScreen) initFullScreen(box, fullScreen);
+  if (fullScreen) {
+    initFullScreen(box, fullScreen);
+    fitScore(box);
+  }
 
   // An open question stays on the screen when the box or the page takes another width: full screen
   // opened or closed, the device turned. Both, as a tablet's lesson is one width whichever way up it

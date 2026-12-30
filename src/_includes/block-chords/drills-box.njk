@@ -50,12 +50,20 @@
         <span data-when="both"><span class="drills-note-sound">Piano muted</span><span class="drills-note-dot"> · </span><span class="drills-note-sound">Drums muted</span></span>
       </div>
     </div>
-    <div class="drills-score">
+    {#- Focused by a click on it, so the arrow keys step from there; never by Tab. -#}
+    <div class="drills-score" tabindex="-1">
       <img src="{{ drillsConfig.scores }}{{ drill.home }}.svg" alt="Sheet music for the {{ firstChord }} drill" />
       <div class="drills-cursor" hidden></div>
     </div>
     {#- The selected key's keyboard chart, put here by the script, as under the examples. -#}
     <div class="keyboard"></div>
+    {#- One chord at a time, without playing: marked above, lit on the keyboard and sounded
+        (/assets/js/drills/stepper.mjs). Always there, so selecting a chord moves nothing. -#}
+    <div class="drills-stepper" role="group" aria-label="Step through the chords">
+      <button type="button" data-chord-step="-1" aria-label="Previous chord" disabled><span aria-hidden="true">←</span> Previous</button>
+      <div class="drills-stepper-read" aria-live="polite"><span class="drills-chord-at">Chord by chord</span><span class="drills-chord-spinner"><span>Preparing the sound…</span></span></div>
+      <button type="button" data-chord-step="1" aria-label="Next chord" disabled>Next <span aria-hidden="true">→</span></button>
+    </div>
   </div>
   <div class="drills-transport">
     <div class="drills-controls">

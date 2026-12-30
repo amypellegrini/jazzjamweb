@@ -287,6 +287,106 @@
         background: rgba(91, 63, 168, 0.22);
         pointer-events: none;
       }
+      /* Stepping through the chords while nothing plays: a tap on the sheet music selects one, and
+         the row under the keyboard goes back and forward. */
+      .drills[data-state="idle"] .drills-score {
+        cursor: pointer;
+        touch-action: manipulation; /* two quick taps are two chords, not a zoom */
+        -webkit-tap-highlight-color: transparent;
+      }
+      .drills-score:focus {
+        outline: none; /* no control: it has the focus so that the arrow keys step */
+      }
+      .drills-stepper {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .drills-stepper button {
+        flex-shrink: 0;
+        min-width: 6.25rem;
+        padding: 0 0.6rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        touch-action: manipulation;
+      }
+      .drills-stepper button[aria-disabled="true"] {
+        cursor: default;
+        opacity: 0.55;
+      }
+      .drills-stepper-read {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        font-size: 0.8rem;
+        line-height: 1.25rem;
+        text-align: center;
+        color: var(--drills-muted);
+        font-variant-numeric: tabular-nums;
+      }
+      /* A line under the words, in the room the buttons' height leaves. Its words are announced. */
+      .drills-chord-spinner {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: 0.7rem;
+        height: 0.7rem;
+        margin-left: -0.35rem;
+        box-sizing: border-box;
+        border: 2px solid #e7e0f7;
+        border-top-color: var(--drills-primary);
+        border-radius: 50%;
+        overflow: hidden;
+        text-indent: 100%;
+        white-space: nowrap;
+        animation: drills-spin 0.8s linear infinite;
+      }
+      .drills[data-chord-loading] .drills-chord-spinner {
+        display: block;
+      }
+      /* Where the panel has room at the sides of the widest keyboard (21 white keys, 483px), the
+         buttons go there, and where it is goes to the middle of the row on top, which is empty but
+         for the count-in: stepping takes no height from the sheet music. */
+      .drills-panel {
+        container-type: inline-size;
+      }
+      @container (min-width: 39.5rem) {
+        .drills-stepper button {
+          position: absolute;
+          bottom: calc(0.75rem + 11px); /* half way up the keyboard, 66px high */
+          left: 0.75rem;
+          min-width: 0;
+          width: 4.5rem;
+          padding: 0;
+        }
+        .drills-stepper {
+          margin-top: 0;
+        }
+        .drills-stepper button:last-child {
+          left: auto;
+          right: 0.75rem;
+        }
+        .drills-stepper button span {
+          display: none; /* the arrows */
+        }
+        .drills-stepper-read {
+          position: absolute;
+          top: calc(var(--drills-count-in-room) + 0.5rem);
+          left: 50%;
+          line-height: 1.5rem;
+          white-space: nowrap;
+          transform: translateX(-50%);
+        }
+        .drills:not([data-state="idle"]) .drills-stepper-read {
+          visibility: hidden; /* the count-in's place */
+        }
+        .drills-chord-spinner {
+          top: 0.4rem;
+          left: calc(100% + 0.8rem);
+        }
+      }
       .drills-transport {
         margin-top: 1rem;
         padding: 0.85rem;
@@ -418,7 +518,8 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .drills-spinner {
+        .drills-spinner,
+        .drills-chord-spinner {
           animation: none;
         }
       }
@@ -473,6 +574,14 @@
           min-width: 0;
           padding: 0 0.5rem;
         }
+        /* Narrower, so that "Step 10 of 23" between them stays on one line. */
+        .drills-stepper {
+          gap: 0.25rem;
+        }
+        .drills-stepper button {
+          min-width: 5.25rem;
+          padding: 0 0.25rem;
+        }
         /* Room for the longest status, "Repeat 8 of 8", and no more, so the track gets the rest. */
         .drills-progress {
           gap: 0.6rem;
@@ -482,6 +591,12 @@
         }
       }
       @media (max-width: 22.5rem) {
+        .drills-stepper button {
+          min-width: 4.5rem;
+        }
+        .drills-stepper button span {
+          display: none; /* the arrows */
+        }
         .drills-keys {
           grid-template-columns: repeat(4, minmax(0, 1fr));
         }

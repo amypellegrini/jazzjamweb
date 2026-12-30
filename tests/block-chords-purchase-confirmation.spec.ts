@@ -202,6 +202,15 @@ test.describe("Someone who has paid is never told they have not", () => {
     });
   }
 
+  // It stops after a few minutes, and what it says must still be true then.
+  test("it says that it looks for a few minutes only, and what to do after that", async ({ page, context }) => {
+    await signIn(context);
+    await standInForRevenueCat(page);
+    await page.goto(PAGE);
+    await expect(heading(page)).toHaveText("The course isn't on this account yet", LATER);
+    await expect(main(page)).toContainText(/keeps looking for a few minutes; after that, reload it to look again/);
+  });
+
   test("an outage that cannot say who is signed in is not taken for signed out", async ({ page, context }) => {
     await signIn(context);
     await page.route("**/billing/config", (route) => route.fulfill({ status: 503, json: { error: "unavailable" } }));

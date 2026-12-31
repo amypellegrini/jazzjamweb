@@ -1,0 +1,29 @@
+✔ an account with the lifetime purchase is given the whole lesson (28.411118ms)
+✔ an account with an active subscription is given the whole lesson (3.959646ms)
+✔ signed in without a purchase, or signed out, only the teaser is sent (2.042457ms)
+✔ a session Supabase turns down is signed out: the teaser, and its cookies cleared (0.766045ms)
+✔ a purchase in the sandbox does not open the live site's lesson (2.7037ms)
+✔ after a refund the lesson closes again (4.606791ms)
+✔ after a refund of the subscription the lesson closes, though its period is not over (2.719087ms)
+✔ a cancelled subscription opens the lesson until its period is over, event or no event (3.023182ms)
+✔ while the purchase cannot be checked the visitor is told to try again, not to buy (7.761861ms)
+✔ a purchase that is known opens the lesson though the other plan cannot be checked (1.899464ms)
+✔ a buyer with block_chords does not wait for the answer about all_access (2.16043ms)
+✔ a buyer with all_access does not wait for the answer about block_chords (1.706553ms)
+✔ a buyer is not locked out when the connection drops partway through one plan's answer (2.11965ms)
+✔ a buyer is not locked out when the connection drops partway through both plans' answers (1.880499ms)
+✔ a buyer is not locked out when the connection drops partway through the answer to who is signed in (2.470368ms)
+✔ a signed-out visitor is not kept waiting by an outage: there is no purchase to check (0.426823ms)
+✔ a buyer whose access token expired is given the whole lesson, and stays signed in (2.679079ms)
+✔ no answer is stored, or answered from a copy the browser holds (4.466141ms)
+✔ HEAD has GET's status for each visitor (2.115772ms)
+✔ a lesson whose gate is not one the Worker knows is treated as needing a purchase (2.368497ms)
+✔ no lesson on the site needs a purchase yet (0.663688ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.251092

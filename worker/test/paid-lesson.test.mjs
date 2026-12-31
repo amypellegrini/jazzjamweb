@@ -1,5 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { writeGatedLessons } from "../../scripts/login-gate.mjs";
 import { FAKE_SECRET_KEY } from "../../tests/support/fake-supabase.mjs";
 import { COURSE, FAKE_REVENUECAT_KEY, SUBSCRIPTION } from "./fake-revenuecat.mjs";
 import { setup } from "./helpers.mjs";
@@ -48,8 +53,8 @@ async function visitor({ signedIn = true } = {}) {
 }
 
 // The Worker logs what it does with an event; these tests are not about that.
-const quietly = (name, run) =>
-  test(name, async (t) => {
+const quietly = (name, run, options = {}) =>
+  test(name, options, async (t) => {
     for (const level of ["log", "warn", "error"]) t.mock.method(console, level, () => {});
     await run();
   });
@@ -112,6 +117,16 @@ quietly("after a refund the lesson closes again", async () => {
   await expectTeaser(await open());
 });
 
+quietly("after a refund of the subscription the lesson closes, though its period is not over", async () => {
+  const { ann, revenuecat, event, open } = await visitor();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+  await event("INITIAL_PURCHASE");
+  await expectWhole(await open());
+  revenuecat.customer(ann).subscriptions[SUBSCRIPTION.product].refunded_at = new Date().toISOString();
+  await event("CANCELLATION");
+  await expectTeaser(await open());
+});
+
 quietly("a cancelled subscription opens the lesson until its period is over, event or no event", async () => {
   const { ann, revenuecat, supabase, event, open } = await visitor();
   revenuecat.buy(ann, SUBSCRIPTION, { days: 10 });
@@ -167,6 +182,44 @@ quietly("a purchase that is known opens the lesson though the other plan cannot 
   await expectWhole(await open());
 });
 
+for (const [bought, terms, other] of [
+  [COURSE, {}, SUBSCRIPTION],
+  [SUBSCRIPTION, { days: 30 }, COURSE],
+])
+  quietly(`a buyer with ${bought.entitlement} does not wait for the answer about ${other.entitlement}`, async () => {
+    const { ann, revenuecat, supabase, event, open } = await visitor();
+    revenuecat.buy(ann, bought, terms);
+    await event("INITIAL_PURCHASE");
+    const answer = supabase.fetch;
+    supabase.fetch = (input, init) =>
+      String(input.url ?? input).includes(`eq.${other.entitlement}`) ? new Promise(() => {}) : answer(input, init);
+    await expectWhole(await open());
+  }, { timeout: 5_000 });
+
+// An answer that starts, then loses its connection before the end.
+const cutShort = () =>
+  new Response(new ReadableStream({
+    start(body) { body.enqueue(new TextEncoder().encode("[{")); },
+    pull(body) { body.error(new TypeError("connection lost")); },
+  }));
+
+for (const [what, path, expected] of [
+  ["one plan's answer", "eq.all_access", expectWhole],
+  ["both plans' answers", "/rest/v1/entitlements", expectTryAgain],
+  ["the answer to who is signed in", "/auth/v1/", expectTryAgain],
+])
+  quietly(`a buyer is not locked out when the connection drops partway through ${what}`, async () => {
+    const { ann, revenuecat, supabase, jar, event, open } = await visitor();
+    revenuecat.buy(ann, COURSE);
+    await event("NON_RENEWING_PURCHASE");
+    const cookies = [...jar];
+    const answer = supabase.fetch;
+    supabase.fetch = async (input, init) =>
+      String(input.url ?? input).includes(path) ? cutShort() : answer(input, init);
+    await expected(await open());
+    assert.deepEqual([...jar], cookies);
+  });
+
 quietly("a signed-out visitor is not kept waiting by an outage: there is no purchase to check", async () => {
   const { supabase, open } = await visitor({ signedIn: false });
   supabase.fetch = async () => { throw new TypeError("network down"); };
@@ -213,4 +266,42 @@ quietly("a lesson whose gate is not one the Worker knows is treated as needing a
   const { gatedLessons, open } = await visitor();
   gatedLessons[LESSON] = { html: FULL, access: "typo" };
   await expectTeaser(await open());
+});
+
+// The paywall (amypellegrini/jazzjamweb#96): what worker/main.mjs hands the deployed Worker, as the
+// build writes it from the course data. Only wrangler can import an .html file, so here each page is
+// its address instead.
+quietly("on the site lesson 2 needs a login only, and each of the 26 after it a purchase", async () => {
+  const { lessons } = JSON.parse(
+    readFileSync(new URL("../../src/courses/block-chords/block-chords.11tydata.json", import.meta.url), "utf8"),
+  );
+  const urls = lessons.map(({ url }) => url);
+  assert.equal(urls[1], "/courses/block-chords/sixth-diminished-scale/");
+  assert.equal(urls[2], LESSON);
+  const paid = urls.slice(2);
+  assert.equal(paid.length, 26);
+
+  const dir = mkdtempSync(path.join(tmpdir(), "gated-"));
+  let held;
+  try {
+    writeGatedLessons(lessons, { dir });
+    const file = path.join(dir, "lessons.mjs");
+    writeFileSync(file, readFileSync(file, "utf8").replace(/^import (\w+) from "\.(.*)index\.html";$/gm, 'const $1 = "$2";'));
+    held = (await import(pathToFileURL(file))).default;
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+
+  const opened = async ({ gatedLessons, request }) => {
+    Object.assign(gatedLessons, held);
+    const whole = [];
+    for (const url of urls) if ((await (await request(url)).text()) === url) whole.push(url);
+    return whole;
+  };
+  assert.deepEqual(await opened(await visitor({ signedIn: false })), []);
+  assert.deepEqual(await opened(await visitor()), [urls[1]]);
+  const buyer = await visitor();
+  buyer.revenuecat.buy(buyer.ann, COURSE);
+  await buyer.event("NON_RENEWING_PURCHASE");
+  assert.deepEqual(await opened(buyer), urls.slice(1)); // lesson 1 is not the Worker's to give
 });

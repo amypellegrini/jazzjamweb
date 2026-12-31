@@ -91,7 +91,7 @@ Pro Unlock content below; no template or test here needs editing.
 2. Run `npm run sync` from the workbench root. It regenerates `src/_data/shared.json`
    here and `benefits.ts` in the app.
 3. Commit the regenerated file(s) in each affected repo following its conventions
-   (this repo: branch + PR; pre-commit runs the Playwright suite). Give the commit that
+   (this repo: branch + PR; CI runs the Playwright suite). Give the commit that
    carries regenerated output a `chore(sync):` subject, and land it in its own PR
    titled `chore(sync): …` — CI requires the subject, and the squash merge takes the
    subject from the PR title (see CI enforcement above).

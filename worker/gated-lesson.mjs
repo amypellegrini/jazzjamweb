@@ -35,15 +35,16 @@ async function admit(request, env, { fetch, needsLoginOnly }) {
   return { admitted: course.held, setCookies, unavailable: course.unavailable };
 }
 
-// lesson is the whole page (html) and what it takes to read it (access): "login", or "purchase",
-// which anything else is taken for.
+// lesson is the whole page of a lesson that needs a login, or { html, access } for one that needs
+// more: access is "purchase", which anything but "login" is taken for.
 export async function handleGatedLesson(request, env, { fetch, lesson }) {
-  const needsLoginOnly = lesson.access === "login";
+  const { html, access } = typeof lesson === "string" ? { html: lesson, access: "login" } : lesson;
+  const needsLoginOnly = access === "login";
   const { admitted, setCookies, unavailable } = await admit(request, env, { fetch, needsLoginOnly });
 
   let response;
   if (admitted) {
-    response = new Response(request.method === "HEAD" ? null : lesson.html, {
+    response = new Response(request.method === "HEAD" ? null : html, {
       headers: { "content-type": "text/html; charset=utf-8" },
     });
   } else {

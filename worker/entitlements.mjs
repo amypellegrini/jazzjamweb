@@ -187,10 +187,13 @@ export async function holdsEntitlement({ env, fetch, access }, entitlementId) {
   return { held, unavailable };
 }
 
-// Does the account hold at least one of these? For what more than one purchase opens. Holding one
-// settles it, so unavailable is true only when none is known to be held and one could not be checked.
+// Does the account hold at least one of these? For what more than one purchase opens. The first yes
+// settles it, without waiting for the rest, so unavailable is true only when none is known to be
+// held and one could not be checked.
 export async function holdsAnyEntitlement(session, entitlementIds) {
-  const answers = await Promise.all(entitlementIds.map((id) => holdsEntitlement(session, id)));
-  const held = answers.some((answer) => answer.held);
-  return { held, unavailable: !held && answers.some((answer) => answer.unavailable) };
+  const checks = entitlementIds.map((id) => holdsEntitlement(session, id));
+  const firstYes = Promise.any(checks.map(async (check) => (await check).held || Promise.reject()));
+  if (await firstYes.catch(() => false)) return { held: true, unavailable: false };
+  const answers = await Promise.all(checks);
+  return { held: false, unavailable: answers.some((answer) => answer.unavailable) };
 }

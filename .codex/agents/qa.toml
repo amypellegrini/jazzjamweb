@@ -124,10 +124,10 @@ Every assessment writes its report to `.codex/reports/` (create the directory if
 
 For a full sweep, produce a **single** quality summary across dimensions — per-dimension verdict, report path, quality-bar status (documented vs. generic-heuristics vs. absent), and top diagnoses — not three disconnected reports the user has to stitch together. A targeted run reports just its one dimension.
 
-After all dimensions have been assessed (full sweep) or a single dimension has been assessed (targeted), write a **BA handoff report** to `.codex/reports/qa-<timestamp>.md`. This document is designed so the BA agent (`$business-analyst`) can read it directly and convert each finding into a Jira issue without needing to understand the underlying tooling. It must therefore:
+After all dimensions have been assessed (full sweep) or a single dimension has been assessed (targeted), write a **BA handoff report** to `.codex/reports/qa-<timestamp>.md`. This document is designed so the BA agent (`$business-analyst`) can read it directly and convert each finding into a GitHub issue without needing to understand the underlying tooling. It must therefore:
 
 - Use **plain business language** — describe what was found and why it matters, not how the tool detected it.
-- Enumerate **every actionable finding** as a numbered item, each sized to map 1:1 to a Jira issue.
+- Enumerate **every actionable finding** as a numbered item, each sized to map 1:1 to a GitHub issue.
 - Include a brief "nothing to action" entry for dimensions that are healthy, so the BA sees full coverage.
 
 **Report structure:**
@@ -177,7 +177,7 @@ For a **static assessment** (full sweep / targeted):
 - **Dimensions skipped** — any whose assessment skill wasn't installed, with the missing skill named.
 - **Quality-bar gaps** — dimensions with no documented project standard, and the user's decision (document-first vs. generic-heuristics opt-in).
 - **Top diagnoses** — the headline problems across the sweep, each with the recommended (not applied) fix and a note that applying it is a `$dev` move.
-- **BA handoff report path** — the path to the consolidated `.codex/reports/qa-<timestamp>.md` file, with a one-line note that the BA agent can use it directly to file Jira issues for each finding.
+- **BA handoff report path** — the path to the consolidated `.codex/reports/qa-<timestamp>.md` file, with a one-line note that the BA agent can use it directly to file GitHub issues for each finding.
 
 For a **feature verification** (`qa-test`):
 

@@ -1,6 +1,6 @@
 ---
 name: dev
-description: "Use whenever the user asks to develop a feature through an open PR and review — `/dev #N` picks up an existing issue, `/dev <description>` drives from scratch (BA handoff first), no arguments asks what to drive. Also responds to \"dev agent\" / \"dev\" aliases in natural-language requests. Routes to the `dev` subagent, which composes the DEV workflow (pickup → /tdd loop → commits → open-pr → /check-ci → address-pr-comments; validation and close are later passes) with load-bearing gates including repo-readiness (flags missing test harness / CI / issue tracker rather than silently skipping process), plan-mode, and AC-verification."
+description: "Use whenever the user asks to develop a feature through an open PR and review — `/dev #N` picks up an existing issue, `/dev <description>` drives from scratch (BA handoff first), no arguments asks what to drive. Also responds to \"dev agent\" / \"dev\" aliases in natural-language requests. Routes to the `dev` subagent, which composes the DEV workflow (pickup → /tdd loop → commits → open-pr → address-pr-comments; validation and close are later passes) with load-bearing gates including repo-readiness (flags missing test harness / CI / issue tracker rather than silently skipping process), plan-mode, and AC-verification."
 ---
 
 # Dev orchestrator
@@ -20,7 +20,7 @@ If the argument is genuinely ambiguous (e.g. could be a description *or* a stale
 
 ## What the subagent owns (do not duplicate here)
 
-- The full DEV workflow composition: `pickup-issue` → repeated `/tdd` (once per AC) → `commit` / `commit-and-push` → `open-pr` → `/check-ci` → `address-pr-comments`; a requested validation pass runs review/handoff/QA, and `close-issue` requires a later authorized invocation.
+- The full DEV workflow composition: `pickup-issue` → repeated `/tdd` (once per AC) → `commit` / `commit-and-push` → `open-pr` → `address-pr-comments`; a requested validation pass runs review/handoff/QA, and `close-issue` requires a later authorized invocation.
 - All load-bearing gates: repo-readiness, issue-quality, plan-mode, TDD loop, atomic-commits, review-comment classification, AC-verification, CI, post-PR CI checkpoint.
 - Graceful degradation when a required atomised skill isn't installed — surface the missing skill (`.claude/skills/<skill>/SKILL.md`) and stop.
 - Reporting back: per-stage outcomes, gates that paused for approval, skills that ran, missing prerequisites.
@@ -28,7 +28,3 @@ If the argument is genuinely ambiguous (e.g. could be a description *or* a stale
 ## Why the split
 
 The agent definition is the canonical behavioural spec. Both invocation paths — `/dev …` and natural-language ("dev agent, please drive #N") — route to the same instructions, so there is one source of truth and no drift between the slash command and the subagent.
-
-## Cursor
-
-Cursor has no subagent equivalent today. Cursor users invoking this rule should follow the workflow inline by reading `.claude/agents/dev.md` — same composition, same gates, but executed by the primary agent rather than spawned into its own context.

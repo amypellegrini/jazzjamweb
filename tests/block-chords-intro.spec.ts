@@ -1,5 +1,6 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
 import { createHash } from "node:crypto";
+import { deliberately } from "./support/deliberately";
 
 // The course's introduction (amypellegrini/jazzjamweb#178): what each element of a lesson is and
 // how to use it, with a score and keyboard to try. It opens the course without being one of its
@@ -240,6 +241,9 @@ test.describe("Block chords course introduction", () => {
     await expect(question.locator(".drills-assess-question")).toContainText("at 60 bpm");
     await expect(demo(page).locator('.drills-keys [aria-pressed="true"]')).toHaveAttribute("data-key", "C");
     await expect(drills(page).locator(".drills-assess")).toBeHidden();
+    // As in the exercise's own box, it stands in place of the controls.
+    await expect(drills(page).locator(".drills-controls")).toBeVisible();
+    for (const part of [".drills-controls", ".drills-progress"]) await expect(demo(page).locator(part)).toBeHidden();
     const names = await page.getByRole("region").evaluateAll((all) =>
       all.filter((el) => el.matches(".drills")).map((el) =>
         el.getAttribute("aria-label") ?? document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent,
@@ -400,6 +404,7 @@ test.describe("Block chords course introduction drill", () => {
     await drillButton(page, "Piano").click();
     await expect(drillButton(page, "Piano")).toHaveAttribute("aria-pressed", "false");
     await expect(drills(page)).toHaveAttribute("data-state", "assess", { timeout: 30_000 });
+    await deliberately(page);
     await drills(page).locator('[data-assessment="progress"]').click();
     await expect(drills(page).locator('[data-key="F"]')).toHaveAttribute("data-status", "progress");
   }
@@ -480,12 +485,9 @@ test.describe("Block chords course introduction drill", () => {
         await expect(key).toHaveAccessibleName(`C6, ${words} at 60 bpm`);
         await expect(demo(page).locator(".drills-assess")).toBeVisible();
       }
-      // The rest of the box is as it is while any question is open: only the sound can be switched.
-      await expect(demo(page).locator(".drills-play")).toBeDisabled();
-      for (const button of await demo(page).locator("button:enabled:not([data-assessment])").all()) {
-        await expect(button).toHaveAttribute("data-stem", /./);
-        await button.click();
-      }
+      // The rest of the box is as it is while any question is open: nothing else can be pressed.
+      await expect(demo(page).locator(".drills-controls")).toBeHidden();
+      await expect(demo(page).locator("button:enabled:visible:not([data-assessment])")).toHaveCount(0);
       // Usage events are sent when the page is left or hidden, if not before.
       await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
       await page.waitForTimeout(500);

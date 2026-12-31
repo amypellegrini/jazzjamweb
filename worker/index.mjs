@@ -13,8 +13,8 @@ import { handleRevenueCatWebhook } from "./revenuecat-webhook.mjs";
 
 // onBillingEvent is what happens to a verified RevenueCat event; left out, the student's
 // entitlements are brought up to date (worker/entitlements.mjs). gatedLessons has, by its
-// address, each lesson not open to everyone: { html, access }, its whole page and what it takes
-// to read it (worker/gated-lesson.mjs). Without it such a lesson is only its teaser.
+// address, each lesson not open to everyone: its whole page when it needs a login, { html, access }
+// when it has to be bought (worker/gated-lesson.mjs). Without it such a lesson is only its teaser.
 export async function handleRequest(
   request,
   env,

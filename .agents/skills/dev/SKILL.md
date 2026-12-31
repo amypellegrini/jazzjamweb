@@ -1,6 +1,6 @@
 ---
 name: dev
-description: "Use whenever the user asks to drive a feature end-to-end — `$dev #N` picks up an existing issue, `$dev followed by a description` drives from scratch (BA handoff first), no arguments asks what to drive. Also responds to \"dev agent\" / \"dev\" aliases in natural-language requests. Routes to the `dev` subagent, which composes the DEV workflow (pickup → $tdd loop → commits → open-pr → $check-ci → address-pr-comments ; close-issue only in a later authorized invocation) with load-bearing gates including repo-readiness (flags missing test harness / CI / issue tracker rather than silently skipping process), plan-approval, and AC-verification."
+description: "Use whenever the user asks to drive a feature end-to-end — `$dev #N` picks up an existing issue, `$dev followed by a description` drives from scratch (BA handoff first), no arguments asks what to drive. Also responds to \"dev agent\" / \"dev\" aliases in natural-language requests. Routes to the `dev` subagent, which composes the DEV workflow (pickup → $tdd loop → commits → open-pr → address-pr-comments ; close-issue only in a later authorized invocation) with load-bearing gates including repo-readiness (flags missing test harness / CI / issue tracker rather than silently skipping process), plan-approval, and AC-verification."
 ---
 
 # Dev orchestrator
@@ -20,7 +20,7 @@ If the argument is genuinely ambiguous (e.g. could be a description *or* a stale
 
 ## What the subagent owns (do not duplicate here)
 
-- The full DEV workflow composition: `pickup-issue` → repeated `$tdd` (once per AC) → `commit` / `commit-and-push` → `open-pr` → `$check-ci` → `address-pr-comments` ; `close-issue` only in a later authorized invocation.
+- The full DEV workflow composition: `pickup-issue` → repeated `$tdd` (once per AC) → `commit` / `commit-and-push` → `open-pr` → `address-pr-comments` ; `close-issue` only in a later authorized invocation.
 - All load-bearing gates: repo-readiness, issue-quality, plan-approval, TDD loop, atomic-commits, review-comment classification, AC-verification, CI, post-PR CI checkpoint.
 - Graceful degradation when a required atomised skill isn't installed — surface the missing skill (`.agents/skills/<skill>/SKILL.md`) and stop.
 - Reporting back: per-stage outcomes, gates that paused for approval, skills that ran, missing prerequisites.

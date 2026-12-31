@@ -8,14 +8,22 @@
 
 import { fetchRender, DrillRenderError } from "./render-api.mjs";
 import { createPlayer } from "./player.mjs";
-import { positionAt } from "./timeline.mjs";
+import { COUNT_IN_STOPS, countInAt, positionAt } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
 import { loadKeyboardChart } from "../keyboard-chart.mjs";
+import { initFullScreen } from "./full-screen.mjs";
+import { fitScore } from "./fit-score.mjs";
+import { holdToRepeat } from "./hold.mjs";
 import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
 // A run of at least this many completed repeats asks the student how it went (#118).
 const ASSESS_AFTER = 4;
+
+// The controls and the question about the run take each other's place at once, under a pointer or a
+// finger that may be on its way down. For this long after, a press was aimed at what was there
+// before: a double click on Stop, a tap on Piano as the run ends, Enter twice on an answer.
+const SWAP_MS = 500;
 
 // The error the box shows, named for the usage report: a fixed word, never the message itself.
 const errorCode = (error) =>
@@ -45,13 +53,24 @@ function initDrillsBox(box) {
     score: $(".drills-score img"),
     cursor: $(".drills-cursor"),
     keyboard: $(".keyboard"),
+    controls: $(".drills-controls"),
+    count: $(".drills-count-in-number"),
+    countFill: $(".drills-count-in-fill"),
+    countStops: COUNT_IN_STOPS.map((stop) => {
+      const mark = document.createElement("span");
+      mark.className = "drills-count-in-stop";
+      mark.style.left = `${stop * 100}%`;
+      return $(".drills-count-in").appendChild(mark);
+    }),
     play: $(".drills-play"),
     steps: $$(".drills-step"),
     tempo: $(".drills-tempo-value"),
     repeats: $$(".drills-repeats button"),
     stems: $$(".drills-sound button"),
+    progress: $(".drills-progress"),
     fill: $(".drills-progress-fill"),
     status: $(".drills-status-text"),
+    transport: $(".drills-transport"),
     error: $(".drills-error"),
     assess: $(".drills-assess"),
     assessTempo: $(".drills-assess-tempo"),
@@ -76,6 +95,7 @@ function initDrillsBox(box) {
   };
   let lastPosition = null; // where the playing run last was, to count its completed repeats
   let assessing = null; // the run being asked about: { key, tempo, repeats }
+  let swapped = -Infinity; // when the question last took the controls' place, or gave it back
   if (config.demo) {
     // A demo is always at the question, about the run its settings describe (drills-box.njk).
     state.mode = "assess";
@@ -97,6 +117,7 @@ function initDrillsBox(box) {
   let perPass = 0; // blocks a pass in the playing render
   let warned = false; // whether this run has said its render and score do not match
   let shown = ""; // the repeat and block the page is showing
+  let counted = ""; // the count-in stops and number the page is showing
   let waiting = 0; // the timer behind the "still preparing" message
   let waitStarted = 0; // when the visitor pressed Play, for how long they waited for the audio
 
@@ -193,10 +214,21 @@ function initDrillsBox(box) {
     const { piano, backing } = state.muted;
     el.note.dataset.muted = piano && backing ? "both" : piano ? "piano" : backing ? "backing" : "";
     el.play.textContent = state.mode === "idle" || state.mode === "assess" ? "Play" : "Stop";
-    // Until the student answers, the run is not over: nothing else starts.
-    el.play.disabled = state.mode === "assess";
-    el.assess.hidden = state.mode !== "assess";
-    if (assessing) el.assessTempo.textContent = assessing.tempo;
+    // Until the student answers, the run is not over and nothing else starts: the question stands
+    // where the controls were.
+    const asking = state.mode === "assess";
+    el.play.disabled = asking;
+    el.controls.hidden = el.progress.hidden = asking;
+    el.assess.hidden = !asking;
+    // There before it is asked, too: in full screen the hidden question keeps its room (drills.css).
+    el.assessTempo.textContent = (assessing ?? state).tempo;
+  };
+
+  // Brings a part of the box onto the screen, scrolling the page, or the box in full screen, no
+  // further than that takes. One taller than the screen is shown from its top.
+  const reveal = (part) => {
+    const tall = part.getBoundingClientRect().height > window.innerHeight;
+    part.scrollIntoView({ block: tall ? "start" : "nearest", behavior: "instant" });
   };
 
   const showKey = () => {
@@ -206,6 +238,16 @@ function initDrillsBox(box) {
     el.score.alt = `Sheet music for the ${chord} drill`;
     loadPositions(state.key);
     loadChart(state.key);
+  };
+
+  // The count-in's bar, stops and number. With nothing to count, it is back at its start.
+  const showCountIn = (count) => {
+    const { passed, number, progress } = count ?? { passed: 0, number: null, progress: 0 };
+    el.countFill.style.width = `${progress * 100}%`;
+    if (`${passed}:${number}` === counted) return;
+    counted = `${passed}:${number}`;
+    el.count.textContent = number ?? "";
+    el.countStops.forEach((stop, i) => stop.toggleAttribute("data-passed", i < passed));
   };
 
   // Called every frame; touches the page only when the drill has moved on to another block.
@@ -242,8 +284,9 @@ function initDrillsBox(box) {
   };
 
   // The end of a run. Stopped by hand, the sound stops with it; at the end of the music the
-  // stems are left to ring out, as they were rendered.
-  const stop = ({ ringOut = false, finished = ringOut } = {}) => {
+  // stems are left to ring out, as they were rendered. `elsewhere` says the student has started
+  // something else on the page: a question then waits in the box, without calling them back to it.
+  const stop = ({ ringOut = false, finished = ringOut, elsewhere = false } = {}) => {
     // Repeats played through: every repeat of the render when the music reached its end, else
     // those before the one the run was in. Only a run that was playing has any.
     const completed =
@@ -269,18 +312,30 @@ function initDrillsBox(box) {
     box.removeAttribute("data-repeat");
     el.status.textContent = "";
     el.fill.style.width = "0";
+    showCountIn(null);
     showControls();
+    if (assessing) swapped = performance.now();
+    if (assessing && !elsewhere) {
+      // The focus was on Stop, most likely, which is gone. On the question rather than on its first
+      // answer, so that a second press of the key that stopped the run answers nothing.
+      el.assess.focus({ preventScroll: true });
+      reveal(el.assess);
+    }
   };
 
   const follow = () => {
-    const position = positionAt(render, player.position());
+    const seconds = player.position();
+    const position = positionAt(render, seconds);
     // The run is over when the render says the music is, on the audio's own clock.
     if (position.phase === "ended") return stop({ ringOut: true });
     showPosition(position);
+    // Nothing is counted until the stems sound: the first number comes with the first click.
+    if (player.sounding()) showCountIn(countInAt(render, seconds));
     frame = requestAnimationFrame(follow);
   };
 
   const play = async () => {
+    for (const hold of holds) hold.end(); // a tempo button still held: its change comes first
     const mine = ++run;
     waitStarted = performance.now();
     state.mode = "loading";
@@ -380,12 +435,40 @@ function initDrillsBox(box) {
     answered.add(run.key);
     state.mode = "idle";
     showControls();
+    swapped = performance.now();
+    el.play.focus({ preventScroll: true }); // the answer that had the focus is gone
+    reveal(el.controls);
     store(run, assessment);
   };
+
+  /** Moves the tempo one step, and says whether another step that way is left. */
+  const stepTempo = (direction) => {
+    if (state.mode !== "idle") return false;
+    const { min, max, step } = config.tempo;
+    state.tempo = Math.max(min, Math.min(max, state.tempo + direction * step));
+    showControls();
+    return state.tempo !== (direction < 0 ? min : max);
+  };
+
+  // Holding − or + keeps stepping (#149). A short press is an ordinary click, handled below. The
+  // whole hold is one change of tempo in the usage report, not one for each step on the way.
+  const holds = el.steps.map((button) => {
+    let from;
+    return holdToRepeat(button, {
+      start: () => (from = state.tempo),
+      step: () => stepTempo(Number(button.dataset.step)),
+      end: () => {
+        if (state.tempo !== from) report("setting_changed", { setting: "tempo", value: state.tempo });
+      },
+    });
+  });
 
   box.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || button.disabled) return;
+    // Meant for what stood here before the swap. When it was made is what counts, not when a busy
+    // page gets to it.
+    if (event.timeStamp - swapped < SWAP_MS && el.transport.contains(button)) return;
     if (button.dataset.assessment) return state.mode === "assess" && answer(button.dataset.assessment);
     if (button === el.play) return state.mode === "idle" ? play() : stop();
     if (button.dataset.stem) {
@@ -401,8 +484,7 @@ function initDrillsBox(box) {
       state.key = button.dataset.key;
       showKey();
     } else if (button.dataset.step) {
-      const next = state.tempo + Number(button.dataset.step) * config.tempo.step;
-      state.tempo = Math.max(config.tempo.min, Math.min(config.tempo.max, next));
+      stepTempo(Number(button.dataset.step));
     } else if (button.dataset.repeats) {
       state.repeats = Number(button.dataset.repeats);
     }
@@ -411,13 +493,17 @@ function initDrillsBox(box) {
     showControls();
   });
 
+  // Enter held down on an answer goes on to press Play, which has the focus next: a key repeating
+  // starts and stops nothing.
+  el.play.addEventListener("keydown", (event) => event.repeat && event.key === "Enter" && event.preventDefault());
+
   // …and a drill stops when anything else on the page starts playing. Media events do not
   // bubble, so this listens on the way down.
   document.addEventListener(
     "play",
     (event) => {
       if (!(event.target instanceof HTMLMediaElement)) return;
-      if (state.mode === "loading" || state.mode === "playing") stop();
+      if (state.mode === "loading" || state.mode === "playing") stop({ elsewhere: true });
       else player?.stop(); // a finished run that is still ringing out
     },
     true,
@@ -431,6 +517,7 @@ function initDrillsBox(box) {
   window.addEventListener("pagehide", () => {
     if (state.mode === "loading") stop();
     else reportEnd(false);
+    for (const hold of holds) hold.end();
     tracker.flush();
   });
   document.addEventListener("visibilitychange", () => {
@@ -458,6 +545,33 @@ function initDrillsBox(box) {
     if (who === "signed-out") for (const alert of document.querySelectorAll(".signin-alert")) alert.hidden = false;
     return who === "signed-in";
   })();
+
+  const fullScreen = $(".drills-full-screen"); // a demo has none
+  if (fullScreen) {
+    initFullScreen(box, fullScreen);
+    fitScore(box);
+  }
+
+  // An open question stays on the screen when the box or the page takes another width: full screen
+  // opened or closed, the device turned. Both, as a tablet's lesson is one width whichever way up it
+  // is. Another height alone is a phone's address bar coming and going under a student who scrolls,
+  // and moves nothing. In the lesson, neither does a question they had scrolled away from; not so on
+  // the way out of full screen, where they may have scrolled only to reach the button. The browser
+  // reports sizes before what they brought into view, so `inView` is still how it was before.
+  let inView = false;
+  new IntersectionObserver((seen) => (inView = seen.at(-1).isIntersecting)).observe(el.assess);
+  const page = document.documentElement;
+  const widths = () => `${box.offsetWidth} in ${page.clientWidth}`;
+  let shownAt = widths();
+  let wasFull = false;
+  const resized = new ResizeObserver(() => {
+    if (widths() === shownAt) return;
+    shownAt = widths();
+    const full = box.hasAttribute("data-full-screen");
+    if (assessing && !config.demo && (inView || full || wasFull)) reveal(el.assess);
+    wasFull = full;
+  });
+  for (const sized of [box, page]) resized.observe(sized);
 
   if (state.key === config.home) {
     loadPositions(state.key);

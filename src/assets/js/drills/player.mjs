@@ -105,6 +105,11 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
       return nodes !== null;
     },
 
+    /** Whether the stems have reached the instant they were scheduled for: false in the lead-in. */
+    sounding() {
+      return startedAt !== null && context.currentTime >= startedAt;
+    },
+
     /**
      * Silences or restores one stem ("piano" or "backing"), now and for the next start. The
      * backing's count-in sounds either way: muted during it, the backing goes silent when it ends.

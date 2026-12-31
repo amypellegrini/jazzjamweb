@@ -22,7 +22,7 @@ const fakeContext = () => {
         startedAt: null,
         stopped: false,
         connect: (node) => (source.to = node),
-        start: (when) => (source.startedAt = when),
+        start: (when, offset = 0) => ((source.startedAt = when), (source.offset = offset)),
         stop: () => (source.stopped = true),
         disconnect() {},
       };
@@ -264,4 +264,67 @@ test("wakes a suspended clock at once, for the click that is about to load a dri
   context.state = "interrupted"; // what iOS reports after a call or another app takes the audio
   player.wake();
   assert.equal(resumed, 2);
+});
+
+test("starts both stems at a chosen point, at the same instant, and reads the clock from there", async () => {
+  const context = fakeContext();
+  const player = createPlayer(context, { fetch });
+  player.start(await player.load(render), 5.5);
+  const [piano, backing] = context.sources;
+  assert.deepEqual([piano.offset, backing.offset], [5.5, 5.5]);
+  assert.equal(piano.startedAt, backing.startedAt);
+  assert.equal(player.position(), 5.5, "never a moment before the chosen point");
+  assert.equal(player.sounding(), false);
+  context.currentTime = piano.startedAt + 1;
+  assert.equal(player.position(), 6.5);
+  assert.equal(player.sounding(), true);
+});
+
+test("jumps to another point of the playing run with both stems together", async () => {
+  const context = fakeContext();
+  let ended = 0;
+  const player = createPlayer(context, { fetch, onEnded: () => ended++ });
+  player.start(await player.load(render));
+  context.currentTime += 4;
+  player.seek(7);
+  const [oldPiano, oldBacking, piano, backing] = context.sources;
+  assert.deepEqual([oldPiano.stopped, oldBacking.stopped], [true, true]);
+  assert.equal(piano.buffer, oldPiano.buffer);
+  assert.equal(backing.buffer, oldBacking.buffer);
+  assert.deepEqual([piano.offset, backing.offset], [7, 7]);
+  assert.equal(piano.startedAt, backing.startedAt);
+  assert.equal(player.position(), 7);
+  oldPiano.onended();
+  assert.equal(ended, 0, "the stems it left are not the end of the run");
+  assert.equal(player.playing(), true);
+});
+
+test("a point past the count-in is silent at once on a stem that is off, and muting goes on working", async () => {
+  const context = fakeContext();
+  const player = createPlayer(context, { fetch });
+  player.setMuted("backing", true);
+  player.start(await player.load(render), 2); // the very first block: the count-in is not heard
+  const t0 = context.sources[0].startedAt;
+  let [piano, backing] = context.gains;
+  assert.equal(heard(backing, t0), 0);
+  assert.equal(heard(piano, t0), 1);
+  context.currentTime = t0 + 1;
+  player.setMuted("piano", true);
+  player.seek(6);
+  [piano, backing] = context.gains.slice(-2);
+  const t1 = context.sources.at(-1).startedAt;
+  assert.deepEqual([heard(piano, t1), heard(backing, t1)], [0, 0], "both stay off after a jump");
+  player.setMuted("backing", false);
+  assert.deepEqual([heard(piano, t1 + 1), heard(backing, t1 + 1)], [0, 1]);
+});
+
+test("can still jump back once the stems have run out", async () => {
+  const context = fakeContext();
+  const player = createPlayer(context, { fetch });
+  player.start(await player.load(render));
+  context.sources[0].onended();
+  assert.equal(player.playing(), false);
+  player.seek(3);
+  assert.equal(player.playing(), true);
+  assert.equal(player.position(), 3);
 });

@@ -5,6 +5,10 @@
 // follows the very clock the audio is scheduled on. Muting a stem turns its gain down; nothing
 // stops or restarts, so the other stem and the clock carry on untouched.
 //
+// A run can start part-way into the stems, and jump to another point of them: both are started
+// again from that point, at one instant, and the clock is set to match. The clock is always the
+// time into the stems, wherever the run began.
+//
 // The count-in is on the backing stem, and it is always heard: with Backing off, the backing
 // sounds until the first block starts and goes silent at that instant, scheduled on the audio
 // clock so no drum bleeds past the count-in and no count beat is cut short.
@@ -28,14 +32,16 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
   const muted = { piano: false, backing: false };
   let nodes = null; // { piano: { source, gain }, backing: { source, gain } } while playing
   let startedAt = null;
+  let from = 0; // how far into the stems they were started
   let countIn = 0; // seconds from the start of the stems to the first block
+  let current = null; // the track that plays, or played last
 
   // Sets a playing stem's gain for its mute state, from now on. The backing stays up until the
-  // count-in is over, then follows Backing.
+  // count-in is over, then follows Backing. Started past the count-in, it follows it at once.
   const apply = (stem) => {
     const { gain } = nodes[stem].gain;
     const firstBlock = startedAt + countIn;
-    const holding = stem === "backing" && muted.backing && context.currentTime < firstBlock;
+    const holding = stem === "backing" && muted.backing && from < countIn && context.currentTime < firstBlock;
     gain.cancelScheduledValues(0);
     gain.value = muted[stem] && !holding ? 0 : 1;
     if (holding) gain.setValueAtTime(0, firstBlock);
@@ -65,10 +71,13 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
       return { buffers: { piano, backing }, countIn: render.blocks?.[0]?.startSeconds ?? 0 };
     },
 
-    /** Starts both stems of a loaded track together, a moment from now. */
-    start({ buffers, countIn: trackCountIn }) {
+    /** Starts both stems of a loaded track together, a moment from now, `at` seconds into them. */
+    start(track, at = 0) {
       this.stop();
-      countIn = trackCountIn;
+      current = track;
+      const { buffers } = track;
+      countIn = track.countIn;
+      from = at;
       wake(); // a backstop: the owner has already woken the clock in the click
       const run = {};
       for (const stem of STEMS) {
@@ -89,16 +98,24 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
           startedAt = null;
           onEnded();
         };
-        run[stem].source.start(when);
+        run[stem].source.start(when, at);
       }
       nodes = run;
-      startedAt = when;
+      startedAt = when - at; // when the start of the stems would have sounded
       for (const stem of STEMS) apply(stem);
     },
 
-    /** Seconds since the stems started: the drill's clock. 0 until they sound, and when stopped. */
+    /** Jumps to another point of the track, `at` seconds into its stems, and plays on from there. */
+    seek(at) {
+      if (current) this.start(current, at);
+    },
+
+    /**
+     * Seconds into the stems: the drill's clock. Where they were started until they sound, and 0
+     * when stopped.
+     */
     position() {
-      return startedAt === null ? 0 : Math.max(0, context.currentTime - startedAt);
+      return startedAt === null ? 0 : Math.max(from, context.currentTime - startedAt);
     },
 
     playing() {
@@ -107,7 +124,7 @@ export function createPlayer(context, { fetch, onEnded = () => {} }) {
 
     /** Whether the stems have reached the instant they were scheduled for: false in the lead-in. */
     sounding() {
-      return startedAt !== null && context.currentTime >= startedAt;
+      return startedAt !== null && context.currentTime >= startedAt + from;
     },
 
     /**

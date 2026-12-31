@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COUNT_IN_STOPS, countInAt, positionAt } from "../../src/assets/js/drills/timeline.mjs";
+import { COUNT_IN_STOPS, countInAt, positionAt, secondsAt } from "../../src/assets/js/drills/timeline.mjs";
 
 // Two repeats of a three-block exercise at 120 bpm: a 4 s count-in, then a block every 0.5 s,
 // the last of each pass held for two beats, and a second of tail after the final block.
@@ -40,6 +40,13 @@ test("measures progress over the played part, not the count-in", () => {
   assert.equal(positionAt(render, 4).progress, 0);
   assert.equal(positionAt(render, 6.5).progress, 0.5);
   assert.equal(positionAt(render, 9).progress, 1);
+});
+
+test("finds the moment of the render at a point of the played part, the other way round", () => {
+  assert.equal(secondsAt(render, 0), 4); // the first block, never the count-in
+  assert.equal(secondsAt(render, 0.5), 6.5);
+  assert.equal(secondsAt(render, 1), 9);
+  for (const p of [0, 0.123, 0.4, 0.999]) assert.ok(Math.abs(positionAt(render, secondsAt(render, p)).progress - p) < 1e-9);
 });
 
 test("counts 1... 2... 1, 2, 3, 4 on the clicks of the count-in", () => {

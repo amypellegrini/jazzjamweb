@@ -26,6 +26,12 @@ export function positionAt(render, seconds) {
   };
 }
 
+/** The moment of the render at a point of its played part, 0 to 1: positionAt's progress, back. */
+export function secondsAt({ blocks, durationSeconds }, progress) {
+  const first = blocks[0].startSeconds;
+  return first + progress * (durationSeconds - first);
+}
+
 // The count-in the engine renders: eight beats, clicked as two half notes, then four quarters. The
 // student counts it "1... 2... 1, 2, 3, 4", so there are six clicks, and six stops, not eight.
 const COUNT_IN_BEATS = 8;

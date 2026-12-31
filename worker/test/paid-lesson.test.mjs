@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { FAKE_SECRET_KEY } from "../../tests/support/fake-supabase.mjs";
 import { COURSE, FAKE_REVENUECAT_KEY, SUBSCRIPTION } from "./fake-revenuecat.mjs";
 import { setup } from "./helpers.mjs";
@@ -108,6 +109,16 @@ quietly("after a refund the lesson closes again", async () => {
   await event("NON_RENEWING_PURCHASE");
   await expectWhole(await open());
   revenuecat.refundOneTime(ann, COURSE);
+  await event("CANCELLATION");
+  await expectTeaser(await open());
+});
+
+quietly("after a refund of the subscription the lesson closes, though its period is not over", async () => {
+  const { ann, revenuecat, event, open } = await visitor();
+  revenuecat.buy(ann, SUBSCRIPTION, { days: 30 });
+  await event("INITIAL_PURCHASE");
+  await expectWhole(await open());
+  revenuecat.customer(ann).subscriptions[SUBSCRIPTION.product].refunded_at = new Date().toISOString();
   await event("CANCELLATION");
   await expectTeaser(await open());
 });
@@ -251,4 +262,15 @@ quietly("a lesson whose gate is not one the Worker knows is treated as needing a
   const { gatedLessons, open } = await visitor();
   gatedLessons[LESSON] = { html: FULL, access: "typo" };
   await expectTeaser(await open());
+});
+
+// Until the paywall (amypellegrini/jazzjamweb#96). The course data decides which lessons the build
+// cuts to a teaser, and worker/main.mjs which ones the deployed Worker holds, and for whom.
+test("no lesson on the site needs a purchase yet", () => {
+  const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
+  const { lessons } = JSON.parse(read("src/courses/block-chords/block-chords.11tydata.json"));
+  assert.deepEqual(lessons.filter((l) => l.access).map((l) => l.access), ["login"]);
+  const held = read("worker/main.mjs").match(/const gatedLessons = \{\n([\s\S]*?)\n\};/)[1];
+  // A lesson handed over as its plain page needs a login only.
+  assert.match(held, /^ {2}"\/courses\/block-chords\/sixth-diminished-scale\/": \w+,$/);
 });

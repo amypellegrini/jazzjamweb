@@ -47,12 +47,12 @@ const env = {
 // them built in). Read when asked for: Eleventy rebuilds them as their source changes.
 const gatedLessons = {};
 for (const { url, access } of gatedIn(course.lessons))
-  gatedLessons[url] = {
-    access,
-    get html() {
-      return readFileSync(new URL(`../../_gated${url}index.html`, import.meta.url), "utf8");
+  Object.defineProperty(gatedLessons, url, {
+    get: () => {
+      const html = readFileSync(new URL(`../../_gated${url}index.html`, import.meta.url), "utf8");
+      return access === "login" ? html : { html, access };
     },
-  };
+  });
 
 // The Worker's own calls to the fake stay in-process.
 const workerFetch = (input, init) => {

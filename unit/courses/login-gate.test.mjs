@@ -74,9 +74,11 @@ test("the deployed Worker is built with every lesson the build kept for it", () 
     writeGatedLessons(course.lessons, { dir });
     const module = readFileSync(path.join(dir, "lessons.mjs"), "utf8");
     const files = Object.fromEntries([...module.matchAll(/^import (\w+) from "\.(\/.*\/)index\.html";$/gm)].map((m) => [m[1], m[2]]));
-    const entries = [...module.matchAll(/^ {2}"(\/.*\/)": \{ html: (\w+), access: "(\w+)" \},$/gm)];
-    assert.deepEqual(entries.map((m) => ({ url: m[1], access: m[3] })), gatedLessons(course.lessons));
-    for (const [, url, name] of entries) assert.equal(files[name], url);
+    // As worker/gated-lesson.mjs takes them: the page alone when it needs a login only.
+    const entries = [...module.matchAll(/^ {2}"(\/.*\/)": (?:(\w+)|\{ html: (\w+), access: "(\w+)" \}),$/gm)];
+    assert.deepEqual(entries.map((m) => ({ url: m[1], access: m[4] ?? "login" })), gatedLessons(course.lessons));
+    for (const [, url, page, html] of entries) assert.equal(files[page ?? html], url);
+    assert.equal(entries.filter(([, , page]) => page).length, 1);
   } finally {
     rmSync(dir, { recursive: true });
   }
@@ -203,7 +205,7 @@ test("the built site", { timeout: 120_000 }, async (t) => {
       assert.doesNotMatch(full, /lesson-prompt|login-gate:|prompt: (buy|try)|<html[^>]* data-teaser/, slug);
     }
     const module = read("_gated/lessons.mjs");
-    for (const { url } of gated) assert.ok(module.includes(`"${url}": {`), url);
+    for (const { url } of gated) assert.ok(module.includes(`"${url}": `), url);
   });
 
   await t.test("leaves lesson 1 whole", () => {

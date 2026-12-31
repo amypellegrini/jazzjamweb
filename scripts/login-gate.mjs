@@ -61,12 +61,16 @@ export function publishTeaser(page, { url, dir = "_gated" }) {
   return teaser;
 }
 
-// The module worker/main.mjs builds into the Worker: each lesson's whole page and what it takes to
-// read it, by its address. Written by the build from the lesson list, so none can be left out.
+// The module worker/main.mjs builds into the Worker: by its address, each lesson's whole page, with
+// what it takes to read it when that is more than a login (worker/gated-lesson.mjs). Written by the
+// build from the lesson list, so none can be left out.
 export function writeGatedLessons(lessons, { dir = "_gated" } = {}) {
   const gated = gatedLessons(lessons);
   const imports = gated.map(({ url }, i) => `import lesson${i} from ${JSON.stringify(`.${url}index.html`)};\n`);
-  const entries = gated.map(({ url, access }, i) => `  ${JSON.stringify(url)}: { html: lesson${i}, access: "${access}" },\n`);
+  const entries = gated.map(({ url, access }, i) => {
+    const lesson = access === "login" ? `lesson${i}` : `{ html: lesson${i}, access: "${access}" }`;
+    return `  ${JSON.stringify(url)}: ${lesson},\n`;
+  });
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "lessons.mjs"), `${imports.join("")}\nexport default {\n${entries.join("")}};\n`);
 }

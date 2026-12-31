@@ -1,0 +1,3287 @@
+{
+ "S36": [
+  {
+   "what": "shortest",
+   "native": false,
+   "during": "idle",
+   "bad": [
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1366x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "2560x1440",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1000x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1024x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x500",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "960x540",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x593",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1093x614",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1536x864",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1440x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x800",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "state": "idle",
+   "ok": false
+  },
+  {
+   "what": "shortest",
+   "native": true,
+   "during": "idle",
+   "bad": [],
+   "state": "idle",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": true,
+   "during": "playing",
+   "bad": [],
+   "state": "playing",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": true,
+   "during": "question",
+   "bad": [],
+   "state": "assess",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": false,
+   "during": "playing",
+   "bad": [
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1366x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "2560x1440",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1000x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1024x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x500",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "960x540",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x593",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1093x614",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1536x864",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1440x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x800",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "state": "playing",
+   "ok": false
+  },
+  {
+   "what": "tallest",
+   "native": true,
+   "during": "idle",
+   "bad": [],
+   "state": "idle",
+   "ok": true
+  },
+  {
+   "what": "tallest",
+   "native": true,
+   "during": "playing",
+   "bad": [],
+   "state": "playing",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": false,
+   "during": "question",
+   "bad": [
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1366x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "2560x1440",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1000x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1024x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x500",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "960x540",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x593",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1093x614",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1536x864",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1440x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x800",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "state": "assess",
+   "ok": false
+  },
+  {
+   "what": "tallest",
+   "native": false,
+   "during": "idle",
+   "bad": [
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1366x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "2560x1440",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1000x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1024x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x500",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "960x540",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x593",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1093x614",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1536x864",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1440x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x800",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "state": "idle",
+   "ok": false
+  },
+  {
+   "what": "tallest",
+   "native": true,
+   "during": "question",
+   "bad": [],
+   "state": "assess",
+   "ok": true
+  },
+  {
+   "what": "tallest",
+   "native": false,
+   "during": "playing",
+   "bad": [
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1366x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "2560x1440",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1000x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1024x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x500",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "960x540",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x593",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1093x614",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1536x864",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1440x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x800",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "state": "playing",
+   "ok": false
+  },
+  {
+   "what": "tallest",
+   "native": false,
+   "during": "question",
+   "bad": [
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1366x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "2560x1440",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1000x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1024x768",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x500",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "960x540",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x593",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1093x614",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1536x864",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1440x900",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x800",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1920x1080",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "1280x720",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "state": "assess",
+   "ok": false
+  }
+ ],
+ "S37": [
+  {
+   "size": "1280x720",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x720",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1366x768",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1366x768",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1440x900",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1440x900",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1536x864",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1536x864",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1920x1080",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1920x1080",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "2560x1440",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "2560x1440",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "960x540",
+   "what": "shortest",
+   "bad": [
+    [
+     "65 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "70 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "75 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "80 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "85 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "90 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "95 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "100 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "105 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "110 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "115 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "120 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "125 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "130 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "135 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "140 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "145 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "150 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "155 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "160 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "165 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "170 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "175 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "180 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "185 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "190 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "195 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "200 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "205 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "210 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "215 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "220 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "225 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "230 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "235 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "240 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "235 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "230 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "225 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "220 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "215 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "210 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "205 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "200 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "195 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "190 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "185 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "180 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "175 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "170 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "165 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "160 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "155 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "150 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "145 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "140 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "135 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "130 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "125 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "120 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "115 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "110 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "105 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "100 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "95 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "90 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "85 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "80 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "75 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "70 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "65 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "60 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "55 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "50 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "45 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "40 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "piano muted",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "both muted",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "question at 240",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "keys answered",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "size": "960x540",
+   "what": "tallest",
+   "bad": [
+    [
+     "65 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "70 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "75 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "80 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "85 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "90 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "95 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "100 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "105 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "110 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "115 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "120 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "125 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "130 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "135 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "140 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "145 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "150 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "155 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "160 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "165 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "170 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "175 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "180 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "185 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "190 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "195 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "200 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "205 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "210 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "215 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "220 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "225 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "230 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "235 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "240 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "235 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "230 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "225 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "220 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "215 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "210 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "205 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "200 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "195 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "190 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "185 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "180 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "175 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "170 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "165 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "160 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "155 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "150 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "145 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "140 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "135 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "130 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "125 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "120 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "115 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "110 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "105 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "100 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "95 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "90 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "85 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "80 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "75 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "70 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "65 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "60 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "55 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "50 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "45 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "40 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "piano muted",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "both muted",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "question at 240",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "keys answered",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "size": "1024x576",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "960x600",
+   "what": "shortest",
+   "bad": [
+    [
+     "65 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "70 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "75 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "80 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "85 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "90 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "95 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "100 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "105 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "110 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "115 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "120 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "125 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "130 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "135 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "140 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "145 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "150 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "155 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "160 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "165 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "170 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "175 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "180 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "185 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "190 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "195 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "200 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "205 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "210 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "215 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "220 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "225 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "230 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "235 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "240 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "235 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "230 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "225 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "220 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "215 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "210 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "205 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "200 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "195 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "190 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "185 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "180 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "175 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "170 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "165 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "160 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "155 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "150 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "145 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "140 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "135 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "130 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "125 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "120 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "115 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "110 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "105 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "100 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "95 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "90 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "85 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "80 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "75 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "70 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "65 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "60 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "55 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "50 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "45 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "40 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "piano muted",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "both muted",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "question at 240",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "keys answered",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "size": "1024x576",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "960x600",
+   "what": "tallest",
+   "bad": [
+    [
+     "65 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "70 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "75 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "80 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "85 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "90 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "95 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "100 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "105 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "110 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "115 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "120 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "125 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "130 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "135 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "140 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "145 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "150 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "155 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "160 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "165 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "170 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "175 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "180 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "185 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "190 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "195 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "200 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "205 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "210 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "215 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "220 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "225 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "230 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "235 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "240 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "235 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "230 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "225 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "220 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "215 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "210 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "205 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "200 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "195 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "190 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "185 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "180 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "175 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "170 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "165 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "160 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "155 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "150 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "145 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "140 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "135 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "130 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "125 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "120 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "115 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "110 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "105 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "100 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "95 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "90 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "85 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "80 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "75 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "70 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "65 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "60 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "55 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "50 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "45 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "40 bpm",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "piano muted",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "both muted",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "question at 240",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ],
+    [
+     "keys answered",
+     [
+      "(the check itself: scroll bars take no room)"
+     ]
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "size": "1093x614",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1093x614",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x593",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x593",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1366x641",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1366x641",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  }
+ ],
+ "S38": [
+  {
+   "size": "1280x720",
+   "what": "chart late",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "staffHeight": 289,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "298,10,684 298,86,684 280,156,719 305,196,670 298,494,684 298,584,684"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "staffHeight": 289,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "298,10,684 298,86,684 280,156,719 305,196,670 298,494,684 298,584,684"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1280x720",
+   "what": "chart fails",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 295,
+     "above": 45,
+     "below": 45,
+     "belowLast": 45,
+     "places": "298,45,684 298,121,684 280,190,719 298,230,684 298,525,684 298,549,684"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 295,
+     "above": 45,
+     "below": 45,
+     "belowLast": 45,
+     "places": "298,45,684 298,121,684 280,190,719 298,230,684 298,525,684 298,549,684"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1280x720",
+   "what": "audio fails",
+   "message": "The drill's audio could not be loaded. Please try again.",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 285,
+     "above": 12,
+     "below": 12,
+     "belowLast": 12,
+     "places": "298,12,684 298,88,684 280,158,719 298,198,684 298,492,684 298,582,684"
+    }
+   ],
+   "wrong": [
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1280x720",
+   "what": "music late",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 285,
+     "above": 12,
+     "below": 12,
+     "belowLast": 12,
+     "places": "298,12,684 298,88,684 280,158,719 298,198,684 298,492,684 298,582,684"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "staffHeight": 289,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "298,10,684 298,86,684 280,156,719 305,196,670 298,494,684 298,584,684"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1920x1080",
+   "what": "chart late",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 127,
+     "below": 127,
+     "belowLast": 127,
+     "places": "480,127,960 480,204,960 462,273,995 480,313,960 480,736,960 480,826,960"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 127,
+     "below": 127,
+     "belowLast": 127,
+     "places": "480,127,960 480,204,960 462,273,995 480,313,960 480,736,960 480,826,960"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1920x1080",
+   "what": "chart fails",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 165,
+     "below": 165,
+     "belowLast": 165,
+     "places": "480,165,960 480,241,960 462,311,995 480,351,960 480,765,960 480,789,960"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 165,
+     "below": 165,
+     "belowLast": 165,
+     "places": "480,165,960 480,241,960 462,311,995 480,351,960 480,765,960 480,789,960"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1920x1080",
+   "what": "audio fails",
+   "message": "The drill's audio could not be loaded. Please try again.",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 399,
+     "above": 134,
+     "below": 134,
+     "belowLast": 134,
+     "places": "480,134,960 480,211,960 462,280,995 480,320,960 480,729,960 480,819,960"
+    }
+   ],
+   "wrong": [
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1920x1080",
+   "what": "music late",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 399,
+     "above": 134,
+     "below": 134,
+     "belowLast": 134,
+     "places": "480,134,960 480,211,960 462,280,995 480,320,960 480,729,960 480,819,960"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 127,
+     "below": 127,
+     "belowLast": 127,
+     "places": "480,127,960 480,204,960 462,273,995 480,313,960 480,736,960 480,826,960"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "960x540",
+   "what": "chart late",
+   "seen": [
+    {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 544,
+     "staffHeight": 234,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,63,656 134,108,691 208,140,544 152,378,656 152,442,656"
+    },
+    {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 544,
+     "staffHeight": 234,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,63,656 134,108,691 208,140,544 152,378,656 152,442,656"
+    }
+   ],
+   "wrong": [
+    [
+     "(the check itself: scroll bars take no room)"
+    ],
+    [
+     "(the check itself: scroll bars take no room)"
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "size": "960x540",
+   "what": "chart fails",
+   "seen": [
+    {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "152,10,656 152,66,656 134,112,691 152,144,656 152,426,656 152,438,656"
+    },
+    {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "152,10,656 152,66,656 134,112,691 152,144,656 152,426,656 152,438,656"
+    }
+   ],
+   "wrong": [
+    [
+     "(the check itself: scroll bars take no room)"
+    ],
+    [
+     "(the check itself: scroll bars take no room)"
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "size": "960x540",
+   "what": "audio fails",
+   "message": "The drill's audio could not be loaded. Please try again.",
+   "seen": [
+    {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 564,
+     "staffHeight": 235,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,62,656 134,108,691 198,140,564 152,378,656 152,442,656"
+    }
+   ],
+   "wrong": [
+    [
+     "(the check itself: scroll bars take no room)"
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "size": "960x540",
+   "what": "music late",
+   "seen": [
+    {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 564,
+     "staffHeight": 235,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,62,656 134,108,691 198,140,564 152,378,656 152,442,656"
+    },
+    {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 544,
+     "staffHeight": 234,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,63,656 134,108,691 208,140,544 152,378,656 152,442,656"
+    }
+   ],
+   "wrong": [
+    [
+     "(the check itself: scroll bars take no room)"
+    ],
+    [
+     "(the check itself: scroll bars take no room)"
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "size": "1280x593",
+   "what": "audio fails",
+   "message": "The drill's audio could not be loaded. Please try again.",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 273,
+     "above": 13,
+     "below": 13,
+     "belowLast": 13,
+     "places": "312,13,656 312,70,656 294,115,691 312,147,656 312,423,656 312,488,656"
+    }
+   ],
+   "wrong": [
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1280x593",
+   "what": "chart late",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 8,
+     "below": 8,
+     "belowLast": 8,
+     "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 8,
+     "below": 8,
+     "belowLast": 8,
+     "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1280x593",
+   "what": "chart fails",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 36,
+     "below": 36,
+     "belowLast": 36,
+     "places": "312,36,656 312,92,656 294,138,691 312,170,656 312,453,656 312,465,656"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 36,
+     "below": 36,
+     "belowLast": 36,
+     "places": "312,36,656 312,92,656 294,138,691 312,170,656 312,453,656 312,465,656"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "size": "1280x593",
+   "what": "music late",
+   "seen": [
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 273,
+     "above": 13,
+     "below": 13,
+     "belowLast": 13,
+     "places": "312,13,656 312,70,656 294,115,691 312,147,656 312,423,656 312,488,656"
+    },
+    {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 8,
+     "below": 8,
+     "belowLast": 8,
+     "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+    }
+   ],
+   "wrong": [
+    [],
+    []
+   ],
+   "ok": true
+  }
+ ],
+ "S45": [
+  {
+   "size": "1280x440",
+   "unreachable": [],
+   "ok": true
+  },
+  {
+   "size": "1280x380",
+   "unreachable": [],
+   "ok": true
+  },
+  {
+   "size": "960x440",
+   "unreachable": [],
+   "ok": true
+  }
+ ]
+}

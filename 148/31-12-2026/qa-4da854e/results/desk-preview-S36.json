@@ -1,0 +1,100 @@
+{
+ "S36": [
+  {
+   "what": "shortest",
+   "native": false,
+   "during": "idle",
+   "bad": [],
+   "state": "idle",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": true,
+   "during": "idle",
+   "bad": [],
+   "state": "idle",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": true,
+   "during": "playing",
+   "bad": [],
+   "state": "playing",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": true,
+   "during": "question",
+   "bad": [],
+   "state": "assess",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": false,
+   "during": "playing",
+   "bad": [],
+   "state": "playing",
+   "ok": true
+  },
+  {
+   "what": "tallest",
+   "native": true,
+   "during": "idle",
+   "bad": [],
+   "state": "idle",
+   "ok": true
+  },
+  {
+   "what": "shortest",
+   "native": false,
+   "during": "question",
+   "bad": [],
+   "state": "assess",
+   "ok": true
+  },
+  {
+   "what": "tallest",
+   "native": true,
+   "during": "playing",
+   "bad": [],
+   "state": "playing",
+   "ok": true
+  },
+  {
+   "what": "tallest",
+   "native": false,
+   "during": "idle",
+   "bad": [],
+   "state": "idle",
+   "ok": true
+  },
+  {
+   "what": "tallest",
+   "native": false,
+   "during": "playing",
+   "bad": [],
+   "state": "playing",
+   "ok": true
+  },
+  {
+   "what": "tallest",
+   "native": true,
+   "during": "question",
+   "bad": [],
+   "state": "assess",
+   "ok": true
+  },
+  {
+   "what": "tallest",
+   "native": false,
+   "during": "question",
+   "bad": [],
+   "state": "assess",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,3204 @@
+{
+ "S34": [
+  {
+   "size": "1280x720",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 140,
+     "above": 84,
+     "below": 84,
+     "belowLast": 84,
+     "places": "298,84,684 298,160,684 280,230,719 298,270,684 298,420,684 298,510,684"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 140,
+     "above": 84,
+     "below": 84,
+     "belowLast": 84,
+     "places": "298,84,684 298,160,684 280,230,719 298,270,684 298,420,684 298,510,684"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 140,
+     "above": 84,
+     "below": 84,
+     "belowLast": 84,
+     "places": "298,84,684 298,160,684 280,230,719 298,270,684 298,420,684 298,510,684"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 140,
+     "above": 84,
+     "below": 84,
+     "belowLast": 84,
+     "places": "298,84,684 298,160,684 280,230,719 298,270,684 298,420,684 298,510,684"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 684,
+     "staffHeight": 140,
+     "above": 84,
+     "below": 84,
+     "belowLast": 84,
+     "places": "298,84,684 298,160,684 280,230,719 298,270,684 298,420,684 298,510,684"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1366x768",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 150,
+     "above": 103,
+     "below": 103,
+     "belowLast": 103,
+     "places": "318,103,730 318,179,730 301,249,765 318,289,730 318,448,730 318,538,730"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 150,
+     "above": 103,
+     "below": 103,
+     "belowLast": 103,
+     "places": "318,103,730 318,179,730 301,249,765 318,289,730 318,448,730 318,538,730"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 150,
+     "above": 103,
+     "below": 103,
+     "belowLast": 103,
+     "places": "318,103,730 318,179,730 301,249,765 318,289,730 318,448,730 318,538,730"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 150,
+     "above": 103,
+     "below": 103,
+     "belowLast": 103,
+     "places": "318,103,730 318,179,730 301,249,765 318,289,730 318,448,730 318,538,730"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 150,
+     "above": 103,
+     "below": 103,
+     "belowLast": 103,
+     "places": "318,103,730 318,179,730 301,249,765 318,289,730 318,448,730 318,538,730"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1366x768",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 314,
+     "above": 21,
+     "below": 21,
+     "belowLast": 21,
+     "places": "318,21,730 318,97,730 301,167,765 318,207,730 318,531,730 318,621,730"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 314,
+     "above": 21,
+     "below": 21,
+     "belowLast": 21,
+     "places": "318,21,730 318,97,730 301,167,765 318,207,730 318,531,730 318,621,730"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 314,
+     "above": 21,
+     "below": 21,
+     "belowLast": 21,
+     "places": "318,21,730 318,97,730 301,167,765 318,207,730 318,531,730 318,621,730"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 314,
+     "above": 21,
+     "below": 21,
+     "belowLast": 21,
+     "places": "318,21,730 318,97,730 301,167,765 318,207,730 318,531,730 318,621,730"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 730,
+     "side": 318,
+     "staff": 729.6,
+     "staffHeight": 314,
+     "above": 21,
+     "below": 21,
+     "belowLast": 21,
+     "places": "318,21,730 318,97,730 301,167,765 318,207,730 318,531,730 318,621,730"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1280x720",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "staffHeight": 289,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "298,10,684 298,86,684 280,156,719 305,196,670 298,494,684 298,584,684"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "staffHeight": 289,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "298,10,684 298,86,684 280,156,719 305,196,670 298,494,684 298,584,684"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "staffHeight": 289,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "298,10,684 298,86,684 280,156,719 305,196,670 298,494,684 298,584,684"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "staffHeight": 289,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "298,10,684 298,86,684 280,156,719 305,196,670 298,494,684 298,584,684"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 684,
+     "side": 298,
+     "staff": 670,
+     "staffHeight": 289,
+     "above": 10,
+     "below": 10,
+     "belowLast": 10,
+     "places": "298,10,684 298,86,684 280,156,719 305,196,670 298,494,684 298,584,684"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1280x800",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 156,
+     "above": 116,
+     "below": 116,
+     "belowLast": 116,
+     "places": "260,116,760 260,192,760 242,262,795 260,302,760 260,468,760 260,558,760"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 156,
+     "above": 116,
+     "below": 116,
+     "belowLast": 116,
+     "places": "260,116,760 260,192,760 242,262,795 260,302,760 260,468,760 260,558,760"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 156,
+     "above": 116,
+     "below": 116,
+     "belowLast": 116,
+     "places": "260,116,760 260,192,760 242,262,795 260,302,760 260,468,760 260,558,760"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 156,
+     "above": 116,
+     "below": 116,
+     "belowLast": 116,
+     "places": "260,116,760 260,192,760 242,262,795 260,302,760 260,468,760 260,558,760"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 156,
+     "above": 116,
+     "below": 116,
+     "belowLast": 116,
+     "places": "260,116,760 260,192,760 242,262,795 260,302,760 260,468,760 260,558,760"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1440x900",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "293,156,855 293,233,855 275,302,890 293,342,855 293,527,855 293,617,855"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "293,156,855 293,233,855 275,302,890 293,342,855 293,527,855 293,617,855"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "293,156,855 293,233,855 275,302,890 293,342,855 293,527,855 293,617,855"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "293,156,855 293,233,855 275,302,890 293,342,855 293,527,855 293,617,855"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "293,156,855 293,233,855 275,302,890 293,342,855 293,527,855 293,617,855"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1280x800",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 327,
+     "above": 30,
+     "below": 30,
+     "belowLast": 30,
+     "places": "260,30,760 260,107,760 242,176,795 260,216,760 260,553,760 260,643,760"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 327,
+     "above": 30,
+     "below": 30,
+     "belowLast": 30,
+     "places": "260,30,760 260,107,760 242,176,795 260,216,760 260,553,760 260,643,760"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 327,
+     "above": 30,
+     "below": 30,
+     "belowLast": 30,
+     "places": "260,30,760 260,107,760 242,176,795 260,216,760 260,553,760 260,643,760"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 327,
+     "above": 30,
+     "below": 30,
+     "belowLast": 30,
+     "places": "260,30,760 260,107,760 242,176,795 260,216,760 260,553,760 260,643,760"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 760,
+     "side": 260,
+     "staff": 760,
+     "staffHeight": 327,
+     "above": 30,
+     "below": 30,
+     "belowLast": 30,
+     "places": "260,30,760 260,107,760 242,176,795 260,216,760 260,553,760 260,643,760"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1440x900",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "293,60,855 293,136,855 275,206,890 293,246,855 293,624,855 293,714,855"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "293,60,855 293,136,855 275,206,890 293,246,855 293,624,855 293,714,855"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "293,60,855 293,136,855 275,206,890 293,246,855 293,624,855 293,714,855"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "293,60,855 293,136,855 275,206,890 293,246,855 293,624,855 293,714,855"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 293,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "293,60,855 293,136,855 275,206,890 293,246,855 293,624,855 293,714,855"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1536x864",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 169,
+     "above": 142,
+     "below": 142,
+     "belowLast": 142,
+     "places": "358,142,821 358,218,821 340,288,856 358,328,821 358,506,821 358,596,821"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 169,
+     "above": 142,
+     "below": 142,
+     "belowLast": 142,
+     "places": "358,142,821 358,218,821 340,288,856 358,328,821 358,506,821 358,596,821"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 169,
+     "above": 142,
+     "below": 142,
+     "belowLast": 142,
+     "places": "358,142,821 358,218,821 340,288,856 358,328,821 358,506,821 358,596,821"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 169,
+     "above": 142,
+     "below": 142,
+     "belowLast": 142,
+     "places": "358,142,821 358,218,821 340,288,856 358,328,821 358,506,821 358,596,821"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 169,
+     "above": 142,
+     "below": 142,
+     "belowLast": 142,
+     "places": "358,142,821 358,218,821 340,288,856 358,328,821 358,506,821 358,596,821"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1920x1080",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 236,
+     "below": 236,
+     "belowLast": 236,
+     "places": "480,236,960 480,312,960 462,381,995 480,421,960 480,628,960 480,718,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 236,
+     "below": 236,
+     "belowLast": 236,
+     "places": "480,236,960 480,312,960 462,381,995 480,421,960 480,628,960 480,718,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 236,
+     "below": 236,
+     "belowLast": 236,
+     "places": "480,236,960 480,312,960 462,381,995 480,421,960 480,628,960 480,718,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 236,
+     "below": 236,
+     "belowLast": 236,
+     "places": "480,236,960 480,312,960 462,381,995 480,421,960 480,628,960 480,718,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 236,
+     "below": 236,
+     "belowLast": 236,
+     "places": "480,236,960 480,312,960 462,381,995 480,421,960 480,628,960 480,718,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1536x864",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 354,
+     "above": 49,
+     "below": 49,
+     "belowLast": 49,
+     "places": "358,49,821 358,126,821 340,195,856 358,235,821 358,598,821 358,688,821"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 354,
+     "above": 49,
+     "below": 49,
+     "belowLast": 49,
+     "places": "358,49,821 358,126,821 340,195,856 358,235,821 358,598,821 358,688,821"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 354,
+     "above": 49,
+     "below": 49,
+     "belowLast": 49,
+     "places": "358,49,821 358,126,821 340,195,856 358,235,821 358,598,821 358,688,821"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 354,
+     "above": 49,
+     "below": 49,
+     "belowLast": 49,
+     "places": "358,49,821 358,126,821 340,195,856 358,235,821 358,598,821 358,688,821"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 821,
+     "side": 358,
+     "staff": 820.8,
+     "staffHeight": 354,
+     "above": 49,
+     "below": 49,
+     "belowLast": 49,
+     "places": "358,49,821 358,126,821 340,195,856 358,235,821 358,598,821 358,688,821"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1920x1080",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 127,
+     "below": 127,
+     "belowLast": 127,
+     "places": "480,127,960 480,204,960 462,273,995 480,313,960 480,736,960 480,826,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 127,
+     "below": 127,
+     "belowLast": 127,
+     "places": "480,127,960 480,204,960 462,273,995 480,313,960 480,736,960 480,826,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 127,
+     "below": 127,
+     "belowLast": 127,
+     "places": "480,127,960 480,204,960 462,273,995 480,313,960 480,736,960 480,826,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 127,
+     "below": 127,
+     "belowLast": 127,
+     "places": "480,127,960 480,204,960 462,273,995 480,313,960 480,736,960 480,826,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 127,
+     "below": 127,
+     "belowLast": 127,
+     "places": "480,127,960 480,204,960 462,273,995 480,313,960 480,736,960 480,826,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "2560x1440",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "800,416,960 800,492,960 782,561,995 800,601,960 800,808,960 800,898,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "800,416,960 800,492,960 782,561,995 800,601,960 800,808,960 800,898,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "800,416,960 800,492,960 782,561,995 800,601,960 800,808,960 800,898,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "800,416,960 800,492,960 782,561,995 800,601,960 800,808,960 800,898,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "800,416,960 800,492,960 782,561,995 800,601,960 800,808,960 800,898,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1600x900",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "373,156,855 373,233,855 355,302,890 373,342,855 373,527,855 373,617,855"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "373,156,855 373,233,855 355,302,890 373,342,855 373,527,855 373,617,855"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "373,156,855 373,233,855 355,302,890 373,342,855 373,527,855 373,617,855"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "373,156,855 373,233,855 355,302,890 373,342,855 373,527,855 373,617,855"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 176,
+     "above": 156,
+     "below": 156,
+     "belowLast": 156,
+     "places": "373,156,855 373,233,855 355,302,890 373,342,855 373,527,855 373,617,855"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "2560x1440",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "800,307,960 800,384,960 782,453,995 800,493,960 800,916,960 800,1006,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "800,307,960 800,384,960 782,453,995 800,493,960 800,916,960 800,1006,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "800,307,960 800,384,960 782,453,995 800,493,960 800,916,960 800,1006,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "800,307,960 800,384,960 782,453,995 800,493,960 800,916,960 800,1006,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 800,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "800,307,960 800,384,960 782,453,995 800,493,960 800,916,960 800,1006,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1600x900",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "373,60,855 373,136,855 355,206,890 373,246,855 373,624,855 373,714,855"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "373,60,855 373,136,855 355,206,890 373,246,855 373,624,855 373,714,855"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "373,60,855 373,136,855 355,206,890 373,246,855 373,624,855 373,714,855"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "373,60,855 373,136,855 355,206,890 373,246,855 373,624,855 373,714,855"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 855,
+     "side": 373,
+     "staff": 855,
+     "staffHeight": 368,
+     "above": 60,
+     "below": 60,
+     "belowLast": 60,
+     "places": "373,60,855 373,136,855 355,206,890 373,246,855 373,624,855 373,714,855"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1680x1050",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 221,
+     "below": 221,
+     "belowLast": 221,
+     "places": "360,221,960 360,297,960 342,366,995 360,406,960 360,613,960 360,703,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 221,
+     "below": 221,
+     "belowLast": 221,
+     "places": "360,221,960 360,297,960 342,366,995 360,406,960 360,613,960 360,703,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 221,
+     "below": 221,
+     "belowLast": 221,
+     "places": "360,221,960 360,297,960 342,366,995 360,406,960 360,613,960 360,703,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 221,
+     "below": 221,
+     "belowLast": 221,
+     "places": "360,221,960 360,297,960 342,366,995 360,406,960 360,613,960 360,703,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 221,
+     "below": 221,
+     "belowLast": 221,
+     "places": "360,221,960 360,297,960 342,366,995 360,406,960 360,613,960 360,703,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1920x1200",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 296,
+     "below": 296,
+     "belowLast": 296,
+     "places": "480,296,960 480,372,960 462,441,995 480,481,960 480,688,960 480,778,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 296,
+     "below": 296,
+     "belowLast": 296,
+     "places": "480,296,960 480,372,960 462,441,995 480,481,960 480,688,960 480,778,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 296,
+     "below": 296,
+     "belowLast": 296,
+     "places": "480,296,960 480,372,960 462,441,995 480,481,960 480,688,960 480,778,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 296,
+     "below": 296,
+     "belowLast": 296,
+     "places": "480,296,960 480,372,960 462,441,995 480,481,960 480,688,960 480,778,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 296,
+     "below": 296,
+     "belowLast": 296,
+     "places": "480,296,960 480,372,960 462,441,995 480,481,960 480,688,960 480,778,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1680x1050",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 112,
+     "below": 112,
+     "belowLast": 112,
+     "places": "360,112,960 360,189,960 342,258,995 360,298,960 360,721,960 360,811,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 112,
+     "below": 112,
+     "belowLast": 112,
+     "places": "360,112,960 360,189,960 342,258,995 360,298,960 360,721,960 360,811,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 112,
+     "below": 112,
+     "belowLast": 112,
+     "places": "360,112,960 360,189,960 342,258,995 360,298,960 360,721,960 360,811,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 112,
+     "below": 112,
+     "belowLast": 112,
+     "places": "360,112,960 360,189,960 342,258,995 360,298,960 360,721,960 360,811,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 360,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 112,
+     "below": 112,
+     "belowLast": 112,
+     "places": "360,112,960 360,189,960 342,258,995 360,298,960 360,721,960 360,811,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "3440x1440",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "1240,416,960 1240,492,960 1222,561,995 1240,601,960 1240,808,960 1240,898,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "1240,416,960 1240,492,960 1222,561,995 1240,601,960 1240,808,960 1240,898,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "1240,416,960 1240,492,960 1222,561,995 1240,601,960 1240,808,960 1240,898,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "1240,416,960 1240,492,960 1222,561,995 1240,601,960 1240,808,960 1240,898,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 197,
+     "above": 416,
+     "below": 416,
+     "belowLast": 416,
+     "places": "1240,416,960 1240,492,960 1222,561,995 1240,601,960 1240,808,960 1240,898,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1920x1200",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 187,
+     "below": 187,
+     "belowLast": 187,
+     "places": "480,187,960 480,264,960 462,333,995 480,373,960 480,796,960 480,886,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 187,
+     "below": 187,
+     "belowLast": 187,
+     "places": "480,187,960 480,264,960 462,333,995 480,373,960 480,796,960 480,886,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 187,
+     "below": 187,
+     "belowLast": 187,
+     "places": "480,187,960 480,264,960 462,333,995 480,373,960 480,796,960 480,886,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 187,
+     "below": 187,
+     "belowLast": 187,
+     "places": "480,187,960 480,264,960 462,333,995 480,373,960 480,796,960 480,886,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 480,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 187,
+     "below": 187,
+     "belowLast": 187,
+     "places": "480,187,960 480,264,960 462,333,995 480,373,960 480,796,960 480,886,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "960x540",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 56,
+     "below": 56,
+     "belowLast": 56,
+     "places": "152,56,656 152,112,656 134,158,691 152,190,656 152,328,656 152,392,656"
+    },
+    "3-count-in": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 56,
+     "below": 56,
+     "belowLast": 56,
+     "places": "152,56,656 152,112,656 134,158,691 152,190,656 152,328,656 152,392,656"
+    },
+    "4-playing": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 56,
+     "below": 56,
+     "belowLast": 56,
+     "places": "152,56,656 152,112,656 134,158,691 152,190,656 152,328,656 152,392,656"
+    },
+    "5-question": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 56,
+     "below": 56,
+     "belowLast": 56,
+     "places": "152,56,656 152,112,656 134,158,691 152,190,656 152,328,656 152,392,656"
+    },
+    "6-answered": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 56,
+     "below": 56,
+     "belowLast": 56,
+     "places": "152,56,656 152,112,656 134,158,691 152,190,656 152,328,656 152,392,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": false,
+   "wrong": [
+    "(the check itself: scroll bars take no room)"
+   ]
+  },
+  {
+   "size": "3440x1440",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "1240,307,960 1240,384,960 1222,453,995 1240,493,960 1240,916,960 1240,1006,960"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "1240,307,960 1240,384,960 1222,453,995 1240,493,960 1240,916,960 1240,1006,960"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "1240,307,960 1240,384,960 1222,453,995 1240,493,960 1240,916,960 1240,1006,960"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "1240,307,960 1240,384,960 1222,453,995 1240,493,960 1240,916,960 1240,1006,960"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 960,
+     "side": 1240,
+     "staff": 960,
+     "staffHeight": 414,
+     "above": 307,
+     "below": 307,
+     "belowLast": 307,
+     "places": "1240,307,960 1240,384,960 1222,453,995 1240,493,960 1240,916,960 1240,1006,960"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1024x576",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 74,
+     "below": 74,
+     "belowLast": 74,
+     "places": "184,74,656 184,130,656 166,176,691 184,208,656 184,346,656 184,410,656"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 74,
+     "below": 74,
+     "belowLast": 74,
+     "places": "184,74,656 184,130,656 166,176,691 184,208,656 184,346,656 184,410,656"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 74,
+     "below": 74,
+     "belowLast": 74,
+     "places": "184,74,656 184,130,656 166,176,691 184,208,656 184,346,656 184,410,656"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 74,
+     "below": 74,
+     "belowLast": 74,
+     "places": "184,74,656 184,130,656 166,176,691 184,208,656 184,346,656 184,410,656"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 74,
+     "below": 74,
+     "belowLast": 74,
+     "places": "184,74,656 184,130,656 166,176,691 184,208,656 184,346,656 184,410,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "960x540",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 544,
+     "staffHeight": 234,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,63,656 134,108,691 208,140,544 152,378,656 152,442,656"
+    },
+    "3-count-in": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 544,
+     "staffHeight": 234,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,63,656 134,108,691 208,140,544 152,378,656 152,442,656"
+    },
+    "4-playing": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 544,
+     "staffHeight": 234,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,63,656 134,108,691 208,140,544 152,378,656 152,442,656"
+    },
+    "5-question": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 544,
+     "staffHeight": 234,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,63,656 134,108,691 208,140,544 152,378,656 152,442,656"
+    },
+    "6-answered": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 544,
+     "staffHeight": 234,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "152,6,656 152,63,656 134,108,691 208,140,544 152,378,656 152,442,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": false,
+   "wrong": [
+    "(the check itself: scroll bars take no room)"
+   ]
+  },
+  {
+   "size": "960x600",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "152,83,656 152,140,656 134,187,691 152,219,656 152,358,656 152,423,656"
+    },
+    "3-count-in": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "152,83,656 152,140,656 134,187,691 152,219,656 152,358,656 152,423,656"
+    },
+    "4-playing": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "152,83,656 152,140,656 134,187,691 152,219,656 152,358,656 152,423,656"
+    },
+    "5-question": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "152,83,656 152,140,656 134,187,691 152,219,656 152,358,656 152,423,656"
+    },
+    "6-answered": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "152,83,656 152,140,656 134,187,691 152,219,656 152,358,656 152,423,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": false,
+   "wrong": [
+    "(the check itself: scroll bars take no room)"
+   ]
+  },
+  {
+   "size": "1024x576",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 628,
+     "staffHeight": 271,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "184,6,656 184,63,656 166,108,691 198,140,628 184,414,656 184,478,656"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 628,
+     "staffHeight": 271,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "184,6,656 184,63,656 166,108,691 198,140,628 184,414,656 184,478,656"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 628,
+     "staffHeight": 271,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "184,6,656 184,63,656 166,108,691 198,140,628 184,414,656 184,478,656"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 628,
+     "staffHeight": 271,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "184,6,656 184,63,656 166,108,691 198,140,628 184,414,656 184,478,656"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 184,
+     "staff": 628,
+     "staffHeight": 271,
+     "above": 6,
+     "below": 6,
+     "belowLast": 6,
+     "places": "184,6,656 184,63,656 166,108,691 198,140,628 184,414,656 184,478,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1093x614",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "219,83,656 219,143,656 201,193,691 219,226,656 219,364,656 219,433,656"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "219,83,656 219,143,656 201,193,691 219,226,656 219,364,656 219,433,656"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "219,83,656 219,143,656 201,193,691 219,226,656 219,364,656 219,433,656"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "219,83,656 219,143,656 201,193,691 219,226,656 219,364,656 219,433,656"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 83,
+     "below": 83,
+     "belowLast": 83,
+     "places": "219,83,656 219,143,656 201,193,691 219,226,656 219,364,656 219,433,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "960x600",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "152,9,656 152,66,656 134,113,691 152,145,656 152,432,656 152,497,656"
+    },
+    "3-count-in": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "152,9,656 152,66,656 134,113,691 152,145,656 152,432,656 152,497,656"
+    },
+    "4-playing": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "152,9,656 152,66,656 134,113,691 152,145,656 152,432,656 152,497,656"
+    },
+    "5-question": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "152,9,656 152,66,656 134,113,691 152,145,656 152,432,656 152,497,656"
+    },
+    "6-answered": {
+     "wrong": [
+      "(the check itself: scroll bars take no room)"
+     ],
+     "bar": 0,
+     "column": 656,
+     "side": 152,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "152,9,656 152,66,656 134,113,691 152,145,656 152,432,656 152,497,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": false,
+   "wrong": [
+    "(the check itself: scroll bars take no room)"
+   ]
+  },
+  {
+   "size": "1280x593",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 82,
+     "below": 82,
+     "belowLast": 82,
+     "places": "312,82,656 312,139,656 294,184,691 312,216,656 312,354,656 312,418,656"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 82,
+     "below": 82,
+     "belowLast": 82,
+     "places": "312,82,656 312,139,656 294,184,691 312,216,656 312,354,656 312,418,656"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 82,
+     "below": 82,
+     "belowLast": 82,
+     "places": "312,82,656 312,139,656 294,184,691 312,216,656 312,354,656 312,418,656"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 82,
+     "below": 82,
+     "belowLast": 82,
+     "places": "312,82,656 312,139,656 294,184,691 312,216,656 312,354,656 312,418,656"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 82,
+     "below": 82,
+     "belowLast": 82,
+     "places": "312,82,656 312,139,656 294,184,691 312,216,656 312,354,656 312,418,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1093x614",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "219,9,656 219,69,656 201,119,691 219,152,656 219,438,656 219,507,656"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "219,9,656 219,69,656 201,119,691 219,152,656 219,438,656 219,507,656"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "219,9,656 219,69,656 201,119,691 219,152,656 219,438,656 219,507,656"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "219,9,656 219,69,656 201,119,691 219,152,656 219,438,656 219,507,656"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 219,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 9,
+     "below": 9,
+     "belowLast": 9,
+     "places": "219,9,656 219,69,656 201,119,691 219,152,656 219,438,656 219,507,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1366x641",
+   "what": "shortest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 85,
+     "below": 85,
+     "belowLast": 85,
+     "places": "355,85,656 355,148,656 337,203,691 355,238,656 355,378,656 355,452,656"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 85,
+     "below": 85,
+     "belowLast": 85,
+     "places": "355,85,656 355,148,656 337,203,691 355,238,656 355,378,656 355,452,656"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 85,
+     "below": 85,
+     "belowLast": 85,
+     "places": "355,85,656 355,148,656 337,203,691 355,238,656 355,378,656 355,452,656"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 85,
+     "below": 85,
+     "belowLast": 85,
+     "places": "355,85,656 355,148,656 337,203,691 355,238,656 355,378,656 355,452,656"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 135,
+     "above": 85,
+     "below": 85,
+     "belowLast": 85,
+     "places": "355,85,656 355,148,656 337,203,691 355,238,656 355,378,656 355,452,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1280x593",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 8,
+     "below": 8,
+     "belowLast": 8,
+     "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 8,
+     "below": 8,
+     "belowLast": 8,
+     "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 8,
+     "below": 8,
+     "belowLast": 8,
+     "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 8,
+     "below": 8,
+     "belowLast": 8,
+     "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 312,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 8,
+     "below": 8,
+     "belowLast": 8,
+     "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  },
+  {
+   "size": "1366x641",
+   "what": "tallest",
+   "states": {
+    "1-idle": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 11,
+     "below": 11,
+     "belowLast": 11,
+     "places": "355,11,656 355,75,656 337,129,691 355,164,656 355,452,656 355,525,656"
+    },
+    "3-count-in": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 11,
+     "below": 11,
+     "belowLast": 11,
+     "places": "355,11,656 355,75,656 337,129,691 355,164,656 355,452,656 355,525,656"
+    },
+    "4-playing": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 11,
+     "below": 11,
+     "belowLast": 11,
+     "places": "355,11,656 355,75,656 337,129,691 355,164,656 355,452,656 355,525,656"
+    },
+    "5-question": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 11,
+     "below": 11,
+     "belowLast": 11,
+     "places": "355,11,656 355,75,656 337,129,691 355,164,656 355,452,656 355,525,656"
+    },
+    "6-answered": {
+     "wrong": [],
+     "bar": 15,
+     "column": 656,
+     "side": 355,
+     "staff": 656,
+     "staffHeight": 283,
+     "above": 11,
+     "below": 11,
+     "belowLast": 11,
+     "places": "355,11,656 355,75,656 337,129,691 355,164,656 355,452,656 355,525,656"
+    }
+   },
+   "countIn": "Count-in",
+   "same": true,
+   "lesson": 642.8125,
+   "closedSame": true,
+   "ok": true,
+   "wrong": []
+  }
+ ],
+ "S35": [
+  {
+   "screen": "1280x720",
+   "size": "1280x593",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 82,
+    "below": 82,
+    "belowLast": 82,
+    "places": "312,82,656 312,139,656 294,184,691 312,216,656 312,354,656 312,418,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 82,
+    "below": 82,
+    "belowLast": 82,
+    "places": "312,82,656 312,139,656 294,184,691 312,216,656 312,354,656 312,418,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1280x720",
+   "size": "1280x593",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 8,
+    "below": 8,
+    "belowLast": 8,
+    "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 8,
+    "below": 8,
+    "belowLast": 8,
+    "places": "312,8,656 312,65,656 294,110,691 312,142,656 312,428,656 312,492,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1280x720, one bar",
+   "size": "1280x633",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 84,
+    "below": 84,
+    "belowLast": 84,
+    "places": "312,84,656 312,147,656 294,200,691 312,234,656 312,374,656 312,446,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 84,
+    "below": 84,
+    "belowLast": 84,
+    "places": "312,84,656 312,147,656 294,200,691 312,234,656 312,374,656 312,446,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1280x720, one bar",
+   "size": "1280x633",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 10,
+    "below": 10,
+    "belowLast": 10,
+    "places": "312,10,656 312,73,656 294,126,691 312,160,656 312,448,656 312,520,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 10,
+    "below": 10,
+    "belowLast": 10,
+    "places": "312,10,656 312,73,656 294,126,691 312,160,656 312,448,656 312,520,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1366x768",
+   "size": "1366x641",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 355,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 85,
+    "below": 85,
+    "belowLast": 85,
+    "places": "355,85,656 355,148,656 337,203,691 355,238,656 355,378,656 355,452,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 355,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 85,
+    "below": 85,
+    "belowLast": 85,
+    "places": "355,85,656 355,148,656 337,203,691 355,238,656 355,378,656 355,452,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1366x768",
+   "size": "1366x641",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 355,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 11,
+    "below": 11,
+    "belowLast": 11,
+    "places": "355,11,656 355,75,656 337,129,691 355,164,656 355,452,656 355,525,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 355,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 11,
+    "below": 11,
+    "belowLast": 11,
+    "places": "355,11,656 355,75,656 337,129,691 355,164,656 355,452,656 355,525,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1366x768, taskbar",
+   "size": "1366x625",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 355,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 84,
+    "below": 84,
+    "belowLast": 84,
+    "places": "355,84,656 355,145,656 337,197,691 355,230,656 355,370,656 355,440,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 355,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 84,
+    "below": 84,
+    "belowLast": 84,
+    "places": "355,84,656 355,145,656 337,197,691 355,230,656 355,370,656 355,440,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1366x768, taskbar",
+   "size": "1366x625",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 355,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 10,
+    "below": 10,
+    "belowLast": 10,
+    "places": "355,10,656 355,71,656 337,123,691 355,156,656 355,444,656 355,514,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 355,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 10,
+    "below": 10,
+    "belowLast": 10,
+    "places": "355,10,656 355,71,656 337,123,691 355,156,656 355,444,656 355,514,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1280x800",
+   "size": "1280x673",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 86,
+    "below": 86,
+    "belowLast": 86,
+    "places": "312,86,656 312,155,656 294,215,691 312,252,656 312,394,656 312,474,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 86,
+    "below": 86,
+    "belowLast": 86,
+    "places": "312,86,656 312,155,656 294,215,691 312,252,656 312,394,656 312,474,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1440x900",
+   "size": "1440x773",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 734,
+    "side": 353,
+    "staff": 734.4,
+    "staffHeight": 151,
+    "above": 105,
+    "below": 105,
+    "belowLast": 105,
+    "places": "353,105,734 353,181,734 335,251,770 353,291,734 353,451,734 353,541,734"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 734,
+    "side": 353,
+    "staff": 734.4,
+    "staffHeight": 151,
+    "above": 105,
+    "below": 105,
+    "belowLast": 105,
+    "places": "353,105,734 353,181,734 335,251,770 353,291,734 353,451,734 353,541,734"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1280x800",
+   "size": "1280x673",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 12,
+    "below": 12,
+    "belowLast": 12,
+    "places": "312,12,656 312,81,656 294,141,691 312,178,656 312,468,656 312,548,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 312,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 12,
+    "below": 12,
+    "belowLast": 12,
+    "places": "312,12,656 312,81,656 294,141,691 312,178,656 312,468,656 312,548,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1440x900",
+   "size": "1440x773",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 734,
+    "side": 353,
+    "staff": 734.4,
+    "staffHeight": 316,
+    "above": 22,
+    "below": 22,
+    "belowLast": 22,
+    "places": "353,22,734 353,99,734 335,168,770 353,208,734 353,534,734 353,624,734"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 734,
+    "side": 353,
+    "staff": 734.4,
+    "staffHeight": 316,
+    "above": 22,
+    "below": 22,
+    "belowLast": 22,
+    "places": "353,22,734 353,99,734 335,168,770 353,208,734 353,534,734 353,624,734"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1536x864",
+   "size": "1536x730",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 694,
+    "side": 421,
+    "staff": 693.5,
+    "staffHeight": 142,
+    "above": 88,
+    "below": 88,
+    "belowLast": 88,
+    "places": "421,88,694 421,164,694 404,234,729 421,274,694 421,426,694 421,516,694"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 694,
+    "side": 421,
+    "staff": 693.5,
+    "staffHeight": 142,
+    "above": 88,
+    "below": 88,
+    "belowLast": 88,
+    "places": "421,88,694 421,164,694 404,234,729 421,274,694 421,426,694 421,516,694"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1920x1080",
+   "size": "1920x945",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 898,
+    "side": 511,
+    "staff": 897.8,
+    "staffHeight": 184,
+    "above": 174,
+    "below": 174,
+    "belowLast": 174,
+    "places": "511,174,898 511,251,898 494,320,933 511,360,898 511,554,898 511,644,898"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 898,
+    "side": 511,
+    "staff": 897.8,
+    "staffHeight": 184,
+    "above": 174,
+    "below": 174,
+    "belowLast": 174,
+    "places": "511,174,898 511,251,898 494,320,933 511,360,898 511,554,898 511,644,898"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1536x864",
+   "size": "1536x730",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 694,
+    "side": 421,
+    "staff": 693.5,
+    "staffHeight": 299,
+    "above": 10,
+    "below": 10,
+    "belowLast": 10,
+    "places": "421,10,694 421,86,694 404,156,729 421,196,694 421,504,694 421,594,694"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 694,
+    "side": 421,
+    "staff": 693.5,
+    "staffHeight": 299,
+    "above": 10,
+    "below": 10,
+    "belowLast": 10,
+    "places": "421,10,694 421,86,694 404,156,729 421,196,694 421,504,694 421,594,694"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "2560x1440",
+   "size": "2560x1305",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 960,
+    "side": 800,
+    "staff": 960,
+    "staffHeight": 197,
+    "above": 348,
+    "below": 348,
+    "belowLast": 348,
+    "places": "800,348,960 800,424,960 782,494,995 800,534,960 800,741,960 800,831,960"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 960,
+    "side": 800,
+    "staff": 960,
+    "staffHeight": 197,
+    "above": 348,
+    "below": 348,
+    "belowLast": 348,
+    "places": "800,348,960 800,424,960 782,494,995 800,534,960 800,741,960 800,831,960"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1920x1080",
+   "size": "1920x945",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 898,
+    "side": 511,
+    "staff": 897.8,
+    "staffHeight": 387,
+    "above": 73,
+    "below": 73,
+    "belowLast": 73,
+    "places": "511,73,898 511,150,898 494,219,933 511,259,898 511,655,898 511,745,898"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 898,
+    "side": 511,
+    "staff": 897.8,
+    "staffHeight": 387,
+    "above": 73,
+    "below": 73,
+    "belowLast": 73,
+    "places": "511,73,898 511,150,898 494,219,933 511,259,898 511,655,898 511,745,898"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1920x1080 at 175%",
+   "size": "1097x617",
+   "what": "shortest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 221,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 83,
+    "below": 84,
+    "belowLast": 84,
+    "places": "221,83,656 221,144,656 203,194,691 221,227,656 221,366,656 221,435,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 221,
+    "staff": 656,
+    "staffHeight": 135,
+    "above": 83,
+    "below": 84,
+    "belowLast": 84,
+    "places": "221,83,656 221,144,656 203,194,691 221,227,656 221,366,656 221,435,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "1920x1080 at 175%",
+   "size": "1097x617",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 221,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 10,
+    "below": 10,
+    "belowLast": 10,
+    "places": "221,10,656 221,70,656 203,120,691 221,153,656 221,440,656 221,509,656"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 656,
+    "side": 221,
+    "staff": 656,
+    "staffHeight": 283,
+    "above": 10,
+    "below": 10,
+    "belowLast": 10,
+    "places": "221,10,656 221,70,656 203,120,691 221,153,656 221,440,656 221,509,656"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  },
+  {
+   "screen": "2560x1440",
+   "size": "2560x1305",
+   "what": "tallest",
+   "idle": {
+    "wrong": [],
+    "bar": 15,
+    "column": 960,
+    "side": 800,
+    "staff": 960,
+    "staffHeight": 414,
+    "above": 240,
+    "below": 240,
+    "belowLast": 240,
+    "places": "800,240,960 800,316,960 782,386,995 800,426,960 800,849,960 800,939,960"
+   },
+   "question": {
+    "wrong": [],
+    "bar": 15,
+    "column": 960,
+    "side": 800,
+    "staff": 960,
+    "staffHeight": 414,
+    "above": 240,
+    "below": 240,
+    "belowLast": 240,
+    "places": "800,240,960 800,316,960 782,386,995 800,426,960 800,849,960 800,939,960"
+   },
+   "lesson": 642.8125,
+   "larger": true,
+   "ok": true
+  }
+ ],
+ "S44": [
+  {
+   "width": 960,
+   "what": "shortest",
+   "bad": [],
+   "jumps": [],
+   "scrollsFrom": 800,
+   "smallerFrom": null,
+   "font": 12.8,
+   "ok": false
+  },
+  {
+   "width": 960,
+   "what": "tallest",
+   "bad": [],
+   "jumps": [],
+   "scrollsFrom": 800,
+   "smallerFrom": 582,
+   "font": 12.8,
+   "ok": false
+  },
+  {
+   "width": 1280,
+   "what": "shortest",
+   "bad": [],
+   "jumps": [],
+   "scrollsFrom": null,
+   "smallerFrom": null,
+   "font": 12.8,
+   "ok": true
+  },
+  {
+   "width": 1280,
+   "what": "tallest",
+   "bad": [],
+   "jumps": [],
+   "scrollsFrom": 485,
+   "smallerFrom": 582,
+   "font": 12.8,
+   "ok": true
+  },
+  {
+   "width": 1920,
+   "what": "shortest",
+   "bad": [],
+   "jumps": [],
+   "scrollsFrom": null,
+   "smallerFrom": null,
+   "font": 12.8,
+   "ok": true
+  },
+  {
+   "width": 1920,
+   "what": "tallest",
+   "bad": [],
+   "jumps": [],
+   "scrollsFrom": 485,
+   "smallerFrom": 582,
+   "font": 12.8,
+   "ok": true
+  }
+ ]
+}

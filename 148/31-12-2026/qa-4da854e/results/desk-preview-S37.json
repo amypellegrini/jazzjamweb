@@ -1,0 +1,160 @@
+{
+ "S37": [
+  {
+   "size": "1366x768",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x720",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x720",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1366x768",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1440x900",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x800",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1440x900",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1536x864",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1920x1080",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1536x864",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1920x1080",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "2560x1440",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "960x540",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "2560x1440",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "960x540",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1024x576",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1024x576",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "960x600",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "960x600",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1093x614",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x593",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1093x614",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1280x593",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1366x641",
+   "what": "shortest",
+   "bad": [],
+   "ok": true
+  },
+  {
+   "size": "1366x641",
+   "what": "tallest",
+   "bad": [],
+   "ok": true
+  }
+ ]
+}

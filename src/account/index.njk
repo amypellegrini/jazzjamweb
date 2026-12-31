@@ -10,5 +10,60 @@ permalink: /account/
           You're not signed in. <a href="/account/sign-in/">Sign in</a> or
           <a href="/account/sign-up/">create an account</a>.
         </p>
+        {# What the student bought on jazzjam.app (amypellegrini/jazzjamweb#90). A row per plan of
+           shared.web.plans, by the entitlement it grants (docs/billing-setup.md), filled in by
+           account-purchases.mjs. Never a price here: only the buy page shows those. #}
+        <section class="purchases" aria-labelledby="purchases-heading" data-signed-in data-purchases>
+          <h2 id="purchases-heading">Your purchases</h2>
+          <div aria-live="polite">
+            <p data-view="loading">Loading your purchases…</p>
+            <ul data-view="some" hidden>
+              {% for plan in shared.web.plans %}
+              {% if plan.id == "lifetime" %}
+              <li data-entitlement="block_chords" hidden>
+                <strong>Piano Block Chords course, {{ plan.name }}</strong>
+                <span data-purchase-status></span>
+              </li>
+              {% elif plan.id == "monthly" %}
+              <li data-entitlement="all_access" hidden>
+                <strong>{{ plan.name }}</strong>
+                <span data-purchase-status></span>
+              </li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+            <p data-view="none" hidden>
+              There's nothing on this account.
+              <a href="/courses/block-chords/buy/">Get the Piano Block Chords course</a>
+            </p>
+            <p data-view="failed" hidden>
+              Your purchases couldn't be loaded, so we can't show them right now. Please reload the page to try again.
+            </p>
+          </div>
+        </section>
       </div>
       <p><a href="/courses/block-chords/">Go to the Piano Block Chords course</a></p>
+      <style>
+        .purchases h2 {
+          margin-bottom: 0.5rem;
+          font-size: 1.25rem;
+        }
+        .purchases ul {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        .purchases li {
+          padding: 0.75rem 1rem;
+          border: 1px solid #c5ccd6;
+          border-radius: 8px;
+        }
+        .purchases li + li {
+          margin-top: 0.5rem;
+        }
+        .purchases li strong,
+        .purchases li span {
+          display: block;
+        }
+      </style>
+      <script type="module" src="/assets/js/billing/account-purchases.mjs"></script>

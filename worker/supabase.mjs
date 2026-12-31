@@ -135,6 +135,12 @@ export function createSupabaseData({ url, anonKey, fetch = globalThis.fetch }) {
         token: accessToken,
         query: { select: "user_id,expires_at", entitlement_id: `eq.${entitlementId}`, environment: `eq.${environment}` },
       }),
+    listAccountPurchases: (accessToken, { environment }) =>
+      call("/account_purchases", {
+        method: "GET",
+        token: accessToken,
+        query: { select: "entitlement_id,status,ends_at", environment: `eq.${environment}` },
+      }),
   };
 }
 
@@ -145,11 +151,18 @@ export function createSupabaseAdmin({ url, secretKey, fetch = globalThis.fetch }
   // The legacy service_role key is a JWT, and only counts when it is also the bearer.
   const token = secretKey.startsWith("eyJ") ? secretKey : undefined;
   return {
-    // Resolves with "synced", "stale" or "unknown_user" (supabase/migrations/20261227120000_entitlements.sql).
-    syncEntitlements: ({ userId, environment, asOf, held }) =>
-      call("/rpc/sync_entitlements", {
+    // Resolves with "synced", "stale" or "unknown_user"
+    // (supabase/migrations/20261230150000_account_purchases.sql).
+    syncPurchases: ({ userId, environment, asOf, held, purchases }) =>
+      call("/rpc/sync_purchases", {
         token,
-        body: { p_user_id: userId, p_environment: environment, p_as_of: asOf, p_entitlements: held },
+        body: {
+          p_user_id: userId,
+          p_environment: environment,
+          p_as_of: asOf,
+          p_entitlements: held,
+          p_purchases: purchases,
+        },
       }),
   };
 }

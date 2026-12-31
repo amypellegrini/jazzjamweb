@@ -1,6 +1,6 @@
 // An in-memory stand-in for the slice of the Supabase Auth (GoTrue) HTTP API the
 // Worker calls, and of the Data (PostgREST) API for public.practice_sessions,
-// public.lesson_reads and public.entitlements. CI can't reach a real Supabase project, so both the Worker's unit
+// public.lesson_reads, public.entitlements and public.account_purchases. CI can't reach a real Supabase project, so both the Worker's unit
 // tests (worker/test/) and the Playwright auth harness (tests/support/auth-harness.mjs)
 // run against this. It mirrors the request and response shapes of the real API
 // closely enough to pin them, not its every rule. The table's own rules (row-level
@@ -47,6 +47,7 @@ export function createFakeSupabase({
   let practiceSessionId = 0;
   const lessonReads = []; // rows of public.lesson_reads
   const entitlements = []; // rows of public.entitlements
+  const accountPurchases = []; // rows of public.account_purchases
   const entitlementSyncs = new Map(); // `${user_id} ${environment}` -> as_of
   let counter = 0;
   const next = (prefix) => `${prefix}-${++counter}-${Math.random().toString(36).slice(2, 10)}`;
@@ -92,6 +93,22 @@ export function createFakeSupabase({
     } catch {
       return {};
     }
+  }
+
+  function permissionDenied(name) {
+    return json({ code: "42501", message: `permission denied for function ${name}` }, 401);
+  }
+
+  function syncEntitlements({ p_user_id: given, p_environment, p_as_of, p_entitlements }) {
+    const p_user_id = given.toLowerCase(); // Postgres reads a uuid in either case as the same one
+    if (![...users.values()].some((user) => user.id === p_user_id)) return "unknown_user";
+    const account = `${p_user_id} ${p_environment}`;
+    if (entitlementSyncs.get(account) > p_as_of) return "stale";
+    entitlementSyncs.set(account, p_as_of);
+    const kept = entitlements.filter((row) => row.user_id !== p_user_id || row.environment !== p_environment);
+    const held = p_entitlements.map((row) => ({ user_id: p_user_id, environment: p_environment, ...row }));
+    entitlements.splice(0, entitlements.length, ...kept, ...held);
+    return "synced";
   }
 
   const routes = {
@@ -245,21 +262,39 @@ export function createFakeSupabase({
       return json(lessonReads.filter((row) => row.user_id === id).map(({ lesson_id }) => ({ lesson_id })));
     },
 
-    // public.sync_entitlements(), as unit/billing/entitlements-table.test.mjs pins it.
-    "POST /rest/v1/rpc/sync_entitlements": async (request) => {
-      if (request.headers.get("apikey") !== FAKE_SECRET_KEY) {
-        return json({ code: "42501", message: "permission denied for function sync_entitlements" }, 401);
-      }
-      const { p_user_id: given, p_environment, p_as_of, p_entitlements } = await body(request);
-      const p_user_id = given.toLowerCase(); // Postgres reads a uuid in either case as the same one
-      if (![...users.values()].some((user) => user.id === p_user_id)) return json("unknown_user");
-      const account = `${p_user_id} ${p_environment}`;
-      if (entitlementSyncs.get(account) > p_as_of) return json("stale");
-      entitlementSyncs.set(account, p_as_of);
-      const kept = entitlements.filter((row) => row.user_id !== p_user_id || row.environment !== p_environment);
-      const held = p_entitlements.map((row) => ({ user_id: p_user_id, environment: p_environment, ...row }));
-      entitlements.splice(0, entitlements.length, ...kept, ...held);
-      return json("synced");
+    // public.sync_entitlements() and public.sync_purchases(), as unit/billing/ pins them.
+    "POST /rest/v1/rpc/sync_entitlements": async (request) =>
+      request.headers.get("apikey") === FAKE_SECRET_KEY
+        ? json(syncEntitlements(await body(request)))
+        : permissionDenied("sync_entitlements"),
+
+    "POST /rest/v1/rpc/sync_purchases": async (request) => {
+      if (request.headers.get("apikey") !== FAKE_SECRET_KEY) return permissionDenied("sync_purchases");
+      const params = await body(request);
+      const outcome = syncEntitlements(params);
+      if (outcome !== "synced") return json(outcome);
+      const user_id = params.p_user_id.toLowerCase();
+      const environment = params.p_environment;
+      const bought = params.p_purchases.map((row) => ({ user_id, environment, ...row }));
+      const kept = accountPurchases.filter(
+        (row) =>
+          row.user_id !== user_id ||
+          row.environment !== environment ||
+          (row.status === "refunded" && !bought.some(({ entitlement_id }) => entitlement_id === row.entitlement_id)),
+      );
+      accountPurchases.splice(0, accountPurchases.length, ...kept, ...bought);
+      return json(outcome);
+    },
+
+    "GET /rest/v1/account_purchases": async (request, url) => {
+      const email = accessTokens.get(bearer(request));
+      if (!email) return json({ code: "PGRST301", message: "JWT expired" }, 401);
+      const environment = url.searchParams.get("environment")?.replace(/^eq\./, "");
+      return json(
+        accountPurchases
+          .filter((row) => row.user_id === users.get(email).id && [undefined, row.environment].includes(environment))
+          .map(({ entitlement_id, status, ends_at }) => ({ entitlement_id, status, ends_at })),
+      );
     },
 
     "GET /rest/v1/entitlements": async (request, url) => {
@@ -327,6 +362,7 @@ export function createFakeSupabase({
     users,
     practiceSessions,
     entitlements,
+    accountPurchases,
     latestEmail,
     // Same signature as the global fetch, answered by the fake.
     fetch: (input, init) => handle(new Request(input, init)),

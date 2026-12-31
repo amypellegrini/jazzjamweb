@@ -196,7 +196,6 @@ export async function currentUser(supabase, cookies) {
     }
     failure = result;
   }
-  let rejected = Boolean(access) && !refresh;
   // With no session, a key left behind is nobody's.
   if (!access && !refresh && cookies[COOKIES.student]) {
     return { user: null, access: null, setCookies: [clearCookie(COOKIES.student)], unavailable: false };
@@ -211,16 +210,16 @@ export async function currentUser(supabase, cookies) {
         unavailable: false,
       };
     }
-    // Only Supabase turning the token down ends the session; an outage (no answer,
-    // or a 5xx) or a rate limit (429) leaves the cookies for the next visit to try again.
-    rejected = TOKEN_REJECTED.has(result.status);
     failure = result;
   }
+  // Only Supabase turning the token down ends the session; an outage (no answer,
+  // or a 5xx) or a rate limit (429) leaves the cookies for the next visit to try again.
+  const rejected = failure !== null && TOKEN_REJECTED.has(failure.status);
   return {
     user: null,
     access: null,
     setCookies: rejected ? clearSessionCookies() : [],
-    unavailable: failure !== null && !TOKEN_REJECTED.has(failure.status),
+    unavailable: failure !== null && !rejected,
   };
 }
 
@@ -337,6 +336,8 @@ const routes = {
   "POST /auth/update-password": async ({ request, supabase, cookies }) => {
     const { password } = await form(request);
     if (!supabase) return redirect(withQuery(PAGES.resetPassword, { error: "unavailable" }));
+    // Supabase answers an update that names no password with a success that changes nothing.
+    if (!password) return redirect(withQuery(PAGES.resetPassword, { error: "password_required" }));
     const { user, access, setCookies } = await currentUser(supabase, cookies);
     if (!user) return redirect(withQuery(PAGES.forgotPassword, { error: "link_expired" }), setCookies);
     const result = await supabase.updateUser(access, { password });

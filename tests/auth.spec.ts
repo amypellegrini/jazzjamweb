@@ -199,6 +199,24 @@ test.describe("Account flows", () => {
     await expectSignedIn(page, email);
   });
 
+  test("a new password that is too long is explained on the reset page", async ({ page, context }) => {
+    await seedSession(context, uniqueEmail("too-long"));
+    await page.goto("/account/reset-password/");
+    await page.getByLabel("New password").fill("a".repeat(73));
+    await page.getByRole("button", { name: "Save new password" }).click();
+    await expect(page).toHaveURL(/\/account\/reset-password\/\?/);
+    await expect(accountMessage(page)).toHaveText("That password is too long. Try a shorter one.");
+  });
+
+  test("an empty new password is asked for again, never reported as updated", async ({ page, context }) => {
+    await seedSession(context, uniqueEmail("empty"));
+    await page.goto("/account/reset-password/");
+    // The browser's own check stops an empty field; this is a form sent without it.
+    await page.locator('form[action="/auth/update-password"]').evaluate((form: HTMLFormElement) => form.submit());
+    await expect(page).toHaveURL(/\/account\/reset-password\/\?/);
+    await expect(accountMessage(page)).toHaveText("Enter a new password.");
+  });
+
   test("a signed-in student who closes the browser and comes back is still signed in", async ({ page, browser }) => {
     const email = uniqueEmail("persist");
     await createPasswordAccount(page, email, "correct horse battery");

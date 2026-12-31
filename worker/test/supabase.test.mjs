@@ -31,6 +31,12 @@ test("maps Supabase's error codes, old and new, onto the codes the pages explain
     [422, { error_code: "user_already_exists" }, "email_taken"],
     [422, { error_code: "weak_password" }, "weak_password"],
     [422, { error_code: "same_password" }, "same_password"],
+    // One code for every malformed request: only the message says what was wrong.
+    [400, { error_code: "validation_failed", msg: "Unable to validate email address: invalid format" }, "invalid_email"],
+    [400, { error_code: "validation_failed", msg: "An email address is too long" }, "invalid_email"],
+    [400, { error_code: "validation_failed", msg: "Password cannot be longer than 72 characters" }, "password_too_long"],
+    [400, { error_code: "validation_failed", msg: "Verify requires a verification type" }, "unknown"],
+    [400, { error_code: "validation_failed" }, "unknown"],
     [429, {}, "rate_limited"],
     [500, { msg: "boom" }, "unknown"],
   ];

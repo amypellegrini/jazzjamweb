@@ -11,7 +11,6 @@ const ERROR_CODES = {
   same_password: "same_password",
   email_not_confirmed: "email_not_confirmed",
   email_address_invalid: "invalid_email",
-  validation_failed: "invalid_email",
   over_email_send_rate_limit: "rate_limited",
   over_request_rate_limit: "rate_limited",
   otp_expired: "link_expired",
@@ -20,8 +19,16 @@ const ERROR_CODES = {
   flow_state_expired: "oauth_failed",
 };
 
+// Supabase answers validation_failed to any malformed request, and only its message says
+// what was wrong. A password is also refused this way when it is over 72 bytes.
+function validationCode(message) {
+  if (/^password cannot be longer/i.test(message)) return "password_too_long";
+  return /\bemail\b/i.test(message) ? "invalid_email" : "unknown";
+}
+
 function errorCode(status, data) {
   const raw = data?.error_code ?? data?.error;
+  if (raw === "validation_failed") return validationCode(data.msg ?? "");
   if (raw && ERROR_CODES[raw]) return ERROR_CODES[raw];
   if (status === 429) return "rate_limited";
   return "unknown";

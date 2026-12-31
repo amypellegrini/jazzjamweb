@@ -1,0 +1,10 @@
+import { Browser, qa, newUser, event, L2, L3, FULL, TEASER, AGAIN } from "./lib.mjs";
+const kind=r=>r.text===FULL?"WHOLE":r.text===TEASER?"TEASER":r.text===AGAIN?"TRY-AGAIN":"other";
+const u=await newUser(); await qa("buy",{id:u.id,plan:"COURSE"}); await event(u.id,"INITIAL_PURCHASE");
+const g=new Browser(8092),pr=new Browser(8090),m=new Browser(8091); for(const b of [g,pr,m]) await b.signIn(u);
+const go=(b,p)=>{const t=Date.now();return Promise.race([b.req(p).then(r=>`${r.status} ${kind(r)} after ${r.ms} ms`),new Promise(r=>setTimeout(r,45000,"no answer after 45 s"))])};
+await qa("faults",[{match:"/rest/v1/entitlements",kind:"hang"},{match:"/auth/v1/",kind:"none"}]);
+console.log("purchase lookup silent, paid lesson:",await go(g,L3));
+await qa("faults",[{match:"/auth/v1/",kind:"hang"}]);
+console.log("who-is-signed-in silent:",await Promise.all([go(g,L3),go(pr,L2),go(m,L2)]));
+await qa("faults",[]); console.log("after:",await go(g,L3)); process.exit(0);

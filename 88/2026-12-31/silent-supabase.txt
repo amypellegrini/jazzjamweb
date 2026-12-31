@@ -1,0 +1,7 @@
+purchase lookup silent, paid lesson: no answer after 45 s
+who-is-signed-in silent: [
+  'no answer after 45 s',
+  'no answer after 45 s',
+  'no answer after 45 s'
+]
+after: 200 WHOLE after 71 ms

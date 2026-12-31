@@ -167,6 +167,30 @@ quietly("a purchase that is known opens the lesson though the other plan cannot 
   await expectWhole(await open());
 });
 
+// An answer that starts, then loses its connection before the end.
+const cutShort = () =>
+  new Response(new ReadableStream({
+    start(body) { body.enqueue(new TextEncoder().encode("[{")); },
+    pull(body) { body.error(new TypeError("connection lost")); },
+  }));
+
+for (const [what, path, expected] of [
+  ["one plan's answer", "eq.all_access", expectWhole],
+  ["both plans' answers", "/rest/v1/entitlements", expectTryAgain],
+  ["the answer to who is signed in", "/auth/v1/", expectTryAgain],
+])
+  quietly(`a buyer is not locked out when the connection drops partway through ${what}`, async () => {
+    const { ann, revenuecat, supabase, jar, event, open } = await visitor();
+    revenuecat.buy(ann, COURSE);
+    await event("NON_RENEWING_PURCHASE");
+    const cookies = [...jar];
+    const answer = supabase.fetch;
+    supabase.fetch = async (input, init) =>
+      String(input.url ?? input).includes(path) ? cutShort() : answer(input, init);
+    await expected(await open());
+    assert.deepEqual([...jar], cookies);
+  });
+
 quietly("a signed-out visitor is not kept waiting by an outage: there is no purchase to check", async () => {
   const { supabase, open } = await visitor({ signedIn: false });
   supabase.fetch = async () => { throw new TypeError("network down"); };

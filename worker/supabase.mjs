@@ -44,16 +44,18 @@ function apiClient({ url, anonKey, fetch, prefix }) {
     if (token) headers.authorization = `Bearer ${token}`;
     if (body !== undefined) headers["content-type"] = "application/json";
     let response;
+    let text;
     try {
       response = await fetch(endpoint(path, query), {
         method,
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),
       });
+      // The connection can still drop here, partway through the answer.
+      text = await response.text();
     } catch {
       return { ok: false, status: 0, error: "unavailable" };
     }
-    const text = await response.text();
     let data = null;
     try {
       data = text ? JSON.parse(text) : null;

@@ -48,8 +48,8 @@ async function visitor({ signedIn = true } = {}) {
 }
 
 // The Worker logs what it does with an event; these tests are not about that.
-const quietly = (name, run) =>
-  test(name, async (t) => {
+const quietly = (name, run, options = {}) =>
+  test(name, options, async (t) => {
     for (const level of ["log", "warn", "error"]) t.mock.method(console, level, () => {});
     await run();
   });
@@ -166,6 +166,20 @@ quietly("a purchase that is known opens the lesson though the other plan cannot 
     String(input.url ?? input).includes("eq.all_access") ? new Response("{}", { status: 500 }) : answer(input, init);
   await expectWhole(await open());
 });
+
+for (const [bought, terms, other] of [
+  [COURSE, {}, SUBSCRIPTION],
+  [SUBSCRIPTION, { days: 30 }, COURSE],
+])
+  quietly(`a buyer with ${bought.entitlement} does not wait for the answer about ${other.entitlement}`, async () => {
+    const { ann, revenuecat, supabase, event, open } = await visitor();
+    revenuecat.buy(ann, bought, terms);
+    await event("INITIAL_PURCHASE");
+    const answer = supabase.fetch;
+    supabase.fetch = (input, init) =>
+      String(input.url ?? input).includes(`eq.${other.entitlement}`) ? new Promise(() => {}) : answer(input, init);
+    await expectWhole(await open());
+  }, { timeout: 5_000 });
 
 // An answer that starts, then loses its connection before the end.
 const cutShort = () =>

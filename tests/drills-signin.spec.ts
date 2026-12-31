@@ -1,4 +1,5 @@
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+import { deliberately } from "./support/deliberately";
 
 // "Log in to save your progress" before the Drills box (amypellegrini/jazzjamweb#139). A signed-out
 // student is invited to sign in, in a red "Alert" box laid out like a lesson note, between Exercise 1
@@ -236,6 +237,7 @@ test.describe("Log in to save your progress", () => {
       const stored = page.waitForResponse(
         (response) => response.url().endsWith("/api/practice-sessions") && response.request().method() === "POST",
       );
+      await deliberately(page);
       await box(page).getByRole("button", { name: ALMOST, exact: true }).click();
       expect((await stored).status()).toBe(201);
 

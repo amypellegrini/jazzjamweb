@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { openWholeLessons } from "./support/whole-lessons";
+import { deliberately } from "./support/deliberately";
 
 // A Drills box on every exercise of the course (amypellegrini/jazzjamweb#142), each of its own
 // exercise, with every feature Exercise 1's has. tests/drills-*.spec.ts cover the features in depth
@@ -144,6 +145,7 @@ test("a Dm7 drill's progress is stored under the chord root of its key button", 
   await box(page).getByRole("button", { name: "Play", exact: true }).click();
   await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 40_000 });
   const posted = page.waitForRequest((r) => r.url().endsWith("/api/practice-sessions") && r.method() === "POST");
+  await deliberately(page);
   await box(page).locator('[data-assessment="done"]').click();
   expect((await posted).postDataJSON()).toMatchObject({ exerciseId: "block-chords/m7-positions", key: "D" });
   await expect(key(page, "D")).toHaveAttribute("aria-label", "Dm7, done at 240 bpm");

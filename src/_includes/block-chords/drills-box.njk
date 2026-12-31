@@ -5,7 +5,7 @@
     reads the JSON below. The audio is asked for by the path of the MusicXML published for the
     selected key under `scores`, the same file its SVG was engraved from.
     With `demo` it is the box at its self-assessment question, to try the answers: they colour the
-    key and are never kept or sent, and the question stays, so every other control stays locked.
+    key and are never kept or sent, and the question stays, so its controls never show.
     Not a <figure>, and none inside: figures are the lesson's notated examples. -#}
 {%- set drillsConfig = {
   exerciseId: exercise.id,
@@ -26,6 +26,11 @@
   <div class="drills-head">
     <span class="drills-label">Drills</span>
     <h2 class="drills-title" id="drills-title-{{ boxId }}">{{ drill.title | replace("2 5 1", "2&nbsp;5&nbsp;1") | safe }}</h2>
+    {%- if not demo %}
+    <button type="button" class="drills-full-screen" aria-label="Full screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="drills-expand" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /><path class="drills-close" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    {%- endif %}
   </div>
   <div class="drills-group-label" id="drills-keys-{{ boxId }}">Key</div>
   <div class="drills-keys" role="group" aria-labelledby="drills-keys-{{ boxId }}">
@@ -58,7 +63,8 @@
     <div class="keyboard"></div>
   </div>
   <div class="drills-transport">
-    <div class="drills-controls">
+    {#- The controls and the progress give way to the question at the foot of this block. -#}
+    <div class="drills-controls"{% if demo %} hidden{% endif %}>
       <button type="button" class="drills-play">Play</button>
       <div class="drills-tempo" role="group" aria-label="Tempo">
         <button type="button" class="drills-step" data-step="-1" aria-label="Slower">−</button>
@@ -81,16 +87,17 @@
         </div>
       </div>
     </div>
-    {#- Always there, idle before and after a run, so starting or stopping moves nothing. -#}
-    <div class="drills-progress">
+    {#- There before, during and after a run, so starting or stopping moves nothing. -#}
+    <div class="drills-progress"{% if demo %} hidden{% endif %}>
       <div class="drills-progress-track"><div class="drills-progress-fill"></div></div>
       <div class="drills-status" role="status"><span class="drills-spinner" aria-hidden="true"></span><span class="drills-status-text"></span></div>
     </div>
     <div class="drills-error" role="alert" hidden></div>
-    {#- After a run of four or more completed repeats: how did it go? The answer is the key's new
-        status. The tempo is the run's, filled in by the script. -#}
-    <div class="drills-assess" role="group" aria-labelledby="drills-assess-{{ boxId }}"{% if not demo %} hidden{% endif %}>
-      <p class="drills-assess-question" id="drills-assess-{{ boxId }}">Were you able to play at least 4 reps at <span class="drills-assess-tempo">{% if demo %}{{ drills.tempo.start }}{% endif %}</span> bpm without committing mistakes?</p>
+    {#- After a run of four or more completed repeats: how did it go? It takes the place of
+        the controls until it is answered, and the focus, so a screen reader says it. The answer
+        is the key's new status. The script keeps the tempo the student's own. -#}
+    <div class="drills-assess" role="group" tabindex="-1" aria-labelledby="drills-assess-{{ boxId }}"{% if not demo %} hidden{% endif %}>
+      <p class="drills-assess-question" id="drills-assess-{{ boxId }}">Were you able to play at least 4 reps at <span class="drills-assess-tempo">{{ drills.tempo.start }}</span> bpm without committing mistakes?</p>
       <div class="drills-answers">
         <button type="button" data-assessment="done"><span class="drills-swatch" data-status="done" aria-hidden="true"></span>Yes, I can play at least 4 reps without mistakes</button>
         <button type="button" data-assessment="progress"><span class="drills-swatch" data-status="progress" aria-hidden="true"></span>Almost, I had a few mistakes (I need more reps)</button>

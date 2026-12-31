@@ -14,10 +14,16 @@ description: >-
    or a plan's terms into this template; this is also the only page that may show a price
    (tests/block-chords-buy.spec.ts).
 
-   Each plan's button is a placeholder. Nothing here starts a purchase, loads the RevenueCat
-   SDK or asks the Worker for /billing/config: the working purchase is
-   amypellegrini/jazzjamweb#98. The buttons are aria-disabled rather than disabled so that
-   they stay in the tab order and a screen reader reads the note that explains them.
+   Each plan's button opens the checkout for that plan (amypellegrini/jazzjamweb#98):
+   /assets/js/billing/buy-page.mjs, through the RevenueCat Web SDK with Paddle as the payment
+   provider (docs/billing-setup.md). What a plan id sells is
+   /assets/js/billing/course-plans.mjs. A signed-out visitor is sent to sign in and back; an
+   account that already has the course is shown that in place of the buttons. A completed
+   payment leads to the confirmation page (buy-confirmation.njk).
+
+   The checkout is drawn inside this page, at the end of <body>, so a rule written against a
+   bare element (footer, section, button, a…) would reach it: keep every rule here on a
+   class (tests/checkout-styles.spec.ts).
 
    The page has no <article>, so the Render Assets workflow records no narration for it. #}
 <!doctype html>
@@ -260,15 +266,14 @@ description: >-
         line-height: 1.5;
         color: #c4d8ea;
       }
-      /* A placeholder, and it looks like one: flat and dashed where a live button would be
-         filled, but at full contrast so it still reads. */
+      /* A live button: filled, like the hero's "See the plans". */
       .buy-cta {
         width: 100%;
         min-height: 48px;
         padding: 0.85rem 1rem;
-        border: 2px dashed #8eafc8;
+        border: 0;
         border-radius: 6px;
-        background: rgba(74, 144, 196, 0.08);
+        background: linear-gradient(135deg, #4a90c4, #3670a0);
         color: #ffffff;
         font:
           600 0.95rem "Outfit",
@@ -276,11 +281,56 @@ description: >-
           sans-serif;
         letter-spacing: 0.08rem;
         text-transform: uppercase;
-        cursor: not-allowed;
+        cursor: pointer;
+      }
+      .buy-cta:hover {
+        filter: brightness(1.1);
+      }
+      .buy-cta:disabled {
+        filter: none;
+        opacity: 0.6;
+        cursor: progress;
       }
       .buy-cta:focus-visible {
         outline: 2px solid #ffffff;
         outline-offset: 3px;
+      }
+      /* The hidden attribute, kept: the rules here give these boxes a display of their own. */
+      .buy-cta[hidden],
+      .buy-owned[hidden],
+      .buy-status[hidden] {
+        display: none;
+      }
+      /* The account already has the course: said once, above the plans. */
+      .buy-owned {
+        margin: 1.5rem 0 0;
+        padding: 1.1rem 1.25rem;
+        border: 1px solid #b7dfc3;
+        border-radius: 10px;
+        background: #f0f9f3;
+      }
+      .buy-owned p {
+        margin: 0 0 0.5rem;
+      }
+      .buy-owned a {
+        font:
+          600 1.05rem "Outfit",
+          system-ui,
+          sans-serif;
+        color: #2563eb;
+      }
+      .buy-owned a:hover {
+        color: #1d4ed8;
+      }
+      /* The checkout could not be opened. */
+      .buy-status {
+        margin: 1.25rem 0 0;
+        padding: 0.9rem 1.1rem;
+        border-left: 4px solid #b42318;
+        border-radius: 0 6px 6px 0;
+        background: #fef3f2;
+        font-size: 0.975rem;
+        color: #7a271a;
       }
       .buy-checkout-note {
         margin: 1.25rem 0 0;
@@ -318,6 +368,7 @@ description: >-
       .buy-details li {
         margin-bottom: 0.6rem;
       }
+      .buy-owned a:focus-visible,
       .buy-free a:focus-visible,
       .buy-details a:focus-visible {
         outline: 2px solid #2563eb;
@@ -396,6 +447,13 @@ description: >-
 
       <section id="plans" aria-labelledby="buy-plans-heading">
         <h2 id="buy-plans-heading">Choose your plan</h2>
+        <div class="buy-owned" data-buy-owned role="status" hidden>
+          <p>
+            You already have this course on the account you are signed in with, so there is
+            nothing more to buy.
+          </p>
+          <a href="/courses/block-chords/">Go to the course</a>
+        </div>
         <div class="buy-plans">
           {% for plan in shared.web.plans %}
           <section class="buy-plan" data-plan="{{ plan.id }}" aria-labelledby="buy-plan-{{ plan.id }}">
@@ -406,17 +464,24 @@ description: >-
             <button
               type="button"
               class="buy-cta"
-              aria-disabled="true"
+              data-buy-plan="{{ plan.id }}"
               aria-describedby="buy-checkout-note"
-            ><span class="visually-hidden">{{ plan.name }}: </span>Coming soon</button>
+            ><span class="visually-hidden">{{ plan.name }}: </span>Buy now</button>
           </section>
           {% endfor %}
         </div>
+        <p class="buy-status" data-buy-status role="alert" hidden></p>
         <p class="buy-checkout-note" id="buy-checkout-note">
-          Online checkout is not open yet, so you cannot buy the course today. When it opens,
-          payment will be taken by Paddle, our reseller and merchant of record, and any sales
-          tax or VAT that applies where you live will be shown at checkout before you pay.
+          Payment is taken by Paddle, our reseller and merchant of record, and any sales tax
+          or VAT that applies where you live is shown at checkout before you pay. You buy
+          with your JazzJam account: if you are not signed in, we will ask you to sign in
+          first.
         </p>
+        <noscript>
+          <p class="buy-checkout-note">
+            Buying the course needs JavaScript. Turn it on and reload this page to choose a plan.
+          </p>
+        </noscript>
       </section>
 
       <aside class="buy-free" aria-label="Start for free">
@@ -456,5 +521,6 @@ description: >-
       </section>
     </main>
     {% include "block-chords/footer.njk" %}
+    <script type="module" src="/assets/js/billing/buy-page.mjs"></script>
   </body>
 </html>

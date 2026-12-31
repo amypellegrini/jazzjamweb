@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createBilling, PurchaseUnavailableError, SDK_URL } from "../../src/assets/js/billing/purchases.mjs";
+import {
+  createBilling,
+  PurchaseUnavailableError,
+  PurchaseUnconfirmedError,
+  SDK_URL,
+} from "../../src/assets/js/billing/purchases.mjs";
 
 const USER_ID = "4f8b1c1e-7c1d-4f0e-9d0a-2f5a0c3b9e11";
 const CONFIG = { apiKey: "pdl_SandboxKey", appUserId: USER_ID, email: "student@example.com", environment: "sandbox" };
@@ -16,7 +21,9 @@ const OFFERINGS = {
 };
 
 // The slice of @revenuecat/purchases-js the site uses, recording what it is asked.
-function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, userId, driftsTo } = {}) {
+// entitlements: what RevenueCat says the student holds, as { id: { isSandbox } }, or an
+// Error for a RevenueCat that cannot be asked.
+function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, userId, driftsTo, entitlements = {}, purchaseError } = {}) {
   // purchasedAs: the app user id of the instance each checkout was opened on.
   const calls = { configure: [], purchase: [], purchasedAs: [] };
   const Purchases = {
@@ -27,6 +34,10 @@ function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, us
         getAppUserId: () => current,
         isAnonymous: () => anonymous,
         isSandbox: () => sandbox,
+        getCustomerInfo: async () => {
+          if (entitlements instanceof Error) throw entitlements;
+          return { entitlements: { active: entitlements } };
+        },
         getOfferings: async () => {
           // Something else on the page changing the SDK's user while a purchase is being set up.
           if (driftsTo) current = driftsTo;
@@ -35,6 +46,7 @@ function fakeSdk({ anonymous = false, sandbox = false, offerings = OFFERINGS, us
         purchase: async (params) => {
           calls.purchase.push(params);
           calls.purchasedAs.push(current);
+          if (purchaseError) throw purchaseError;
           return { customerInfo: { originalAppUserId: current } };
         },
       };
@@ -142,7 +154,9 @@ test("when the account has changed since the page configured the SDK, the checko
     { apiKey: "pdl_SandboxKey", appUserId: OTHER_ID },
   ]);
   assert.deepEqual(sdk.calls.purchasedAs, [OTHER_ID]);
-  assert.deepEqual(sdk.calls.purchase, [{ rcPackage: monthly, customerEmail: "other@example.com" }]);
+  assert.deepEqual(sdk.calls.purchase, [
+    { rcPackage: monthly, customerEmail: "other@example.com", skipSuccessPage: true },
+  ]);
 });
 
 test("when the account changes between two purchases, the second is never the first student's", async () => {
@@ -309,8 +323,20 @@ test("a refusal is not remembered: signing in and asking again works", async () 
 test("a purchase is of the current offering's first package, in the student's name", async () => {
   const { billing, sdk } = harness();
   const result = await billing.startPurchase();
-  assert.deepEqual(sdk.calls.purchase, [{ rcPackage: monthly, customerEmail: "student@example.com" }]);
+  assert.deepEqual(sdk.calls.purchase, [
+    { rcPackage: monthly, customerEmail: "student@example.com", skipSuccessPage: true },
+  ]);
   assert.equal(result.customerInfo.originalAppUserId, USER_ID);
+});
+
+// The SDK ends a paid checkout on a page of its own, and settles only once the student presses
+// Continue there: a page that has somewhere to take a buyer could not do it by itself.
+test("a paid checkout ends without a page of the SDK's own to press through, email or not", async () => {
+  for (const email of ["student@example.com", null]) {
+    const sdk = fakeSdk();
+    await page({ ...CONFIG, email }, sdk).billing.startPurchase();
+    assert.equal(sdk.calls.purchase[0].skipSuccessPage, true);
+  }
 });
 
 test("a purchase can name its offering and package", async () => {
@@ -336,4 +362,206 @@ test("asking for something RevenueCat does not offer is refused, not swapped for
 
 test("the SDK is the copy this site serves, not a third party's", () => {
   assert.equal(SDK_URL, "/assets/vendor/revenuecat/purchases.es.js");
+});
+
+// The buy page (src/assets/js/billing/buy-page.mjs) sends a signed-out visitor to sign in
+// and back to the plan they pressed, which is not the address they were on.
+test("a purchase can say where to come back to after signing in", async () => {
+  const { billing, visited } = harness({ status: 401, body: { error: "signed_out" } });
+  const returnTo = "/courses/block-chords/buy/?plan=lifetime#plans";
+  assert.equal(await refusal(billing.startPurchase({ returnTo })), "signed_out");
+  assert.deepEqual(visited, [`/account/sign-in/?next=${encodeURIComponent(returnTo)}`]);
+});
+
+test("entitlements() lists what the signed-in student holds", async () => {
+  const sdk = fakeSdk({ entitlements: { block_chords: { isSandbox: false }, all_access: { isSandbox: false } } });
+  const { billing } = harness({ sdk, body: { ...CONFIG, environment: "production" } });
+  assert.deepEqual(await billing.entitlements(), ["block_chords", "all_access"]);
+  assert.deepEqual(await harness().billing.entitlements(), []);
+});
+
+// Sandbox and live purchases grant the same entitlements (docs/billing-setup.md), so on
+// the live site one bought with a test card is not something the student owns.
+test("on the live site an entitlement from a sandbox purchase does not count; in sandbox it does", async () => {
+  const held = { block_chords: { isSandbox: true }, all_access: { isSandbox: false } };
+  const live = harness({ sdk: fakeSdk({ entitlements: held }), body: { ...CONFIG, environment: "production" } });
+  assert.deepEqual(await live.billing.entitlements(), ["all_access"]);
+  const sandbox = harness({ sdk: fakeSdk({ entitlements: held }) });
+  assert.deepEqual(await sandbox.billing.entitlements(), ["block_chords", "all_access"]);
+});
+
+test("signed out, entitlements() is refused, loads no SDK and sends nobody anywhere", async () => {
+  const { billing, visited, loads } = harness({ status: 401, body: { error: "signed_out" } });
+  assert.equal(await refusal(billing.entitlements()), "signed_out");
+  assert.equal(loads(), 0);
+  assert.deepEqual(visited, []);
+});
+
+test("a student who already holds one of the named entitlements is not sold it again", async () => {
+  for (const id of ["block_chords", "all_access"]) {
+    const sdk = fakeSdk({ entitlements: { [id]: { isSandbox: false } } });
+    const { billing } = harness({ sdk });
+    const attempt = billing.startPurchase({ unlessEntitledTo: ["block_chords", "all_access"] });
+    assert.equal(await refusal(attempt), "already_owned");
+    assert.deepEqual(sdk.calls.purchase, []);
+  }
+});
+
+test("holding some other entitlement, or none, does not stop the purchase", async () => {
+  for (const entitlements of [{}, { something_else: { isSandbox: false } }]) {
+    const sdk = fakeSdk({ entitlements });
+    const { billing } = harness({ sdk });
+    await billing.startPurchase({ unlessEntitledTo: ["block_chords", "all_access"] });
+    assert.equal(sdk.calls.purchase.length, 1);
+  }
+});
+
+// Not knowing is not a no: selling the course twice is worse than asking to try again.
+test("when RevenueCat cannot say what the student holds, no checkout opens", async () => {
+  const down = new Error("RevenueCat is down");
+  const sdk = fakeSdk({ entitlements: down });
+  const { billing } = harness({ sdk });
+  await assert.rejects(billing.startPurchase({ unlessEntitledTo: ["block_chords"] }), down);
+  assert.deepEqual(sdk.calls.purchase, []);
+});
+
+// The student changed between the check and the checkout: what was checked was not theirs.
+test("what a student holds is asked of the SDK the checkout then opens on", async () => {
+  const sdk = fakeSdk({ driftsTo: OTHER_ID });
+  const { billing } = page(CONFIG, sdk);
+  assert.equal(await refusal(billing.startPurchase({ unlessEntitledTo: ["block_chords"] })), "unavailable");
+  assert.deepEqual(sdk.calls.purchase, []);
+});
+
+// The SDK's errorCode for one of these is no guide to whether the card was charged: the same
+// codes cover a checkout that never started and a payment whose outcome it could not fetch.
+test("once the checkout is open, a failure is one whose payment cannot be ruled out", async () => {
+  for (const errorCode of [0, 2, 10, 20]) {
+    const cause = Object.assign(new Error("the SDK's own words"), { errorCode });
+    const { billing } = harness({ sdk: fakeSdk({ purchaseError: cause }) });
+    await assert.rejects(billing.startPurchase(), (error) => {
+      assert.ok(error instanceof PurchaseUnconfirmedError);
+      assert.equal(error.cause, cause);
+      return true;
+    });
+  }
+});
+
+test("a checkout the student closed is passed on as the SDK's own cancellation", async () => {
+  const cancelled = Object.assign(new Error("cancelled"), { errorCode: 1 });
+  const { billing } = harness({ sdk: fakeSdk({ purchaseError: cancelled }) });
+  await assert.rejects(billing.startPurchase(), (error) => error === cancelled);
+});
+
+test("a failure before the checkout opens is never mistaken for an unconfirmed payment", async () => {
+  const down = Object.assign(new Error("network"), { errorCode: 10 });
+  const { billing, sdk } = harness({ sdk: fakeSdk({ entitlements: down }) });
+  await assert.rejects(billing.startPurchase({ unlessEntitledTo: ["block_chords"] }), (error) => error === down);
+  assert.deepEqual(sdk.calls.purchase, []);
+});
+
+// After a payment the SDK takes its checkout off the page and asks for the customer once more;
+// if that request fails it never settles (tests/revenuecat-sdk.spec.ts has the real one).
+function paidCheckout(t, purchase) {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const watch = { gone: null, stopped: 0 };
+  const sdk = fakeSdk();
+  const configure = sdk.Purchases.configure;
+  sdk.Purchases.configure = (config) => ({ ...configure(config), purchase });
+  const billing = createBilling({
+    fetch: async () => new Response(JSON.stringify(CONFIG)),
+    loadSdk: async () => ({ Purchases: sdk.Purchases }),
+    location: { pathname: "/", search: "", assign() {} },
+    watchCheckout: (gone) => {
+      watch.gone = gone;
+      return () => watch.stopped++;
+    },
+  });
+  return { billing, watch };
+}
+// Lets everything already under way run, timers aside.
+const soon = () => new Promise((resolve) => setImmediate(resolve));
+
+test("a purchase left unsettled once its checkout has gone is unconfirmed, not waited for for ever", async (t) => {
+  const { billing, watch } = paidCheckout(t, () => new Promise(() => {}));
+  const outcome = billing.startPurchase().catch((error) => error);
+  let ended = false;
+  outcome.then(() => (ended = true));
+  await soon();
+  // An open checkout can stay open for as long as the student likes.
+  t.mock.timers.tick(3_600_000);
+  await soon();
+  assert.equal(ended, false);
+
+  watch.gone();
+  t.mock.timers.tick(0);
+  t.mock.timers.tick(60_000);
+  assert.ok((await outcome) instanceof PurchaseUnconfirmedError);
+  assert.equal(watch.stopped, 1);
+});
+
+test("a purchase that settles soon after its checkout has gone is completed as usual", async (t) => {
+  let settle;
+  const { billing, watch } = paidCheckout(t, () => new Promise((resolve) => (settle = resolve)));
+  const outcome = billing.startPurchase();
+  await soon();
+  watch.gone();
+  t.mock.timers.tick(0);
+  t.mock.timers.tick(1000);
+  settle({ customerInfo: "theirs" });
+  assert.deepEqual(await outcome, { customerInfo: "theirs" });
+  assert.equal(watch.stopped, 1);
+});
+
+// The SDK empties the checkout and rejects in one go when the student closes it, and goes on
+// reporting Back as a cancellation after the checkout has gone for good.
+test("closing the checkout is a cancellation; the same answer after a payment is not", async (t) => {
+  const cancelled = Object.assign(new Error("cancelled"), { errorCode: 1 });
+  let reject;
+  const { billing, watch } = paidCheckout(t, () => new Promise((_, no) => (reject = no)));
+
+  let outcome = billing.startPurchase().catch((error) => error);
+  await soon();
+  watch.gone();
+  reject(cancelled);
+  assert.equal(await outcome, cancelled);
+
+  outcome = billing.startPurchase().catch((error) => error);
+  await soon();
+  watch.gone();
+  t.mock.timers.tick(0);
+  reject(cancelled);
+  const error = await outcome;
+  assert.ok(error instanceof PurchaseUnconfirmedError);
+  assert.equal(error.cause, cancelled);
+});
+
+test("entitlements() can be given a time limit, and one stalled look does not hold up the next", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let stalls = true;
+  const billing = createBilling({
+    fetch: (url, { signal }) =>
+      stalls
+        ? new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)))
+        : Promise.resolve(new Response(JSON.stringify(CONFIG))),
+    loadSdk: async () => ({ Purchases: fakeSdk({ entitlements: { block_chords: {} } }).Purchases }),
+    location: { pathname: "/", search: "", assign() {} },
+  });
+  const first = refusal(billing.entitlements({ within: 5000 }));
+  await soon();
+  t.mock.timers.tick(5000);
+  assert.equal(await first, "unavailable");
+  stalls = false;
+  assert.deepEqual(await billing.entitlements({ within: 5000 }), ["block_chords"]);
+});
+
+test("a time limit holds when RevenueCat is what never answers", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const sdk = fakeSdk();
+  const configure = sdk.Purchases.configure;
+  sdk.Purchases.configure = (config) => ({ ...configure(config), getCustomerInfo: () => new Promise(() => {}) });
+  const outcome = refusal(harness({ sdk }).billing.entitlements({ within: 5000 }));
+  await soon();
+  t.mock.timers.tick(5000);
+  assert.equal(await outcome, "unavailable");
 });

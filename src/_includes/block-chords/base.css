@@ -27,23 +27,31 @@ body {
   color: #1d1d1f;
   background: #fff;
 }
-h1,
-h2,
-h3 {
+/* The RevenueCat checkout is drawn inside the page, in an .rcb-ui-root at the end of <body>
+   (docs/billing-setup.md). It starts from the browser's own type, not the page's, and the
+   heading rules below leave it out; :where() keeps them as easy to override as a bare
+   element rule (tests/checkout-styles.spec.ts). */
+.rcb-ui-root {
+  font: initial;
+  color: initial;
+}
+h1:not(:where(.rcb-ui-root *)),
+h2:not(:where(.rcb-ui-root *)),
+h3:not(:where(.rcb-ui-root *)) {
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
   line-height: 1.25;
 }
-h1 {
+h1:not(:where(.rcb-ui-root *)) {
   font-size: 2.25rem;
   margin-bottom: 0.5rem;
 }
-h2 {
+h2:not(:where(.rcb-ui-root *)) {
   margin-top: 2.5rem;
 }
-h3 {
+h3:not(:where(.rcb-ui-root *)) {
   margin-top: 1.75rem;
   color: #444;
 }
@@ -77,8 +85,11 @@ h3 {
 }
 
 /* Footer: same as the home page (src/index.html), stretched to the full viewport
-   width since this page's body is a narrow reading column. */
-footer {
+   width since this page's body is a narrow reading column. Written against the footer's
+   class, never the bare element: the RevenueCat checkout is drawn inside the page and has a
+   <footer> of its own, which a `footer` rule would dress as this one
+   (tests/checkout-styles.spec.ts). */
+.site-footer {
   background: #0a1420;
   border-top: 1px solid rgba(74, 144, 196, 0.1);
   padding: 2rem 0;
@@ -87,12 +98,12 @@ footer {
   margin: auto 0 -4rem calc(50% - 50vw);
 }
 
-footer .container {
+.site-footer .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
-footer a {
+.site-footer a {
   font-family: "Outfit", sans-serif;
   color: #6a8faa;
   text-decoration: none;
@@ -100,7 +111,7 @@ footer a {
   font-size: 0.9rem;
   transition: color 0.2s;
 }
-footer a:hover {
+.site-footer a:hover {
   color: #c4d8ea;
   text-decoration: underline;
 }

@@ -134,6 +134,21 @@ test.describe("Drill usage tracking", () => {
     expect(stopped.playedMs).toBeLessThan(3000);
   });
 
+  // Jumping (#220) is not playing: what was jumped over does not count.
+  test("reports how long a drill played, not how far it had been moved", async ({ page }) => {
+    const posts = await open(page);
+    const slider = box(page).getByRole("slider");
+    await slider.focus();
+    for (let i = 0; i < 5; i++) await slider.press("PageUp"); // half way: 1.8 s into the render
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-block", "1");
+    await slider.press("PageUp");
+    await button(page, "Stop").click();
+    await expect.poll(() => types(posts)).toEqual(["audio_ready", "drill_started", "drill_stopped"]);
+    expect(sent(posts)[2].playedMs).toBeGreaterThanOrEqual(0);
+    expect(sent(posts)[2].playedMs).toBeLessThan(1000);
+  });
+
   test("reports each change of key, tempo and repeats, and each mute of the piano or the backing", async ({ page }) => {
     const posts = await open(page);
     await box(page).locator('.drills-keys button[data-key="F"]').click();

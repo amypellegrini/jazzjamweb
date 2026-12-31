@@ -254,8 +254,8 @@ test.describe("Drills box on the lesson page", () => {
         expect(Math.abs(row.left - layout.left), name).toBeLessThanOrEqual(1);
         expect(Math.abs(row.right - layout.right), name).toBeLessThanOrEqual(1);
       }
-      // The progress track takes most of its row, beside the status slot.
-      expect(layout.track).toBeGreaterThan(inner * 0.55);
+      // So does the progress bar (#220).
+      expect(Math.abs(layout.track - inner)).toBeLessThanOrEqual(1);
     });
   }
 });

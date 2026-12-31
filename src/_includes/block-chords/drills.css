@@ -93,9 +93,6 @@
         border: 0;
         background: none;
       }
-      .drills[data-full-screen] .drills-progress-track {
-        background: #d6cdf0; /* straight on the box's tint, where the lesson's paler one is lost */
-      }
       .drills-full-screen-open {
         overflow: hidden;
       }
@@ -230,7 +227,7 @@
         border-radius: 6px;
         background: #fff;
       }
-      /* The chord name and the muted note share what the number leaves, half each, so the number is
+      /* The chord name and the status share what the number leaves, half each, so the number is
          in the middle of the panel however wide either is. */
       .drills-panel-head {
         display: grid;
@@ -245,22 +242,23 @@
           Georgia,
           serif;
       }
-      .drills-note {
-        display: grid;
-        justify-items: end;
+      .drills-status {
+        align-self: center; /* on no baseline of the row, which would move as the words come and go */
+        justify-self: end;
         font-size: 0.8rem;
         font-weight: 600;
+        line-height: 1.25rem;
         color: var(--drills-primary);
-        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
-      .drills-note > span {
-        grid-area: 1 / 1;
-        visibility: hidden;
-      }
-      .drills-note[data-muted="piano"] > [data-when="piano"],
-      .drills-note[data-muted="backing"] > [data-when="backing"],
-      .drills-note[data-muted="both"] > [data-when="both"] {
-        visibility: visible;
+      /* While it waits the words are announced, not shown: the spinner says it on screen. */
+      .drills[data-state="loading"] .drills-status-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
       }
       /* The count-in: a straight line along the panel's top edge, its square ends over the panel's
          rounded corners. Never clipped, because its dots are bigger than it is. */
@@ -304,23 +302,9 @@
         color: var(--drills-primary);
         font-variant-numeric: tabular-nums;
       }
-      /* On a phone the longest note is wider than its half of the row: its two sounds go one above
-         the other, without the dot between them, in two lines as high together as the row. */
       @media (max-width: 40rem) {
         .drills-panel-head {
           gap: 0.4rem;
-        }
-        .drills-note {
-          align-self: center;
-          align-items: center;
-          font-size: 0.72rem;
-          line-height: 0.75rem;
-        }
-        .drills-note-sound {
-          display: block;
-        }
-        .drills-note-dot {
-          display: none;
         }
       }
       .drills-score {
@@ -363,11 +347,11 @@
         color: #fff;
         font-weight: 600;
       }
-      /* Bottom-aligned like the labelled groups beside it, so − and + sit level with every other
-         button however tall the tempo reading is. */
+      /* The reading is two lines, together no higher than − and + (36px where they are lowest, in full
+         screen on a short desktop screen). */
       .drills-tempo {
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         gap: 0.35rem;
         /* Held by a finger, − and + repeat: the long press selects nothing, the reading included,
            and a thumb that drifts does not scroll the page and lose the press. */
@@ -389,10 +373,13 @@
         display: block;
         font-size: 1.1rem;
         font-weight: 600;
+        line-height: 1.2;
         font-variant-numeric: tabular-nums;
       }
       .drills-unit {
+        display: block;
         font-size: 0.75rem;
+        line-height: 1.15;
         color: var(--drills-muted);
       }
       .drills-repeats,
@@ -412,60 +399,83 @@
         border-color: var(--drills-primary);
         background: #e4dcf7;
       }
+      /* The progress bar, drawn like a media player's: a thin track with a round handle, in a slot as
+         high as the handle needs. --at is how far along it is, 0 to 1, set by the script. A press
+         counts a little above and below it too, so that a thumb finds it; and a drag on it never
+         scrolls the page. */
       .drills-progress {
+        --drills-handle: 1rem;
+        --drills-reach: 12px;
+        position: relative;
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        height: 1.25rem;
         margin-top: 0.85rem;
+        cursor: pointer;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .drills-progress::before {
+        content: "";
+        position: absolute;
+        inset: calc(-1 * var(--drills-reach)) 0;
+      }
+      .drills-seek {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
       }
       .drills-progress-track {
         flex: 1;
         height: 6px;
         border-radius: 3px;
-        background: #e7e0f7;
+        background: #d6cdf0;
         overflow: hidden;
       }
       .drills-progress-fill {
-        width: 0;
+        width: calc(var(--at, 0) * 100%);
         height: 100%;
-        border-radius: 3px;
         background: #5b3fa8;
       }
-      /* A fixed slot: "Count-in", "Repeat 8 of 8", the spinner or nothing all take the same room. */
-      .drills-status {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        flex: 0 0 7rem;
-        height: 1.25rem;
-        font-size: 0.8rem;
-        line-height: 1.25rem;
-        color: var(--drills-muted);
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
+      .drills-progress-handle {
+        position: absolute;
+        top: calc(50% - var(--drills-handle) / 2);
+        left: calc(var(--at, 0) * (100% - var(--drills-handle)));
+        width: var(--drills-handle);
+        height: var(--drills-handle);
+        border-radius: 50%;
+        background: var(--drills-primary);
       }
+      .drills-seek:focus-visible ~ .drills-progress-handle {
+        outline: 2px solid var(--drills-primary);
+        outline-offset: 2px;
+      }
+      /* Over the middle of the sheet music, on a white disc that keeps it clear of the notes. */
       .drills-spinner {
         display: none;
-        width: 1rem;
-        height: 1rem;
+        position: absolute;
+        top: calc(50% - 1.25rem);
+        left: calc(50% - 1.25rem);
+        width: 2.5rem;
+        height: 2.5rem;
         box-sizing: border-box;
-        border: 2px solid #e7e0f7;
+        border: 4px solid #d6cdf0;
         border-top-color: var(--drills-primary);
         border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 0 0.4rem #fff;
+        pointer-events: none;
         animation: drills-spin 0.8s linear infinite;
       }
       .drills[data-state="loading"] .drills-spinner {
         display: block;
-      }
-      /* While it waits the words are announced, not shown: the spinner says it on screen. */
-      .drills[data-state="loading"] .drills-status-text {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
       }
       @keyframes drills-spin {
         to {
@@ -580,10 +590,11 @@
           grid-area: 1 / 1;
         }
         .drills[data-full-screen] .drills-progress {
+          --drills-reach: 9px; /* no further than the controls above it */
           grid-area: 2 / 1;
           margin-top: 0.6rem;
         }
-        /* Over the progress, which has nothing to show once a run has failed. */
+        /* Over the progress bar, until Play tries again. */
         .drills[data-full-screen] .drills-error {
           grid-area: 2 / 1;
           margin-top: 0.6rem;
@@ -669,13 +680,13 @@
         .drills[data-full-screen] .drills-transport {
           margin-top: calc(0.75rem - var(--short) * 0.045);
         }
-        .drills[data-full-screen] .drills-tempo-read > * {
-          line-height: calc(1.65em - var(--short) * 0.05);
-        }
         .drills[data-full-screen] :is(.drills-progress, .drills-error) {
           margin-top: calc(0.6rem - var(--short) * 0.045);
         }
-        .drills[data-full-screen] :is(.drills-status, .drills-error) {
+        .drills[data-full-screen] .drills-progress {
+          --drills-reach: 3px;
+        }
+        .drills[data-full-screen] :is(.drills-progress, .drills-status, .drills-error) {
           height: calc(1.25rem - var(--short) * 0.03);
           line-height: calc(1.25rem - var(--short) * 0.03);
         }
@@ -720,13 +731,6 @@
           width: auto;
           min-width: 0;
           padding: 0 0.5rem;
-        }
-        /* Room for the longest status, "Repeat 8 of 8", and no more, so the track gets the rest. */
-        .drills-progress {
-          gap: 0.6rem;
-        }
-        .drills-status {
-          flex-basis: 5.5rem;
         }
       }
       @media (max-width: 22.5rem) {

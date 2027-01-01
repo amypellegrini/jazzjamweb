@@ -7,7 +7,7 @@
 import { COURSE_ENTITLEMENTS } from "../src/assets/js/billing/course-plans.mjs";
 import { COOKIES, currentUser, supabaseFor } from "./auth.mjs";
 import { parseCookies } from "./cookies.mjs";
-import { holdsAnyEntitlement } from "./entitlements.mjs";
+import { holdsAnyEntitlement, STUDENT_TIMEOUT } from "./entitlements.mjs";
 
 // The same address answers in more than one way, so no answer may be kept: a stored teaser would
 // greet the student who has just signed in or bought the course, a stored lesson whoever comes
@@ -20,9 +20,29 @@ const NOT_STORED = "private, no-store";
 const BUY_OR_TRY_AGAIN = /<!-- prompt: buy -->[\s\S]*?<!-- prompt: try again([\s\S]*?)-->/;
 export const askToTryAgain = (teaser) => teaser.replace(BUY_OR_TRY_AGAIN, (_, tryAgain) => tryAgain.trim());
 
+// fetch, until the time is up: then a call still waiting for its answer, or for the rest of it, fails
+// as it does when the connection drops, and no other is sent. A call with a limit of its own keeps
+// that one too.
+function within(ms, fetch) {
+  const limit = AbortSignal.timeout(ms);
+  return async (input, init) => {
+    limit.throwIfAborted();
+    return fetch(input, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, limit]) : limit });
+  };
+}
+
 // Who is asking, and whether they may read the lesson. unavailable is true when that cannot be
 // known right now.
-async function admit(request, env, { fetch, needsLoginOnly }) {
+//
+// For a lesson that has to be bought, one limit covers every call this takes, so that a reader never
+// waits longer than it however many there are. One that only needs a login has no limit: its teaser
+// would ask a student who is signed in to sign in.
+//
+// The limit can cut off the renewal of a session that Supabase went on to complete. That does not
+// sign the student out: their cookies are left alone, and Supabase gives the new tokens to whoever
+// brings back the ones they replaced (https://supabase.com/docs/guides/auth/sessions).
+async function admit(request, env, { fetch: unlimited, needsLoginOnly }) {
+  const fetch = needsLoginOnly ? unlimited : within(STUDENT_TIMEOUT, unlimited);
   const cookies = parseCookies(request.headers.get("cookie"));
   const supabase = supabaseFor(env, fetch);
   if (!supabase) {

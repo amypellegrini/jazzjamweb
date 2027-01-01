@@ -15,7 +15,7 @@ const REVENUECAT = "https://api.revenuecat.com/v1/subscribers/";
 
 // RevenueCat hangs up on a webhook after 60 seconds, and a student should not wait.
 const WEBHOOK_TIMEOUT = 20_000;
-const STUDENT_TIMEOUT = 3_000;
+export const STUDENT_TIMEOUT = 3_000;
 
 // A renewal is charged when the period ends, so for a moment RevenueCat still shows a paying
 // subscriber the old end date. Access runs on this long past it, unless RevenueCat already says no

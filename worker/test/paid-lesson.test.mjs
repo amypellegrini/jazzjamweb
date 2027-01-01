@@ -52,7 +52,7 @@ async function visitor({ signedIn = true } = {}) {
 const quietly = (name, run, options = {}) =>
   test(name, options, async (t) => {
     for (const level of ["log", "warn", "error"]) t.mock.method(console, level, () => {});
-    await run();
+    await run(t);
   });
 
 async function expectWhole(response) {
@@ -215,6 +215,112 @@ for (const [what, path, expected] of [
     await expected(await open());
     assert.deepEqual([...jar], cookies);
   });
+
+// Supabase takes the call and says nothing, or starts to answer and stops. Like fetch, it gives up
+// only when the call's signal says so.
+const silent = (signal) =>
+  new Promise((_, reject) => signal?.addEventListener("abort", () => reject(signal.reason)));
+const stalled = async (signal) =>
+  new Response(new ReadableStream({
+    start(body) {
+      body.enqueue(new TextEncoder().encode("[{"));
+      signal?.addEventListener("abort", () => body.error(signal.reason));
+    },
+  }));
+
+// Calls to path go unanswered, and the time limit is up as soon as one does, so that no test waits
+// for it. limits has the length of each limit set from now on, and unanswered each call to path.
+function goQuiet(t, { supabase }, path, quiet = silent) {
+  const limits = [];
+  const unanswered = [];
+  const clock = new AbortController();
+  t.mock.method(AbortSignal, "timeout", (ms) => (limits.push(ms), clock.signal));
+  const answer = supabase.fetch;
+  supabase.fetch = async (input, init) => {
+    init?.signal?.throwIfAborted();
+    if (!String(input.url ?? input).includes(path)) return answer(input, init);
+    unanswered.push(input);
+    setImmediate(() => clock.abort(new DOMException("timed out", "TimeoutError")));
+    return quiet(init?.signal);
+  };
+  return { limits, unanswered, recover: () => { supabase.fetch = answer; t.mock.restoreAll(); } };
+}
+
+for (const [how, quiet] of [["never answers", silent], ["stops partway through its answer", stalled]])
+  for (const [what, path] of [["what they bought", "/rest/v1/entitlements"], ["who is signed in", "/auth/v1/user"]])
+    quietly(`a buyer is soon told to try again when Supabase ${how} about ${what}`, async (t) => {
+      const site = await visitor();
+      site.revenuecat.buy(site.ann, COURSE);
+      await site.event("NON_RENEWING_PURCHASE");
+      const cookies = [...site.jar];
+      const { limits, recover } = goQuiet(t, site, path, quiet);
+      await expectTryAgain(await site.open());
+      assert.deepEqual(limits, [3_000]); // one limit for the whole check
+      assert.deepEqual([...site.jar], cookies);
+      recover();
+      await expectWhole(await site.open());
+    }, { timeout: 2_000 });
+
+quietly("when the limit is up the session is not renewed: the new tokens would be lost", async (t) => {
+  const site = await visitor();
+  const { unanswered } = goQuiet(t, site, "/auth/v1/");
+  await expectTryAgain(await site.open());
+  assert.deepEqual(unanswered.map((url) => new URL(url).pathname), ["/auth/v1/user"]);
+}, { timeout: 2_000 });
+
+// Supabase renewed the session but its answer came too late. It gives the same new tokens to whoever
+// brings the old one back (https://supabase.com/docs/guides/auth/sessions), so that one must be kept.
+quietly("a student is not signed out when the limit cuts off the renewal of their session", async (t) => {
+  const site = await visitor();
+  site.revenuecat.buy(site.ann, COURSE);
+  await site.event("NON_RENEWING_PURCHASE");
+  site.supabase.expireAccessTokens();
+  const cookies = [...site.jar];
+  const old = site.jar.get("jj_rt");
+  const answer = site.supabase.fetch;
+  const renewed = await answer(`${site.env.SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+    method: "POST",
+    headers: { apikey: site.env.SUPABASE_ANON_KEY },
+    body: JSON.stringify({ refresh_token: old }),
+  });
+  const { recover } = goQuiet(t, site, "/auth/v1/token");
+  await expectTryAgain(await site.open());
+  assert.deepEqual([...site.jar], cookies);
+
+  recover();
+  site.supabase.fetch = async (input, init) =>
+    String(input).includes("/auth/v1/token") && JSON.parse(init.body).refresh_token === old
+      ? renewed
+      : answer(input, init);
+  await expectWhole(await site.open());
+  assert.notEqual(site.jar.get("jj_rt"), old);
+}, { timeout: 2_000 });
+
+quietly("a session renewed before the limit is up is kept, though the purchase could not be checked", async (t) => {
+  const site = await visitor();
+  site.supabase.expireAccessTokens();
+  const old = site.jar.get("jj_rt");
+  goQuiet(t, site, "/rest/v1/entitlements");
+  await expectTryAgain(await site.open());
+  assert.ok(site.jar.get("jj_rt"));
+  assert.notEqual(site.jar.get("jj_rt"), old);
+}, { timeout: 2_000 });
+
+quietly("asking RevenueCat about a renewal is within the same limit", async (t) => {
+  const site = await visitor();
+  site.revenuecat.buy(site.ann, SUBSCRIPTION, { days: 1 });
+  await site.event("INITIAL_PURCHASE");
+  site.supabase.entitlements[0].expires_at = new Date(Date.now() - 1000).toISOString();
+  const check = new AbortController(); // the first limit set is the whole check's, the next RevenueCat's own
+  const limits = [];
+  t.mock.method(AbortSignal, "timeout", (ms) => (limits.push(ms) === 1 ? check : new AbortController()).signal);
+  site.revenuecat.respond = (request) => {
+    setImmediate(() => check.abort(new DOMException("timed out", "TimeoutError")));
+    return silent(request.signal);
+  };
+  await expectTryAgain(await site.open());
+  assert.equal(limits.length, 2);
+}, { timeout: 2_000 });
 
 quietly("a signed-out visitor is not kept waiting by an outage: there is no purchase to check", async () => {
   const { supabase, open } = await visitor({ signedIn: false });

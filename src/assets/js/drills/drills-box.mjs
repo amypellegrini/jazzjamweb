@@ -95,6 +95,7 @@ function initDrillsBox(box) {
   // Where the student has put the handle for the next run, 0 to 1. At the start, where it is unless
   // they move it, the run begins with its count-in; anywhere else, with the music there (#220).
   let chosen = 0;
+  let reached = 0; // the last point of the render the playing run is known to have been at, in seconds
   let jumped = 0; // seconds of the render the playing run has jumped over, less any it went back
   let lastPosition = null; // where the playing run last was, to count its completed repeats
   let assessing = null; // the run being asked about: { key, tempo, repeats }
@@ -128,6 +129,8 @@ function initDrillsBox(box) {
   const report = (type, props) => tracker.track(type, scorePath(), props);
   const setup = () => ({ key: state.key, tempo: state.tempo, repeats: state.repeats });
   const waited = () => Math.max(0, Math.round(performance.now() - waitStarted));
+  // The player's clock is back at 0 once the stems have run out, which a held handle lets them do.
+  const playedTo = () => (player?.playing() ? player.position() : reached);
   let reported = run; // the run whose end has been reported, so none is reported twice
 
   // Reports how the current run ended: played to the end, stopped early, or given up while its
@@ -138,7 +141,7 @@ function initDrillsBox(box) {
     if (state.mode === "playing")
       report(finished ? "drill_finished" : "drill_stopped", {
         ...setup(),
-        ...(finished ? {} : { playedMs: Math.max(0, Math.round(((player?.position() ?? 0) - jumped) * 1000)) }),
+        ...(finished ? {} : { playedMs: Math.max(0, Math.round((playedTo() - jumped) * 1000)) }),
       });
     else if (!finished) report("wait_abandoned", { waitMs: waited() });
   };
@@ -329,6 +332,7 @@ function initDrillsBox(box) {
   const follow = () => {
     const seconds = player.position();
     const position = positionAt(render, seconds);
+    if (player.playing()) reached = seconds;
     // The run is over when the render says the music is, on the audio's own clock. Not while the
     // student holds the handle: they are about to say where it goes on, even once the stems are out.
     if (position.phase === "ended" || !player.playing()) {
@@ -350,7 +354,7 @@ function initDrillsBox(box) {
       if (state.mode === "assess") return seekBar.show(chosen); // the run ended under the handle
       if (state.mode !== "playing") return void (chosen = at);
       const to = secondsAt(render, at);
-      jumped += to - player.position();
+      jumped += to - playedTo();
       player.seek(to);
     },
   });

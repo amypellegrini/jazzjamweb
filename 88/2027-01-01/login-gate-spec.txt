@@ -1,0 +1,257 @@
+[WebServer] [11ty] Server at http://localhost:8090/
+
+
+Running 81 tests using 2 workers
+
+[1/81] [chromium] › tests/login-gate.spec.ts:52:7 › the login gate on lesson 2 › shows a signed-out visitor the title, the opening and a way in
+[2/81] [chromium] › tests/course-progress.spec.ts:89:7 › Lessons read, in the outline › using the link to the next lesson marks the lesson just left as read
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[3/81] [chromium] › tests/login-gate.spec.ts:66:9 › the login gate on lesson 2 › never sends a signed-out visitor the rest of the lesson, from the Worker
+[4/81] [chromium] › tests/login-gate.spec.ts:66:9 › the login gate on lesson 2 › never sends a signed-out visitor the rest of the lesson, from the published files alone
+[5/81] [chromium] › tests/course-progress.spec.ts:104:7 › Lessons read, in the outline › the step from a part's last lesson, to the next part's cover, marks it read too
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[6/81] [chromium] › tests/login-gate.spec.ts:82:7 › the login gate on lesson 2 › signing in from the prompt opens the whole lesson, also after a wrong password
+[7/81] [chromium] › tests/course-progress.spec.ts:112:7 › Lessons read, in the outline › leaving a lesson any other way keeps it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[8/81] [chromium] › tests/login-gate.spec.ts:95:7 › the login gate on lesson 2 › creating an account from the prompt opens the whole lesson once the email is confirmed
+[9/81] [chromium] › tests/course-progress.spec.ts:125:7 › Lessons read, in the outline › opening the last lesson marks it read
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[10/81] [chromium] › tests/course-progress.spec.ts:133:7 › Lessons read, in the outline › a lesson read on one device shows as read after signing in on another
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[11/81] [chromium] › tests/login-gate.spec.ts:108:9 › the login gate on lesson 2 › Continue with Google, through "Sign in", opens the whole lesson
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[12/81] [chromium] › tests/course-progress.spec.ts:151:7 › Lessons read, in the outline › a part's station fills once all its lessons are read
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[13/81] [chromium] › tests/login-gate.spec.ts:108:9 › the login gate on lesson 2 › Continue with Google, through "Create an account", opens the whole lesson
+[14/81] [chromium] › tests/course-progress.spec.ts:169:7 › Lessons read, in the outline › the stops are not controls: nothing marks a lesson by hand
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[15/81] [chromium] › tests/login-gate.spec.ts:115:7 › the login gate on lesson 2 › signing out on the lesson leaves only the teaser, also going back
+[16/81] [chromium] › tests/course-progress.spec.ts:187:7 › Whose lesson it is › a lesson opened in a new tab is not credited to the next student to sign in
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[17/81] [chromium] › tests/login-gate.spec.ts:128:7 › the login gate on lesson 2 › lesson 1 stays whole for a signed-out visitor, and its drills play
+[18/81] [chromium] › tests/course-progress.spec.ts:202:7 › Whose lesson it is › a lesson still waiting to be stored is not credited to the next student to sign in
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[19/81] [chromium] › tests/login-gate.spec.ts:137:7 › the login gate on lesson 2 › the teaser offers no read-along, whose recordings are of the whole lesson, and runs clean
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[20/81] [chromium] › tests/login-gate.spec.ts:147:9 › the login gate on lesson 2 › fits a 320px window, with buttons big enough for a thumb
+[21/81] [chromium] › tests/course-progress.spec.ts:218:7 › Whose lesson it is › a lesson is recorded for a student who signed in from another tab after opening it
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[22/81] [chromium] › tests/login-gate.spec.ts:147:9 › the login gate on lesson 2 › fits a 375px window, with buttons big enough for a thumb
+[23/81] [chromium] › tests/course-progress.spec.ts:226:7 › Whose lesson it is › a lesson left after someone else signed in from another tab is theirs
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[24/81] [chromium] › tests/login-gate.spec.ts:147:9 › the login gate on lesson 2 › fits a 1280px window, with buttons big enough for a thumb
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[25/81] [chromium] › tests/course-progress.spec.ts:247:7 › Whose lesson it is › a late answer about nobody does not drop the lesson of a student who has signed in since
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[26/81] [chromium] › tests/course-progress.spec.ts:280:7 › Whose lesson it is › one student's lesson being stored does not drop the same lesson of the next
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[27/81] [chromium] › tests/course-progress.spec.ts:317:7 › Whose lesson it is › two students' waiting records of one lesson are kept apart
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[28/81] [chromium] › tests/course-progress.spec.ts:338:7 › Whose lesson it is › a session with no key for the page still records, and keeps what it can
+[29/81] [chromium] › tests/course-progress.spec.ts:354:7 › Whose lesson it is › a session with no key is still known after Back restores the page twice
+[30/81] [chromium] › tests/course-progress.spec.ts:372:7 › Whose lesson it is › a lesson left after signing out in another tab is not recorded, then or later
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[31/81] [chromium] › tests/course-progress.spec.ts:390:7 › Recording never gets in the way › a lost record does not hold the student back, and is stored from the next page
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[32/81] [chromium] › tests/course-progress.spec.ts:404:7 › Recording never gets in the way › lessons left during an outage are stored once it is over, however long it lasted
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[33/81] [chromium] › tests/course-progress.spec.ts:425:7 › Recording never gets in the way › two lessons left while nothing can be stored are both stored afterwards
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[34/81] [chromium] › tests/course-progress.spec.ts:442:7 › Recording never gets in the way › the last lesson, opened while nothing can be stored, is stored afterwards
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[35/81] [chromium] › tests/course-progress.spec.ts:453:7 › Recording never gets in the way › the last lesson, opened in an outage, is stored afterwards
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[36/81] [chromium] › tests/course-progress.spec.ts:464:7 › Recording never gets in the way › the last lesson, left before any answer, is stored afterwards
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[37/81] [chromium] › tests/course-progress.spec.ts:477:7 › Recording never gets in the way › the last lesson, opened in an outage, is not credited to the next student to sign in
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[38/81] [chromium] › tests/course-progress.spec.ts:495:7 › Recording never gets in the way › the last lesson is not credited to someone who signs in while its page is still asking
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[39/81] [chromium] › tests/course-progress.spec.ts:525:7 › Recording never gets in the way › a browser that blocks storage still records the lesson
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[40/81] [chromium] › tests/course-progress.spec.ts:540:7 › Recording never gets in the way › a record that never gets an answer does not hold the student back
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[41/81] [chromium] › tests/course-progress.spec.ts:549:7 › Recording never gets in the way › what is known to be read shows without waiting for a slow record
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[42/81] [chromium] › tests/course-progress.spec.ts:563:9 › Recording never gets in the way › with 503 answers, the lessons still lead on and the original button stays
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[43/81] [chromium] › tests/course-progress.spec.ts:563:9 › Recording never gets in the way › with 404 answers, the lessons still lead on and the original button stays
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[44/81] [chromium] › tests/course-progress.spec.ts:612:9 › Moving on before the first answer on what has been read › the lesson just left shows as read, and is stored, when its record is slow
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[45/81] [chromium] › tests/course-progress.spec.ts:612:9 › Moving on before the first answer on what has been read › the lesson just left shows as read, and is stored, when its record fails once
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[46/81] [chromium] › tests/course-progress.spec.ts:621:7 › Moving on before the first answer on what has been read › lessons left during an outage, before anyone could be known, are stored once it is over
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[47/81] [chromium] › tests/course-progress.spec.ts:639:7 › Moving on before the first answer on what has been read › the lesson is not credited to the next student to sign in
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[48/81] [chromium] › tests/course-progress.spec.ts:656:7 › Moving on before the first answer on what has been read › the lesson is not credited to the next student, even with the computer's clock set back
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[49/81] [chromium] › tests/course-progress.spec.ts:677:7 › Moving on before the first answer on what has been read › a lesson left just after signing in is stored, however slow the next answer
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[50/81] [chromium] › tests/course-progress.spec.ts:689:7 › Moving on before the first answer on what has been read › leaving a lesson again does not lose the one already waiting, even after signing in again
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[51/81] [chromium] › tests/course-progress.spec.ts:714:7 › Moving on before the first answer on what has been read › a lesson the browser kept from before signing in is stored when left at once
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[52/81] [chromium] › tests/course-progress.spec.ts:733:7 › Moving on before the first answer on what has been read › a signed-out visitor leaves nothing behind
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[53/81] [chromium] › tests/course-progress.spec.ts:769:9 › Moving on before the course's script has run › the lesson just left shows as read when the link is clicked, even if its record fails
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[54/81] [chromium] › tests/course-progress.spec.ts:769:9 › Moving on before the course's script has run › the lesson just left shows as read when the link is used from the keyboard, even if its record fails
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[55/81] [chromium] › tests/course-progress.spec.ts:792:9 › Moving on before the course's script has run › a lesson opened in a new tab with the middle button is stored, and shows once the script runs
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[56/81] [chromium] › tests/course-progress.spec.ts:792:9 › Moving on before the course's script has run › a lesson opened in a new tab with Ctrl or Cmd is stored, and shows once the script runs
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[57/81] [chromium] › tests/course-progress.spec.ts:808:7 › Moving on before the course's script has run › the lesson is recorded where the browser blocks storage
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[58/81] [chromium] › tests/course-progress.spec.ts:824:7 › Moving on before the course's script has run › the last lesson, left at once, is stored from the next course page
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[59/81] [chromium] › tests/course-progress.spec.ts:834:7 › Moving on before the course's script has run › the lesson is not credited to the next student to sign in
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[60/81] [chromium] › tests/course-progress.spec.ts:853:7 › Moving on before the course's script has run › a signed-out visitor keeps nothing, on any lesson
+[61/81] [chromium] › tests/course-progress.spec.ts:864:7 › Moving on before the course's script has run › once the script has run, one click is one record
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[62/81] [chromium] › tests/course-progress.spec.ts:921:11 › A lesson shown only as its teaser › in an outage, moving on with a click leaves it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[63/81] [chromium] › tests/course-progress.spec.ts:921:11 › A lesson shown only as its teaser › in an outage, moving on with the keyboard leaves it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[64/81] [chromium] › tests/course-progress.spec.ts:921:11 › A lesson shown only as its teaser › in an outage, moving on with the middle button leaves it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[65/81] [chromium] › tests/course-progress.spec.ts:921:11 › A lesson shown only as its teaser › in an outage, moving on with Ctrl or Cmd leaves it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[66/81] [chromium] › tests/course-progress.spec.ts:921:11 › A lesson shown only as its teaser › in an outage, moving on with a click before the script has run leaves it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[67/81] [chromium] › tests/course-progress.spec.ts:921:11 › A lesson shown only as its teaser › in an outage, moving on with the keyboard before the script has run leaves it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[68/81] [chromium] › tests/course-progress.spec.ts:921:11 › A lesson shown only as its teaser › in an outage, moving on with the middle button before the script has run leaves it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[69/81] [chromium] › tests/course-progress.spec.ts:921:11 › A lesson shown only as its teaser › in an outage, moving on with Ctrl or Cmd before the script has run leaves it unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[70/81] [chromium] › tests/course-progress.spec.ts:947:7 › A lesson shown only as its teaser › opened signed out, then signed in from another tab, it stays unread
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[71/81] [chromium] › tests/course-progress.spec.ts:961:9 › A lesson shown only as its teaser › the whole lesson is still marked when left
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[72/81] [chromium] › tests/course-progress.spec.ts:961:9 › A lesson shown only as its teaser › the whole lesson is still marked when left before the script has run
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[73/81] [chromium] › tests/course-progress.spec.ts:977:7 › A lesson shown only as its teaser › a last lesson that is only a teaser is not read by opening it
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[74/81] [chromium] › tests/course-progress.spec.ts:993:7 › Continue where you left off › opens the first lesson not yet read, even with later ones read
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[75/81] [chromium] › tests/course-progress.spec.ts:1003:7 › Continue where you left off › follows the student back to the course page with the browser's Back button
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[76/81] [chromium] › tests/course-progress.spec.ts:1019:7 › Continue where you left off › is brought up to date when the browser restores the course page it kept
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[77/81] [chromium] › tests/course-progress.spec.ts:1029:7 › Continue where you left off › keeps the progress shown when it cannot be brought up to date, and clears it once signed out
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[78/81] [chromium] › tests/course-progress.spec.ts:1057:7 › Continue where you left off › with no lesson read yet there is nothing to continue: the original button starts the course
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[79/81] [chromium] › tests/course-progress.spec.ts:1068:7 › Continue where you left off › once the last lesson is opened with all the others read, the original button is back
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[80/81] [chromium] › tests/course-progress.spec.ts:1086:7 › Continue where you left off › keeps the button inside a phone's width
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+[81/81] [chromium] › tests/course-progress.spec.ts:1096:5 › a signed-out visitor sees the original button, and nothing they open is recorded
+[WebServer] {"message":"entitlements_sign_in_sync_failed","error":"Error: SUPABASE_URL or SUPABASE_SECRET_KEY is not set"}
+
+  81 passed (1.0m)

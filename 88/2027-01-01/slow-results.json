@@ -1,0 +1,460 @@
+{
+ "results": [
+  {
+   "id": "S30a",
+   "what": "who is signed in never answers",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3025 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30a",
+   "what": "who is signed in never answers: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30a",
+   "what": "who is signed in stops partway",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3043 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30a",
+   "what": "who is signed in stops partway: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30a",
+   "what": "who is signed in never answers: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 45 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30a",
+   "what": "who is signed in stops partway: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 13 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30b",
+   "what": "session renewal stops partway",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3042 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30b",
+   "what": "session renewal stops partway: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30b",
+   "what": "session renewal stops partway: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 28 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30b",
+   "what": "session renewal never answers",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3044 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30b",
+   "what": "session renewal never answers: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30b",
+   "what": "session renewal never answers: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 25 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30c",
+   "what": "purchase lookup stops partway",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3027 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30c",
+   "what": "purchase lookup stops partway: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30c",
+   "what": "purchase lookup never answers",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3044 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30c",
+   "what": "purchase lookup never answers: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30c",
+   "what": "purchase lookup stops partway: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 42 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30c",
+   "what": "purchase lookup never answers: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 15 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30d",
+   "what": "RevenueCat stops partway",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3045 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30d",
+   "what": "RevenueCat stops partway: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30d",
+   "what": "RevenueCat never answers",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3027 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30d",
+   "what": "RevenueCat never answers: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30d",
+   "what": "RevenueCat stops partway: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 21 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30d",
+   "what": "RevenueCat never answers: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 26 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30e",
+   "what": "storing RevenueCat's answer stops partway",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3042 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30e",
+   "what": "storing RevenueCat's answer stops partway: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30e",
+   "what": "storing RevenueCat's answer never answers",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3028 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30e",
+   "what": "storing RevenueCat's answer never answers: cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30e",
+   "what": "storing RevenueCat's answer stops partway: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 13 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30e",
+   "what": "storing RevenueCat's answer never answers: afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 28 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30f",
+   "what": "2 s answer, then a silent lookup",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3043 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30f",
+   "what": "two 1 s answers, then silent RevenueCat",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3043 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30g",
+   "what": "renewed, then silent lookup",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3041 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30g",
+   "what": "new session kept",
+   "ok": true,
+   "observed": "new refresh cookie set"
+  },
+  {
+   "id": "S30g",
+   "what": "afterwards",
+   "ok": true,
+   "observed": "200 WHOLE in 20 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30h",
+   "what": "renewal done, answer lost",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3043 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30h",
+   "what": "cookies",
+   "ok": true,
+   "observed": "unchanged: true"
+  },
+  {
+   "id": "S30h",
+   "what": "reload, active session returned (imitated)",
+   "ok": true,
+   "observed": "200 WHOLE in 33 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S30i",
+   "what": "signed-out visitor meanwhile",
+   "ok": true,
+   "observed": "200 TEASER in 151 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30i",
+   "what": "HEAD, silent lookup",
+   "ok": true,
+   "observed": "503, 0 bytes, 3039 ms"
+  },
+  {
+   "id": "S30i",
+   "what": "nothing bought, silent lookup",
+   "ok": true,
+   "observed": "503 TRY-AGAIN in 3048 ms, withheld lines 0, private, no-store"
+  },
+  {
+   "id": "S30j",
+   "what": "purchase lookup takes 2 s",
+   "ok": true,
+   "observed": "200 WHOLE in 2039 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S31",
+   "what": "SUBSCRIPTION buyer, eq.block_chords stops partway",
+   "ok": true,
+   "observed": "200 WHOLE in 27 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S31",
+   "what": "COURSE buyer, eq.all_access never answers",
+   "ok": true,
+   "observed": "200 WHOLE in 23 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S31",
+   "what": "SUBSCRIPTION buyer, eq.block_chords never answers",
+   "ok": true,
+   "observed": "200 WHOLE in 27 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S31",
+   "what": "COURSE buyer, eq.all_access stops partway",
+   "ok": true,
+   "observed": "200 WHOLE in 26 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S31",
+   "what": "Lifetime with a lapsed Monthly, RevenueCat silent",
+   "ok": true,
+   "observed": "200 WHOLE in 12 ms, withheld lines 111, private, no-store"
+  },
+  {
+   "id": "S32a",
+   "what": "who is signed in takes 3.5 s",
+   "ok": true,
+   "observed": "PR: 200 whole, private, no-store, renewed false (3518 ms); main: 200 whole, private, no-store, renewed false (3520 ms)"
+  },
+  {
+   "id": "S32b",
+   "what": "expired token, renewal takes 3.5 s",
+   "ok": true,
+   "observed": "PR: 200 whole, private, no-store, renewed true (3512 ms); main: 200 whole, private, no-store, renewed true (3514 ms)"
+  },
+  {
+   "id": "S32b",
+   "what": "expired token, lookup and renewal 2 s each",
+   "ok": true,
+   "observed": "PR: 200 whole, private, no-store, renewed true (4014 ms); main: 200 whole, private, no-store, renewed true (4017 ms)"
+  },
+  {
+   "id": "S32c",
+   "what": "answer after 10 s",
+   "ok": true,
+   "observed": "PR: 200 whole, private, no-store, renewed false (10012 ms); main: 200 whole, private, no-store, renewed false (10013 ms)"
+  },
+  {
+   "id": "S32d",
+   "what": "renewal never answers",
+   "ok": true,
+   "observed": "PR: still waiting (35000 ms); main: still waiting (35002 ms)"
+  },
+  {
+   "id": "S32d",
+   "what": "never answers",
+   "ok": true,
+   "observed": "PR: still waiting (35001 ms); main: still waiting (35001 ms)"
+  },
+  {
+   "id": "S32d",
+   "what": "stops partway",
+   "ok": true,
+   "observed": "PR: still waiting (35000 ms); main: still waiting (35000 ms)"
+  }
+ ],
+ "callsGivenUp": [
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "stall",
+   "ms": 6
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 6
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 11
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "stall",
+   "ms": 14
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 2991
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 2991
+  },
+  {
+   "path": "/auth/v1/token?grant_type=refresh_token",
+   "kind": "lost",
+   "ms": 3005
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 3005
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 3005
+  },
+  {
+   "path": "/auth/v1/token?grant_type=refresh_token",
+   "kind": "stall",
+   "ms": 3005
+  },
+  {
+   "path": "/auth/v1/user",
+   "kind": "hang",
+   "ms": 2999
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "stall",
+   "ms": 3008
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "stall",
+   "ms": 3008
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 3005
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 3005
+  },
+  {
+   "path": "/auth/v1/token?grant_type=refresh_token",
+   "kind": "hang",
+   "ms": 3019
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 1020
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 1020
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 3020
+  },
+  {
+   "path": "/rest/v1/entitlements?select=user_id,expires_at&entitlement_",
+   "kind": "hang",
+   "ms": 3020
+  },
+  {
+   "path": "/auth/v1/user",
+   "kind": "stall",
+   "ms": 3023
+  },
+  {
+   "path": "/rest/v1/rpc/sync_entitlements",
+   "kind": "stall",
+   "ms": 3011
+  },
+  {
+   "path": "/__rc/v1/subscribers/07d5e022-264a-447d-996c-2e2bcb074ff1",
+   "kind": "stall",
+   "ms": 3029
+  },
+  {
+   "path": "/rest/v1/rpc/sync_entitlements",
+   "kind": "hang",
+   "ms": 3011
+  },
+  {
+   "path": "/__rc/v1/subscribers/cd738cfb-444b-4624-8231-f5fa4aa16d41",
+   "kind": "hang",
+   "ms": 3012
+  },
+  {
+   "path": "/__rc/v1/subscribers/4ee35f48-e7b0-44b5-9c11-715e14c5f091",
+   "kind": "hang",
+   "ms": 1019
+  }
+ ]
+}

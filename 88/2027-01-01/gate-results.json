@@ -1,0 +1,418 @@
+[
+ {
+  "id": "S7",
+  "what": "signed in, nothing bought",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 12
+ },
+ {
+  "id": "S1",
+  "what": "lifetime buyer",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S4",
+  "what": "same session, no new sign-in",
+  "ok": true,
+  "observed": "S7 then S1 used one session: teaser, bought, whole"
+ },
+ {
+  "id": "S4",
+  "what": "access token expired",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 13
+ },
+ {
+  "id": "S4",
+  "what": "session renewed",
+  "ok": true,
+  "observed": "new access token cookie set"
+ },
+ {
+  "id": "S12",
+  "what": "lifetime refunded",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S2",
+  "what": "active monthly",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 10
+ },
+ {
+  "id": "S13",
+  "what": "monthly refunded, 30 days left",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S3",
+  "what": "both plans",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 10
+ },
+ {
+  "id": "S3",
+  "what": "monthly refunded, lifetime left",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 12
+ },
+ {
+  "id": "S5",
+  "what": "period over, renewed, no event",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 17
+ },
+ {
+  "id": "S5",
+  "what": "RevenueCat was asked",
+  "ok": true,
+  "observed": "the Worker asked RevenueCat"
+ },
+ {
+  "id": "S6",
+  "what": "signed out",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 9
+ },
+ {
+  "id": "S8",
+  "what": "120 address/method/header variants",
+  "ok": true,
+  "observed": "no withheld line in any; no 304 at the lesson's address"
+ },
+ {
+  "id": "S9",
+  "what": "made-up cookies",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S9",
+  "what": "cookies cleared",
+  "ok": true,
+  "observed": "0 left"
+ },
+ {
+  "id": "S10",
+  "what": "sandbox purchase",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 8
+ },
+ {
+  "id": "S10",
+  "what": "someone else's purchase",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S14",
+  "what": "cancelled, period still running",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 10
+ },
+ {
+  "id": "S14",
+  "what": "period over, no further event",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 19
+ },
+ {
+  "id": "S14",
+  "what": "opened again",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S15",
+  "what": "refund event lost, signed in again",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S16",
+  "what": "purchase lookup errors",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S16",
+  "what": "purchase lookup errors: session kept",
+  "ok": true,
+  "observed": "cookies unchanged"
+ },
+ {
+  "id": "S20",
+  "what": "outage over, same session",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 9
+ },
+ {
+  "id": "S17",
+  "what": "dropped partway: who is signed in",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 98
+ },
+ {
+  "id": "S17",
+  "what": "dropped partway: who is signed in: session kept",
+  "ok": true,
+  "observed": "cookies unchanged"
+ },
+ {
+  "id": "S17",
+  "what": "dropped partway: both plans",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 52
+ },
+ {
+  "id": "S17",
+  "what": "dropped partway: both plans: session kept",
+  "ok": true,
+  "observed": "cookies unchanged"
+ },
+ {
+  "id": "S17",
+  "what": "dropped partway: the other plan only",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 12
+ },
+ {
+  "id": "S17",
+  "what": "dropped partway: the other plan only: session kept",
+  "ok": true,
+  "observed": "cookies unchanged"
+ },
+ {
+  "id": "S17",
+  "what": "the other plan never answers",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S17",
+  "what": "the other plan never answers: session kept",
+  "ok": true,
+  "observed": "cookies unchanged"
+ },
+ {
+  "id": "S18",
+  "what": "all Supabase connections dropped",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 12
+ },
+ {
+  "id": "S18",
+  "what": "all Supabase connections dropped: session kept",
+  "ok": true,
+  "observed": "cookies unchanged"
+ },
+ {
+  "id": "S20",
+  "what": "outage over, same session",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 12
+ },
+ {
+  "id": "S18",
+  "what": "HEAD in an outage",
+  "ok": true,
+  "observed": "503, empty body"
+ },
+ {
+  "id": "S16",
+  "what": "non-buyer, one plan's lookup errors",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 11
+ },
+ {
+  "id": "S19",
+  "what": "renewal cannot be checked: 500",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 17
+ },
+ {
+  "id": "S19",
+  "what": "500: wait",
+  "ok": true,
+  "observed": "17 ms"
+ },
+ {
+  "id": "S19",
+  "what": "renewal cannot be checked: mid",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 58
+ },
+ {
+  "id": "S19",
+  "what": "mid: wait",
+  "ok": true,
+  "observed": "58 ms"
+ },
+ {
+  "id": "S19",
+  "what": "renewal cannot be checked: drop",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 15
+ },
+ {
+  "id": "S19",
+  "what": "drop: wait",
+  "ok": true,
+  "observed": "15 ms"
+ },
+ {
+  "id": "S19",
+  "what": "renewal cannot be checked: hang",
+  "ok": true,
+  "expected": "503 TRY-AGAIN",
+  "observed": "503 TRY-AGAIN",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 3018
+ },
+ {
+  "id": "S19",
+  "what": "hang: wait",
+  "ok": true,
+  "observed": "3018 ms"
+ },
+ {
+  "id": "S20",
+  "what": "RevenueCat back",
+  "ok": true,
+  "expected": "200 WHOLE",
+  "observed": "200 WHOLE",
+  "withheldLines": "111/111",
+  "cacheControl": "private, no-store",
+  "ms": 12
+ },
+ {
+  "id": "S21",
+  "what": "signed out in an outage",
+  "ok": true,
+  "expected": "200 TEASER",
+  "observed": "200 TEASER",
+  "withheldLines": "0/111",
+  "cacheControl": "private, no-store",
+  "ms": 9
+ }
+]

@@ -1,0 +1,4 @@
+{ "name": "qa-gate", "main": "gate.mjs", "compatibility_date": "2026-11-08",
+  "vars": { "BILLING_ENVIRONMENT": "production" },
+  "assets": { "directory": "../gate-site", "binding": "ASSETS",
+    "run_worker_first": ["/courses/block-chords/sixth-diminished-scale/", "/courses/block-chords/diminished-passing-tones/"] } }

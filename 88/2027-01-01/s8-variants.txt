@@ -1,0 +1,120 @@
+out GET  /courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+out HEAD  /courses/block-chords/diminished-passing-tones/ -> 200 other(0) 
+out POST  /courses/block-chords/diminished-passing-tones/ -> 405 other(0) 
+out GET range /courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+out GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+out GET if-none-match /courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+out GET  /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out HEAD  /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out POST  /courses/block-chords/diminished-passing-tones -> 405 other(0) 
+out GET range /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET  /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out HEAD  /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out POST  /courses/block-chords/diminished-passing-tones/index.html -> 405 other(0) 
+out GET range /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET  /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out HEAD  /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out POST  /courses/block-chords/diminished-passing-tones/index -> 405 other(0) 
+out GET range /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET  /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out HEAD  /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out POST  /courses/block-chords/%64iminished-passing-tones/ -> 405 other(0) 
+out GET range /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match,if-modified-since /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET  /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+out HEAD  /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 other(0) 
+out POST  /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 405 other(0) 
+out GET range /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+out GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+out GET if-none-match /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+out GET  /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out HEAD  /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out POST  /courses//block-chords/diminished-passing-tones/ -> 405 other(0) 
+out GET range /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match,if-modified-since /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET if-none-match /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+out GET  /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+out HEAD  /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+out POST  /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+out GET range /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+out GET if-none-match,if-modified-since /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+out GET if-none-match /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+out GET  /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+out HEAD  /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+out POST  /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+out GET range /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+out GET if-none-match,if-modified-since /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+out GET if-none-match /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+out GET  /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+out HEAD  /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+out POST  /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+out GET range /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+out GET if-none-match,if-modified-since /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+out GET if-none-match /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+in GET  /courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+in HEAD  /courses/block-chords/diminished-passing-tones/ -> 200 other(0) 
+in POST  /courses/block-chords/diminished-passing-tones/ -> 405 other(0) 
+in GET range /courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+in GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+in GET if-none-match /courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+in GET  /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in HEAD  /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in POST  /courses/block-chords/diminished-passing-tones -> 405 other(0) 
+in GET range /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match /courses/block-chords/diminished-passing-tones -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET  /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in HEAD  /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in POST  /courses/block-chords/diminished-passing-tones/index.html -> 405 other(0) 
+in GET range /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match /courses/block-chords/diminished-passing-tones/index.html -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET  /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in HEAD  /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in POST  /courses/block-chords/diminished-passing-tones/index -> 405 other(0) 
+in GET range /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match /courses/block-chords/diminished-passing-tones/index -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET  /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in HEAD  /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in POST  /courses/block-chords/%64iminished-passing-tones/ -> 405 other(0) 
+in GET range /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match,if-modified-since /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match /courses/block-chords/%64iminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET  /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+in HEAD  /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 other(0) 
+in POST  /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 405 other(0) 
+in GET range /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+in GET if-none-match,if-modified-since /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+in GET if-none-match /courses/block-chords/diminished-passing-tones/?a=1&next=/courses/block-chords/diminished-passing-tones/ -> 200 TEASER 
+in GET  /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in HEAD  /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in POST  /courses//block-chords/diminished-passing-tones/ -> 405 other(0) 
+in GET range /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match,if-modified-since /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET if-none-match /courses//block-chords/diminished-passing-tones/ -> 307 other(0) /courses/block-chords/diminished-passing-tones/
+in GET  /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+in HEAD  /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+in POST  /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+in GET range /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+in GET if-none-match,if-modified-since /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+in GET if-none-match /courses/block-chords/Diminished-Passing-tones/ -> 404 other(0) 
+in GET  /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+in HEAD  /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+in POST  /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+in GET range /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+in GET if-none-match,if-modified-since /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+in GET if-none-match /_gated/courses/block-chords/diminished-passing-tones/ -> 404 other(0) 
+in GET  /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+in HEAD  /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+in POST  /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+in GET range /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+in GET if-none-match,if-modified-since /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 
+in GET if-none-match /_gated/courses/block-chords/diminished-passing-tones/index.html -> 404 other(0) 

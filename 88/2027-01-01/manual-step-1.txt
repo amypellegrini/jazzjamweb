@@ -1,0 +1,39 @@
+✔ an account with the lifetime purchase is given the whole lesson (27.675668ms)
+✔ an account with an active subscription is given the whole lesson (2.576175ms)
+✔ signed in without a purchase, or signed out, only the teaser is sent (2.061262ms)
+✔ a session Supabase turns down is signed out: the teaser, and its cookies cleared (0.75947ms)
+✔ a purchase in the sandbox does not open the live site's lesson (3.17964ms)
+✔ after a refund the lesson closes again (3.377425ms)
+✔ after a refund of the subscription the lesson closes, though its period is not over (2.918873ms)
+✔ a cancelled subscription opens the lesson until its period is over, event or no event (3.580322ms)
+✔ while the purchase cannot be checked the visitor is told to try again, not to buy (6.65953ms)
+✔ a purchase that is known opens the lesson though the other plan cannot be checked (2.231701ms)
+✔ a buyer with block_chords does not wait for the answer about all_access (1.884952ms)
+✔ a buyer with all_access does not wait for the answer about block_chords (1.952997ms)
+✔ a buyer is not locked out when the connection drops partway through one plan's answer (2.425562ms)
+✔ a buyer is not locked out when the connection drops partway through both plans' answers (2.697659ms)
+✔ a buyer is not locked out when the connection drops partway through the answer to who is signed in (1.436083ms)
+✔ a buyer is soon told to try again when Supabase never answers about what they bought (2.66677ms)
+✔ a buyer is soon told to try again when Supabase never answers about who is signed in (1.808563ms)
+✔ a buyer is soon told to try again when Supabase stops partway through its answer about what they bought (2.191129ms)
+✔ a buyer is soon told to try again when Supabase stops partway through its answer about who is signed in (2.898938ms)
+✔ when the limit is up the session is not renewed: the new tokens would be lost (0.983698ms)
+✔ a student is not signed out when the limit cuts off the renewal of their session (2.202918ms)
+✔ a session renewed before the limit is up is kept, though the purchase could not be checked (1.29754ms)
+✔ asking RevenueCat about a renewal is within the same limit (2.092027ms)
+✔ a signed-out visitor is not kept waiting by an outage: there is no purchase to check (0.214286ms)
+✔ a buyer whose access token expired is given the whole lesson, and stays signed in (1.658891ms)
+✔ no answer is stored, or answered from a copy the browser holds (6.226169ms)
+✔ HEAD has GET's status for each visitor (1.756965ms)
+✔ a lesson whose gate is not one the Worker knows is treated as needing a purchase (0.975561ms)
+✔ a login lesson opens however late Supabase says who is signed in (1.061691ms)
+✔ a login lesson opens however late Supabase renews the session (1.066502ms)
+✔ no lesson on the site needs a purchase yet (0.476312ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.163051

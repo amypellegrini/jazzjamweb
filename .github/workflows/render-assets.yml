@@ -169,7 +169,7 @@ jobs:
           pip install -q -r scripts/narration/requirements.txt
           # Each lesson narrates its built page (the layout supplies the <article>); unchanged
           # blocks keep their recording, so only new or edited text is recorded. A lesson that needs
-          # a login is only a teaser in _site/: its whole page is in _gated/.
+          # a login or the course bought is only a teaser in _site/: its whole page is in _gated/.
           npm ci --no-audit --no-fund
           npx eleventy
           for slug in $LESSONS; do

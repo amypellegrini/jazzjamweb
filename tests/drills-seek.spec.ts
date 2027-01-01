@@ -451,3 +451,78 @@ test.describe("Drills status and spinner in the sheet music panel", () => {
       await button(page, "Stop").click();
     });
 });
+
+// Where the box is a column in full screen, the message has its own line under the bar. It once shared
+// the bar's, and the bar was drawn across it: visible to a test, and not to a reader.
+test.describe("Drills error beside the progress bar", () => {
+  const WIDER = [
+    { name: "a large desktop, full screen", width: 1920, height: 1080, full: true },
+    { name: "a phone on its side, full screen", width: 844, height: 390, full: true },
+  ];
+  for (const live of [false, true]) // the live site has no line about its stand-in sound
+    for (const { name, width, height, full } of [...PLACES, ...WIDER])
+      test(`can be read, with nothing drawn over it, on ${name}${live ? ", as on the live site" : ""}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        if (live)
+          await page.route(`**${LESSON}`, async (route) => {
+            const response = await route.fetch();
+            await route.fulfill({ response, body: (await response.text()).replace(/<div class="drills-standin">[^<]*<\/div>/, "") });
+          });
+        await open(page);
+        await expect(box(page).locator(".drills-standin")).toHaveCount(live ? 0 : 1);
+        let fail = true;
+        await page.route("**/drills/c6-positions/C.musicxml", (route) => (fail ? route.abort() : route.continue()));
+        if (full) await button(page, "Full screen").click();
+        const layout = () =>
+          box(page).evaluate((el) => {
+            const from = el.querySelector(".drills-head")!.getBoundingClientRect();
+            return [".drills-keys", ".drills-score img", ".keyboard", ".drills-controls", ".drills-progress"].map((part) => {
+              const { left, top, width, height } = el.querySelector(part)!.getBoundingClientRect();
+              return [part, ...[left - from.left, top - from.top, width, height].map(Math.round)];
+            });
+          });
+        await click(page, 0.4); // the handle in the middle of the words
+        const idle = await layout();
+        await button(page, "Play").click();
+        const error = box(page).getByRole("alert");
+        await expect(error).toHaveText("The drill's audio could not be loaded. Please try again.");
+        await expect(box(page)).toHaveAttribute("data-state", "idle");
+        expect(await layout()).toEqual(idle);
+
+        // What is at the words, all along them, is the message, and no part of the bar is there.
+        await error.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+        const seen = await error.evaluate((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const bar = el.closest("section")!.querySelector(".drills-progress")!.getBoundingClientRect();
+          const covered: string[] = [];
+          for (const { left, top, width, height } of range.getClientRects())
+            for (let x = 0; x <= 20; x++)
+              for (const y of [0.1, 0.5, 0.9]) {
+                const at = document.elementFromPoint(left + 1 + ((width - 2) * x) / 20, top + height * y);
+                if (at !== el) covered.push(at?.className ?? "off the screen");
+              }
+          return { covered, gap: range.getBoundingClientRect().top - bar.bottom };
+        });
+        expect(seen.covered).toEqual([]);
+        expect(seen.gap).toBeGreaterThanOrEqual(0);
+        // The very same picture as with all that is near it taken away.
+        const clip = (await error.boundingBox())!;
+        const painted = await page.screenshot({ clip });
+        await page.addStyleTag({ content: ".drills-progress, .drills-progress *, .drills-standin { visibility: hidden !important }" });
+        const alone = await page.screenshot({ clip });
+        expect(painted.equals(alone), "nothing painted over the message").toBe(true);
+        await page.evaluate(() => document.head.querySelector("style:last-of-type")!.remove());
+
+        // The bar is still there to use, and Play tries again from the handle.
+        await click(page, 0.7);
+        fail = false;
+        await setPace(page, 0.001);
+        await button(page, "Play").click();
+        await expect(box(page)).toHaveAttribute("data-state", "playing");
+        await expect(error).toBeHidden();
+        await expectAt(page, 0.7, 4);
+        expect(await layout()).toEqual(idle);
+        await button(page, "Stop").click();
+      });
+});

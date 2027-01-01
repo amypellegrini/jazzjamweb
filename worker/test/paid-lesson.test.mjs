@@ -370,6 +370,34 @@ quietly("a lesson whose gate is not one the Worker knows is treated as needing a
   await expectTeaser(await open());
 });
 
+// The limit is for lessons that have to be bought. One that only needs a login waits for Supabase as
+// long as it takes, as it did before there was anything to buy.
+for (const [what, expired, slowCall] of [
+  ["says who is signed in", false, "/auth/v1/user"],
+  ["renews the session", true, "/auth/v1/token"],
+])
+  quietly(`a login lesson opens however late Supabase ${what}`, async (t) => {
+    const { supabase, gatedLessons, jar, open } = await visitor();
+    gatedLessons[LESSON] = FULL;
+    if (expired) supabase.expireAccessTokens();
+    const old = jar.get("jj_rt");
+    // By the time Supabase answers slowCall, any limit set on the check is up.
+    const clock = new AbortController();
+    const timeout = t.mock.method(AbortSignal, "timeout", () => clock.signal);
+    const answer = supabase.fetch;
+    supabase.fetch = async (input, init) => {
+      const response = await answer(input, init);
+      if (String(input).includes(slowCall)) clock.abort(new DOMException("timed out", "TimeoutError"));
+      init?.signal?.throwIfAborted();
+      return response;
+    };
+    await expectWhole(await open());
+    assert.ok(clock.signal.aborted);
+    assert.equal(timeout.mock.callCount(), 0);
+    assert.ok(jar.get("jj_rt"));
+    assert.equal(jar.get("jj_rt") !== old, expired);
+  });
+
 // Until the paywall (amypellegrini/jazzjamweb#96). The course data decides which lessons the build
 // cuts to a teaser, and worker/main.mjs which ones the deployed Worker holds, and for whom.
 test("no lesson on the site needs a purchase yet", () => {

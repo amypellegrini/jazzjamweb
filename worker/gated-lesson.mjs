@@ -33,12 +33,13 @@ function within(ms, fetch) {
 // Who is asking, and whether they may read the lesson. unavailable is true when that cannot be
 // known right now.
 //
-// One limit covers every call this takes, so that a reader never waits longer than it however many
-// there are. It can cut off the renewal of a session that Supabase went on to complete. That does
+// For a lesson that has to be bought, one limit covers every call this takes, so that a reader never
+// waits longer than it however many there are. One that only needs a login has no limit: its teaser
+// would ask a student who is signed in to sign in. The limit can cut off the renewal of a session that Supabase went on to complete. That does
 // not sign the student out: their cookies are left alone, and Supabase gives the new tokens to
 // whoever brings back the ones they replaced (https://supabase.com/docs/guides/auth/sessions).
 async function admit(request, env, { fetch: unlimited, needsLoginOnly }) {
-  const fetch = within(STUDENT_TIMEOUT, unlimited);
+  const fetch = needsLoginOnly ? unlimited : within(STUDENT_TIMEOUT, unlimited);
   const cookies = parseCookies(request.headers.get("cookie"));
   const supabase = supabaseFor(env, fetch);
   if (!supabase) {

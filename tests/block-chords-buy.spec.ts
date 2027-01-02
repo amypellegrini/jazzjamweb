@@ -281,48 +281,43 @@ test.describe("Buying the Block Chords course", () => {
     expect(templateSource).not.toMatch(/[$€£]\s?\d/);
   });
 
-  // A working purchase is amypellegrini/jazzjamweb#98. Until then each plan's call to action
-  // is a placeholder that says so, to sighted readers and to screen readers alike, and
-  // nothing on the page can start a checkout.
-  test("each plan's call to action reads COMING SOON and starts no purchase", async ({
+  // The checkout is open (amypellegrini/jazzjamweb#98): each plan has a live button that
+  // buys it. What pressing one does is tests/block-chords-buy-checkout.spec.ts, which runs
+  // against the Worker; this is the wording, which needs no Worker.
+  test("each plan's call to action reads as a live purchase, not COMING SOON", async ({
     page,
   }) => {
-    const requests: string[] = [];
-    page.on("request", (request) => requests.push(new URL(request.url()).pathname));
-
     for (const plan of plans) {
-      const cta = page
-        .locator(`[data-plan="${plan.id}"]`)
-        .getByRole("button", { name: `${plan.name}: Coming soon`, exact: true });
+      const card = page.locator(`[data-plan="${plan.id}"]`);
+      const cta = card.getByRole("button", { name: `${plan.name}: Buy now`, exact: true });
       await expect(cta).toBeVisible();
+      await expect(cta).toBeEnabled();
       await expect(cta).toHaveCSS("text-transform", "uppercase");
       await expect(cta).toHaveAttribute("type", "button");
-      await expect(cta).toHaveAttribute("aria-disabled", "true");
-      await expect(cta).toHaveAccessibleDescription(
-        /Online checkout is not open yet/
-      );
-
-      // Reachable by keyboard, so a screen reader user hears why it does nothing.
-      await cta.focus();
-      await expect(cta).toBeFocused();
-      await page.keyboard.press("Enter");
-      await cta.click({ force: true });
+      await expect(cta).not.toHaveAttribute("aria-disabled", "true");
+      await expect(cta).toHaveAccessibleDescription(/Payment is taken by Paddle/);
+      await expect(card).not.toContainText(/coming soon/i);
     }
-
-    await expect(page).toHaveURL(new RegExp(`${BUY}$`));
-    await expect(page.locator("main form")).toHaveCount(0);
-    expect(requests).not.toContain("/billing/config");
-    expect(requests).not.toContain("/assets/vendor/revenuecat/purchases.es.js");
-    expect(requests).not.toContain("/assets/js/billing/purchases.mjs");
+    await expect(page.locator("#plans")).not.toContainText(/coming soon/i);
   });
 
-  test("says checkout is not open yet and that Paddle will take payment", async ({
+  test("says Paddle takes payment, and nowhere that the checkout is not open", async ({
     page,
   }) => {
     const main = page.locator("main");
-    await expect(main).toContainText("Online checkout is not open yet");
-    await expect(main).toContainText("Paddle");
-    await expect(main).toContainText("merchant of record");
+    const note = page.locator("#buy-checkout-note");
+    await expect(note).toContainText("Payment is taken by Paddle");
+    await expect(note).toContainText("merchant of record");
+    await expect(note).toContainText("shown at checkout before you pay");
+    await expect(note).toContainText("ask you to sign in");
+    await expect(main).not.toContainText(/not open yet/i);
+    await expect(main).not.toContainText(/cannot buy/i);
+    await expect(main).not.toContainText(/when it opens/i);
+  });
+
+  // The buttons need JavaScript, and say so without it.
+  test("tells a visitor without JavaScript that buying needs it", () => {
+    expect(templateSource).toMatch(/<noscript>[\s\S]*JavaScript[\s\S]*<\/noscript>/);
   });
 
   // The course is open to start for free; buying is not the only way in.

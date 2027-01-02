@@ -32,10 +32,12 @@ test.beforeEach(({ page }) => page.route("https://plausible.io/**", (route) => r
 let counter = 0;
 const uniqueEmail = () => `dashboard-${Date.now()}-${++counter}@example.com`;
 
-// Signs the browser in the way a finished sign-in leaves it: the Worker's two cookies.
+// Signs the browser in the way a finished sign-in leaves it: the Worker's two cookies. The account
+// has the course, so its drills open.
 async function seedSession(context: BrowserContext, email = uniqueEmail()) {
   const response = await context.request.post(`${FAKE}/__control/sessions`, { data: { email } });
   const session = await response.json();
+  await context.request.post(`${FAKE}/__control/entitlements`, { data: { email, held: ["block_chords"] } });
   await context.addCookies([
     { name: "jj_at", value: session.access_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },
     { name: "jj_rt", value: session.refresh_token, url: AUTH_ORIGIN, httpOnly: true, secure: true, sameSite: "Lax" },

@@ -448,9 +448,10 @@
     {%- if body != before %}{% set alerted = true %}{% endif -%}
   {%- endif -%}
 {%- endfor %}
-{%- if current.access == "login" -%}
-  {%- set prompt %}{% include "block-chords/login-prompt.njk" %}{% endset -%}
-  {%- set body = body | gateLesson(prompt) -%}
+{%- set access = page.url | accessTo(lessons) -%}
+{%- if access != "open" -%}
+  {%- set prompt %}{% if access == "login" %}{% include "block-chords/login-prompt.njk" %}{% else %}{% include "block-chords/buy-prompt.njk" %}{% endif %}{% endset -%}
+  {%- set body = body | gateLesson(prompt, access) -%}
 {%- endif %}
 {{ body | safe }}      </article>
       <nav class="lesson-nav" aria-label="Previous and next lesson">
@@ -640,6 +641,8 @@
           audio.addEventListener("ended", () => light(-1));
         }
 
+        // A teaser (scripts/login-gate.mjs) offers no read-along: the recordings are the whole lesson's.
+        if (document.documentElement.hasAttribute("data-teaser")) return;
         let manifest;
         try {
           manifest = await (await fetch(NARRATION + "narration.json")).json();

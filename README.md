@@ -32,17 +32,28 @@ Purchases use the RevenueCat Web SDK
 with Paddle: how a purchase is tied to an account, the webhook, and the manual setup are
 in [docs/billing-setup.md](docs/billing-setup.md).
 
-## Lessons that need a login
+## Lessons that need a login or the course
 
-A lesson marked `"access": "login"` in `src/courses/block-chords/block-chords.11tydata.json`
-is published only as its title, first paragraph and sign-in prompt. The build writes the whole
-page to `_gated/`, outside the published `_site/`, and `worker/main.mjs` builds it into the
-Worker, which gives it to signed-in students only (`worker/gated-lesson.mjs`). The Worker has to
-run before the static assets at that address, so it is listed in `run_worker_first` in
-`wrangler.jsonc`; `unit/courses/login-gate.test.mjs` fails if these lists disagree. The lesson's
-images, audio and scores stay public files.
+Lesson 1 of the block chords course is open to everyone. The lesson marked `"access": "login"` in
+`src/courses/block-chords/block-chords.11tydata.json` needs a login, and every lesson after it in
+that list needs the course bought: `accessTo()` in `scripts/login-gate.mjs` works that out from the
+order, so a lesson added later needs no mark.
 
-`npm start` has no Worker, so it shows the teaser. To preview the whole lesson, run
+Such a lesson is published only as its teaser. One that needs a login shows its title, first
+paragraph and sign-in prompt; one that has to be bought, everything up to and including its first
+example (its first paragraph alone, if it has no example before its exercise), then the prompt to
+buy, which links to the buy page. The build writes the whole pages to `_gated/`, outside the
+published `_site/`, with `_gated/lessons.mjs`, which lists them. `worker/main.mjs` builds them into
+the Worker, which gives them to the students who may read them (`worker/gated-lesson.mjs`): anyone
+signed in, or an account that has the course through either plan (`COURSE_ENTITLEMENTS` in
+`src/assets/js/billing/course-plans.mjs`). When Supabase or RevenueCat cannot say whether it does,
+the page answers 503 and asks to try again in place of the prompt to buy.
+
+The Worker has to run before the static assets at those addresses, so a new lesson's address goes in
+`run_worker_first` in `wrangler.jsonc`; `unit/courses/login-gate.test.mjs` fails until it is there.
+The lessons' images, audio and scores stay public files.
+
+`npm start` has no Worker, so it shows the teasers. To preview the whole lessons, run
 `LESSON_GATE=off npm start`; a build ignores that variable.
 
 ## Drills

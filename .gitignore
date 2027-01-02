@@ -132,7 +132,7 @@ dist
 # 11ty
 _site/
 
-# The whole of each lesson that needs a login, for the Worker (scripts/login-gate.mjs)
+# The whole of each lesson not open to everyone, for the Worker (scripts/login-gate.mjs)
 _gated/
 
 # 11ty cache

@@ -2,9 +2,9 @@ import { test, expect, type BrowserContext } from "@playwright/test";
 
 // The purchase wiring (src/assets/js/billing/purchases.mjs) in a real browser, against
 // tests/support/auth-harness.mjs: the real Worker in its sandbox billing environment,
-// with a fake Supabase. Nothing here reaches RevenueCat or Paddle, and no page has a
-// buy button yet (amypellegrini/jazzjamweb#98), so the tests call the module the way
-// that button will.
+// with a fake Supabase. Nothing here reaches RevenueCat or Paddle. These tests call the
+// module directly; the buy page that calls it for students is
+// tests/block-chords-buy-checkout.spec.ts.
 const AUTH_ORIGIN = `http://localhost:${process.env.PLAYWRIGHT_AUTH_PORT ?? 8788}`;
 const FAKE = `${AUTH_ORIGIN}/__fake-supabase`;
 const MODULE = "/assets/js/billing/purchases.mjs";

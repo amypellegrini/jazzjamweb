@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { deliberately } from "./support/deliberately";
+import { openWholeLessons } from "./support/whole-lessons";
 
 // Playing a drill (amypellegrini/jazzjamweb#112). The site under test is built without a render
 // endpoint, so the box plays its stand-in (src/assets/js/drills/standin.mjs): the same contract
@@ -271,6 +272,7 @@ test.describe("Drills playback", () => {
     for (const width of [1280, 390, 360])
       test(`shows the count-in as the top edge of the sheet music box, ${width}px wide: ${lesson}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
+        await openWholeLessons(page);
         await page.goto(lesson);
         await expect(box(page)).toHaveAttribute("data-state", "idle");
         // D♭ has the widest chord name of every drill.

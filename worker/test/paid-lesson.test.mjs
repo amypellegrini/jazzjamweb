@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { writeGatedLessons } from "../../scripts/login-gate.mjs";
 import { FAKE_SECRET_KEY } from "../../tests/support/fake-supabase.mjs";
 import { COURSE, FAKE_REVENUECAT_KEY, SUBSCRIPTION } from "./fake-revenuecat.mjs";
 import { setup } from "./helpers.mjs";
@@ -398,13 +402,40 @@ for (const [what, expired, slowCall] of [
     assert.equal(jar.get("jj_rt") !== old, expired);
   });
 
-// Until the paywall (amypellegrini/jazzjamweb#96). The course data decides which lessons the build
-// cuts to a teaser, and worker/main.mjs which ones the deployed Worker holds, and for whom.
-test("no lesson on the site needs a purchase yet", () => {
-  const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
-  const { lessons } = JSON.parse(read("src/courses/block-chords/block-chords.11tydata.json"));
-  assert.deepEqual(lessons.filter((l) => l.access).map((l) => l.access), ["login"]);
-  const held = read("worker/main.mjs").match(/const gatedLessons = \{\n([\s\S]*?)\n\};/)[1];
-  // A lesson handed over as its plain page needs a login only.
-  assert.match(held, /^ {2}"\/courses\/block-chords\/sixth-diminished-scale\/": \w+,$/);
+// The paywall (amypellegrini/jazzjamweb#96): what worker/main.mjs hands the deployed Worker, as the
+// build writes it from the course data. Only wrangler can import an .html file, so here each page is
+// its address instead.
+quietly("on the site lesson 2 needs a login only, and each of the 26 after it a purchase", async () => {
+  const { lessons } = JSON.parse(
+    readFileSync(new URL("../../src/courses/block-chords/block-chords.11tydata.json", import.meta.url), "utf8"),
+  );
+  const urls = lessons.map(({ url }) => url);
+  assert.equal(urls[1], "/courses/block-chords/sixth-diminished-scale/");
+  assert.equal(urls[2], LESSON);
+  const paid = urls.slice(2);
+  assert.equal(paid.length, 26);
+
+  const dir = mkdtempSync(path.join(tmpdir(), "gated-"));
+  let held;
+  try {
+    writeGatedLessons(lessons, { dir });
+    const file = path.join(dir, "lessons.mjs");
+    writeFileSync(file, readFileSync(file, "utf8").replace(/^import (\w+) from "\.(.*)index\.html";$/gm, 'const $1 = "$2";'));
+    held = (await import(pathToFileURL(file))).default;
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+
+  const opened = async ({ gatedLessons, request }) => {
+    Object.assign(gatedLessons, held);
+    const whole = [];
+    for (const url of urls) if ((await (await request(url)).text()) === url) whole.push(url);
+    return whole;
+  };
+  assert.deepEqual(await opened(await visitor({ signedIn: false })), []);
+  assert.deepEqual(await opened(await visitor()), [urls[1]]);
+  const buyer = await visitor();
+  buyer.revenuecat.buy(buyer.ann, COURSE);
+  await buyer.event("NON_RENEWING_PURCHASE");
+  assert.deepEqual(await opened(buyer), urls.slice(1)); // lesson 1 is not the Worker's to give
 });

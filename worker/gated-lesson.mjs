@@ -4,9 +4,10 @@
 // for. The whole page is handed to the Worker instead, which gives it to a student whose session
 // Supabase has just vouched for and, where the course has to be bought, whose account has it;
 // everyone else, and every doubt, gets the teaser.
+import { COURSE_ENTITLEMENTS } from "../src/assets/js/billing/course-plans.mjs";
 import { COOKIES, currentUser, supabaseFor } from "./auth.mjs";
 import { parseCookies } from "./cookies.mjs";
-import { COURSE_ENTITLEMENTS, holdsAnyEntitlement, STUDENT_TIMEOUT } from "./entitlements.mjs";
+import { holdsAnyEntitlement, STUDENT_TIMEOUT } from "./entitlements.mjs";
 
 // The same address answers in more than one way, so no answer may be kept: a stored teaser would
 // greet the student who has just signed in or bought the course, a stored lesson whoever comes
@@ -15,7 +16,7 @@ const NOT_STORED = "private, no-store";
 
 // The teaser of a lesson that has to be bought asks the reader to buy the course, and carries, in
 // a comment, what to say in place of that when nobody can tell whether they already have
-// (the paywall, amypellegrini/jazzjamweb#96, publishes both).
+// (src/_includes/block-chords/buy-prompt.njk has both).
 const BUY_OR_TRY_AGAIN = /<!-- prompt: buy -->[\s\S]*?<!-- prompt: try again([\s\S]*?)-->/;
 export const askToTryAgain = (teaser) => teaser.replace(BUY_OR_TRY_AGAIN, (_, tryAgain) => tryAgain.trim());
 

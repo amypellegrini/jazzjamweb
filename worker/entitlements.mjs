@@ -37,10 +37,6 @@ const PRODUCTS = {
   all_access: ["pri_01mapjmmrdc7cfbqxadj07pb45", "pri_01mapfst0t5kbhgs83gshc9dhr"],
 };
 
-// An account has the Block Chords course when it holds either: the course's own entitlement, from
-// the lifetime purchase, or all-access, from the monthly subscription. No product grants both.
-export const COURSE_ENTITLEMENTS = ["block_chords", "all_access"];
-
 const time = (value) => (value ? Date.parse(value) : null);
 
 // When what RevenueCat dates this way ends; Infinity when it never does. While a failed renewal

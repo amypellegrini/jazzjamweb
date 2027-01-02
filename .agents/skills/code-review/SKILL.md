@@ -74,7 +74,7 @@ Do not post comments, approve PRs, merge, commit, push, or change board status. 
 caller (child dev validation pass or workbench parallel-pr-review coordinator) owns
 the SHA-stamped review record and common join with independent QA and CI evidence, following
 [the shared lifecycle contract](../../../docs/workflow-lifecycle.md). Return the
-result to that caller; the read-only reviewer never claims a transition. QA may already be running or completed; use the common join, not a second QA start. Findings require fixes on the same PR and fresh validation of the new head. Review approval never substitutes for human sign-off.
+result to that caller; the read-only reviewer never claims a transition. QA may already be running or completed after accepted Desk Check; use the common join, not a second QA start. Findings require fixes on the same PR and fresh validation of the new head. Review approval never substitutes for human sign-off.
 
 Remove only clean disposable worktrees created by this invocation; leave coordinator-
 owned worktrees for its cleanup.

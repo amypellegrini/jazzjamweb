@@ -1,6 +1,6 @@
 ---
 name: close-issue
-description: "Merge a PR after current-head review, QA and explicit human acceptance; verify the driving issue, squash-merge, and clean up the branch. Code-review approval alone never authorizes product acceptance."
+description: "Merge a PR after current-head Desk Check, review, QA and explicit human acceptance; verify the driving issue, squash-merge, and clean up the branch. Code-review approval alone never authorizes product acceptance."
 ---
 
 # Close issue
@@ -11,7 +11,7 @@ acting. Both Claude and Codex use its acceptance, Blocked and same-head rules.
 1. Resolve the repository, open PR, full head SHA and driving issue explicitly.
    Read the issue, comments, PR diff and current project items. List each acceptance
    criterion with its verification evidence; missing evidence is a gap, not a pass.
-2. For board-tracked work require Ready For Sign Off, current-head passing review
+2. For board-tracked work require Ready For Sign Off, accepted/waived current-head Desk Check, passing review
    and QA records, and the human's explicit per-criterion sign-off. Quote/link the
    human decisions. If a gate is missing, report the actual status and next action:
    review handoff, qa-test, or sign-off. A reviewDecision of APPROVED, green CI,
@@ -47,9 +47,21 @@ acting. Both Claude and Codex use its acceptance, Blocked and same-head rules.
 8. Report PR URL, merged SHA, issue state, cleanup, AC evidence, CI and the exact
    human authorization. Report actual board state, including any incomplete cleanup.
 
-## Next step
+## Post-merge pointer update and next step
 
-After a verified merge and Done, follow the workbench `docs/board-columns.md`
-close-issue row: bump the workbench pointer to the merged child main commit in a
-separate authorized commit. If stopped at a gate,
-report the actual state and the missing review, QA, or human acceptance step.
+After verified successful child merge and Done, report the exact merged SHA. If
+delegated by Workbench close-issue, return it and let that coordinator run the pointer
+update once. Otherwise, when the enclosing Workbench checkout is available, invoke
+its `bump-pointers` skill in scoped mode:
+
+```sh
+bash <workbench>/scripts/bump-pointers-main.sh --child <this-repo> --merge-sha <verified-full-merge-sha>
+```
+
+The authorized successful sign-off/close includes this one exact gitlink update,
+never any unrelated pointer, feature branch or arbitrary SHA. Use the existing
+safe script and normal hooks; do not touch the user's worktree or bypass refusal.
+If unavailable or refused, report the exact pointer action still outstanding.
+Do not repeat a successful child merge or run pointers:bump in the user's checkout.
+If stopped at a gate, report the actual state and missing Desk Check, review, QA,
+CI or final acceptance step; no pointer action is due.

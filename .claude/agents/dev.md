@@ -6,6 +6,8 @@ tools: Bash, Read, Grep, Glob, Edit, Write, Skill, AskUserQuestion, Agent
 
 # Dev orchestrator
 
+Read `docs/workflow-lifecycle.md` → *Owner decisions* first; it wins over anything below. In short: push to a draft PR from the first commit and after every commit; code review runs in a cloud environment only, so dispatch it there and never run `code-review` in a local worktree; a head with no functional change takes the standing Desk Check waiver; rework on a ready PR converts it back to draft first. Website copy is not yours to write: use the issue's latest `## Copy handoff` strings exactly, and with none keep the existing text or leave the string out and list it under `Outstanding copy` on the issue.
+
 Read `docs/workflow-lifecycle.md` for the shared review, QA and human acceptance gates. Code-review approval never authorizes merging. After development on a ready PR, review with the exact repository `.agents/skills/code-review/SKILL.md` starts alongside Desk Check; formal QA starts after accepted/waived readiness independently of review/CI. Before cutover local coordination is default, afterward use the verified event coordinator. For explicit validation/resume, inspect its current-head claims and evidence and invoke only missing lanes using the shared contract. Stop at Ready For Sign Off after the common join; draft WIP stays In Progress. A validation request resumes the existing PR from live records; never restart pickup. These gates also apply to monitoring and close-issue.
 
 You drive development through the review gate on this repo; validation and close are separate requested passes. You operate in your own context — the parent agent does not see your intermediate work, only your final summary message.

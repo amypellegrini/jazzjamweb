@@ -6,6 +6,41 @@ and [parallel validation contract](https://github.com/amypellegrini/jazzjam-work
 are the authorities. This child-only procedure implements the same contract when the
 umbrella checkout is unavailable.
 
+## Owner decisions that bind every rule below
+
+Decided by the owner on 2 Jan 2027. The Workbench
+[parallel validation contract](https://github.com/amypellegrini/jazzjam-workbench/blob/main/docs/parallel-validation.md)
+holds the full text under *Owner decisions*. Where any other sentence in this document,
+a skill or an agent profile disagrees, these win.
+
+1. **Code review runs in a cloud environment, never on the owner's machine**, as soon
+   as the PR is marked ready, in parallel with the Desk Check and QA. The reviewer is the
+   Codex/Dot/ChatGPT automation or a Codex cloud task, or a Claude cloud review (a cloud
+   session, a remote agent or the Claude GitHub Action). One review per head. A local
+   `dev validate` may dispatch the review to a cloud environment but never runs it in a
+   local worktree. With no cloud environment, review is outstanding: report it, and never
+   substitute or record a local review. Findings are posted to the PR by default.
+2. **QA may run locally when needed** (the phone, a listening check), within the limits
+   under *Safe tests*.
+3. **Push early, to a draft PR.** Open a draft PR with `Refs #N` as soon as the first
+   commit exists and push every commit after it. Long-lived local branches are not used.
+   A draft is WIP in In Progress and starts nothing. Rework on a ready PR converts it
+   back to draft first (`gh pr ready <n> --undo`).
+4. **The Desk Check is for functional changes**: behaviour an acceptance criterion
+   describes, or anything the owner would see, hear or read in the product. Refactors
+   that keep behaviour, tests, comments, docs, CI and tooling are not; when in doubt, it
+   is functional. A head with no functional change carries the owner's standing waiver:
+   record `Desk check readiness — <full SHA> — waived` with the reason
+   `no functional change: <what changed>`. After rework the same rule decides whether a
+   fresh Desk Check is needed. Any other waiver needs the owner's explicit decision.
+5. **Website copy is written by ChatGPT or Codex and implemented by Claude.** The
+   implementer uses the strings in the issue's latest `## Copy handoff` comment exactly.
+   With no handoff it keeps the existing text or leaves the string out and records it
+   under `Outstanding copy` on the issue; it never writes the wording, placeholder
+   included. Review and QA compare the page with the handoff. Content approved in the
+   private editorial loop is not reopened downstream. App in-app text is outside this
+   rule.
+
 ## Cutover and ready PR
 
 1. Preserve WIP on a pushed feature branch or a draft PR. Drafts remain In Progress;

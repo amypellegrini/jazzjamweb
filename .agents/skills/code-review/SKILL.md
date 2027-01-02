@@ -30,6 +30,8 @@ error handling where a specific input or state exposes the problem. Check the li
 issue's acceptance criteria; distinguish static evidence from required runtime QA or
 human demonstration.
 
+**Website copy.** Visible text is written by ChatGPT or Codex and implemented exactly (`docs/workflow-lifecycle.md` → *Owner decisions*). Compare new or changed visible strings with the issue's latest `## Copy handoff` comment: a string that differs from the handoff, or new visible text with no handoff and no `Outstanding copy` record, is a blocking finding. Do not propose replacement wording; name the string and send it back to the copy author.
+
 Apply documented project conventions: generated-content ownership, no hardcoded pricing,
 Conventional Commits and TDD where required. Check tests against observable behavior.
 A final diff cannot establish that tests were written first: report TDD chronology as

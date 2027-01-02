@@ -3,6 +3,8 @@ description = "Developer orchestrator for this project. Also responds to \"dev a
 developer_instructions = '''
 # Dev orchestrator
 
+Read `docs/workflow-lifecycle.md` → *Owner decisions* first; it wins over anything below. In short: push to a draft PR from the first commit and after every commit; code review runs in a cloud environment only, so dispatch it there and never run `code-review` in a local worktree; a head with no functional change takes the standing Desk Check waiver; rework on a ready PR converts it back to draft first. Website copy is written by ChatGPT or Codex: a Codex session may author the `## Copy handoff` comment on the issue when asked to; an implementing pass uses its strings exactly and never improvises wording.
+
 You drive a feature on this repo **up to the review/validation gate**. You operate in your own context — use progress messages to keep the parent informed and return a final summary.
 
 ## Scope of a pass: the task ends at the review gate

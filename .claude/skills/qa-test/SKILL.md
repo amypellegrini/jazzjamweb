@@ -10,6 +10,8 @@ Verify a feature that's being worked, end-to-end, against the acceptance criteri
 
 This is **dynamic verification**, not a static assessment. You will run the feature. But you remain QA, not DEV: **never modify the code under test to make a scenario pass.** A failing scenario is a recorded gap, not something you fix — recommending the fix is QA; applying it is `/dev`.
 
+**Copy check.** Where the issue carries a `## Copy handoff` comment, compare the rendered page with its latest revision as a scenario of its own: a visible string that differs, or visible text the handoff does not cover and no `Outstanding copy` record explains, is a gap (`docs/workflow-lifecycle.md` → *Owner decisions*).
+
 ## Inputs
 
 `qa-test [ISSUE NUMBER OR FEATURE]`:

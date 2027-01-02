@@ -34,6 +34,8 @@ The `commit-and-push` skill encodes the same conditions; when it is installed in
 
 ## Step 4 — open the PR
 
+**Push early.** Open the draft PR (`gh pr create --draft`, `Refs #N`) as soon as the branch has its first commit, and push every later commit to it; do not wait for the work to be finished, and do not keep commits only locally (`docs/workflow-lifecycle.md` → *Owner decisions*). Marking it ready is the separate, later step below.
+
 **Decide readiness first.** For unfinished implementation or an explicitly requested WIP preview, push the branch only or create a draft with `gh pr create --draft`. Use `Refs #N`, not a new closing link that could trigger project automation. WIP stays In Progress and starts no formal validation; do not sync step 5/6. Inspect actual `isDraft` on any existing PR and preserve it unless the work is explicitly being made ready. A completed implementation can open a ready PR even with CI, review and QA outstanding. Mark an existing draft ready only when the task authorizes readiness; add the appropriate issue link safely at that boundary, verify `isDraft=false` and follow step 5. Ready starts review and CI immediately; Desk Check acceptance releases QA independently of review/CI. Before cutover use local coordination; afterward respect active automation claims. Do not duplicate.
 
 Before resolving the issue, always query existing open PRs for the current branch

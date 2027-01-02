@@ -15,7 +15,7 @@ const REVENUECAT = "https://api.revenuecat.com/v1/subscribers/";
 
 // RevenueCat hangs up on a webhook after 60 seconds, and a student should not wait.
 const WEBHOOK_TIMEOUT = 20_000;
-const STUDENT_TIMEOUT = 3_000;
+export const STUDENT_TIMEOUT = 3_000;
 
 // A renewal is charged when the period ends, so for a moment RevenueCat still shows a paying
 // subscriber the old end date. Access runs on this long past it, unless RevenueCat already says no
@@ -36,6 +36,10 @@ const PRODUCTS = {
   block_chords: ["pri_01mapjdfbhmw8htjkpx5pptttq", "pri_01mapge5vd8pvm93nz55mc3pbf"],
   all_access: ["pri_01mapjmmrdc7cfbqxadj07pb45", "pri_01mapfst0t5kbhgs83gshc9dhr"],
 };
+
+// An account has the Block Chords course when it holds either: the course's own entitlement, from
+// the lifetime purchase, or all-access, from the monthly subscription. No product grants both.
+export const COURSE_ENTITLEMENTS = ["block_chords", "all_access"];
 
 const time = (value) => (value ? Date.parse(value) : null);
 
@@ -153,7 +157,7 @@ export async function syncOnSignIn(user, env, { fetch }) {
 // Does the signed-in account hold this entitlement ("block_chords", "all_access")? access is the
 // access token currentUser() (worker/auth.mjs) found behind the request, or null when nobody is
 // signed in. The answer is about that entitlement alone: a page the course and the subscription
-// both open must ask about each.
+// both open must ask about each (holdsAnyEntitlement).
 //
 // Almost always this only reads the account's row. When the row's end date has passed, the
 // subscription has either ended or renewed without the event being here yet, so RevenueCat is asked
@@ -185,4 +189,15 @@ export async function holdsEntitlement({ env, fetch, access }, entitlementId) {
   // A newer answer than this one was stored in the meantime.
   const { held, unavailable } = await read();
   return { held, unavailable };
+}
+
+// Does the account hold at least one of these? For what more than one purchase opens. The first yes
+// settles it, without waiting for the rest, so unavailable is true only when none is known to be
+// held and one could not be checked.
+export async function holdsAnyEntitlement(session, entitlementIds) {
+  const checks = entitlementIds.map((id) => holdsEntitlement(session, id));
+  const firstYes = Promise.any(checks.map(async (check) => (await check).held || Promise.reject()));
+  if (await firstYes.catch(() => false)) return { held: true, unavailable: false };
+  const answers = await Promise.all(checks);
+  return { held: false, unavailable: answers.some((answer) => answer.unavailable) };
 }

@@ -83,8 +83,13 @@ test.describe("the paywall from lesson 3 on", () => {
     await expect(page).toHaveURL(`${AUTH_ORIGIN}${BUY}`);
   });
 
-  test("the prompt shows no price", async ({ page }) => {
+  test("the prompt says how to read on, and shows no price", async ({ page }) => {
     await page.goto(LESSON);
+    await expect(buyPrompt(page).locator("h2, p, a")).toHaveText([
+      "Get the course to continue this lesson",
+      "Already bought it? Sign in with the account you used and you can read on.",
+      "Get the full course",
+    ]);
     expect(await buyPrompt(page).textContent()).not.toMatch(/[$€£]|\d+[.,]\d\d/);
   });
 

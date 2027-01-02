@@ -1,0 +1,15 @@
+import { createRequire } from "node:module"; const { chromium } = createRequire(process.env.DEPS)("@playwright/test");
+const P="http://localhost:8095/", W="http://localhost:8092", L3="/courses/block-chords/diminished-passing-tones/", X="goal is to switch between", ev="../ev/";
+const br=await chromium.launch(); const cx=await br.newContext({viewport:{width:1100,height:900}}); const p=await cx.newPage(), l=await cx.newPage();
+const act=async a=>{await p.goto(P); await p.locator(`form[action="/do/${a}"] button`).first().click(); await p.waitForLoadState(); const e=await p.locator(".err").count(); if(e)throw Error(a+": "+await p.locator(".err").innerText());};
+const see=async(name,want,shot)=>{const t=Date.now(); const r=await l.goto(W+L3); const ms=Date.now()-t, h=await r.text(); const got=`${r.status()} ${h.includes(X)?"WHOLE":/Demo placeholder: we could not/.test(h)&&!h.includes("prompt: buy")?"TRY":"BUY"}`; console.log(got===want?"ok  ":"BAD ",name,got,ms+"ms"); if(shot){const q=l.getByText("Demo placeholder").first(); if(await q.count())await q.scrollIntoViewIfNeeded(); else await l.getByText(X).first().scrollIntoViewIfNeeded(); await l.screenshot({path:ev+shot});}};
+await act("working");
+await act("lifetime"); await see("lifetime","200 WHOLE","88-AC1-lifetime.png"); await act("refund"); await see("lifetime refunded","200 BUY","88-AC3-lifetime-refunded.png");
+await act("monthly"); await see("monthly","200 WHOLE","88-AC1-monthly.png"); await act("refund"); await see("monthly refunded","200 BUY","88-AC3-monthly-refunded.png");
+await act("out"); await see("signed out","200 BUY","88-AC2-signed-out.png"); await act("none"); await see("nothing bought","200 BUY","88-AC2-nothing-bought.png");
+await act("lifetime"); await act("fails"); await see("fails","503 TRY","88-AC4-fails.png"); await act("silent"); await see("silent","503 TRY","88-AC4-silent.png"); await act("working"); await see("back","200 WHOLE");
+await p.screenshot({path:ev+"panel.png",fullPage:true});
+const cmp=async who=>{for(const [n,u] of [["lesson1","/courses/block-chords/building-block-chords/"],["lesson2","/courses/block-chords/sixth-diminished-scale/"],["lesson3",L3],["last","/courses/block-chords/two-five-one-passing-tones-on-the-one-chord-descending/"]]){const h=[];for(const q of [8090,8091]){const r=await l.goto(`http://localhost:${q}${u}`);h.push(r.status()+(await r.text()));if(q===8090)await l.screenshot({path:`${ev}88-AC5-${who}-${n}.png`});}console.log(h[0]===h[1]?"ok  ":"BAD ","PR = main",who,n,h[0].length,h[0].includes("login-prompt")?"prompt":"")}};
+await act("out"); await cmp("signed-out"); await act("none"); await cmp("signed-in");
+await act("cancelled"); await see("cancelled, running","200 WHOLE","88-AC3-cancelled-running.png"); await p.waitForTimeout(91000); await see("cancelled, over","200 BUY","88-AC3-cancelled-over.png");
+await act("out"); await act("working"); await br.close();

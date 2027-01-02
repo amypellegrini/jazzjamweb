@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: "Use whenever the user asks to open a pull request for the current branch. Reviews uncommitted changes, commits them atomically (defers to the `commit` skill), pushes the branch with upstream/protected-branch safety checks, opens the PR with `gh pr create` against `main`, and syncs the driving issue to \"In Review\" on the active project board. Refuses to run on `main`."
+description: "Use whenever the user asks to open a pull request for the current branch. Reviews uncommitted changes, commits them atomically (defers to the `commit` skill), pushes the branch with upstream/protected-branch safety checks, opens the PR with `gh pr create` against `main`, and syncs the driving issue to In Review only for a ready PR; preserves branch/draft WIP in In Progress. Refuses to run on `main`."
 ---
 
 # Open PR
@@ -33,6 +33,8 @@ Push the current branch, observing these safety conditions:
 The `commit-and-push` skill encodes the same conditions; when it is installed in the repo, defer to it. `open-pr` does not depend on it being present.
 
 ## Step 4 — open the PR
+
+**Decide readiness first.** For unfinished implementation or an explicitly requested WIP preview, push the branch only or create a draft with `gh pr create --draft`. Use `Refs #N`, not a new closing link that could trigger project automation. WIP stays In Progress and starts no formal validation; do not sync step 5/6. Inspect actual `isDraft` on any existing PR and preserve it unless the work is explicitly being made ready. A completed implementation can open a ready PR even with CI, review and QA outstanding. Mark an existing draft ready only when the task authorizes readiness; add the appropriate issue link safely at that boundary, verify `isDraft=false` and follow step 5. The ready-PR automation starts review and QA independently; do not manually dispatch a duplicate.
 
 Before resolving the issue, always query existing open PRs for the current branch
 with `gh pr list --repo <owner/repo> --head <branch> --state open`. If exactly one
@@ -82,7 +84,7 @@ link is reported, not silently added here.
 
 ## Step 5 — sync the driving issue to "In Review" on the active project board
 
-Opening the PR is the moment the work transitions from *in progress* to *awaiting review*. Mirror that on the project board so it stays an honest reflection of the work.
+Only an open, verified non-draft PR enters In Review; if it is draft, stop before any board mutation. The ready transition begins independent review and QA; preserve later or human-parked states and avoid resetting validation already completed.
 
 Use the driving issue already resolved in step 4. If it was unresolved for a
 non-issue-driven PR, or its link was deferred to preserve a later/Blocked status,

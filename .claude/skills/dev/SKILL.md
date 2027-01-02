@@ -11,7 +11,7 @@ Slash-command entry point for developing a feature through review — pickup →
 
 Spawn the `dev` subagent via the Agent tool, passing the user's input plus a one-line shape hint. Pick the shape from the arguments:
 
-- `/dev validate #N` or a request to review and QA an existing PR → **Validate / resume validation**. Pass the existing reference; resume review → verified In Testing handoff → QA using the profile. Never route this shape to business-analyst, pickup or new-issue creation.
+- `/dev validate #N` or a request to review and QA an existing PR → **Validate / resume validation**. Pass the existing reference; resume the independent review/QA lanes and common join using the profile. Never route this shape to business-analyst, pickup or new-issue creation.
 - `/dev #N` (or a bare issue number / Jira key) → **Pickup**. Pass the issue reference. The subagent will read the issue, validate it against the checklist, summarise it back, branch, and gate on plan-mode before any code.
 - `/dev <free-text description>` → **Drive from scratch**. Pass the description verbatim. The subagent will route the BA → DEV handoff (file the issue via `/business-analyst` first if one doesn't exist yet), then drive the resulting issue end-to-end.
 - `/dev` (no arguments) → **Ask**. The subagent will ask the user what to drive (pickup an existing issue or start from a description) via `AskUserQuestion` before doing anything else.
@@ -20,7 +20,7 @@ If the argument is genuinely ambiguous (e.g. could be a description *or* a stale
 
 ## What the subagent owns (do not duplicate here)
 
-- The full DEV workflow composition: `pickup-issue` → repeated `/tdd` (once per AC) → `commit` / `commit-and-push` → `open-pr` → `address-pr-comments`; a requested validation pass runs review/handoff/QA, and `close-issue` requires a later authorized invocation.
+- The full DEV workflow composition: `pickup-issue` → repeated `/tdd` (once per AC) → `commit` / `commit-and-push` → `open-pr` → `address-pr-comments`; a requested validation pass runs review and QA in parallel with a common evidence join, and `close-issue` requires a later authorized invocation.
 - All load-bearing gates: repo-readiness, issue-quality, plan-mode, TDD loop, atomic-commits, review-comment classification, AC-verification, CI, post-PR CI checkpoint.
 - Graceful degradation when a required atomised skill isn't installed — surface the missing skill (`.claude/skills/<skill>/SKILL.md`) and stop.
 - Reporting back: per-stage outcomes, gates that paused for approval, skills that ran, missing prerequisites.

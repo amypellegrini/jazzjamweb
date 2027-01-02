@@ -1,6 +1,6 @@
 ---
 name: qa-test
-description: "Use whenever the user asks to QA-test or verify a feature that's being worked, by issue number or feature reference — `qa-test #N`. Locates and checks out the feature branch (refusing to clobber uncommitted work, never testing main or a fabricated branch), fetches the issue, builds a test plan covering every acceptance criterion with happy-path, edge, and negative scenarios, posts the plan to the issue, runs the feature to execute the plan, and posts the final assessment to both the issue and the PR with a sign-off-or-address-gaps recommendation, and — on a clean pass only — moves the issue to \"Ready For Sign Off\" on the active project board (never closing or merging it). Dynamic verification, but strictly read-only on the code under test — failing scenarios are recorded as gaps, never fixed (that's /dev). Posts the test plan and assessment autonomously without per-action confirmation; they're the skill's deliverable."
+description: "Use whenever the user asks to QA-test or verify a feature that's being worked, by issue number or feature reference — `qa-test #N`. Locates and checks out the feature branch (refusing to clobber uncommitted work, never testing main or a fabricated branch), fetches the issue, builds a test plan covering every acceptance criterion with happy-path, edge, and negative scenarios, posts the plan to the issue, runs the feature to execute the plan, and posts the final assessment to both the issue and the PR with a sign-off-or-address-gaps recommendation, and applies the common validation join when both lanes and CI pass (never closing or merging it). Dynamic verification, but strictly read-only on the code under test — failing scenarios are recorded as gaps, never fixed (that's /dev). Posts the test plan and assessment autonomously without per-action confirmation; they're the skill's deliverable."
 model: claude-opus-5-5
 ---
 
@@ -19,11 +19,9 @@ This is **dynamic verification**, not a static assessment. You will run the feat
 
 If you can't resolve the input to a concrete issue, stop and ask.
 
-## Review prerequisite
+## Ready-PR prerequisite
 
-Read and follow [the shared lifecycle contract](../../../docs/workflow-lifecycle.md),
-including its review prerequisite, SHA-stamped QA assessment and promotion rules.
-These rules apply equally to Claude and Codex.
+Read [the shared lifecycle contract](../../../docs/workflow-lifecycle.md). QA starts independently of review and CI on the same captured full SHA of an open non-draft PR. Inspect trusted current-head records/claims before execution; reuse a passing result and do not duplicate the active event coordinator. Explicit exploratory WIP/draft testing can produce evidence but cannot promote. Capture the PR/head and verify the isolated checkout matches it. The common join, not QA start, requires both passing verdicts and green CI. These rules apply to both Claude and Codex.
 
 ## 1. Locate the feature branch
 
@@ -38,11 +36,9 @@ If you find more than one candidate branch, surface them and **ask** which to te
 
 ## 2. Check out the branch safely
 
-- **Refuse to clobber uncommitted work.** Run `git status --porcelain`; if the working tree is dirty, stop and surface it — let the user stash or commit first. Never discard their changes to switch branches.
-- Record the current branch so you can offer to return to it at the end.
-- `git fetch` the remote, then `git checkout <branch>` and bring it up to date (`git pull --ff-only` on the tracking branch). If the fast-forward fails (diverged), surface it rather than forcing.
-
-This is a working-tree state change — note it in your report and offer to switch back when done.
+- Use a detached throwaway worktree for the exact captured head: fetch the identified PR, then `git worktree add --detach <unique-scratch-path> <full-sha>`. Verify `git rev-parse HEAD` matches the captured target before any check. Do not follow a moving tip or alter the user's checkout. If the coordinator already provided a dedicated worktree, use that and verify its HEAD.
+- If explicitly asked to explore a branch without a ready PR, capture its exact commit and label evidence exploratory. Never discard changes, switch the user's working branch, force-update or fabricate a test target.
+- Keep QA separate from the review worker and other QA runs (unique server ports, temporary files, device lock if applicable). Remove only task-owned worktrees and processes afterward.
 
 ## 3. Fetch the issue details
 
@@ -76,7 +72,7 @@ Post the plan as a comment on the driving issue. Do **not** pause for approval �
 - GitHub: `gh issue comment <N> --body <plan>`. Jira: `acli` equivalent.
 - Lead the comment with a clear marker (e.g. `## QA test plan — <date>`) so it's distinguishable from discussion.
 
-Show the plan in the conversation as you post it so the user has it in the transcript, and capture the comment URL for your final report.
+Include `Tested SHA: <full sha>` in the plan. Show the plan in the conversation as you post it so the user has it in the transcript, and capture the comment URL for your final report.
 
 ## 6. Execute the test plan
 
@@ -98,7 +94,7 @@ If the run is unattended and no human can rule, record the scenario as **blocked
 (awaiting human observation)**, never as passed. List the exact remaining steps,
 openable references and required setup in the assessment. Resume these scenarios
 with the human during QA; until all pass, recommend **address gaps** and leave the
-item in **In Testing**. Do not defer unrun QA to sign-off or change the board to
+item in its actual validation column. Do not defer unrun QA to sign-off or change the board to
 Blocked. Sign-off remains the later acceptance gate after a complete clean QA pass.
 
 **Safe evidence publication.** Publish files on the dedicated `qa-evidence` branch under `<issue>/<date>/`
@@ -130,43 +126,26 @@ Summarise:
 
 Then a single, unambiguous **recommendation**:
 
-- **Ready for human sign-off** — every AC passes, edge and negative coverage holds, no blocking gaps.
+- **QA pass; eligible for the common join** — every AC passes, edge and negative coverage holds, no blocking gaps. Human sign-off is next only after independent current-head review and CI also pass.
 - **Address gaps** — one or more ACs fail or critical scenarios are blocked. List exactly what must be fixed, mapped to ACs, so DEV can act without re-deriving the plan.
 
 ## 8. Post the assessment to the issue and the PR
 
 The assessment closes the loop on the test plan from §5. It goes to **both** surfaces: the issue (so the driving artifact carries the full QA verdict and history) and the PR (so the reviewer sees it in review context). Do not pause for approval.
 
-- **Always post to the issue:** `gh issue comment <N> --body <assessment>`. Lead with a marker (e.g. `## QA verification — <date> — recommendation: <ready for sign-off | address gaps>`).
+- **Always post to the issue:** `gh issue comment <N> --body <assessment>`. Lead with a marker (e.g. `## QA verification — <date> — recommendation: <QA pass awaiting join | address gaps>`).
 - **Find the PR for the branch:** `gh pr list --head <branch> --state open`. If a PR exists, post the same assessment there: `gh pr comment <PR> --body <assessment>`. If no PR exists yet, note it in your final report — the issue comment alone carries the assessment.
 
-Show the assessment in the conversation as you post it, and capture both comment URLs for your report.
+Include `Tested SHA: <full sha>` and a standalone `Result: <pass | gaps | blocked | unverified>` in the assessment. Mark a current pass independently of pending review or CI. Release your validation claim. Show the assessment in the conversation as you post it, and capture both comment URLs for your report.
 
-## 9. Promote a clean pass
+## 9. Record independent QA and apply the common join
 
-Resolve the target project before the promotion checks:
-
-- Discover the repository owner with `gh repo view --json owner` and list open
-  projects with `gh project list --owner <owner> --format json`. Use a different
-  project owner only when supplied or confirmed by the user.
-- If no project is open, report the missing board prerequisite and skip promotion.
-  If multiple projects are open and the issue's intended project is not already
-  explicit, ask which project owns this QA run; never choose by list order.
-- Discover the live project, item, Status field and exact In Testing / Ready For
-  Sign Off option IDs for that project with `gh project field-list` and the issue's
-  `projectItems`. Never hard-code project numbers, IDs or field IDs. Require the
-  existing issue membership; never add an item to manufacture eligibility.
-
-Follow the shared lifecycle contract's QA gate. Recheck review, tested SHA, open PR
-head, green CI and In Testing immediately before mutation. On a clean pass use
-`gh project item-edit` with those IDs and verify the resulting Ready For Sign Off.
-Otherwise leave the board unchanged and report the missing prerequisite or gaps.
-Human acceptance follows; QA never merges, closes, or moves an item to Done.
+Follow `docs/workflow-lifecycle.md`. A worker returns evidence to its parent coordinator; it never moves the board. A standalone caller may act as the common coordinator only within its scoped authorization, checking independent review and QA results, current open ready PR head, active claims, green current-head CI and linked existing board state. Discover project/item/field/exact status options fresh (do not hard-code or create membership to manufacture eligibility). Both current-head passes and green CI permit In Review or In Testing → Ready For Sign Off; review-first outstanding QA may be In Testing. A QA-first pass stays valid while review/CI are pending. Record evidence first and verify any authorized board move after. If anything is missing or stale, keep the actual state and report the unmet join condition. No merge or closing; human acceptance remains next only after a complete join.
 
 ## 10. Clean up and report
 
-- Return to the branch you started on (from §2) — don't leave the user on a checked-out feature branch they didn't ask to be on.
-- Report back: the issue and branch tested, the test-plan comment URL, the assessment comment URLs (issue + PR if it exists), the headline verdict (ready for sign-off vs. address gaps), the board transition (moved to **Ready For Sign Off**, or skipped and why), and the gap list. Be honest about any scenarios marked **blocked** and why — a verification that quietly skipped half its scenarios is worse than none.
+- Stop test processes and remove only your disposable worktree; the user’s checkout stays untouched.
+- Report back: the issue and branch tested, the test-plan comment URL, the assessment comment URLs (issue + PR if it exists), the headline verdict (QA pass awaiting join vs. address gaps), the board transition (moved to **Ready For Sign Off**, or skipped and why), and the gap list. Be honest about any scenarios marked **blocked** and why — a verification that quietly skipped half its scenarios is worse than none.
 
 ## Out of scope (do not do these)
 
@@ -174,14 +153,8 @@ Human acceptance follows; QA never merges, closes, or moves an item to Done.
 - **Don't test `main` or a fabricated branch.** No branch ⇒ stop and surface.
 - **Don't clobber uncommitted work** to switch branches.
 - **Don't test out-of-scope items**, and don't invent ACs the issue doesn't state (mark provisional ACs as such if the user opts in).
-- **Don't merge or close the issue/PR, and don't move it to "Done".** The one board transition QA owns is → **"Ready For Sign Off"** on a clean pass (§9). Recommending sign-off is QA; merge/close follows human acceptance via `close-issue`.
+- **Don't merge or close the issue/PR, and don't move it to "Done".** Only the common coordinator may move to **"Ready For Sign Off"** after both lanes and CI pass (§9). Recommending sign-off is QA; merge/close follows human acceptance via `close-issue`.
 
 ## Next step
 
-Read the applicable outcome from the workbench `docs/board-columns.md` and say it last.
-A verified promotion means **Ready For Sign Off**, next run `/sign-off jazzjamweb#<N>`
-from the workbench, or collect per-criterion human acceptance
-using `docs/workflow-lifecycle.md` in a child-only checkout. Gaps or blocks remain
-**In Testing**: clear the environment or pick up development rework, then repeat CI,
-review, and QA. For exploratory runs, stale reviews, or skipped transitions, report the
-actual board state and missing prerequisite.
+Report the tested head, QA verdict and actual board position, separately from review/CI. A verified common join means Ready For Sign Off; run human sign-off using the Workbench or child lifecycle. A QA-first pass needs no re-run when review later completes. Name environmental blocks or same-PR rework and resume the missing lane; do not infer a promotion or repeat completed evidence.

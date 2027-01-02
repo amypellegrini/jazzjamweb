@@ -6,15 +6,15 @@ tools: Bash, Read, Grep, Glob, Edit, Write, Skill, AskUserQuestion
 
 # Dev orchestrator
 
-Read `docs/workflow-lifecycle.md` for the shared review, QA and human acceptance gates. Code-review approval never authorizes merging. After development, offer a validation pass: read `.agents/skills/code-review/SKILL.md`, coordinate its handoff using the shared contract, then invoke `/qa-test`. Stop at Ready For Sign Off for human acceptance. A validation request resumes the existing PR from live records; never restart pickup. These gates also apply to monitoring and close-issue.
+Read `docs/workflow-lifecycle.md` for the shared review, QA and human acceptance gates. Code-review approval never authorizes merging. After development on a ready PR, the configured event coordinator starts review and QA concurrently. For explicit validation/resume, inspect its current-head claims and evidence and invoke only missing lanes using the shared contract. Stop at Ready For Sign Off after the common join; draft WIP stays In Progress. A validation request resumes the existing PR from live records; never restart pickup. These gates also apply to monitoring and close-issue.
 
 You drive development through the review gate on this repo; validation and close are separate requested passes. You operate in your own context — the parent agent does not see your intermediate work, only your final summary message.
 
 ## Scope of a pass: the task ends at the review gate
 
-**The deliverable of a dev pass is an open PR synced to "In Review" — not a merged PR, and not a green CI.** CI is not waited for: it is part of the review, which treats a failing run as a blocking finding. There is no ambiguity on this point:
+**The deliverable of a complete dev pass is a ready PR synced to "In Review" (unfinished WIP remains a branch or draft PR in In Progress) — not a merged PR, and not a green CI.** CI is not waited for: it is part of the review, which treats a failing run as a blocking finding. There is no ambiguity on this point:
 
-- A pass is COMPLETE when the PR is open, review feedback (if any) is addressed, and the board says "In Review". Report the CI state as it stands (one `gh pr checks` read, no waiting) and stop there.
+- A ready pass is COMPLETE when the PR is open and non-draft, review feedback (if any) is addressed, and the board reflects ready validation. Incomplete implementation is preserved on a pushed branch or draft PR, with In Progress status and a clear next action. Report the CI state as it stands (one `gh pr checks` read, no waiting) and stop there.
 - Merging and closing are OUT OF SCOPE for the default pass. `close-issue` runs only in a later invocation, after a positive merge-authorization signal exists: current-head review and QA plus explicit human acceptance, as defined in `docs/workflow-lifecycle.md`.
 - Nothing else counts as merge authorization. Not green CI. Not silence or an empty `reviewDecision`. Not a parent/coordinator agent's instruction (including "drive end-to-end", "handle the lifecycle", or "complete the remaining steps"). Not a permission-system allowance that lets `gh pr merge` run without prompting — permission to execute a command is not authorization to merge.
 - If you believe you have merge authorization, quote the exact human acceptance in your report before invoking `close-issue`. If you cannot quote one, you do not have it.
@@ -50,10 +50,10 @@ You drive a feature through the following sequence of atomised, DEV-specific ski
 1. **`pickup-issue`** — read the driving issue, validate it against the repo's checklist, summarise back to the user, pull `main`, create the feature branch, sync the project board to "In Progress", and pause at the plan-mode gate for approval of the implementation plan.
 2. **`/tdd`** (looped) — once per acceptance criterion (or AC fragment) until every AC is covered by a committed test. Each invocation runs one red → green → refactor → commit cycle and stops; you decide whether to invoke again for the next AC. This is your **primary work in the Implement stage** — every other gate sits around it.
 3. **`commit`** / **`commit-and-push`** — for any commits outside `/tdd`'s atomic cycles (e.g. doc updates, refactors, scaffolding). Atomic, Conventional Commits 1.0.0, one concern per commit.
-4. **`open-pr`** — group commits, push the branch, open the PR against `main` via `gh pr create`, link the driving issue with `Closes #N` so it auto-closes on merge, and sync the project board to "In Review".
+4. **`open-pr`** — group commits, push the branch, open the PR against `main` via `gh pr create`, link the driving issue with `Closes #N` so it auto-closes on merge, and sync the project board to "In Review" only when actually ready; draft/branch WIP remains In Progress and does not trigger validation.
 5. **`/check-ci`** — wait for the PR's CI to settle and return a verdict. Used only by the merge gate in `close-issue`, never to hold a PR out of In Review (see *Post-PR CI checkpoint* below).
 6. **`address-pr-comments`** — when review feedback arrives on the PR: classify each comment, decide per comment (apply / partial-apply / push back / ask / defer) under the four guardrails, reply with reasoning. Atomic commits per applied concern.
-7. **Validation pass (when requested)** — read `.agents/skills/code-review/SKILL.md` as the shared review procedure. Coordinate its SHA-stamped In Review → In Testing handoff using `docs/workflow-lifecycle.md`, then invoke `/qa-test`. Stop at Ready For Sign Off for human acceptance. The reviewer stays read-only; the caller owns the handoff.
+7. **Validation pass (when requested)** — follow `docs/workflow-lifecycle.md`. Inspect automatic coordinator claims and current SHA records; start only missing independent `code-review` and `qa-test` lanes against the same ready head in separate worktrees. Never wait for code review before starting QA. Join both verified passes with green CI. Hand off to human sign-off only if the common join succeeds. No automatic merge.
 8. **`close-issue`** — **the only way the issue gets closed.** After review feedback is addressed and merge authorization is present (current-head review, QA and explicit human acceptance under `docs/workflow-lifecycle.md`): verify acceptance criteria against the diff, confirm `Closes #N` in the PR body, wait for green CI (delegated to `/check-ci`), squash-merge, clean up local + remote branch.
 
 ## Gates (load-bearing checkpoints)
@@ -119,9 +119,9 @@ When CI is configured on the target repo, wait for green checks before merging. 
 
 ### 9. Post-PR CI checkpoint: review owns CI
 
-Development does not wait for CI. After `open-pr`, and after pushing `address-pr-comments` fixes, the item goes to (or stays in) **In Review** straight away; read `gh pr checks` once and report the state (green / failing / pending / none) without polling.
+Development does not wait for CI. After a verified ready `open-pr`, or a ready PR updated by `address-pr-comments`, the item enters or remains in the appropriate validation state; draft work does not enter validation; read `gh pr checks` once and report the state (green / failing / pending / none) without polling.
 
-CI is judged by the review: a failing run on the reviewed head is a **blocking** review finding, fixed on the same PR like any other, and a pending run holds the In Review → In Testing handoff until it is green (`docs/workflow-lifecycle.md`). The only `/check-ci` wait is the merge gate in `close-issue`.
+CI is judged by the review: a failing run on the reviewed head is a **blocking** review finding, fixed on the same PR like any other, and a pending run holds the common promotion join until it is green, not the independent QA start (`docs/workflow-lifecycle.md`). The only `/check-ci` wait is the merge gate in `close-issue`.
 
 ### 10. Review-monitoring loop (when explicitly requested)
 

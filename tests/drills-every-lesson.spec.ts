@@ -89,6 +89,15 @@ for (const exercise of course.exercises) {
     await key(page, "Gb").click();
     await expect(box(page).locator(".drills-chord")).toHaveText(part.gFlat);
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+
+    // Its chords can be stepped through too (#146): marked on the score, lit on the keyboard. That
+    // every chord of every key can be is checked from the files in unit/drills/stepper.test.mjs.
+    const { chords } = await (await request.get(`${DRILLS}/${score}/Gb.keys.json`)).json();
+    await box(page).getByRole("button", { name: "Next chord" }).click();
+    await expect(box(page).locator(".drills-stepper")).toContainText(`Step 1 of ${chords.length}`);
+    await expect(box(page).locator(".drills-cursor")).toBeVisible();
+    await expect(box(page).locator(".keyboard rect.sounding")).toHaveCount(chords[0].length);
+
     await box(page).getByRole("button", { name: "Play", exact: true }).click();
     await expect(box(page)).toHaveAttribute("data-state", "playing", { timeout: 15_000 });
     // The count-in shows on this drill too: the number being counted, and the stops it has passed.

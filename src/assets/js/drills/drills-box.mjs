@@ -15,6 +15,8 @@ import { loadKeyboardChart } from "../keyboard-chart.mjs";
 import { initFullScreen } from "./full-screen.mjs";
 import { fitScore } from "./fit-score.mjs";
 import { holdToRepeat } from "./hold.mjs";
+import { createChordSound } from "./chord-sound.mjs";
+import { createStepper } from "./stepper.mjs";
 import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
 // A run of at least this many completed repeats asks the student how it went (#118).
@@ -174,6 +176,7 @@ function initDrillsBox(box) {
         if (attempt !== chartLoad) return;
         el.keyboard.replaceChildren(svg);
         chart = keys;
+        stepper.refresh();
       } catch {
         if (attempt === chartLoad) el.keyboard.replaceChildren(); // never another key's chart
       } finally {
@@ -189,9 +192,59 @@ function initDrillsBox(box) {
     for (const key of lit) key.classList.add("sounding");
   };
 
+  // Puts the cursor on one of the score's positions, or away for none.
+  const mark = (at) => {
+    el.cursor.hidden = !at;
+    if (!at) return;
+    el.cursor.style.left = `${at.x}%`;
+    // A score on several lines says which line each block is on.
+    el.cursor.style.top = at.top == null ? "" : `${at.top}%`;
+    el.cursor.style.bottom = at.bottom == null ? "" : `${100 - at.bottom}%`;
+  };
+
+  // The page's one audio clock, made in a click, as browsers require before any sound.
+  let clock = null;
+  const audioClock = () => (clock ??= new (window.AudioContext || window.webkitAudioContext)());
+
+  // Stepping through the chords while nothing plays (#146), marked as a run marks them. They are
+  // rendered at the slowest tempo, whatever the drill's, so that each lasts long enough to hear.
+  const chordSound = createChordSound({
+    context: audioClock,
+    source,
+    fetch: (...args) => fetch(...args),
+    tempo: config.tempo.min,
+  });
+  const stepper = createStepper(box, {
+    idle: () => state.mode === "idle",
+    positions: () => positions,
+    ready: () => {
+      try {
+        if (audioClock().state !== "running") clock.resume().catch(() => {});
+      } catch {
+        // no audio in this browser: the chords can still be seen
+      }
+      loadPositions(state.key);
+      loadChart(state.key);
+      return Promise.all([positionsLoad, chartLoad]);
+    },
+    show: (index) => {
+      mark(positions[index]);
+      light(index);
+    },
+    sound: async (index) => {
+      player?.stop(); // a finished run that is still ringing out
+      for (const audio of document.querySelectorAll("audio")) audio.pause();
+      // With Piano off, the student plays the chord: it is marked and lit, and stays silent.
+      if (state.muted.piano) chordSound.stop();
+      else await chordSound.play(scorePath(), index, positions.length);
+    },
+    silence: () => chordSound.stop(),
+  });
+
   const showControls = () => {
     const locked = state.mode !== "idle";
     box.dataset.state = state.mode;
+    stepper.update();
     for (const button of el.keys) {
       const key = button.dataset.key;
       button.setAttribute("aria-pressed", String(key === state.key));
@@ -236,6 +289,7 @@ function initDrillsBox(box) {
     el.chord.textContent = chord;
     el.score.src = `${config.scores}${state.key}.svg`;
     el.score.alt = `Sheet music for the ${chord} drill`;
+    stepper.clear();
     loadPositions(state.key);
     loadChart(state.key);
   };
@@ -266,14 +320,7 @@ function initDrillsBox(box) {
         `Drills: the render has ${perPass} blocks a pass, the score ${positions.length}; playing without a cursor.`,
       );
     }
-    const at = position.phase === "playing" && aligned ? positions[position.index] : null;
-    el.cursor.hidden = !at;
-    if (at) {
-      el.cursor.style.left = `${at.x}%`;
-      // A score on several lines says which line each block is on.
-      el.cursor.style.top = at.top == null ? "" : `${at.top}%`;
-      el.cursor.style.bottom = at.bottom == null ? "" : `${100 - at.bottom}%`;
-    }
+    mark(position.phase === "playing" && aligned ? positions[position.index] : null);
     light(position.phase === "playing" && perPass === chart.length ? position.index : -1);
     box.dataset.repeat = position.repeat;
     box.dataset.block = position.index;
@@ -357,10 +404,8 @@ function initDrillsBox(box) {
     // when a drill starts.
     for (const audio of document.querySelectorAll("audio")) audio.pause();
     try {
-      // The context is created in this click, as browsers require before any sound.
       if (!player) {
-        const context = new (window.AudioContext || window.webkitAudioContext)();
-        player = createPlayer(context, {
+        player = createPlayer(audioClock(), {
           fetch: (...args) => fetch(...args),
           // Backstop: the stems ran out before the clock reached the end of the render.
           onEnded: () => state.mode === "playing" && stop({ finished: true }),
@@ -518,6 +563,7 @@ function initDrillsBox(box) {
     if (state.mode === "loading") stop();
     else reportEnd(false);
     for (const hold of holds) hold.end();
+    stepper.hush();
     tracker.flush();
   });
   document.addEventListener("visibilitychange", () => {

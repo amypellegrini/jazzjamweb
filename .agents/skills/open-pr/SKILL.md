@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: "Use whenever the user asks to open a pull request for the current branch. Reviews uncommitted changes, commits them atomically (defers to the `commit` skill), pushes the branch with upstream/protected-branch safety checks, opens the PR with `gh pr create` against `main`, and syncs the driving issue to \"In Review\" on the active project board. Refuses to run on `main`."
+description: "Use whenever the user asks to open a pull request for the current branch. Reviews uncommitted changes, commits them atomically (defers to the `commit` skill), pushes the branch with upstream/protected-branch safety checks, opens the PR with `gh pr create` against `main`, and syncs the driving issue to Desk Check after verified cutover only for a ready PR; preserves branch/draft WIP in In Progress. Refuses to run on `main`."
 ---
 
 # Open PR
@@ -33,6 +33,10 @@ Push the current branch, observing these safety conditions:
 The `commit-and-push` skill encodes the same conditions; when it is installed in the repo, defer to it. `open-pr` does not depend on it being present.
 
 ## Step 4 — open the PR
+
+**Push early.** Open the draft PR (`gh pr create --draft`, `Refs #N`) as soon as the branch has its first commit, and push every later commit to it; do not wait for the work to be finished, and do not keep commits only locally (`docs/workflow-lifecycle.md` → *Owner decisions*). Marking it ready is the separate, later step below.
+
+**Decide readiness first.** For unfinished implementation or an explicitly requested WIP preview, push the branch only or create a draft with `gh pr create --draft`. Use `Refs #N`, not a new closing link that could trigger project automation. WIP stays In Progress and starts no formal validation; do not sync step 5/6. Inspect actual `isDraft` on any existing PR and preserve it unless the work is explicitly being made ready. A completed implementation can open a ready PR even with CI, review and QA outstanding. Mark an existing draft ready only when the task authorizes readiness; add the appropriate issue link safely at that boundary, verify `isDraft=false` and follow step 5. Ready starts review and CI immediately; Desk Check acceptance releases QA independently of review/CI. Before cutover use local coordination; afterward respect active automation claims. Do not duplicate.
 
 Before resolving the issue, always query existing open PRs for the current branch
 with `gh pr list --repo <owner/repo> --head <branch> --state open`. If exactly one
@@ -71,7 +75,7 @@ Run `gh pr create` against base `main`:
 
 **Add an eligible closing link at creation.** GitHub Projects' "Pull request linked to issue"
 automation fires the moment the link appears and resets the item's status. Created with the link,
-that fires here, and step 5 immediately corrects the status to "In Review". Added days later, it
+that fires here, and step 5 corrects only the eligible transition under the active board contract. Added days later, it
 fires then instead — yanking an item out of "Ready For Sign Off" mid-acceptance, for no reason
 connected to the work.
 
@@ -80,36 +84,24 @@ When `gh pr create` returns, report the PR URL, and confirm the link registered:
 missing or malformed — fix it before moving on. An intentionally omitted/deferred
 link is reported, not silently added here.
 
-## Step 5 — sync the driving issue to "In Review" on the active project board
+## Steps 5–6 — ready PR board handoff
 
-Opening the PR is the moment the work transitions from *in progress* to *awaiting review*. Mirror that on the project board so it stays an honest reflection of the work.
+Read `docs/workflow-lifecycle.md`. A draft stops before any board mutation. When
+cutover is verified, an eligible linked In Progress item moves to **Desk Check**;
+review starts immediately, formal QA waits for owner readiness on the exact head.
+Before explicit cutover use existing board contract and scoped local coordination;
+the event watcher is evidence-only. Do not invent a missing column. Do not reroute
+later or human-parked items because a PR was linked.
 
-Use the driving issue already resolved in step 4. If it was unresolved for a
-non-issue-driven PR, or its link was deferred to preserve a later/Blocked status,
-skip board mutation and report why.
-
-Then sync the board. GitHub Projects rotate as milestones change — **never hard-code project numbers, IDs, or field IDs**; resolve them fresh every time, exactly as `pickup-issue` does:
-
-- Determine the project owner. Default to the repo's owner: `owner=$(gh repo view --json owner -q .owner.login)`. If projects live on a different user/org, ask the user which owner to use.
-- List open projects: `gh project list --owner "$owner" --format json` (filter to `closed: false`).
-- If **no open projects** exist, skip this step — note it in the final report.
-- If **exactly one** open project exists, use it.
-- If **more than one** open project exists, ask the user directly which is the active roadmap project for this repo.
-- Fetch the chosen project's field IDs fresh: `gh project field-list <number> --owner "$owner" --format json` — capture the **Status** field ID and the **"In Review"** option ID. Require the exact "In Review" option; if absent, report board drift and skip the mutation.
-- Resolve the issue's item on the board. Re-fetch with `gh issue view <number> --json projectItems`; if the issue was picked up via `pickup-issue` it is already on the board. If it is **not** on the board (e.g. `open-pr` was invoked directly without a prior pickup), add it: `gh project item-add <number> --owner "$owner" --url <issue-url> --format json` — capture the returned item `id`.
-- Re-fetch status before linking or changing the board. Never move an item into or out of Blocked or regress In Testing, Ready For Sign Off or Done. Report any link-automation status change instead of overwriting a human decision.
-- Set the status:
-  ```
-  gh project item-edit \
-    --project-id <project-id> \
-    --id <item-id> \
-    --field-id <status-field-id> \
-    --single-select-option-id <in-review-option-id>
-  ```
-
-## Step 6 — verify the project sync (only when step 5 ran)
-
-Re-fetch the issue: `gh issue view <number> --json projectItems` — confirm the project title matches and the status is **"In Review"** before reporting success.
+Resolve active project, existing issue membership, Status field and exact target
+option IDs fresh using `gh project list`, `gh project field-list`, and
+`gh issue view --json projectItems`. If multiple projects are ambiguous, ask;
+if membership/option/authorization is missing report and stop rather than add an
+item just to manufacture eligibility. Verify ready PR SHA, linked issue and current
+state immediately before the single authorized status update. Use
+`gh project item-edit` with the resolved IDs; re-fetch issue projectItems and verify
+the actual state. Do not regress later states, move into/out of Blocked, or overwrite
+a concurrent human decision. Report skipped/incomplete moves clearly.
 
 > **Issue auto-close link.** Handled in step 4, which opens the PR *with* `Closes #<number>` and
 > verifies it registered. Non-GitHub trackers may need different syntax; that remains a follow-up.

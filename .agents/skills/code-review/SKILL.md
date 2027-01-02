@@ -30,6 +30,8 @@ error handling where a specific input or state exposes the problem. Check the li
 issue's acceptance criteria; distinguish static evidence from required runtime QA or
 human demonstration.
 
+**Website copy.** Visible text is written by ChatGPT or Codex and implemented exactly (`docs/workflow-lifecycle.md` → *Owner decisions*). Compare new or changed visible strings with the issue's latest `## Copy handoff` comment: a string that differs from the handoff, or new visible text with no handoff and no `Outstanding copy` record, is a blocking finding. Do not propose replacement wording; name the string and send it back to the copy author.
+
 Apply documented project conventions: generated-content ownership, no hardcoded pricing,
 Conventional Commits and TDD where required. Check tests against observable behavior.
 A final diff cannot establish that tests were written first: report TDD chronology as
@@ -43,7 +45,7 @@ why this change causes it. Separate pre-existing issues. Avoid speculative findi
 Read CI status and failing-run links, but do not rerun jobs or wait for pending runs.
 CI is part of this review: a failing check on the reviewed head is a blocking finding
 (cite the failing run), so the verdict is request-changes. A pending check does not
-change the verdict; report `CI: pending` and the caller's handoff waits for green. Green
+change the verdict; report `CI: pending` and the common sign-off join waits for green, not QA start. Green
 CI is not proof of correctness. This is static review: do not install dependencies,
 execute repository scripts, or modify files. Record verification limits for QA.
 
@@ -72,11 +74,9 @@ stale and ineligible for a passing board handoff.
 
 Do not post comments, approve PRs, merge, commit, push, or change board status. The
 caller (child dev validation pass or workbench parallel-pr-review coordinator) owns
-the SHA-stamped record and verified In Review → In Testing handoff, following
+the SHA-stamped review record and common join with independent QA and CI evidence, following
 [the shared lifecycle contract](../../../docs/workflow-lifecycle.md). Return the
-result to that caller; the read-only reviewer never claims a transition. After a
-verified handoff the next step is $qa-test. Findings require fixes on the same PR and a
-fresh review. Review approval never substitutes for human sign-off.
+result to that caller; the read-only reviewer never claims a transition. QA may already be running or completed after accepted Desk Check; use the common join, not a second QA start. Findings require fixes on the same PR and fresh validation of the new head. Review approval never substitutes for human sign-off.
 
 Remove only clean disposable worktrees created by this invocation; leave coordinator-
 owned worktrees for its cleanup.

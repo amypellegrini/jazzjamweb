@@ -11,7 +11,7 @@ a thin hand-off to the workbench's `capture-feedback` — it finds the workbench
 script, and reports. Nothing is written under `jazzjamweb`.
 
 The point is that a capture costs the user nothing: they say the thing, it lands on the
-workbench `main`, and they are back on their task. No clarification, no triage.
+workbench `main`, and they are back on their task. No clarification, no triage. Captured workflow feedback is a record, not an instruction to alter a running validation, board, draft PR or sign-off; the proposed workflow change is handled separately after owner approval.
 
 ## Steps
 

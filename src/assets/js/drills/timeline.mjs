@@ -2,6 +2,9 @@
 // into "which repeat, which block". The cursor, the repeat counter and the end of the run all
 // read this, so they cannot disagree with each other or with the audio on that clock.
 
+// Shorter than anything heard: two times this close are one moment, worked out two ways.
+const SAME = 1e-6;
+
 /**
  * @param render  { durationSeconds, blocks: [{ repeat, index, startSeconds }] } in playing order
  * @param seconds time since the stems started
@@ -15,7 +18,7 @@ export function positionAt(render, seconds) {
   let at = blocks.length - 1;
   if (seconds < durationSeconds) {
     at = 0;
-    while (at + 1 < blocks.length && blocks[at + 1].startSeconds <= seconds) at++;
+    while (at + 1 < blocks.length && blocks[at + 1].startSeconds <= seconds + SAME) at++;
   }
   const { repeat, index } = blocks[at];
   return {
@@ -31,9 +34,6 @@ export function secondsAt({ blocks, durationSeconds }, progress) {
   const first = blocks[0].startSeconds;
   return first + progress * (durationSeconds - first);
 }
-
-// Shorter than anything heard: two times this close are one moment, worked out two ways.
-const SAME = 1e-6;
 
 /**
  * Counts the times a run has been through the exercise: the repeats played from their start to

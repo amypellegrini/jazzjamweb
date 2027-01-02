@@ -49,6 +49,13 @@ test("finds the moment of the render at a point of the played part, the other wa
   for (const p of [0, 0.123, 0.4, 0.999]) assert.ok(Math.abs(positionAt(render, secondsAt(render, p)).progress - p) < 1e-9);
 });
 
+test("takes a point a rounding error short of a block for that block", () => {
+  // A third of the way is the second block here, whichever way the sums round.
+  const thirds = { durationSeconds: 7, blocks: [1, 3, 5].map((startSeconds, index) => ({ repeat: 0, index, startSeconds })) };
+  for (const p of [1 / 3, 1 / 3 - 1e-15, 1 / 3 + 1e-15]) assert.equal(positionAt(thirds, secondsAt(thirds, p)).index, 1);
+  assert.equal(positionAt(thirds, secondsAt(thirds, 1 / 3 - 1e-6)).index, 0);
+});
+
 test("counts the repeats played from their start to their end, and no part of one", () => {
   const played = (from, to) => timesThrough(render, from).upTo(to);
   assert.equal(played(0, 9), 2, "with the count-in");

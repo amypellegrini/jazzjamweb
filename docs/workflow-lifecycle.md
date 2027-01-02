@@ -20,6 +20,15 @@ a skill or an agent profile disagrees, these win.
    `dev validate` may dispatch the review to a cloud environment but never runs it in a
    local worktree. With no cloud environment, review is outstanding: report it, and never
    substitute or record a local review. Findings are posted to the PR by default.
+   The wired reviewer is the Claude GitHub Action in
+   `.github/workflows/claude-review.yml`: it runs when a PR is opened ready, marked
+   ready, reopened or pushed to while ready, reviews the exact head against the base
+   branch's `.agents/skills/code-review/SKILL.md`, posts the findings on the PR and the
+   `Code review — <date> — <full SHA> — <verdict>` record on the linked issue, and skips
+   a head that already has one. It needs the `CLAUDE_CODE_OAUTH_TOKEN` secret and the
+   Claude GitHub App; without the secret the run is skipped with a warning and the
+   review is outstanding. To ask again on the same head, re-run that workflow's latest
+   run for the PR. It never moves the board.
 2. **QA may run locally when needed** (the phone, a listening check), within the limits
    under *Safe tests*.
 3. **Push early, to a draft PR.** Open a draft PR with `Refs #N` as soon as the first

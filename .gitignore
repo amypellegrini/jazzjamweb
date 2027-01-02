@@ -154,3 +154,6 @@ __pycache__/
 # Wrangler local secrets (Supabase keys for `wrangler dev`)
 .dev.vars
 .dev.vars.*
+
+# The cloud review workflow writes its procedure copies and comment drafts here
+.claude-review/

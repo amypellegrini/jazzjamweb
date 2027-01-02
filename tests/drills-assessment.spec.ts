@@ -546,6 +546,28 @@ test.describe("Drills self-assessment", () => {
       await expect(key(page, "C")).toHaveAttribute("aria-label", "C6, not started");
     });
 
+    test("stores the repeats really played, not the ones jumped over or the setting", async ({ page, context }) => {
+      await seedSession(context, uniqueEmail());
+      await open(page);
+      await fastest(page, "8×");
+      await button(page, "Play").click();
+      // Into the third repeat, back to the very start, and on into the fourth: two and three.
+      const into = (repeat: number) =>
+        expect(box(page).locator(".drills-status")).toHaveText(`Repeat ${repeat} of 8`, { timeout: 30_000 });
+      await into(3);
+      await box(page).getByRole("slider", { name: "Position in the drill" }).press("Home");
+      await into(4);
+      await button(page, "Stop").click();
+      await deliberately(page);
+      const stored = page.waitForResponse(
+        (response) => response.url().endsWith("/api/practice-sessions") && response.request().method() === "POST",
+      );
+      await question(page).getByRole("button", { name: YES, exact: true }).click();
+      const response = await stored;
+      expect(response.status()).toBe(201);
+      expect(response.request().postDataJSON()).toMatchObject({ repeats: 5, assessment: "done" });
+    });
+
     test("shows each key's latest stored answer when the page opens", async ({ page, context }) => {
       await seedSession(context, uniqueEmail());
       const post = (key: string, tempoBpm: number, assessment: string) =>

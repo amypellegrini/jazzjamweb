@@ -8,7 +8,7 @@
 
 import { fetchRender, DrillRenderError } from "./render-api.mjs";
 import { createPlayer } from "./player.mjs";
-import { COUNT_IN_STOPS, countInAt, positionAt, secondsAt } from "./timeline.mjs";
+import { COUNT_IN_STOPS, countInAt, positionAt, secondsAt, timesThrough } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
 import { loadKeyboardChart } from "../keyboard-chart.mjs";
@@ -18,7 +18,8 @@ import { holdToRepeat } from "./hold.mjs";
 import { createSeekBar } from "./seek-bar.mjs";
 import { SESSIONS, keyStatuses, loadStanding, showKeyStatus } from "./key-status.mjs";
 
-// A run of at least this many completed repeats asks the student how it went (#118).
+// A run that played the exercise through at least this many times asks the student how it went
+// (#118). Repeats it jumped over are not among them (#220).
 const ASSESS_AFTER = 4;
 
 // The controls and the question about the run take each other's place at once, under a pointer or a
@@ -97,7 +98,7 @@ function initDrillsBox(box) {
   let chosen = 0;
   let reached = 0; // the last point of the render the playing run is known to have been at, in seconds
   let jumped = 0; // seconds of the render the playing run has jumped over, less any it went back
-  let lastPosition = null; // where the playing run last was, to count its completed repeats
+  let through = null; // counts the times the playing run has been through the exercise
   let assessing = null; // the run being asked about: { key, tempo, repeats }
   let swapped = -Infinity; // when the question last took the controls' place, or gave it back
   if (config.demo) {
@@ -131,6 +132,8 @@ function initDrillsBox(box) {
   const waited = () => Math.max(0, Math.round(performance.now() - waitStarted));
   // The player's clock is back at 0 once the stems have run out, which a held handle lets them do.
   const playedTo = () => (player?.playing() ? player.position() : reached);
+  // The music ends before the stems do, so once they are out it has been played to its end.
+  const musicAt = () => (player.playing() ? player.position() : Infinity);
   let reported = run; // the run whose end has been reported, so none is reported twice
 
   // Reports how the current run ended: played to the end, stopped early, or given up while its
@@ -256,7 +259,6 @@ function initDrillsBox(box) {
 
   // Called every frame; touches the page only when the drill has moved on to another block.
   const showPosition = (position) => {
-    lastPosition = position;
     seekBar.show(position.progress);
     // The positions and the chart can arrive part-way through a run: a change to show, too.
     const block = `${position.repeat}:${position.index}:${positions.length}:${chart.length}`;
@@ -291,22 +293,13 @@ function initDrillsBox(box) {
   // stems are left to ring out, as they were rendered. `elsewhere` says the student has started
   // something else on the page: a question then waits in the box, without calling them back to it.
   const stop = ({ ringOut = false, finished = ringOut, elsewhere = false } = {}) => {
-    // Repeats played through: every repeat of the render when the music reached its end, else
-    // those before the one the run was in. Only a run that was playing has any.
-    const completed =
-      state.mode !== "playing"
-        ? 0
-        : finished
-          ? render.blocks.at(-1).repeat + 1
-          : lastPosition?.phase === "playing"
-            ? lastPosition.repeat
-            : 0;
+    // Only a run that was playing has been through any of it.
+    const completed = state.mode === "playing" ? through.upTo(finished ? Infinity : musicAt()) : 0;
     reportEnd(finished);
     run++;
     cancelAnimationFrame(frame);
     clearTimeout(waiting);
     if (!ringOut) player?.stop();
-    lastPosition = null;
     assessing = completed >= ASSESS_AFTER ? { key: state.key, tempo: state.tempo, repeats: completed } : null;
     // A run that played has used the point it started from. One that never got to keeps it.
     if (state.mode === "playing") chosen = 0;
@@ -355,6 +348,7 @@ function initDrillsBox(box) {
       if (state.mode !== "playing") return void (chosen = at);
       const to = secondsAt(render, at);
       jumped += to - playedTo();
+      through.jump(musicAt(), to);
       player.seek(to);
     },
   });
@@ -413,6 +407,7 @@ function initDrillsBox(box) {
       warned = false;
       // Both stems are fetched and decoded: only now does the clock start.
       jumped = chosen > 0 && chosen < 1 ? secondsAt(render, chosen) : 0;
+      through = timesThrough(render, jumped);
       player.start(track, jumped);
       report("audio_ready", { waitMs: waited() });
       state.mode = "playing";

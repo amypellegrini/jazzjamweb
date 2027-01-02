@@ -299,9 +299,9 @@ test.describe("Drills progress bar", () => {
     await page.mouse.move(back.x, back.y);
     await page.mouse.up();
     await expectAt(page, 0.3, 4);
-    // Let go at the end, the run is over, as if it had played there.
+    // Let go at the end, the run is over. Few of its repeats were played, so nothing is asked.
     await click(page, 1);
-    await expect(box(page)).toHaveAttribute("data-state", "assess");
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
   });
 
   test("is a slider for the keyboard and for screen readers", async ({ page }) => {
@@ -328,9 +328,8 @@ test.describe("Drills progress bar", () => {
   test("a second press meant for an answer does not move the handle that takes its place", async ({ page }) => {
     await open(page);
     await button(page, "Play").click();
-    await expect(box(page)).toHaveAttribute("data-state", "playing");
-    await click(page, 1);
-    await expect(box(page)).toHaveAttribute("data-state", "assess");
+    await setPace(page, 60);
+    await expect(box(page)).toHaveAttribute("data-state", "assess", { timeout: 15_000 });
     await deliberately(page);
     // The answer and the second press come in one go, as in a double tap.
     await box(page).evaluate((el) => {
@@ -343,6 +342,137 @@ test.describe("Drills progress bar", () => {
     });
     await expect(box(page)).toHaveAttribute("data-state", "idle");
     await expect(slider(page)).toHaveValue("0");
+  });
+});
+
+// "Only after 4 reps really played: skipped repeats don't count." (Owner, at sign-off, 02-01-2027.)
+test.describe("Drills question after jumping", () => {
+  test.describe.configure({ timeout: 60_000 });
+  /** Plays, forty times as fast, until the run is that far, 0 to 1, then all but stops the clock. */
+  const playTo = async (page: Page, at: number) => {
+    await box(page).evaluate(
+      (el: any, at) =>
+        new Promise<void>((done) => {
+          const { blocks, durationSeconds } = el.drills.render();
+          const first = blocks[0].startSeconds;
+          (window as any).pace = 40;
+          const look = () => {
+            if (el.drills.position() < first + at * (durationSeconds - first)) return requestAnimationFrame(look);
+            (window as any).pace = 0.001;
+            requestAnimationFrame(() => done());
+          };
+          look();
+        }),
+      at,
+    );
+  };
+  const play = async (page: Page) => {
+    await setPace(page, 0.001);
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+  };
+  const ends = async (page: Page, asked: boolean) => {
+    await expect(box(page)).toHaveAttribute("data-state", asked ? "assess" : "idle", { timeout: 15_000 });
+    await expect(box(page).locator(".drills-assess")).toBeVisible({ visible: asked });
+  };
+  const toTheEnd = (page: Page) => setPace(page, 40);
+
+  test("is not asked after a jump to the end, nor to a later repeat and Stop", async ({ page }) => {
+    await open(page);
+    await play(page);
+    await click(page, 1);
+    await ends(page, false);
+    await button(page, "8×").click();
+    await play(page);
+    await click(page, 0.7); // in the sixth of eight
+    await expect(status(page)).toHaveText("Repeat 6 of 8");
+    await button(page, "Stop").click();
+    await ends(page, false);
+  });
+
+  test("is not asked when part of one of the four was jumped over", async ({ page }) => {
+    await open(page);
+    await play(page);
+    await playTo(page, 0.3);
+    await click(page, 0.45); // within the second repeat
+    await toTheEnd(page);
+    await ends(page, false);
+    // Nor when the run started part-way into the first.
+    await click(page, 0.1);
+    await play(page);
+    await toTheEnd(page);
+    await ends(page, false);
+  });
+
+  test("counts four of eight around a jump, each played through", async ({ page }) => {
+    await open(page, "8×");
+    await play(page);
+    await playTo(page, 2.2 / 8); // two
+    await click(page, 5.6 / 8);
+    await playTo(page, 7.9 / 8); // the seventh, and the last of them not yet
+    await button(page, "Stop").click();
+    await ends(page, false);
+    await play(page);
+    await playTo(page, 2.2 / 8);
+    await click(page, 5.6 / 8);
+    await toTheEnd(page); // the seventh and the eighth
+    await ends(page, true);
+  });
+
+  test("counts a repeat again when it is played through again", async ({ page }) => {
+    await open(page);
+    await play(page);
+    await playTo(page, 0.55); // two
+    await click(page, -0.005); // back to the very start, with no count-in
+    await playTo(page, 0.55); // and the same two
+    await button(page, "Stop").click();
+    await ends(page, true);
+  });
+
+  test("counts a repeat whole when a jump back inside it replays a part", async ({ page }) => {
+    await open(page);
+    await play(page);
+    await playTo(page, 0.4);
+    await click(page, 0.35);
+    await toTheEnd(page);
+    await ends(page, true);
+  });
+
+  test("counts four from a jump during the count-in to the start of the music", async ({ page }) => {
+    await open(page);
+    await play(page);
+    await expect(status(page)).toHaveText("Count-in");
+    await click(page, -0.005);
+    await toTheEnd(page);
+    await ends(page, true);
+  });
+
+  test("counts what was played under a held handle, to the end of the audio", async ({ page }) => {
+    await open(page);
+    await play(page);
+    const from = await spot(page, 0.5);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await setPace(page, 60);
+    // Past the end of the music, which the handle keeps from ending the run.
+    await expect
+      .poll(() => box(page).evaluate((el: any) => el.drills.position() - el.drills.render().durationSeconds), { timeout: 15_000 })
+      .toBeGreaterThan(0);
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    await setPace(page, 0.001);
+    await page.mouse.up(); // all four were played, and it goes on from half way
+    await expectAt(page, 0.5, 4);
+    await button(page, "Stop").click();
+    await ends(page, true);
+  });
+
+  test("never asks after one repeat, however it is played", async ({ page }) => {
+    await open(page, "1×");
+    await play(page);
+    await playTo(page, 0.9);
+    await click(page, -0.005);
+    await toTheEnd(page);
+    await ends(page, false);
   });
 });
 

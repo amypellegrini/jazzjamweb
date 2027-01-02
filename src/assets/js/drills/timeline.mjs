@@ -32,6 +32,36 @@ export function secondsAt({ blocks, durationSeconds }, progress) {
   return first + progress * (durationSeconds - first);
 }
 
+// Shorter than anything heard: two times this close are one moment, worked out two ways.
+const SAME = 1e-6;
+
+/**
+ * Counts the times a run has been through the exercise: the repeats played from their start to
+ * their end, however often each was. A jump forward leaves out the repeats it skipped any part of.
+ * One back inside the repeat being played skips nothing of it.
+ *
+ * @param from where the run starts, in seconds of the render; the count-in belongs to no repeat
+ */
+export function timesThrough({ blocks, durationSeconds }, from) {
+  const starts = blocks.filter((block, i) => block.repeat !== blocks[i - 1]?.repeat).map((block) => block.startSeconds);
+  const ends = [...starts.slice(1), durationSeconds];
+  let times = 0;
+  let since = from; // the music has been played without a gap from here
+
+  const upTo = (at) => times + starts.filter((start, i) => since <= start + SAME && at >= ends[i] - SAME).length;
+  return {
+    /** The run left the music at `at`, and goes on from `to`. */
+    jump(at, to) {
+      times = upTo(at);
+      const begun = starts.filter((start) => start <= at).at(-1);
+      const inside = at < durationSeconds && begun <= to && to <= at;
+      since = inside ? Math.min(to, Math.max(since, begun)) : to;
+    },
+    /** How many times, with the run at `at`. */
+    upTo,
+  };
+}
+
 // The count-in the engine renders: eight beats, clicked as two half notes, then four quarters. The
 // student counts it "1... 2... 1, 2, 3, 4", so there are six clicks, and six stops, not eight.
 const COUNT_IN_BEATS = 8;

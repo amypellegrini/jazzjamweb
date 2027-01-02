@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COUNT_IN_STOPS, countInAt, positionAt, secondsAt } from "../../src/assets/js/drills/timeline.mjs";
+import { COUNT_IN_STOPS, countInAt, positionAt, secondsAt, timesThrough } from "../../src/assets/js/drills/timeline.mjs";
 
 // Two repeats of a three-block exercise at 120 bpm: a 4 s count-in, then a block every 0.5 s,
 // the last of each pass held for two beats, and a second of tail after the final block.
@@ -47,6 +47,63 @@ test("finds the moment of the render at a point of the played part, the other wa
   assert.equal(secondsAt(render, 0.5), 6.5);
   assert.equal(secondsAt(render, 1), 9);
   for (const p of [0, 0.123, 0.4, 0.999]) assert.ok(Math.abs(positionAt(render, secondsAt(render, p)).progress - p) < 1e-9);
+});
+
+test("counts the repeats played from their start to their end, and no part of one", () => {
+  const played = (from, to) => timesThrough(render, from).upTo(to);
+  assert.equal(played(0, 9), 2, "with the count-in");
+  assert.equal(played(0, Infinity), 2, "the ring after the music adds none");
+  assert.equal(played(4, 9), 2, "from the first block");
+  assert.equal(played(0, 5.999), 0, "stopped a moment before the end of the first");
+  assert.equal(played(0, 6), 1);
+  assert.equal(played(0, 8.9), 1);
+  assert.equal(played(4.001, 9), 1, "its first moment left out");
+  assert.equal(played(6, 9), 1, "from exactly where the second starts");
+  assert.equal(played(secondsAt(render, 0.4) + 1e-12, 9), 1, "or a rounding error past it");
+  assert.equal(played(6.1, 9), 0);
+  assert.equal(played(9, Infinity), 0, "from the end");
+});
+
+test("counts none that a jump forward skipped part of, and replayed ones again", () => {
+  const played = (from, ...jumps) => {
+    const through = timesThrough(render, from);
+    const end = jumps.pop();
+    for (const [at, to] of jumps) through.jump(at, to);
+    return through.upTo(end);
+  };
+  assert.equal(played(0, [4.2, 5], 9), 1, "within a repeat");
+  assert.equal(played(0, [5, 6], 9), 1, "over the end of one, to the start of the next");
+  assert.equal(played(0, [5, 6.2], 9), 0, "into the next");
+  assert.equal(played(0, [6.2, 9], 9), 1, "to the end");
+  assert.equal(played(0, [1, 9], 9), 0, "from the count-in to the end");
+  assert.equal(played(0, [1, 4], 9), 2, "from the count-in to the start of the music");
+  assert.equal(played(0, [1, 4.5], 9), 1, "from the count-in into the first");
+  assert.equal(played(0, [8.9, 4], 9), 3, "back to the start: the first again, and then the second");
+  assert.equal(played(0, [6.2, 5], 9), 2, "back into the first: its end again is no repeat");
+  assert.equal(played(0, [8.5, 4], [8.5, 4], 8.5), 3, "twice back");
+});
+
+test("counts a repeat once when a jump back inside it replays a part", () => {
+  const through = timesThrough(render, 0);
+  through.jump(5.5, 4.8);
+  assert.equal(through.upTo(6), 1, "nothing of it was skipped");
+  through.jump(8, 7);
+  assert.equal(through.upTo(9), 2);
+  // One that did not start at its start is not whole for it, unless it is played from there.
+  const late = timesThrough(render, 4.5);
+  late.jump(5.5, 4.8);
+  assert.equal(late.upTo(6), 0);
+  late.jump(5.9, 4);
+  assert.equal(late.upTo(6), 1);
+});
+
+test("does not count the last repeat twice when it is left after its end", () => {
+  const through = timesThrough(render, 0);
+  through.jump(Infinity, 7); // the music ran out under a held handle
+  assert.equal(through.upTo(9), 2);
+  const ringing = timesThrough(render, 0);
+  ringing.jump(9.5, 7);
+  assert.equal(ringing.upTo(9), 2);
 });
 
 test("counts 1... 2... 1, 2, 3, 4 on the clicks of the count-in", () => {

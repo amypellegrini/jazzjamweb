@@ -1,5 +1,6 @@
 import { test, expect, type Browser, type Page } from "@playwright/test";
 import { deliberately } from "./support/deliberately";
+import { openWholeLessons } from "./support/whole-lessons";
 
 // The Drills box's progress bar (amypellegrini/jazzjamweb#220): it spans the box, has a round handle
 // like a media player's, and a click or a drag on it jumps to that point. The bpm reading beside it
@@ -14,7 +15,7 @@ const status = (page: Page) => box(page).locator(".drills-status");
 const setPace = (page: Page, to: number) => page.evaluate((to) => ((window as any).pace = to), to);
 
 /** Opens the lesson with an audio clock that can be slowed down, noting what is started on it. */
-async function open(page: Page, repeats = "4×") {
+async function open(page: Page, repeats = "4×", path = LESSON) {
   await page.addInitScript(() => {
     const clock = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, "currentTime")!;
     let last = 0;
@@ -43,7 +44,7 @@ async function open(page: Page, repeats = "4×") {
       return gain;
     };
   });
-  await page.goto(LESSON);
+  await page.goto(path);
   await expect(box(page)).toHaveAttribute("data-state", "idle");
   await expect(box(page).locator(".keyboard svg")).toBeVisible();
   await expect
@@ -474,6 +475,226 @@ test.describe("Drills question after jumping", () => {
     await toTheEnd(page);
     await ends(page, false);
   });
+});
+
+// "I was hoping the chord that would be playing at that point would be highlighted." (Owner, at
+// sign-off, 02-01-2027.)
+test.describe("Drills chord under the handle, with nothing playing", () => {
+  test.describe.configure({ timeout: 60_000 });
+  const cursor = (page: Page) => box(page).locator(".drills-cursor");
+  /** What the sheet music and the keyboard chart have highlighted: the cursor's place, and the keys. */
+  const marked = (page: Page) =>
+    box(page).evaluate((el) => {
+      const at = el.querySelector<HTMLElement>(".drills-cursor")!;
+      const keys = [...el.querySelectorAll(".keyboard svg *")];
+      return {
+        cursor: at.hidden ? null : at.style.cssText,
+        keys: keys.flatMap((key, i) => (key.classList.contains("sounding") ? [i] : [])),
+      };
+    });
+  const NONE = { cursor: null, keys: [] };
+  const drag = async (page: Page, ...to: number[]) => {
+    const from = await spot(page, 0);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    for (const at of to) {
+      const { x, y } = await spot(page, at);
+      await page.mouse.move(x, y, { steps: 3 });
+    }
+  };
+
+  const TWO_FIVE_ONE = "/courses/block-chords/two-five-one-passing-tones-on-the-one-chord/";
+  for (const [name, path, set, at] of [
+    ["one line", LESSON, [], 0.53],
+    ["one line, once through, faster", LESSON, ["1×", "Faster", "Faster"], 0.3],
+    ["several lines of uneven notes", TWO_FIVE_ONE, [], 0.61],
+    ["several lines, eight times, slower, in another key", TWO_FIVE_ONE, ["8×", "Slower", "key"], 0.287],
+  ] as const)
+    test(`is the one Play starts on, and looks the same, with ${name}`, async ({ page }) => {
+      await openWholeLessons(page);
+      await open(page, "4×", path);
+      for (const control of set)
+        await (control === "key" ? box(page).locator('.drills-keys [data-key="Eb"]') : button(page, control)).click();
+      await expect(box(page).locator(".keyboard svg")).toBeVisible();
+      expect(await marked(page)).toEqual(NONE);
+      await click(page, at);
+      await expect(cursor(page)).toBeVisible();
+      await expect.poll(async () => (await marked(page)).keys.length).toBeGreaterThan(0);
+      const idle = await marked(page);
+      const look = await cursor(page).evaluate((el) => {
+        const { backgroundColor, width, height, opacity } = getComputedStyle(el);
+        return { backgroundColor, width, height, opacity };
+      });
+
+      // Every change to the highlight from here to the playing run, to see that there is none.
+      await cursor(page).evaluate((el) => {
+        (window as any).changes = [];
+        new MutationObserver(() => (window as any).changes.push(`${(el as HTMLElement).hidden} ${(el as HTMLElement).style.cssText}`)).observe(el, { attributes: true });
+      });
+      await setPace(page, 0.001);
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "playing");
+      await expect(box(page)).toHaveAttribute("data-block", /\d/);
+      expect(await marked(page)).toEqual(idle);
+      for (const change of await page.evaluate(() => (window as any).changes)) expect(change).toBe(`false ${idle.cursor}`);
+      expect(
+        await cursor(page).evaluate((el) => {
+          const { backgroundColor, width, height, opacity } = getComputedStyle(el);
+          return { backgroundColor, width, height, opacity };
+        }),
+      ).toEqual(look);
+
+      // Stopped, the handle is back at the start, and nothing is highlighted.
+      await button(page, "Stop").click();
+      expect(await marked(page)).toEqual(NONE);
+    });
+
+  test("follows the handle while it is dragged, and moves nothing else", async ({ page }) => {
+    await open(page, "1×");
+    const places = () =>
+      box(page).evaluate((el) =>
+        [...el.querySelectorAll("*")]
+          .filter((part) => !part.closest(".drills-progress, .drills-cursor"))
+          .map((part) => JSON.stringify(part.getBoundingClientRect())),
+      );
+    await spot(page, 0);
+    const before = await places();
+    await drag(page, 0.12);
+    await expect(cursor(page)).toBeVisible();
+    const seen = new Set([(await marked(page)).cursor]);
+    for (const at of [0.25, 0.4, 0.6, 0.95]) {
+      const { x, y } = await spot(page, at);
+      await page.mouse.move(x, y);
+      seen.add((await marked(page)).cursor);
+    }
+    expect(seen.size, "a chord of its own at each").toBe(5);
+    expect(await places()).toEqual(before);
+    // Back at the start it counts in, and at the end it plays from the beginning: no chord is next.
+    for (const at of [-0.02, 0.5, 1.02, 0.5]) {
+      const { x, y } = await spot(page, at);
+      await page.mouse.move(x, y);
+      if (at === 0.5) expect((await marked(page)).cursor).not.toBeNull();
+      else expect(await marked(page)).toEqual(NONE);
+    }
+    await page.mouse.up();
+    expect((await marked(page)).cursor).not.toBeNull();
+    expect(await starts(page), "nothing sounds").toEqual([]);
+  });
+
+  test("moves with the slider's keys", async ({ page }) => {
+    await open(page, "1×");
+    await slider(page).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(cursor(page)).toBeVisible();
+    const first = await marked(page);
+    await page.keyboard.press("PageUp");
+    expect(await marked(page)).not.toEqual(first);
+    await page.keyboard.press("Home");
+    expect(await marked(page)).toEqual(NONE);
+    await page.keyboard.press("End");
+    expect(await marked(page)).toEqual(NONE);
+  });
+
+  test("changes with the key and the repeats, and not with the tempo", async ({ page }) => {
+    await open(page);
+    await click(page, 0.3);
+    await expect(cursor(page)).toBeVisible();
+    const four = await marked(page);
+    await button(page, "Faster").click();
+    expect(await marked(page)).toEqual(four);
+    await button(page, "1×").click(); // 0.3 of one time through is another chord than 0.3 of four
+    expect(await marked(page)).not.toEqual(four);
+    await button(page, "4×").click();
+    expect(await marked(page)).toEqual(four);
+    await box(page).locator('.drills-keys [data-key="F"]').click();
+    await expect.poll(async () => (await marked(page)).keys.length).toBe(four.keys.length);
+    expect(await marked(page)).not.toEqual(four);
+    await expect(cursor(page)).toBeVisible();
+  });
+
+  test("appears once what it is worked out from arrives, and is asked for again after a failure", async ({ page }) => {
+    await open(page);
+    let fail = true;
+    let asked = 0;
+    await page.route("**/drills/c6-positions/C.musicxml", async (route) => {
+      asked++;
+      await (fail ? route.abort() : route.continue());
+    });
+    await drag(page, 0.2, 0.5, 0.3);
+    expect(await marked(page)).toEqual(NONE);
+    expect(asked, "once, however far it is dragged").toBe(1);
+    fail = false;
+    await page.mouse.up();
+    await expect(cursor(page)).toBeVisible();
+    await expect(box(page).getByRole("alert")).toBeHidden();
+  });
+
+  test("is not there for a key whose positions are missing, and comes with them on a later try", async ({ page }) => {
+    await open(page);
+    await page.route("**/drills/c6-positions/F.cursor.json", (route) => route.fulfill({ status: 404 }));
+    await box(page).locator('.drills-keys [data-key="F"]').click();
+    await click(page, 0.3);
+    await expect.poll(async () => (await marked(page)).keys.length).toBeGreaterThan(0); // the chart is there
+    await expect(cursor(page)).toBeHidden();
+    await page.unroute("**/drills/c6-positions/F.cursor.json");
+    await click(page, 0.31);
+    await expect(cursor(page)).toBeVisible();
+  });
+
+  test("stays while the audio is prepared, when that fails, and when it is stopped", async ({ page }) => {
+    await open(page);
+    await click(page, 0.3);
+    await expect(cursor(page)).toBeVisible();
+    const idle = await marked(page);
+    let release = () => {};
+    await page.route("**/drills/c6-positions/C.musicxml", async (route) => {
+      await new Promise<void>((done) => (release = done));
+      await route.abort();
+    });
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "loading");
+    expect(await marked(page)).toEqual(idle);
+    await click(page, 0.72); // and it still follows the handle
+    const moved = await marked(page);
+    expect(moved).not.toEqual(idle);
+    release();
+    await expect(box(page).getByRole("alert")).toBeVisible();
+    expect(await marked(page)).toEqual(moved);
+
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "loading");
+    await button(page, "Stop").click();
+    await expect(box(page)).toHaveAttribute("data-state", "idle");
+    expect(await marked(page)).toEqual(moved);
+  });
+
+  test("is gone once a run has played to its end", async ({ page }) => {
+    await open(page, "1×");
+    await click(page, 0.5);
+    await expect(cursor(page)).toBeVisible();
+    await setPace(page, 40);
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-state", "playing");
+    await expect(box(page)).toHaveAttribute("data-state", "idle", { timeout: 15_000 });
+    expect(await marked(page)).toEqual(NONE);
+  });
+
+  for (const { name, width, height, full } of PLACES)
+    test(`is drawn over its chord on ${name}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await open(page, "1×");
+      if (full) await button(page, "Full screen").click();
+      await click(page, 0.5);
+      await expect(cursor(page)).toBeVisible();
+      const { over, sheet } = await box(page).evaluate((el) => {
+        const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect();
+        return { over: rect(".drills-cursor"), sheet: rect(".drills-score img") };
+      });
+      expect(over.width).toBeGreaterThan(0);
+      expect(over.left).toBeGreaterThan(sheet.left);
+      expect(over.right).toBeLessThan(sheet.right);
+      expect(over.height).toBeGreaterThan(sheet.height / 4);
+    });
 });
 
 /** A phone, with a finger to drag on it. */

@@ -8,6 +8,7 @@
 
 import { fetchRender, DrillRenderError } from "./render-api.mjs";
 import { createPlayer } from "./player.mjs";
+import { blockTiming, readScoreTiming } from "./block-timing.mjs";
 import { COUNT_IN_STOPS, countInAt, positionAt, secondsAt, timesThrough } from "./timeline.mjs";
 import { createStandinFetch, STANDIN_ENDPOINT } from "./standin.mjs";
 import { createTracker } from "./tracking.mjs";
@@ -116,6 +117,9 @@ function initDrillsBox(box) {
   let chart = []; // chart[i] = the keyboard chart's keys that block i plays, once loaded
   let chartKey = null; // the key that chart is for, or is being fetched for
   let chartLoad = null; // the fetch in flight, if any
+  let scoreTiming = null; // when the selected key's blocks sound (readScoreTiming), once loaded
+  let scoreTimingKey = null; // the key that timing is for, or is being fetched for
+  let scoreTimingLoad = null; // the fetch in flight, if any
   let lit = []; // the keys lit on the chart
   let run = 0; // every Play and Stop starts a new run, so a slow load cannot start a stopped one
   let frame = 0;
@@ -162,7 +166,9 @@ function initDrillsBox(box) {
         const response = await fetch(`${config.scores}${key}.cursor.json`);
         if (!response.ok) throw new Error(`no positions (${response.status})`);
         const blocks = await response.json();
-        if (attempt === positionsLoad) positions = blocks;
+        if (attempt !== positionsLoad) return;
+        positions = blocks;
+        markHandle();
       } catch {
         // no positions yet: the drill plays without a cursor, and the next Play asks again
       } finally {
@@ -183,10 +189,33 @@ function initDrillsBox(box) {
         if (attempt !== chartLoad) return;
         el.keyboard.replaceChildren(svg);
         chart = keys;
+        markHandle();
       } catch {
         if (attempt === chartLoad) el.keyboard.replaceChildren(); // never another key's chart
       } finally {
         if (attempt === chartLoad) chartLoad = null;
+      }
+    })());
+  };
+
+  // Fetches the key's published score for the time each block sounds at. Only once the handle has
+  // been moved, as nothing else needs it; tried again like the positions.
+  const loadScoreTiming = (key) => {
+    if (key === scoreTimingKey && (scoreTiming || scoreTimingLoad)) return;
+    scoreTimingKey = key;
+    scoreTiming = null;
+    const attempt = (scoreTimingLoad = (async () => {
+      try {
+        const response = await fetch(`${config.scores}${key}.musicxml`);
+        if (!response.ok) throw new Error(`no score (${response.status})`);
+        const xml = await response.text();
+        if (attempt !== scoreTimingLoad) return;
+        scoreTiming = readScoreTiming(xml);
+        markHandle();
+      } catch {
+        // no chord to mark under the handle: the drill plays from there all the same
+      } finally {
+        if (attempt === scoreTimingLoad) scoreTimingLoad = null;
       }
     })());
   };
@@ -196,6 +225,37 @@ function initDrillsBox(box) {
     for (const key of lit) key.classList.remove("sounding");
     lit = chart[index] ?? [];
     for (const key of lit) key.classList.add("sounding");
+  };
+
+  // Puts the cursor on one of the score's positions, or away for none.
+  const mark = (at) => {
+    el.cursor.hidden = !at;
+    if (!at) return;
+    el.cursor.style.left = `${at.x}%`;
+    // A score on several lines says which line each block is on.
+    el.cursor.style.top = at.top == null ? "" : `${at.top}%`;
+    el.cursor.style.bottom = at.bottom == null ? "" : `${100 - at.bottom}%`;
+  };
+
+  // The block Play would start on with the handle where it is, -1 for none: at either end of the bar
+  // a run begins with its count-in.
+  const blockUnderHandle = () => {
+    const at = seekBar.at();
+    if (!scoreTiming || at <= 0 || at >= 1) return -1;
+    const timing = blockTiming(scoreTiming, state);
+    return positionAt(timing, secondsAt(timing, at)).index;
+  };
+
+  // Marks the chord under the handle as a run marks the one that sounds, on the score and the
+  // keyboard chart (#220). Only until something plays: a run marks its own. Called whenever the
+  // handle, the key, the repeats or what has loaded changes.
+  const markHandle = () => {
+    if (state.mode === "playing") return;
+    const index = state.mode === "assess" ? -1 : blockUnderHandle();
+    // As in a run, each needs to be the same exercise as the score, block for block.
+    const blocks = scoreTiming?.starts.length;
+    mark(blocks === positions.length ? positions[index] : null);
+    light(blocks === chart.length ? index : -1);
   };
 
   const showControls = () => {
@@ -245,6 +305,8 @@ function initDrillsBox(box) {
     el.score.alt = `Sheet music for the ${chord} drill`;
     loadPositions(state.key);
     loadChart(state.key);
+    if (chosen) loadScoreTiming(state.key);
+    markHandle();
   };
 
   // The count-in's bar, stops and number. With nothing to count, it is back at its start.
@@ -272,14 +334,7 @@ function initDrillsBox(box) {
         `Drills: the render has ${perPass} blocks a pass, the score ${positions.length}; playing without a cursor.`,
       );
     }
-    const at = position.phase === "playing" && aligned ? positions[position.index] : null;
-    el.cursor.hidden = !at;
-    if (at) {
-      el.cursor.style.left = `${at.x}%`;
-      // A score on several lines says which line each block is on.
-      el.cursor.style.top = at.top == null ? "" : `${at.top}%`;
-      el.cursor.style.bottom = at.bottom == null ? "" : `${100 - at.bottom}%`;
-    }
+    mark(position.phase === "playing" && aligned ? positions[position.index] : null);
     light(position.phase === "playing" && perPass === chart.length ? position.index : -1);
     box.dataset.repeat = position.repeat;
     box.dataset.block = position.index;
@@ -305,12 +360,11 @@ function initDrillsBox(box) {
     if (state.mode === "playing") chosen = 0;
     state.mode = assessing ? "assess" : "idle";
     shown = "";
-    el.cursor.hidden = true;
-    light(-1);
     box.removeAttribute("data-block");
     box.removeAttribute("data-repeat");
     el.status.textContent = "";
     seekBar.show(chosen);
+    markHandle();
     showCountIn(null);
     showControls();
     if (assessing) swapped = performance.now();
@@ -343,9 +397,19 @@ function initDrillsBox(box) {
   const seekBar = createSeekBar(el.progress, {
     // Not a press meant for an answer that stood here before the swap, as for the buttons below.
     accepts: (event) => event.timeStamp - swapped >= SWAP_MS,
+    // Asked for once on the way, so that a drag with no connection is no stream of requests.
+    moved: () => {
+      if (state.mode !== "playing" && scoreTimingKey !== state.key) loadScoreTiming(state.key);
+      markHandle();
+    },
     seek: (at) => {
       if (state.mode === "assess") return seekBar.show(chosen); // the run ended under the handle
-      if (state.mode !== "playing") return void (chosen = at);
+      if (state.mode !== "playing") {
+        chosen = at;
+        loadPositions(state.key);
+        loadScoreTiming(state.key);
+        return markHandle();
+      }
       const to = secondsAt(render, at);
       jumped += to - playedTo();
       through.jump(musicAt(), to);
@@ -509,6 +573,7 @@ function initDrillsBox(box) {
       stepTempo(Number(button.dataset.step));
     } else if (button.dataset.repeats) {
       state.repeats = Number(button.dataset.repeats);
+      markHandle();
     }
     for (const setting of ["key", "tempo", "repeats"])
       if (state[setting] !== before[setting]) report("setting_changed", { setting, value: state[setting] });

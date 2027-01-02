@@ -94,3 +94,16 @@ test("jumps with the slider's own keys, and with a screen reader's gestures, whi
   assert.equal(bar.at, 0.4);
   assert.deepEqual(sought, [0.4]);
 });
+
+test("says where the handle is each time the pointer moves it, and where it goes back to", () => {
+  const moves = [];
+  const { bar, sought, seekBar } = setUp({ moved: () => moves.push(seekBar.at()) });
+  seekBar.show(0.2);
+  assert.equal(seekBar.at(), 0.2);
+  assert.deepEqual(moves, [], "the run's own progress is no move of the student's");
+  bar.fire("pointerdown", { clientX: 158 });
+  bar.fire("pointermove", { clientX: 208 });
+  bar.fire("lostpointercapture");
+  assert.deepEqual(moves, [0.25, 0.5, 0.2]);
+  assert.deepEqual(sought, []);
+});

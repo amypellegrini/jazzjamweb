@@ -10,9 +10,11 @@
  * @param bar     the .drills-progress element
  * @param seek    called with the point chosen, 0 to 1: once a press or a drag, on letting go, and
  *                on every step of the slider's keys
+ * @param moved   called each time a pointer has moved the handle without letting go of it, and when
+ *                the handle goes back because the pointer was taken away
  * @param accepts whether a press is meant for the bar
  */
-export function createSeekBar(bar, { seek, accepts = () => true }) {
+export function createSeekBar(bar, { seek, moved = () => {}, accepts = () => true }) {
   const input = bar.querySelector(".drills-seek");
   const handle = bar.querySelector(".drills-progress-handle");
   let run = 0; // where the run is, whatever the pointer is doing
@@ -36,15 +38,20 @@ export function createSeekBar(bar, { seek, accepts = () => true }) {
     return Math.max(0, Math.min(1, (clientX - left - size / 2) / (width - size)));
   };
 
+  const hold = (event) => {
+    draw((held = pointAt(event)));
+    moved();
+  };
+
   bar.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || !event.isPrimary || !accepts(event)) return;
     event.preventDefault(); // no text selected on the way; the input is focused by hand instead
     input.focus({ preventScroll: true });
     bar.setPointerCapture(event.pointerId);
-    draw((held = pointAt(event)));
+    hold(event);
   });
   bar.addEventListener("pointermove", (event) => {
-    if (held !== null && event.isPrimary) draw((held = pointAt(event)));
+    if (held !== null && event.isPrimary) hold(event);
   });
   bar.addEventListener("pointerup", (event) => {
     if (held === null || !event.isPrimary) return;
@@ -58,6 +65,7 @@ export function createSeekBar(bar, { seek, accepts = () => true }) {
     if (held === null) return;
     held = null;
     draw(run);
+    moved();
   });
   input.addEventListener("input", () => {
     held = null;
@@ -71,6 +79,8 @@ export function createSeekBar(bar, { seek, accepts = () => true }) {
       run = at;
       if (held === null) draw(at);
     },
+    /** Where the handle is, 0 to 1, held or not. */
+    at: () => held ?? run,
     dragging: () => held !== null,
   };
 }

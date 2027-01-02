@@ -13,15 +13,14 @@
 //
 // The box uses it only when the site is built without DRILLS_RENDER_URL, and says so on the page.
 
-import { isStraight, onsets, passBeats } from "./musicxml.mjs";
-import { swung } from "./swing.mjs";
+import { blockTiming, readScoreTiming } from "./block-timing.mjs";
+import { onsets } from "./musicxml.mjs";
 
 export const STANDIN_ENDPOINT = "https://drills-standin.invalid";
 
 // The score paths the endpoint accepts: a MusicXML published under the courses' assets.
 const SCORE_PATH = /^\/assets\/courses\/[^?#]*\.musicxml$/;
 const REPEATS = [1, 4, 8];
-const COUNT_IN_BEATS = 8;
 const COUNT_IN_STICKS = [0, 2, 4, 5, 6, 7]; // two half notes, then four quarters
 const RING_SECONDS = 1.5; // the stems outlast the music, as the engine's do
 const RATE = 22050;
@@ -108,35 +107,30 @@ export function createStandinFetch({
     } catch (cause) {
       return json(502, { error: `the site could not be reached: ${cause.message}` });
     }
-    const time = isStraight(xml) ? (at) => at : swung;
-    const notes = onsets(xml).map((onset) => ({ ...onset, beat: time(onset.beat) }));
-    const pass = passBeats(xml);
-    if (!notes.length || !(pass > 0)) return json(422, { error: `nothing to play in ${score}` });
+    const timing = readScoreTiming(xml);
+    if (!timing) return json(422, { error: `nothing to play in ${score}` });
 
     const beat = 60 / tempo;
-    const durationSeconds = (COUNT_IN_BEATS + repeats * pass) * beat; // where the music ends
+    const notes = onsets(xml);
+    const { countInBeats, durationSeconds, blocks } = blockTiming(timing, { tempo, repeats });
     const piano = new Float32Array(Math.round((durationSeconds + RING_SECONDS) * RATE));
     const backing = new Float32Array(piano.length);
 
     for (const b of COUNT_IN_STICKS) click(backing, b * beat, 0.9, 0.04);
-    const blocks = [];
-    for (let repeat = 0; repeat < repeats; repeat++) {
-      const start = COUNT_IN_BEATS + repeat * pass;
-      for (let b = 0; b < pass; b++) click(backing, (start + b) * beat, b % 4 ? 0.3 : 0.5, 0.03);
-      notes.forEach(({ beat: at, top }, index) => {
-        blocks.push({ repeat, index, startSeconds: (start + at) * beat });
-        const length = (notes[index + 1]?.beat ?? pass) - at;
-        // The very last block rings on into the tail.
-        const last = repeat === repeats - 1 && index === notes.length - 1;
-        tone(piano, (start + at) * beat, length * beat + (last ? RING_SECONDS : 0), top);
-      });
-    }
+    for (let repeat = 0; repeat < repeats; repeat++)
+      for (let b = 0; b < timing.pass; b++)
+        click(backing, (countInBeats + repeat * timing.pass + b) * beat, b % 4 ? 0.3 : 0.5, 0.03);
+    blocks.forEach(({ index, startSeconds }, i) => {
+      // The very last block rings on into the tail.
+      const end = blocks[i + 1]?.startSeconds ?? durationSeconds + RING_SECONDS;
+      tone(piano, startSeconds, end - startSeconds, notes[index].top);
+    });
 
     const body = {
       score,
       tempo,
       repeats,
-      countInBeats: COUNT_IN_BEATS,
+      countInBeats,
       durationSeconds,
       stems: { piano: createObjectURL(wav(piano)), backing: createObjectURL(wav(backing)) },
       blocks,

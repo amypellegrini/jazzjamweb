@@ -46,18 +46,13 @@
     <div class="drills-panel-head">
       <div class="drills-chord">{{ firstChord }}</div>
       <span class="drills-count-in-number" aria-hidden="true"></span>
-      {#- Every wording sits in the same cell and only the one that applies is visible, so the
-          note keeps the room of its longest wording and muting a sound moves nothing. On a phone
-          the longest one is two lines. -#}
-      <div class="drills-note" data-muted="">
-        <span data-when="piano">Piano muted</span>
-        <span data-when="backing">Drums muted</span>
-        <span data-when="both"><span class="drills-note-sound">Piano muted</span><span class="drills-note-dot"> · </span><span class="drills-note-sound">Drums muted</span></span>
-      </div>
+      {#- "Count-in", then "Repeat 3 of 8", in the half of the row it has to itself. -#}
+      <div class="drills-status" role="status"><span class="drills-status-text"></span></div>
     </div>
     <div class="drills-score">
       <img src="{{ drillsConfig.scores }}{{ drill.home }}.svg" alt="Sheet music for the {{ firstChord }} drill" />
       <div class="drills-cursor" hidden></div>
+      <span class="drills-spinner" aria-hidden="true"></span>
     </div>
     {#- The selected key's keyboard chart, put here by the script, as under the examples. -#}
     <div class="keyboard"></div>
@@ -87,10 +82,12 @@
         </div>
       </div>
     </div>
-    {#- There before, during and after a run, so starting or stopping moves nothing. -#}
+    {#- There before, during and after a run, so starting or stopping moves nothing. The slider is
+        what jumps to another point; what is after it draws it (/assets/js/drills/seek-bar.mjs). -#}
     <div class="drills-progress"{% if demo %} hidden{% endif %}>
+      <input type="range" class="drills-seek" min="0" max="100" step="any" value="0" aria-label="Position in the drill" aria-valuetext="0%" autocomplete="off" />
       <div class="drills-progress-track"><div class="drills-progress-fill"></div></div>
-      <div class="drills-status" role="status"><span class="drills-spinner" aria-hidden="true"></span><span class="drills-status-text"></span></div>
+      <div class="drills-progress-handle"></div>
     </div>
     <div class="drills-error" role="alert" hidden></div>
     {#- After a run of four or more completed repeats: how did it go? It takes the place of

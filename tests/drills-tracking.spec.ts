@@ -134,6 +134,47 @@ test.describe("Drill usage tracking", () => {
     expect(stopped.playedMs).toBeLessThan(3000);
   });
 
+  // Jumping (#220) is not playing: what was jumped over does not count.
+  test("reports how long a drill played, not how far it had been moved", async ({ page }) => {
+    const posts = await open(page);
+    const slider = box(page).getByRole("slider");
+    await slider.focus();
+    for (let i = 0; i < 5; i++) await slider.press("PageUp"); // half way: 1.8 s into the render
+    await button(page, "Play").click();
+    await expect(box(page)).toHaveAttribute("data-block", "1");
+    await slider.press("PageUp");
+    await button(page, "Stop").click();
+    await expect.poll(() => types(posts)).toEqual(["audio_ready", "drill_started", "drill_stopped"]);
+    expect(sent(posts)[2].playedMs).toBeGreaterThanOrEqual(0);
+    expect(sent(posts)[2].playedMs).toBeLessThan(1000);
+  });
+
+  // The stems last five seconds. Held that long, the handle keeps the run from ending.
+  for (const then of ["let go earlier", "stopped"])
+    test(`reports all of the time a drill played when its handle was held to the end of the audio, then ${then}`, async ({ page }) => {
+      const posts = await open(page);
+      await button(page, "Play").click();
+      await expect(box(page)).toHaveAttribute("data-state", "playing");
+      const bar = box(page).locator(".drills-progress");
+      await bar.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = (await bar.boundingBox())!;
+      await page.mouse.move(x + width * 0.9, y + height / 2);
+      await page.mouse.down();
+      await expect.poll(() => box(page).evaluate((el: any) => el.drills.position())).toBeGreaterThan(4);
+      await expect.poll(() => box(page).evaluate((el: any) => el.drills.position())).toBe(0); // they have run out
+      await expect(box(page)).toHaveAttribute("data-state", "playing");
+      if (then === "let go earlier") {
+        await page.mouse.move(x + width * 0.1, y + height / 2);
+        await page.mouse.up();
+        await expect.poll(() => box(page).evaluate((el: any) => el.drills.position())).toBeGreaterThan(0.6);
+      }
+      await button(page, "Stop").press("Enter");
+      await expect.poll(() => types(posts)).toEqual(["audio_ready", "drill_started", "drill_stopped"]);
+      expect(sent(posts)[2].playedMs).toBeGreaterThan(4500);
+      expect(sent(posts)[2].playedMs).toBeLessThan(8000);
+      await page.mouse.up();
+    });
+
   test("reports each change of key, tempo and repeats, and each mute of the piano or the backing", async ({ page }) => {
     const posts = await open(page);
     await box(page).locator('.drills-keys button[data-key="F"]').click();

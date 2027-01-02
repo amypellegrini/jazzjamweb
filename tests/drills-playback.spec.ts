@@ -79,10 +79,6 @@ const layout = (page: Page) =>
     ),
   );
 
-/** What the muted-sound note reads on screen: the words a sighted student sees. */
-const muted = (page: Page) =>
-  box(page).locator(".drills-note").evaluate((el: HTMLElement) => el.innerText.trim());
-
 const seen = (page: Page): Promise<Seen[]> => page.evaluate(() => (window as any).drillSeen);
 const render = (page: Page): Promise<Render> => box(page).evaluate((el: any) => el.drills.render());
 const audible = (page: Page): Promise<number[]> =>
@@ -237,7 +233,7 @@ test.describe("Drills playback", () => {
         };
       };
       const of = (selector: string) => rect(el.querySelector(selector)!);
-      /** Where an element's words are, which its own box may not say: the note's every wording. */
+      /** Where an element's words are, which its own box may not say. */
       const words = (selector: string) => {
         const range = document.createRange();
         range.selectNodeContents(el.querySelector(selector)!);
@@ -261,7 +257,7 @@ test.describe("Drills playback", () => {
         head: of(".drills-panel-head"),
         chord: words(".drills-chord"),
         number: of(".drills-count-in-number"),
-        note: words(".drills-note"),
+        status: words(".drills-status"),
         score: of(".drills-score"),
       };
     });
@@ -302,33 +298,44 @@ test.describe("Drills playback", () => {
         });
         expect(idle.stopsWhole).toEqual(Array(6).fill(true));
 
-        // The number is in the middle of the box, on the chord name's line, clear of that name and
-        // of every wording of the muted note. The row is one line high, whatever the note needs,
-        // and there is no other before the sheet music.
+        // The number is in the middle of the box, on the chord name's line, clear of that name.
+        // The row is one line high and there is no other before the sheet music.
         const across = (r: { left: number; right: number }) => (r.left + r.right) / 2;
         expect(Math.abs(across(idle.number) - across(idle.panel)), "number in the middle").toBeLessThan(1);
         expect(idle.head.top).toBeGreaterThanOrEqual(idle.stops[0].bottom);
         expect(idle.number.top).toBeLessThan(idle.chord.bottom);
         expect(idle.number.bottom).toBeGreaterThan(idle.chord.top);
         expect(idle.number.left - idle.chord.right, "chord name to number").toBeGreaterThanOrEqual(4);
-        expect(idle.note.left - idle.number.right, "number to note").toBeGreaterThanOrEqual(4);
-        expect(idle.note.right).toBeLessThanOrEqual(idle.head.right + 1);
-        expect(idle.note.top).toBeGreaterThanOrEqual(idle.stops[0].bottom);
-        expect(idle.note.bottom).toBeLessThanOrEqual(idle.score.top + 1);
         expect(idle.head.height).toBeLessThanOrEqual(24);
         expect(idle.score.top - idle.head.bottom).toBeLessThan(1);
 
-        // Nothing moves as the number comes and goes, whatever the note says.
-        await button(page, "Piano").click();
-        await button(page, "Backing").click();
+        // Nothing moves as the number and the status at the row's right end come and go, and the
+        // status is clear of the number, on one line (#220).
+        const still = async () => {
+          const { status, ...rest } = await countInLayout(page);
+          const { status: _, ...before } = idle;
+          expect(rest).toEqual(before);
+          return status;
+        };
+        const expectStatus = async (text: string) => {
+          await expect(box(page).locator(".drills-status")).toHaveText(text);
+          const status = await still();
+          expect(status.left - idle.number.right, "number to status").toBeGreaterThanOrEqual(4);
+          expect(Math.abs(status.right - idle.head.right)).toBeLessThanOrEqual(1);
+          expect(status.top).toBeGreaterThanOrEqual(idle.stops[0].bottom);
+          expect(status.bottom).toBeLessThanOrEqual(idle.score.top + 1);
+          expect(status.height, "one line").toBeLessThanOrEqual(24);
+        };
+        await button(page, "8×").click(); // the longest wording
         await button(page, "Play").click();
         await expect(box(page).locator(".drills-count-in-number")).toHaveText("2", { timeout: 15_000 });
-        expect(await countInLayout(page)).toEqual(idle);
+        await expectStatus("Count-in");
         await expect(box(page)).toHaveAttribute("data-block", /^\d+$/, { timeout: 15_000 });
         await expect(box(page).locator(".drills-count-in-number")).toHaveText("");
-        expect(await countInLayout(page)).toEqual(idle);
+        await expectStatus("Repeat 1 of 8");
         await button(page, "Stop").click();
-        expect(await countInLayout(page)).toEqual(idle);
+        await expect(box(page).locator(".drills-status")).toHaveText("");
+        await still();
       });
 
   test("plays the chosen number of repeats, then stops on its own", async ({ page }) => {
@@ -392,7 +399,6 @@ test.describe("Drills playback", () => {
 
     await button(page, "Piano").click();
     await expect(button(page, "Piano")).toHaveAttribute("aria-pressed", "false");
-    await expect.poll(() => muted(page)).toBe("Piano muted");
     expect(await audible(page)).toEqual([0, 1]);
     // The run carries on: same clock, the cursor keeps moving.
     const before = await box(page).evaluate((el: any) => el.drills.position());
@@ -402,7 +408,6 @@ test.describe("Drills playback", () => {
 
     await button(page, "Piano").click();
     expect(await audible(page)).toEqual([1, 1]);
-    await expect.poll(() => muted(page)).toBe("");
     await button(page, "Stop").click();
   });
 
@@ -602,37 +607,17 @@ test.describe("Drills playback", () => {
     await button(page, "Stop").click();
   });
 
-  test("says which sounds are muted, in space kept for it, so nothing moves", async ({ page }) => {
+  // The lit toggles say which sounds are on; the panel has the status in the note's place (#220).
+  test("says nothing about muted sounds in the panel, and moves nothing as they change", async ({ page }) => {
     await open(page);
     await scoreLoaded(page);
     const before = await layout(page);
-    expect(await muted(page)).toBe("");
-    // The toggles keep their names; only the note says what is silent.
-    await button(page, "Piano").click();
-    await expect.poll(() => muted(page)).toBe("Piano muted");
-    expect(await layout(page)).toEqual(before);
-    await button(page, "Backing").click();
-    await expect.poll(() => muted(page)).toBe("Piano muted · Drums muted");
-    expect(await layout(page)).toEqual(before);
-    await button(page, "Piano").click();
-    await expect.poll(() => muted(page)).toBe("Drums muted");
-    expect(await layout(page)).toEqual(before);
-
-    // The same while a drill plays.
-    await fastest(page, "4×");
-    await button(page, "Play").click();
-    await expect(box(page).locator(".drills-status")).toHaveText("Repeat 1 of 4");
-    expect(await layout(page)).toEqual(before);
-    await button(page, "Piano").click();
-    await expect.poll(() => muted(page)).toBe("Piano muted · Drums muted");
-    expect(await layout(page)).toEqual(before);
-    await button(page, "Backing").click();
-    await expect.poll(() => muted(page)).toBe("Piano muted");
-    expect(await layout(page)).toEqual(before);
-    await button(page, "Piano").click();
-    await expect.poll(() => muted(page)).toBe("");
-    expect(await layout(page)).toEqual(before);
-    await button(page, "Stop").click();
+    for (const name of ["Piano", "Backing"]) {
+      await button(page, name).click();
+      await expect(button(page, name)).toHaveAttribute("aria-pressed", "false");
+      expect(await layout(page)).toEqual(before);
+    }
+    await expect(box(page).locator(".drills-panel")).not.toContainText(/muted/i);
   });
 
   test("keeps the progress tracker in place before, during and after a run", async ({ page }) => {
@@ -642,6 +627,7 @@ test.describe("Drills playback", () => {
     const progress = box(page).locator(".drills-progress");
     // Idle: the tracker is there, at its start.
     await expect(progress).toBeVisible();
+    await expect(box(page).getByRole("slider")).toHaveValue("0");
     await expect(box(page).locator(".drills-progress-fill")).toHaveCSS("width", "0px");
     const before = await layout(page);
 
@@ -808,7 +794,7 @@ test.describe("Drills playback against a render endpoint", () => {
     await button(page, "Stop").click();
   });
 
-  test("shows a small spinner while it waits, announced to assistive technology, with nothing moving", async ({
+  test("shows a spinner over the sheet music while it waits, announced to assistive technology, with nothing moving", async ({
     page,
   }) => {
     await openAgainstEndpoint(page, { status: 200, body: fixture, afterMs: 2500 });
@@ -820,9 +806,14 @@ test.describe("Drills playback against a render endpoint", () => {
     await button(page, "Play").click();
     await expect(box(page)).toHaveAttribute("data-state", "loading");
     await expect(spinner).toBeVisible();
-    const size = (await spinner.boundingBox())!;
-    expect(size.width).toBeLessThanOrEqual(24);
-    expect(size.height).toBeLessThanOrEqual(24);
+    // In the middle of the sheet music, on top of it (#220).
+    const over = await spinner.evaluate((el) => {
+      const middle = (r: DOMRect) => [(r.left + r.right) / 2, (r.top + r.bottom) / 2];
+      const [x, y] = middle(el.getBoundingClientRect());
+      const [sx, sy] = middle(el.closest("section")!.querySelector(".drills-score img")!.getBoundingClientRect());
+      return Math.max(Math.abs(x - sx), Math.abs(y - sy));
+    });
+    expect(over).toBeLessThanOrEqual(1);
     // In place of the words on screen, which stay for a screen reader in the status region.
     const status = box(page).getByRole("status");
     await expect(status).toHaveText("Preparing the audio…");

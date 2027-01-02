@@ -2,6 +2,9 @@
 // into "which repeat, which block". The cursor, the repeat counter and the end of the run all
 // read this, so they cannot disagree with each other or with the audio on that clock.
 
+// Shorter than anything heard: two times this close are one moment, worked out two ways.
+const SAME = 1e-6;
+
 /**
  * @param render  { durationSeconds, blocks: [{ repeat, index, startSeconds }] } in playing order
  * @param seconds time since the stems started
@@ -15,7 +18,7 @@ export function positionAt(render, seconds) {
   let at = blocks.length - 1;
   if (seconds < durationSeconds) {
     at = 0;
-    while (at + 1 < blocks.length && blocks[at + 1].startSeconds <= seconds) at++;
+    while (at + 1 < blocks.length && blocks[at + 1].startSeconds <= seconds + SAME) at++;
   }
   const { repeat, index } = blocks[at];
   return {
@@ -23,6 +26,39 @@ export function positionAt(render, seconds) {
     repeat,
     index,
     progress: Math.min(1, (seconds - first) / (durationSeconds - first)),
+  };
+}
+
+/** The moment of the render at a point of its played part, 0 to 1: positionAt's progress, back. */
+export function secondsAt({ blocks, durationSeconds }, progress) {
+  const first = blocks[0].startSeconds;
+  return first + progress * (durationSeconds - first);
+}
+
+/**
+ * Counts the times a run has been through the exercise: the repeats played from their start to
+ * their end, however often each was. A jump forward leaves out the repeats it skipped any part of.
+ * One back inside the repeat being played skips nothing of it.
+ *
+ * @param from where the run starts, in seconds of the render; the count-in belongs to no repeat
+ */
+export function timesThrough({ blocks, durationSeconds }, from) {
+  const starts = blocks.filter((block, i) => block.repeat !== blocks[i - 1]?.repeat).map((block) => block.startSeconds);
+  const ends = [...starts.slice(1), durationSeconds];
+  let times = 0;
+  let since = from; // the music has been played without a gap from here
+
+  const upTo = (at) => times + starts.filter((start, i) => since <= start + SAME && at >= ends[i] - SAME).length;
+  return {
+    /** The run left the music at `at`, and goes on from `to`. */
+    jump(at, to) {
+      times = upTo(at);
+      const begun = starts.filter((start) => start <= at).at(-1);
+      const inside = at < durationSeconds && begun <= to && to <= at;
+      since = inside ? Math.min(to, Math.max(since, begun)) : to;
+    },
+    /** How many times, with the run at `at`. */
+    upTo,
   };
 }
 
